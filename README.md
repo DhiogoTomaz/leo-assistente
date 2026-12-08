@@ -1,5 +1,7 @@
 # 🦁 Léo — seu secretário pessoal
 
+<img src="novidade-metas.webp" alt="Metas no Léo 3.6" width="360">
+
 Léo é uma agenda pessoal em formato de app para iPhone, feita com Claude.
 
 ## O que ele faz
@@ -70,6 +72,7 @@ Para trazer compromissos de outro calendário, use **Configurações → Importa
 |---|---|
 | `index.html` | O app inteiro (HTML, CSS e JavaScript) |
 | `leo-logo.webp` | Logo do leão |
+| `novidade-metas.webp` | Imagem da novidade Metas (a página Novidades usa uma cópia embutida no `index.html`) |
 | `manifest.webmanifest` | Nome, cores e ícones do app instalado |
 | `sw.js` | Faz o app abrir sem internet |
 | `icons/` | Ícones para iPhone, Android e navegador |
