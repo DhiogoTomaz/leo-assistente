@@ -4,6 +4,7 @@ Léo é uma agenda pessoal em formato de app para iPhone, feita com Claude.
 
 ## O que ele faz
 
+- **Metas — você diz o que quer conquistar, o Léo acha o tempo.** Escreva “passar no ENEM em novembro” ou “correr 5 km até março”: o Léo monta o plano (com IA, dentro do Claude), encaixa as sessões nos seus horários livres da semana, longe do sono e sem chocar com nada, avisa na hora, remarca quando você falha e mostra seu progresso e suas semanas seguidas. Toda semana ele reabastece a agenda sozinho.
 - **Sua agenda do Google** — importe seus compromissos do Google Agenda (arquivo `.ics`), e cada pessoa monta a própria rotina.
 - **Compromissos por texto ou voz** — “amanhã 9h dentista” vira compromisso; o botão “Léo, organiza” usa IA para separar frases soltas.
 - **Visões de Dia, Semana, Mês e Ano**, com compromissos que se repetem e lembretes.
@@ -73,4 +74,4 @@ Para trazer compromissos de outro calendário, use **Configurações → Importa
 | `sw.js` | Faz o app abrir sem internet |
 | `icons/` | Ícones para iPhone, Android e navegador |
 
-Versão 3.5
+Versão 3.6
