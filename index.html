@@ -950,7 +950,7 @@ function savePrefs(sync){try{localStorage.setItem(LP,JSON.stringify(P))}catch{}a
 async function put(e){if(col){try{await col.doc(e.id).set(e)}catch{toast('Não consegui salvar')}return}const i=ev.findIndex(x=>x.id===e.id);i<0?ev.push(e):ev[i]=e;try{localStorage.setItem(LS,JSON.stringify(ev))}catch{}render()}
 async function del(id){if(col){try{await col.doc(id).delete()}catch{}return}ev=ev.filter(x=>x.id!==id);try{localStorage.setItem(LS,JSON.stringify(ev))}catch{}render()}
 function saveMeta(){if(mdoc){mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}else{try{localStorage.setItem('leo-meta',JSON.stringify(meta))}catch{}}render()}
-function dayItems(k){const wd=new Date(k+'T12:00').getDay();const R=P.rot===false?[]:BASE.filter(r=>r.w.includes(wd)&&!meta.gone.includes(r.id)&&!(meta.skip[r.id]||[]).includes(k)).map(r=>{const q=r.id+'@'+r.h;return{id:r.id,k:q,t:r.t,h:r.h,f:r.f,n:r.n,...(meta.ov||{})[q],d:k,r:1}});return evOn(k).concat(R)}
+function dayItems(k){const wd=new Date(k+'T12:00').getDay();const R=P.rot===false?[]:(meta.rot||BASE).filter(r=>r.w.includes(wd)&&!meta.gone.includes(r.id)&&!(meta.skip[r.id]||[]).includes(k)).map(r=>{const q=r.id+'@'+r.h;return{id:r.id,k:q,t:r.t,h:r.h,f:r.f,n:r.n,...(meta.ov||{})[q],d:k,r:1}});return evOn(k).concat(R)}
 let view='dia',dir=0,anim=0;
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const addD=(k,x)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+x);return ymd(d)};
