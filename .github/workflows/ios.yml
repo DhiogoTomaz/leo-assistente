@@ -1,0 +1,65 @@
+name: Gerar app do iPhone (.ipa)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Preparar o projeto iOS
+        run: npm run ios:sync
+
+      - name: Compilar (sem assinatura)
+        working-directory: ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild \
+            -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Empacotar Leo.ipa
+        run: |
+          APP=$(find ios/App/build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          echo "App: $APP"
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          (cd out && zip -qry Leo.ipa Payload)
+          ls -lh out/Leo.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leo-ipa
+          path: out/Leo.ipa
+
+      - name: Publicar na página de Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          TAG="v$VER-build$GITHUB_RUN_NUMBER"
+          gh release create "$TAG" out/Leo.ipa \
+            --title "Léo $VER (build $GITHUB_RUN_NUMBER) — iPhone" \
+            --notes "Arquivo **Leo.ipa** para instalar no iPhone com o Sideloadly. Veja o passo a passo no README." \
+            --latest

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Léo</title>
+<!-- Atalho para a versão completa do Léo no Claude (com login, IA e ditado). -->
+<link rel="apple-touch-icon" href="../icons/leo-icone.png">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<meta name="theme-color" content="#0b0f1a">
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a1d12,#0b0f1a 60%);color:#f5f6fa;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:120px;height:120px;border-radius:28px;box-shadow:0 12px 40px rgba(255,90,42,.45)}
+  h1{font-size:40px;margin:16px 0 4px;letter-spacing:-.03em}
+  p{color:#a9afc0;max-width:340px;margin:8px auto}
+  a.btn{display:inline-block;margin-top:18px;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg,#ffb547,#ff5a3c);color:#2b0f06;font-weight:700;text-decoration:none}
+  ol{text-align:left;max-width:340px;margin:18px auto 0;padding-left:22px;color:#d9dcE6}
+  li{margin:8px 0}
+  #inst{display:none}
+  .inst #inst{display:block}
+</style>
+</head>
+<body>
+<main>
+  <img src="../icons/leo-icone.png" alt="Léo">
+  <h1>Léo</h1>
+  <p id="msg">Abrindo a versão completa no Claude…</p>
+  <a class="btn" id="go" href="https://claude.ai/artifact/4m98PoJV3XgBCn9WnLduk1">Abrir o Léo</a>
+  <div id="inst">
+    <ol>
+      <li>Toque em <b>Compartilhar</b> (quadrado com a seta para cima).</li>
+      <li>Toque em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Se aparecer <b>“Abrir como App Web”</b>, deixe <b>desligado</b>.</li>
+      <li>Toque em <b>Adicionar</b>. Pronto: o leão abre o Léo completo.</li>
+    </ol>
+  </div>
+</main>
+<script>
+  // ?instalar mostra as instruções e tira o parâmetro do endereço,
+  // para que o ícone da Tela de Início abra direto o Léo.
+  var url = document.getElementById('go').href;
+  if (location.search.indexOf('instalar') > -1) {
+    document.documentElement.className = 'inst';
+    document.getElementById('msg').textContent = 'Coloque o Léo completo na sua Tela de Início:';
+    history.replaceState(null, '', location.pathname);
+  } else {
+    location.replace(url);
+  }
+</script>
+</body>
+</html>
