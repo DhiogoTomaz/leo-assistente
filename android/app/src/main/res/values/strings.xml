@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Léo</string>
+    <string name="title_activity_main">Léo</string>
+    <string name="package_name">com.dhiogotomaz.leo</string>
+    <string name="custom_url_scheme">com.dhiogotomaz.leo</string>
+</resources>
