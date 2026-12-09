@@ -1536,7 +1536,7 @@ function ggM3(b,l,r){if(ggEq(l,r))return l;if(ggEq(l,b))return r;if(ggEq(r,b))re
  if(ggObj(l)&&ggObj(r)){const o={},B=ggObj(b)?b:{};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=ggM3(B[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o}
  if(Array.isArray(l)&&Array.isArray(r)&&[...l,...r].every(x=>ggKey(x)!==null)){const mb=new Map((Array.isArray(b)?b:[]).filter(x=>ggKey(x)!==null).map(x=>[ggKey(x),x])),ml=new Map(l.map(x=>[ggKey(x),x])),mr=new Map(r.map(x=>[ggKey(x),x])),out=[];
   for(const k of new Set([...ml.keys(),...mr.keys()])){const v=ggM3(mb.get(k),ml.get(k),mr.get(k));if(v!==undefined)out.push(v)}return out}
- return l===undefined&&!ggEq(r,b)?r:l}
+ return l===undefined?r:l}
 function ggHas(){if(ev.length)return true;return Object.values(meta||{}).some(v=>v&&(Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:true))}
 function ggApply(D){ggApplying=1;try{ev=D.ev;meta={gone:[],skip:{},done:{},ov:{},...D.meta};localStorage.setItem(LS,JSON.stringify(ev));localStorage.setItem('leo-meta',JSON.stringify(meta));P={...P,...D.prefs,modo:P.modo};savePrefs();ggLastP=JSON.stringify({...P,modo:0})}catch{}ggApplying=0;
  render();try{if(stack.includes('metas'))metasView();if(stack.includes('tar'))tarView();if(stack.includes('sono'))sonoView()}catch{}}
@@ -1548,7 +1548,7 @@ async function ggSync(manual){if(!G.email||typeof claude!=='undefined')return;
  try{const f=await ggFind(),L=ggSnap(),B=ggGet('leo-g-base');
   if(!f){await ggWrite(null,L);ggSet('leo-g-base',L)}
   else{const R=ggData(await ggRead(f.id));
-   if(!B){if(ggHas()&&!ggEq(L,R)){ggBusy=0;ggUI();ggAsk(f.id,R);return}ggApply(R);ggSet('leo-g-base',R)}
+   if(!B){const M=ggHas()?ggM3(undefined,R,L):R;if(!ggEq(M,R))await ggWrite(f.id,M);if(!ggEq(M,L))ggApply(M);ggSet('leo-g-base',M);if(ggHas()&&M!==R&&manual!==false)toast('Juntei a agenda deste aparelho com a do Google')}
    else{const M=ggM3(B,L,R);if(!ggEq(M,R))await ggWrite(f.id,M);if(!ggEq(M,L))ggApply(M);ggSet('leo-g-base',M)}}
   ggSet('leo-g-pend',null);G.last=Date.now();ggSave();if(manual)toast('Tudo sincronizado')}
  catch(e){if(manual)toast(e&&e.message==='401'?'Toque de novo para entrar no Google':'Não consegui sincronizar agora')}
