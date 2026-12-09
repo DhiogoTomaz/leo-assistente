@@ -862,6 +862,18 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 .sl-hr .it input[type=time]{border:0;background:var(--g);border-radius:12px;padding:7px 10px;font-size:16px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln)}
 .sh-s{color:var(--mut);font-size:14px}
 .sl-hr .sh-ok{width:auto;flex:0 0 auto;min-height:42px;padding:0 20px;font-size:15px}
+
+.drawer .nav-t{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none}
+.nav-h{margin:16px 12px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.nav-b{flex:0 0 auto;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)}
+.nav-b .dw-out{margin-top:0}
+.soon{flex:0 0 auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--a2) 15%,transparent);color:var(--ac);white-space:nowrap}
+.ac-out{margin-top:24px}
+.cf-ac{margin-top:16px}
+.drawer .nav button,.drawer .dw-out{min-height:42px;font-size:15px}
+.drawer .nav-h{margin:10px 12px 2px}
+.drawer .dw-top{padding-bottom:12px;margin-bottom:6px}
+.drawer .dw-v{margin-top:4px}@media (max-height:700px){.drawer .nav button,.drawer .dw-out{min-height:36px;font-size:14.5px}.drawer .nav-h{margin:6px 12px 0}.drawer .dw-top{padding-bottom:8px;margin-bottom:4px}}.drawer .nav-t{-webkit-mask:linear-gradient(#000 calc(100% - 18px),transparent);mask:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:12px}
 </style></head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg'>
@@ -892,23 +904,27 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 </section>
 <div class='ov' id='dw'><aside class='drawer' aria-label='Menu'>
 <div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><small id='dwm'></small></div></div>
-<nav class='nav'>
+<nav class='nav nav-t'>
 <button data-go='hoje'><i data-i='cal'></i>Agenda de hoje</button>
-<button data-go='metas'><i data-i='target'></i>Metas</button>
-<button data-go='novo'><i data-i='spark'></i>Novidades</button>
 <button data-go='tar'><i data-i='tasks'></i>Tarefas</button>
-<button data-go='cfg'><i data-i='set'></i>Configurações</button>
-<button data-go='termos'><i data-i='doc'></i>Termos de uso</button>
-<button data-go='priv'><i data-i='shield'></i>Privacidade</button>
+<button data-go='metas'><i data-i='target'></i>Metas</button>
 <button data-go='sono'><i data-i='moon'></i>Sono</button>
 <button data-go='otim'><i data-i='trend'></i>Otimizar rotina</button>
+<p class='nav-h'>Saber mais</p>
+<button data-go='novo'><i data-i='spark'></i>Novidades</button>
 <button data-go='sobre'><i data-i='info'></i>Sobre o Léo</button>
+<button data-go='termos'><i data-i='doc'></i>Termos de uso</button>
+<button data-go='priv'><i data-i='shield'></i>Privacidade</button>
 </nav>
+<nav class='nav nav-b'>
+<button data-go='conta'><i data-i='user'></i>Conta</button>
+<button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
+</nav>
 <p class='dw-v'>Léo 3.6</p>
 </aside></div>
 <section class='pg' id='pg-cfg'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Configurações</h3></div><div class='pg-b'>
-<h4>Perfil</h4><div class='grp'><div class='it'><span>Foto de perfil<small>Aparece no topo e no menu</small></span><span class='pf'><img class='pfi' id='s-foto' alt=''><button class='cap' id='s-fotob'>Escolher</button><button class='cap' id='s-fotox' hidden>Remover</button></span><input type='file' id='s-fotof' accept='image/*' hidden></div><label class='it'><span>Nome exibido</span><input type='text' id='s-nome' maxlength='40' autocomplete='name'></label></div>
+<div class='grp cf-ac'><button class='it' data-go='conta'><span>Conta<small>Perfil, sua agenda e Google</small></span><i data-i='chev'></i></button></div>
 <h4>Aparência</h4><div class='grp'>
 <div class='it st'><span>Tema</span><div class='seg' id='s-tema'><button data-v='auto'>Automático</button><button data-v='claro'>Claro</button><button data-v='escuro'>Escuro</button></div></div>
 <div class='it st'><span>Cor de destaque</span><div class='sw' id='s-cor'><button data-v='laranja' aria-label='Laranja' style='background:linear-gradient(135deg,#ffb547,#ff5a3c)'></button><button data-v='azul' aria-label='Azul' style='background:linear-gradient(135deg,#7cc8ff,#4f5dff)'></button><button data-v='verde' aria-label='Verde' style='background:linear-gradient(135deg,#62d99a,#0f8f6c)'></button><button data-v='rosa' aria-label='Rosa' style='background:linear-gradient(135deg,#ff9cc0,#d93a73)'></button></div></div>
@@ -925,18 +941,27 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 <label class='it'><span>Outros dias abrem às</span><select id='s-ini'><option value='5'>5h</option><option value='6'>6h</option><option value='7'>7h</option><option value='8'>8h</option><option value='9'>9h</option><option value='10'>10h</option></select></label>
 <button class='it' id='s-rest'><span>Restaurar horário de sono<small>Desfaz mudanças no bloco de sono</small></span><i data-i='chev'></i></button>
 </div>
-<h4>Conta e dados</h4><div class='grp'>
-<div class='it'><span>Onde a agenda fica</span><span class='v' id='s-onde'></span></div>
-<button class='it' id='s-gimp'><span>Importar do Google Agenda<small>Ou de um arquivo .ics de outro calendário</small></span><i data-i='chev'></i></button>
-<button class='it danger' id='s-wipe'><span>Apagar meus compromissos</span></button>
-<button class='it danger' data-sair><span>Sair</span></button>
-</div>
 <h4>Sobre</h4><div class='grp'>
 <button class='it' data-go='termos'><span>Termos de uso</span><i data-i='chev'></i></button>
 <button class='it' data-go='priv'><span>Política de privacidade</span><i data-i='chev'></i></button>
 <button class='it' data-go='sobre'><span>Sobre o Léo</span><i data-i='chev'></i></button>
 </div>
-<p class='foot'>Léo 3.5</p>
+<p class='foot'>Léo 3.6</p>
+</div></div></section>
+<section class='pg' id='pg-conta'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Conta</h3></div><div class='pg-b'>
+<h4>Perfil</h4><div class='grp'><div class='it'><span>Foto de perfil<small>Aparece no topo e no menu</small></span><span class='pf'><img class='pfi' id='s-foto' alt=''><button class='cap' id='s-fotob'>Escolher</button><button class='cap' id='s-fotox' hidden>Remover</button></span><input type='file' id='s-fotof' accept='image/*' hidden></div><label class='it'><span>Nome exibido</span><input type='text' id='s-nome' maxlength='40' autocomplete='name'></label></div>
+<h4>Sua agenda</h4><div class='grp'>
+<div class='it'><span>Onde a agenda fica</span><span class='v' id='s-onde'></span></div>
+<button class='it danger' id='s-wipe'><span>Apagar meus compromissos</span></button>
+</div>
+<h4>Google</h4><div class='grp'>
+<div class='it'><span>Google Agenda<small id='g-st'></small></span><i data-i='cal'></i></div>
+<button class='it' id='s-gimp'><span>Importar compromissos<small>Do Google Agenda ou de um arquivo .ics</small></span><i data-i='chev'></i></button>
+<div class='it'><span>Sincronizar automaticamente<small>Compromissos novos do Google aparecem sozinhos no Léo</small></span><span class='soon'>Em breve</span></div>
+<div class='it'><span>Enviar para o Google<small>O que você marcar no Léo vai também para o Google Agenda</small></span><span class='soon'>Em breve</span></div>
+</div>
+<p class='foot'>A conexão com o Google está em desenvolvimento.</p>
+<div class='grp ac-out'><button class='it danger' data-sair><span>Sair</span></button></div>
 </div></div></section>
 <section class='pg' id='pg-sono'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sono</h3></div><div class='pg-b' id='sono-b'></div></div></section>
 <section class='pg' id='pg-tar'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Tarefas</h3></div><div class='pg-b' id='tar-b'></div></div></section>
@@ -1014,7 +1039,7 @@ const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nul
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),tm=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const I={menu:`<path d='M4 7h16M4 12h16M4 17h16'/>`,cal:`<rect x='4' y='5' width='16' height='15' rx='3'/><path d='M4 10h16M9 3v4M15 3v4'/>`,spark:`<path d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'/>`,lock:`<rect x='5' y='11' width='14' height='9' rx='2.5'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/>`,set:`<path d='M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17' r='2'/>`,plus:`<path d='M12 5v14M5 12h14'/>`,doc:`<path d='M7 3h7l5 5v13H7z'/><path d='M14 3v5h5M10 13h6M10 17h6'/>`,shield:`<path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/><path d='M9 12l2 2 4-4'/>`,info:`<circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.5'/>`,out:`<path d='M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10'/>`,back:`<path d='M15 5l-7 7 7 7'/>`,x:`<path d='M6 6l12 12M18 6L6 18'/>`,mic:`<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>`,chev:`<path d='M9 5l7 7-7 7'/>`,moon:`<path d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/>`,trend:`<path d='M4 17l5-5 4 4 7-8'/><path d='M15 8h5v5'/>`,bell:`<path d='M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z'/><path d='M10 20a2 2 0 0 0 4 0'/>`,target:`<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.3'/>`,tasks:`<path d='M10 6h10M10 12h10M10 18h10'/><path d='M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17'/>`};
+const I={user:`<circle cx='12' cy='8' r='4'/><path d='M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5'/>`,menu:`<path d='M4 7h16M4 12h16M4 17h16'/>`,cal:`<rect x='4' y='5' width='16' height='15' rx='3'/><path d='M4 10h16M9 3v4M15 3v4'/>`,spark:`<path d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'/>`,lock:`<rect x='5' y='11' width='14' height='9' rx='2.5'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/>`,set:`<path d='M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17' r='2'/>`,plus:`<path d='M12 5v14M5 12h14'/>`,doc:`<path d='M7 3h7l5 5v13H7z'/><path d='M14 3v5h5M10 13h6M10 17h6'/>`,shield:`<path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/><path d='M9 12l2 2 4-4'/>`,info:`<circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.5'/>`,out:`<path d='M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10'/>`,back:`<path d='M15 5l-7 7 7 7'/>`,x:`<path d='M6 6l12 12M18 6L6 18'/>`,mic:`<rect x='9' y='3' width='6' height='11' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>`,chev:`<path d='M9 5l7 7-7 7'/>`,moon:`<path d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/>`,trend:`<path d='M4 17l5-5 4 4 7-8'/><path d='M15 8h5v5'/>`,bell:`<path d='M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z'/><path d='M10 20a2 2 0 0 0 4 0'/>`,target:`<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='5'/><circle cx='12' cy='12' r='1.3'/>`,tasks:`<path d='M10 6h10M10 12h10M10 18h10'/><path d='M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17'/>`};
 $$('[data-i]').forEach(e=>{e.classList.add('ico');e.innerHTML=`<svg viewBox='0 0 24 24' aria-hidden='true'>`+(I[e.dataset.i]||'')+'</svg>'});
 let OLDLOGO='';try{OLDLOGO=document.getElementById('old').content.querySelector('img').src}catch{}
 const LOGO='leo-logo.webp';
@@ -1030,7 +1055,7 @@ function acct(){return col?'Conta Claude, sincronizada':'Só neste aparelho'}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-claro',P.tema==='claro');r.classList.toggle('t-escuro',P.tema==='escuro');r.classList.toggle('calmo',!!P.calmo);r.dataset.acc=P.cor||'laranja';
  const dark=P.tema==='escuro'||(P.tema==='auto'&&(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#05070d':'#eceff5');
- const nome=(P.nome||'').trim();$('#nm').textContent=nome?nome.split(/\s+/)[0]:'você';$('#dwn').textContent=nome||'Você';$('#dwm').textContent=acct();$('#s-onde').textContent=acct();
+ const nome=(P.nome||'').trim();$('#nm').textContent=nome?nome.split(/\s+/)[0]:'você';$('#dwn').textContent=nome||'Você';$('#dwm').textContent=acct();$('#s-onde').textContent=acct();if($('#g-st'))$('#g-st').textContent=typeof claude!=='undefined'?'Importação direta pelo Claude':'Importação por arquivo .ics';
  $$('#s-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.tema));$$('#s-cor button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.cor));
  $('#s-anim').checked=!!P.calmo;$('#s-rot').checked=P.rot!==false;$('#s-ini').value=String(P.ini);$('#s-lem').checked=P.lem!==false;$('#s-ant').value=String(P.ant);$('#s-meta').value=String(P.meta);permTxt();applyFoto();if(document.activeElement!==$('#s-nome'))$('#s-nome').value=P.nome||''}
 function savePrefs(sync){try{localStorage.setItem(LP,JSON.stringify(P))}catch{}applyPrefs();if(sync&&mdoc){meta.prefs={nome:P.nome,tema:P.tema,cor:P.cor,calmo:P.calmo,rot:P.rot,ini:P.ini,lem:P.lem,ant:P.ant,meta:P.meta,foto:P.foto||'',gimp:P.gimp||0};mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}}
