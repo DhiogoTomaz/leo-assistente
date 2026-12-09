@@ -45,17 +45,61 @@ Dúvidas ou problemas: [abra uma conversa aqui](../../issues).
 
 ## Para desenvolvedores
 
-O app inteiro está em `index.html` (HTML, CSS e JavaScript, sem etapa de build).
-O site é publicado pelo GitHub Pages a partir da branch `main`.
+O app é HTML, CSS e JavaScript puro, sem etapa de build: o GitHub Pages publica a branch `main` do jeito que está.
 
 | Arquivo | O que é |
 |---|---|
-| `index.html` | O app inteiro |
-| `sw.js` | Faz o app abrir sem internet (mude o nome do `CACHE` a cada versão) |
+| `index.html` | A estrutura das telas e a política de segurança (CSP) |
+| `css/app.css` | Todo o visual |
+| `js/leo-local.js` | “Léo, organiza” e o plano de metas sem internet (entende frases em português) |
+| `js/dados.js` | Valida tudo o que é carregado (aparelho, Google Drive, arquivos importados) |
+| `js/core.js` | Funções básicas, estado e preferências |
+| `js/agenda.js` | Agenda: dia, semana, mês e ano |
+| `js/navegacao.js` | Menu, páginas, entrar e sair |
+| `js/compromisso.js` | Criar e editar compromissos |
+| `js/sono.js`, `js/rotina.js`, `js/tarefas.js`, `js/metas.js` | Cada página do app |
+| `js/avisos.js` | Lembretes e avisos na tela |
+| `js/perfil.js`, `js/importar.js`, `js/ditado.js` | Foto de perfil, importar .ics, ditado por voz |
+| `js/google.js` | Login com Google e sincronização pelo Drive |
+| `js/main.js` | Liga o app (carrega por último) |
+| `sw.js` | Faz o app abrir sem internet |
 | `manifest.webmanifest` | Nome, cores e ícones do app instalado |
 | `privacidade/`, `termos/` | Páginas públicas usadas também na tela de login do Google |
-| `icons/`, `leo-logo.webp` | Ícones e logo |
+| `icons/`, `leo-logo.webp`, `novidade-metas.webp` | Ícones e imagens |
 | `ios/`, `capacitor.config.json` | Projeto do app nativo de iPhone (Capacitor), compilado pelo GitHub Actions |
+| `tests/` | Testes automáticos |
+
+Os arquivos de `js/` são scripts comuns carregados em ordem no fim do `index.html`. Eles compartilham as
+mesmas variáveis globais, então a ordem importa: um arquivo só pode usar, ao carregar, o que veio antes dele.
+
+### Nova versão
+
+```bash
+npm run versao -- 3.10.0   # troca a versão no package.json, no sw.js (cache) e no index.html
+```
+
+Se criar um arquivo novo em `js/` ou `css/`, coloque-o no `index.html`, na lista `FILES` do `sw.js`
+e, se for pasta nova, em `scripts/build-www.mjs`.
+
+### Segurança
+
+- **CSP** no `index.html`: só roda script do próprio site e do login do Google. Nada de `onclick=`,
+  `<script>` ou `style=` dentro do HTML; use os arquivos de `js/` e `css/`.
+- Texto digitado pela pessoa entra na tela só com `textContent` (a função `h()`), nunca com `innerHTML`.
+- Dados do aparelho, do Google Drive e de arquivos `.ics` passam por `js/dados.js` antes de serem usados.
+- O token do Google fica só na memória e no `sessionStorage`; o e-mail e o nome ficam no aparelho.
+- O script do Google (`accounts.google.com/gsi/client`) não aceita SRI porque o Google o atualiza sem aviso;
+  a CSP limita de onde ele pode vir.
+
+### Testes
+
+```bash
+npm test                 # rápidos, sem navegador
+npx playwright install chromium
+npm run test:navegador   # abre o app num navegador, usa todas as telas, testa offline e dados corrompidos
+```
+
+Eles rodam sozinhos em cada pull request (aba Actions → Testes).
 
 ### App nativo de iPhone (.ipa)
 
@@ -69,4 +113,4 @@ npm run ios:sync      # copia o app web para o projeto iOS (precisa de Node 24+)
 npx cap open ios      # abre no Xcode (só no Mac)
 ```
 
-Versão 3.8
+Versão 3.9

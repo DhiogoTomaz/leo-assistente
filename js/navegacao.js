@@ -14,7 +14,7 @@ async function enter(local){P.modo=local?'local':'conta';savePrefs();$('#login')
  if(!local){try{const u=await tm(claude.use('user'),8000),db=await tm(claude.use('db'),8000);if(u&&db){const id=await u.id();col=db.collection('data/users/'+id+'/lists/ev');mdoc=db.collection('data/users/'+id).doc('meta');
   unsub.push(mdoc.onSnapshot(s=>{window.MR=1;if(s.exists){const d=s.data();meta={gone:[],skip:{},done:{},ov:{},...d};if(d.prefs){P={...P,...d.prefs};savePrefs(false)}render()}else render()}));
   unsub.push(col.onSnapshot(s=>{ev=s.docs.map(d=>({...d.data(),id:d.id}));window.ER=1;render();if(stack.includes('metas'))metasView()}))}}catch{}}
- if(!col){try{ev=JSON.parse(localStorage.getItem(LS)||'[]');meta={gone:[],skip:{},done:{},ov:{},...JSON.parse(localStorage.getItem('leo-meta')||'{}')}}catch{}if(!local)toast('Sem conta aqui: salvando só neste aparelho')}
+ if(!col){try{ev=leoLimpaEventos(JSON.parse(localStorage.getItem(LS)||'[]'));meta={gone:[],skip:{},done:{},ov:{},...leoLimpaDados(JSON.parse(localStorage.getItem('leo-meta')||'{}'))}}catch{}if(!local)toast('Sem conta aqui: salvando só neste aparelho')}
  applyPrefs();anim=1;render();setTimeout(tryNovo,4500);setTimeout(()=>{if(!P.gimp&&(!col||window.MR)&&$('#home').classList.contains('on')&&!stack.length)openG()},2500);
  if(!dict){try{dict=await tm(claude.use('dictation'),6000);smp=await tm(claude.use('sample'),6000)}catch{}if(!dict&&typeof claude==='undefined')dict=leoWebDict();
   if(dict){$('#mic').hidden=false;dict.onFinal(({text})=>{$('#txt').value=($('#txt').value+' '+text).trim()});dict.onState(({state})=>$('#mic').classList.toggle('rec',state==='listening'))}}}

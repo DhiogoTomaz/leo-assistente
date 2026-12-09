@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Léo</title>
 <meta name="claude:search" content="Léo é uma agenda pessoal em formato de aplicativo para iPhone, com tela de entrada, linha do tempo do dia e rotina fixa. Tem Metas: a pessoa escreve o que quer conquistar e o Léo monta um plano e encaixa as sessões nos horários livres da semana, remarcando as perdidas. Permite adicionar e editar compromissos por voz ou texto e organiza frases soltas com IA. Mostra a agenda por dia, semana, mês e ano, com compromissos que se repetem e lembretes. Permite foto de perfil e importar compromissos do Google Agenda ou de arquivo .ics. Tem uma lista de tarefas com prazo que aparecem na agenda, uma página de sono com registro das noites e calculadora de ciclos, e uma análise que otimiza a rotina ponto a ponto. Tem menu lateral, configurações com tema claro ou escuro e cor de destaque, além de termos de uso e política de privacidade. Visual de vidro fosco no estilo iPhone, com topo que se recolhe ao rolar a agenda, luz que segue o cursor, animações suaves e brilho laranja, parecido com um app de calendário ou assistente.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Léo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
@@ -7,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel='stylesheet' href='css/app.css'>
+<link rel='stylesheet' href='css/app.css?v=3.9.0'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg'>
@@ -55,13 +57,13 @@
 <button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
 </nav>
-<p class='dw-v'>Léo 3.8</p>
+<p class='dw-v'>Léo 3.9</p>
 </aside></div>
 <section class='pg' id='pg-cfg'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Configurações</h3></div><div class='pg-b'>
 <div class='grp cf-ac'><button class='it' data-go='conta'><span>Conta<small>Perfil, sua agenda e Google</small></span><i data-i='chev'></i></button></div>
 <h4>Aparência</h4><div class='grp'>
 <div class='it st'><span>Tema</span><div class='seg' id='s-tema'><button data-v='auto'>Automático</button><button data-v='claro'>Claro</button><button data-v='escuro'>Escuro</button></div></div>
-<div class='it st'><span>Cor de destaque</span><div class='sw' id='s-cor'><button data-v='laranja' aria-label='Laranja' style='background:linear-gradient(135deg,#ffb547,#ff5a3c)'></button><button data-v='azul' aria-label='Azul' style='background:linear-gradient(135deg,#7cc8ff,#4f5dff)'></button><button data-v='verde' aria-label='Verde' style='background:linear-gradient(135deg,#62d99a,#0f8f6c)'></button><button data-v='rosa' aria-label='Rosa' style='background:linear-gradient(135deg,#ff9cc0,#d93a73)'></button></div></div>
+<div class='it st'><span>Cor de destaque</span><div class='sw' id='s-cor'><button data-v='laranja' aria-label='Laranja' class='sw-laranja'></button><button data-v='azul' aria-label='Azul' class='sw-azul'></button><button data-v='verde' aria-label='Verde' class='sw-verde'></button><button data-v='rosa' aria-label='Rosa' class='sw-rosa'></button></div></div>
 <label class='it'><span>Reduzir animações</span><input type='checkbox' class='tg' id='s-anim'></label>
 </div>
 <h4>Lembretes</h4><div class='grp'>
@@ -80,7 +82,7 @@
 <button class='it' data-go='priv'><span>Política de privacidade</span><i data-i='chev'></i></button>
 <button class='it' data-go='sobre'><span>Sobre o Léo</span><i data-i='chev'></i></button>
 </div>
-<p class='foot'>Léo 3.8</p>
+<p class='foot'>Léo 3.9</p>
 </div></div></section>
 <section class='pg' id='pg-conta'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Conta</h3></div><div class='pg-b'>
 <h4>Perfil</h4><div class='grp'><div class='it'><span>Foto de perfil<small>Aparece no topo e no menu</small></span><span class='pf'><img class='pfi' id='s-foto' alt=''><button class='cap' id='s-fotob'>Escolher</button><button class='cap' id='s-fotox' hidden>Remover</button></span><input type='file' id='s-fotof' accept='image/*' hidden></div><label class='it'><span>Nome exibido</span><input type='text' id='s-nome' maxlength='40' autocomplete='name'></label></div>
@@ -124,7 +126,7 @@
 <h5>6. Sem garantias</h5><p>O Léo é oferecido como está, sem garantia de funcionamento contínuo ou livre de erros. Ele não substitui lembretes importantes, como remédios, provas ou prazos. Na medida permitida pela lei, não há responsabilidade por compromissos perdidos ou dados apagados.</p>
 <h5>7. Mudanças</h5><p>Estes termos podem mudar. A data no topo mostra a versão em vigor, e continuar usando o app depois de uma mudança significa aceitar a nova versão.</p>
 <h5>8. Lei aplicável</h5><p>Estes termos seguem as leis da República Federativa do Brasil.</p>
-<p>Dúvidas: <a href='https://github.com/DhiogoTomaz/leo-assistente/issues' target='_blank' rel='noopener'>abra uma conversa no GitHub</a>.</p>
+<p>Dúvidas: <a href='https://github.com/DhiogoTomaz/leo-assistente/issues' target='_blank' rel='noopener noreferrer'>abra uma conversa no GitHub</a>.</p>
 </div></div></section>
 <section class='pg' id='pg-priv'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Privacidade</h3></div><div class='pg-b doc'>
 <p class='upd'>Última atualização: 9 de dezembro de 2026</p>
@@ -133,25 +135,25 @@
 <h5>Onde fica guardado</h5><ul><li><strong>Sem login</strong>: no armazenamento local do seu aparelho. Nada sai dele.</li><li><strong>Com login do Google</strong> (opcional): numa pasta privada do app dentro do seu próprio Google Drive, para você encontrar seus dados em outros aparelhos. O Léo não tem servidor próprio e ninguém além de você tem acesso a essa pasta.</li><li><strong>Dentro do Claude</strong>: no armazenamento do app ligado à sua conta Claude, visível só para você.</li></ul>
 <h5>Login com o Google</h5><p>Se você escolher entrar com o Google, o Léo pede acesso apenas a:</p><ul><li>seu nome, e-mail e foto do perfil, para mostrar quem está conectado;</li><li>uma pasta de dados do próprio app no seu Google Drive (escopo <code>drive.appdata</code>). O Léo não vê, não lê e não altera nenhum outro arquivo do seu Drive.</li></ul>
 <p>O Léo não acessa nem altera a sua Agenda do Google. Os dados recebidos do Google são usados só para mostrar seu perfil e guardar sua agenda no app. Eles não são vendidos, não são usados para publicidade e não são compartilhados com ninguém.</p>
-<p>O uso e a transferência de informações recebidas das APIs do Google seguem a <a href='https://developers.google.com/terms/api-services-user-data-policy' target='_blank' rel='noopener'>Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
-<p>Você pode tirar o acesso do Léo a qualquer momento em <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener'>myaccount.google.com/permissions</a>.</p>
+<p>O uso e a transferência de informações recebidas das APIs do Google seguem a <a href='https://developers.google.com/terms/api-services-user-data-policy' target='_blank' rel='noopener noreferrer'>Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
+<p>Você pode tirar o acesso do Léo a qualquer momento em <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener noreferrer'>myaccount.google.com/permissions</a>.</p>
 <h5>Léo, organiza e Metas</h5><p>Quando você escreve frases como “amanhã 9h dentista” ou pede para o Léo montar o plano de uma meta, tudo é feito no seu próprio aparelho. O texto não é enviado para nenhum servidor.</p>
 <h5>Ditado por voz</h5><p>Se você tocar no microfone do Léo, sua voz é transformada em texto pelo reconhecimento de voz do seu navegador ou do seu sistema (por exemplo, da Apple ou do Google), que pode enviar o áudio para os servidores dessas empresas, conforme a política de privacidade delas. O Léo recebe só o texto e não guarda o áudio.</p>
 <h5>Importar arquivo .ics</h5><p>Se você importar um arquivo de calendário, o Léo lê o arquivo no próprio aparelho e guarda título, dia e horário de cada evento.</p>
 <h5>Por quanto tempo</h5><p>Até você apagar. Nada é apagado automaticamente.</p>
 <h5>Seus direitos</h5><p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode acessar, corrigir e apagar seus dados. No Léo isso é direto: toque num compromisso para editar ou apagar, ou use Conta, Apagar meus compromissos. Os dados guardados no Google Drive também são apagados quando você remove o acesso do Léo à sua conta Google.</p>
 <h5>Mudanças</h5><p>Esta política pode mudar. A data no topo mostra a versão em vigor.</p>
-<p>Dúvidas: <a href='https://github.com/DhiogoTomaz/leo-assistente/issues' target='_blank' rel='noopener'>abra uma conversa no GitHub</a>.</p>
+<p>Dúvidas: <a href='https://github.com/DhiogoTomaz/leo-assistente/issues' target='_blank' rel='noopener noreferrer'>abra uma conversa no GitHub</a>.</p>
 </div></div></section>
 <section class='pg' id='pg-sobre'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sobre o Léo</h3></div><div class='pg-b'>
-<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.8</p></div>
+<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.9</p></div>
 <div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><div class='it'><span>Novidades da 3.8</span><button class='v nv-lk' data-go='conta'>Léo organiza, ditado e plano de metas também no site, e login com Google</button></div></div>
 </div></div></section>
 <div class='sh' id='sh'><div class='pan np' role='dialog' aria-labelledby='sht'>
 <div class='np-glow'></div><div class='grab'></div>
 <div class='np-top'><h2 id='sht'>Novo compromisso</h2><button class='ib cl' id='cl' aria-label='Fechar'><i data-i='x'></i></button></div>
 <div class='mode' id='mode'><i class='th'></i><button data-m='ia' aria-pressed='true'><i data-i='spark'></i>Léo organiza</button><button data-m='m' aria-pressed='false'>Detalhado</button></div>
-<div class='tw'><p class='hint' id='hint' hidden>Escreva ou fale frases soltas, como “amanhã 9h dentista e sexta pagar boleto”. O Léo separa tudo em compromissos.</p><textarea id='txt' rows='1' placeholder='Título' aria-label='Título'></textarea><button class='mic' id='mic' hidden aria-label='Ditar'><i data-i='mic'></i></button></div>
+<div class='tw'><p class='hint' id='hint' hidden>Escreva ou fale frases soltas, como “amanhã 9h dentista e sexta pagar boleto”. O Léo separa tudo em compromissos.</p><textarea id='txt' rows='1' maxlength='500' placeholder='Título' aria-label='Título'></textarea><button class='mic' id='mic' hidden aria-label='Ditar'><i data-i='mic'></i></button></div>
 <div class='man' id='man'>
 <div class='prev' id='prev'><span class='pv-t' id='pvt'></span><span class='pv-h' id='pvh'></span><span class='pv-w' id='pvw'></span><span class='pv-c' id='pvc'></span></div>
 <div class='stp' data-s='1'><button class='sth' data-o='1'><span data-q='Que tipo de compromisso?'>Categoria</span><b id='sv1'></b></button><div class='sb'><div class='chips cats2' id='cats'></div></div></div>
@@ -166,19 +168,20 @@
 <div class='sh' id='sh3'><div class='pan gi' role='dialog' aria-labelledby='gih'><div class='grab'></div><div class='gi-ic'><i data-i='cal'></i></div><h2 id='gih'>Trazer sua agenda do Google?</h2><p class='gi-p' id='gip'></p><div class='qb'><button class='btn pri' id='gi1'>Importar do Google Agenda</button><button class='btn sec' id='gi2'>Usar arquivo .ics</button><button class='btn ghost' id='gi3'>Agora não</button></div><input type='file' id='icsf' accept='.ics,text/calendar' hidden></div></div>
 <button id='gpill' hidden>Toque para sincronizar com o Google</button><div id='toast' role='status'></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/leo-local.js'></script>
-<script src='js/core.js'></script>
-<script src='js/agenda.js'></script>
-<script src='js/navegacao.js'></script>
-<script src='js/compromisso.js'></script>
-<script src='js/sono.js'></script>
-<script src='js/rotina.js'></script>
-<script src='js/avisos.js'></script>
-<script src='js/perfil.js'></script>
-<script src='js/importar.js'></script>
-<script src='js/tarefas.js'></script>
-<script src='js/metas.js'></script>
-<script src='js/ditado.js'></script>
-<script src='js/google.js'></script>
-<script src='js/main.js'></script>
+<script src='js/leo-local.js?v=3.9.0'></script>
+<script src='js/dados.js?v=3.9.0'></script>
+<script src='js/core.js?v=3.9.0'></script>
+<script src='js/agenda.js?v=3.9.0'></script>
+<script src='js/navegacao.js?v=3.9.0'></script>
+<script src='js/compromisso.js?v=3.9.0'></script>
+<script src='js/sono.js?v=3.9.0'></script>
+<script src='js/rotina.js?v=3.9.0'></script>
+<script src='js/avisos.js?v=3.9.0'></script>
+<script src='js/perfil.js?v=3.9.0'></script>
+<script src='js/importar.js?v=3.9.0'></script>
+<script src='js/tarefas.js?v=3.9.0'></script>
+<script src='js/metas.js?v=3.9.0'></script>
+<script src='js/ditado.js?v=3.9.0'></script>
+<script src='js/google.js?v=3.9.0'></script>
+<script src='js/main.js?v=3.9.0'></script>
 </body></html>

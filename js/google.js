@@ -2,7 +2,7 @@
    Sincronização: junta as mudanças deste aparelho com as do Drive comparando com a última versão sincronizada (base). */
 const GG_ID='714160559349-2oqbpit10ku8cllpl2akn3tvgd3kdc3q.apps.googleusercontent.com',GG_DA='https://www.googleapis.com/auth/drive.appdata',GG_SC='openid email profile '+GG_DA,GG_API='https://www.googleapis.com/';
 var ggTc=null,ggCb=null,ggApplying=0,ggTimer=0,ggBusy=0,ggFull=!G.email,ggLastP=JSON.stringify({...P,modo:0});
-function ggSave(){try{localStorage.setItem('leo-g',JSON.stringify(G))}catch{}}
+function ggSave(){const{tok,exp,...rest}=G;try{localStorage.setItem('leo-g',JSON.stringify(rest))}catch{}try{tok?sessionStorage.setItem('leo-g-tok',JSON.stringify({tok,exp})):sessionStorage.removeItem('leo-g-tok')}catch{}}
 function ggGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 function ggSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function ggOk(){return !!(G.tok&&G.exp>Date.now()+60000)}
@@ -17,7 +17,7 @@ async function ggWrite(id,data){const body=JSON.stringify({app:'leo',v:1,t:Date.
  const b='leo'+Math.random().toString(36).slice(2),m=JSON.stringify({name:'leo.json',parents:['appDataFolder'],mimeType:'application/json'});
  const r=await ggFetch('upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+m+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--'});return (await r.json()).id}
 function ggSnap(){const p={...P};delete p.modo;return {ev,meta,prefs:p}}
-function ggData(R){return {ev:Array.isArray(R&&R.ev)?R.ev:[],meta:(R&&R.meta)||{},prefs:(R&&R.prefs)||{}}}
+function ggData(R){R=R&&typeof R==='object'?R:{};return {ev:leoLimpaEventos(R.ev),meta:leoLimpaDados(R.meta),prefs:leoLimpaPrefs(R.prefs)}}
 function ggStr(x){return JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v)}
 function ggEq(a,b){return ggStr(a)===ggStr(b)}
 function ggObj(x){return x&&typeof x==='object'&&!Array.isArray(x)}
@@ -49,7 +49,7 @@ function ggAsk(id,R){const n=R.ev.length;
   'Usar a deste aparelho',async()=>{const L=ggSnap();try{await ggWrite(id,L);ggSet('leo-g-base',L);ggSet('leo-g-pend',null);G.last=Date.now();ggSave();toast('Agenda deste aparelho salva no Google')}catch{toast('Não consegui sincronizar agora')}ggUI()})}
 function ggLogin(){ggAuth(true,async(ok,r)=>{if(!ok){if(!(r&&r.type==='popup_closed'))toast('Não consegui entrar com o Google');return}
  if(!google.accounts.oauth2.hasGrantedAllScopes(r,GG_DA)){G.tok='';ggSave();toast('Para guardar sua agenda, deixe marcada a permissão do Drive');return}
- try{const u=await (await ggFetch('oauth2/v3/userinfo')).json();if(G.email&&u.email!==G.email)ggSet('leo-g-base',null);G.email=u.email||'';G.name=u.name||'';G.pic=u.picture||'';ggFull=false;ggSave()}catch{toast('Não consegui entrar com o Google');return}
+ try{const u=await (await ggFetch('oauth2/v3/userinfo')).json();if(G.email&&u.email!==G.email)ggSet('leo-g-base',null);if(!u||typeof u.email!=='string'||!u.email)throw 0;G.email=leoTexto(u.email,254);G.name=leoTexto(u.name||'',80);G.pic=typeof u.picture==='string'&&LEO_FOTO.test(u.picture)?u.picture:'';ggFull=false;ggSave()}catch{toast('Não consegui entrar com o Google');return}
  if($('#login').classList.contains('on')){const q=$('#nmq'),v=q&&q.value.trim();P.nome=v||P.nome||(G.name||'').split(' ')[0];if(!P.foto&&G.pic)P.foto=G.pic;enter(true)}
  else if(!P.foto&&G.pic){P.foto=G.pic;savePrefs()}
  toast('Conectado como '+G.email);ggUI();ggSync()})}

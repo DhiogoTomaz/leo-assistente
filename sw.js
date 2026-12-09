@@ -1,12 +1,28 @@
 // Léo — service worker: abre o app mesmo sem internet.
 // Rede primeiro (para pegar versões novas) e, se falhar, usa a cópia guardada.
-const CACHE = 'leo-v3.8.0';
+const CACHE = 'leo-v3.9.0';
 const FILES = [
   './',
   './index.html',
   './css/app.css',
-  './novidade-metas.webp',
+  './js/leo-local.js',
+  './js/dados.js',
+  './js/core.js',
+  './js/agenda.js',
+  './js/navegacao.js',
+  './js/compromisso.js',
+  './js/sono.js',
+  './js/rotina.js',
+  './js/avisos.js',
+  './js/perfil.js',
+  './js/importar.js',
+  './js/tarefas.js',
+  './js/metas.js',
+  './js/ditado.js',
+  './js/google.js',
+  './js/main.js',
   './leo-logo.webp',
+  './novidade-metas.webp',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -33,7 +49,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(req)
       .then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       })
       .catch(() => caches.match(req, { ignoreSearch: true })

@@ -1,4 +1,4 @@
-const fired=new Set((()=>{try{return JSON.parse(localStorage.getItem('leo-avisos')||'[]')}catch{return[]}})());
+const fired=new Set((()=>{try{const a=JSON.parse(localStorage.getItem('leo-avisos')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return[]}})());
 function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return;const n=new Date(),k=ymd(n),nm=n.getHours()*60+n.getMinutes(),ant=+P.ant||15,z=night(k);
  const L=dayItems(k).filter(e=>e.h&&e.id!=='sono').map(e=>({t:clean(e.t),s:mm(e.h),e}));L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
  for(const o of L){const left=o.s-nm,key=k+'|'+o.t+'|'+o.s;if(left>=0&&left<=(o.sleep?0:ant)&&!fired.has(key)){fired.add(key);try{localStorage.setItem('leo-avisos',JSON.stringify([...fired].slice(-200)))}catch{}avisar(o,left);break}}}
