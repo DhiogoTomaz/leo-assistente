@@ -4,6 +4,8 @@ const CACHE = 'leo-v3.8.0';
 const FILES = [
   './',
   './index.html',
+  './css/app.css',
+  './novidade-metas.webp',
   './leo-logo.webp',
   './manifest.webmanifest',
   './icons/icon-192.png',
