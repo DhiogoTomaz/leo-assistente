@@ -1519,7 +1519,7 @@ function ggLoad(){return new Promise((ok,no)=>{if(window.google&&google.accounts
 function ggInit(){if(ggTc||!(window.google&&google.accounts&&google.accounts.oauth2))return ggTc;
  ggTc=google.accounts.oauth2.initTokenClient({client_id:GG_ID,scope:GG_SC,callback:r=>{const f=ggCb;ggCb=null;if(r&&r.access_token){G.tok=r.access_token;G.exp=Date.now()+(+r.expires_in||3600)*1000;ggSave();f&&f(true,r)}else f&&f(false,r)},error_callback:e=>{const f=ggCb;ggCb=null;f&&f(false,e)}});return ggTc}
 function ggAuth(full,done){if(!ggInit()){toast('Carregando o Google… tente de novo em instantes');ggLoad().then(ggInit).catch(()=>toast('Sem conexão com o Google'));return}ggCb=done;ggTc.requestAccessToken(full?{prompt:'select_account'}:{prompt:'',login_hint:G.email||''})}
-async function ggFetch(path,o){o=o||{};const r=await fetch(GG_API+path,{...o,headers:{Authorization:'Bearer '+G.tok,...(o.headers||{})}});if(r.status===401){G.exp=0;ggSave();throw new Error('401')}if(!r.ok)throw new Error('http '+r.status);return r}
+async function ggFetch(path,o){o=o||{};const r=await fetch(GG_API+path,{...o,headers:{Authorization:'Bearer '+G.tok,...(o.headers||{})}});if(r.status===401){G.exp=0;ggSave();throw new Error('401')}if(!r.ok){let m='';try{const j=await r.json(),e=j.error||{},d=(e.details||[]).find(x=>x.reason)||{};m=d.reason||(e.errors&&e.errors[0]&&e.errors[0].reason)||e.status||''}catch{}throw new Error('http '+r.status+(m?' '+m:''))}return r}
 async function ggFind(){const j=await (await ggFetch('drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+encodeURIComponent("name='leo.json'"))).json();return j.files&&j.files[0]}
 async function ggRead(id){return (await ggFetch('drive/v3/files/'+id+'?alt=media')).json()}
 async function ggWrite(id,data){const body=JSON.stringify({app:'leo',v:1,t:Date.now(),...data});if(id){await ggFetch('upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});return id}
@@ -1550,8 +1550,8 @@ async function ggSync(manual){if(!G.email||typeof claude!=='undefined')return;
   else{const R=ggData(await ggRead(f.id));
    if(!B){const M=ggHas()?ggM3(undefined,R,L):R;if(!ggEq(M,R))await ggWrite(f.id,M);if(!ggEq(M,L))ggApply(M);ggSet('leo-g-base',M);if(ggHas()&&M!==R&&manual!==false)toast('Juntei a agenda deste aparelho com a do Google')}
    else{const M=ggM3(B,L,R);if(!ggEq(M,R))await ggWrite(f.id,M);if(!ggEq(M,L))ggApply(M);ggSet('leo-g-base',M)}}
-  ggSet('leo-g-pend',null);G.last=Date.now();ggSave();if(manual)toast('Tudo sincronizado')}
- catch(e){if(manual)toast(e&&e.message==='401'?'Toque de novo para entrar no Google':'Não consegui sincronizar agora')}
+  ggSet('leo-g-pend',null);G.last=Date.now();delete G.err;ggSave();if(manual)toast('Tudo sincronizado')}
+ catch(e){const m=String(e&&e.message||e);G.err=m;ggSave();if(manual)toast(m==='401'?'Toque de novo para entrar no Google':/accessNotConfigured|SERVICE_DISABLED/.test(m)?'A Google Drive API não está ativada no projeto do Google Cloud':/insufficient|SCOPE|PERMISSION/i.test(m)?'Falta a permissão do Drive: saia do Google e entre de novo':'Não consegui sincronizar ('+m+')')}
  const again=ggBusy===2;ggBusy=0;ggUI();if(again)ggSync()}
 function ggAsk(id,R){const n=R.ev.length;
  scope('Sua conta Google já tem uma agenda do Léo'+(n?' ('+n+' compromisso'+(n>1?'s':'')+')':'')+'. Qual você quer manter?','Usar a do Google',()=>{ggApply(R);ggSet('leo-g-base',R);ggSet('leo-g-pend',null);G.last=Date.now();ggSave();ggUI();toast('Agenda do Google carregada')},
@@ -1568,7 +1568,7 @@ function ggDisc(wipe){try{if(G.tok&&window.google)google.accounts.oauth2.revoke(
 function ggUI(){const st=$('#g-st');if(!st)return;const solo=typeof claude==='undefined',on=solo&&!!G.email,ok=ggOk();
  st.textContent=!solo?'Importação direta pelo Claude':on?G.email:'Guarde seu perfil e sua agenda';
  $('#g-in').hidden=!solo||on;$('#g-sync').hidden=!on;$('#g-out').hidden=!on;
- $('#g-last').textContent=ggBusy?'Sincronizando…':!ok?'Toque para conectar de novo':ggGet('leo-g-pend')?'Alterações esperando envio':G.last?'Última vez às '+new Date(G.last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+ $('#g-last').textContent=ggBusy?'Sincronizando…':!ok?'Toque para conectar de novo':G.err?'Erro: '+G.err:ggGet('leo-g-pend')?'Alterações esperando envio':G.last?'Última vez às '+new Date(G.last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
  $('#gpill').hidden=!(on&&!ok&&$('#home').classList.contains('on'))}
 $('#g-in').onclick=ggLogin;$('#g-login').onclick=ggLogin;$('#g-sync').onclick=()=>ggSync(true);$('#g-out').onclick=ggOut;$('#gpill').onclick=()=>ggSync(true);
 document.addEventListener('visibilitychange',()=>{if(!G.email||typeof claude!=='undefined'||!$('#home').classList.contains('on'))return;if(document.hidden){if(ggOk()&&ggGet('leo-g-pend')){clearTimeout(ggTimer);ggSync()}}else if(ggOk()&&Date.now()-(G.last||0)>30000)ggSync();else ggUI()});
