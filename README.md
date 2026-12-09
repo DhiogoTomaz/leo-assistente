@@ -12,8 +12,13 @@ pode ser instalada na tela de início e abre mesmo sem internet.
 - **Entrar com Google (opcional)**: seu perfil e sua agenda ficam numa pasta privada do Léo no seu
   Google Drive, e você encontra tudo em qualquer aparelho. O Léo não mexe na sua Agenda do Google nem nos seus
   outros arquivos. Sem login, tudo fica só no seu aparelho.
+- **Léo, organiza**: escreva ou fale “amanhã 9h dentista e sexta pagar boleto” e o Léo separa tudo em compromissos.
+  Entende datas (hoje, amanhã, sexta, dia 15, 15/12, 5 de janeiro), horários (9h, 14h30, às 3 da tarde, meio-dia),
+  intervalos (das 9 às 10, até 21h, por 2 horas) e repetições (todo dia, toda segunda e quarta, de segunda a sexta).
+- **Ditado por voz** pelo microfone do próprio navegador.
 - **Compromissos** com visões de Dia, Semana, Mês e Ano, compromissos que se repetem e lembretes.
-- **Metas**: diga o que quer conquistar e o Léo encaixa sessões nos seus horários livres da semana.
+- **Metas**: diga o que quer conquistar e o Léo monta o plano (ritmo, duração, prazo e passos) e encaixa as sessões
+  nos seus horários livres da semana.
 - **Tarefas com prazo**, que aparecem na agenda.
 - **Sono**: registro das noites e calculadora de ciclos.
 - **Otimizar rotina**: análise ponto a ponto da semana.
@@ -29,7 +34,7 @@ pode ser instalada na tela de início e abre mesmo sem internet.
 
 Para trazer compromissos de outro calendário: **Conta → Importar compromissos → Usar arquivo .ics**.
 
-O Léo também roda dentro do Claude, onde ganha IA para organizar frases soltas e ditado por voz.
+Tudo isso funciona no próprio aparelho, sem servidor. O Léo também roda dentro do Claude, onde o “organiza” e as Metas usam IA.
 
 ## Privacidade
 
@@ -64,4 +69,4 @@ npm run ios:sync      # copia o app web para o projeto iOS (precisa de Node 24+)
 npx cap open ios      # abre no Xcode (só no Mac)
 ```
 
-Versão 3.7
+Versão 3.8
