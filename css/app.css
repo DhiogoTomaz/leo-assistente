@@ -467,9 +467,11 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 .hud>.hud-bg{position:absolute;z-index:-1;left:0;right:0;top:calc(-1 * env(safe-area-inset-top,0px));bottom:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 var(--ln),0 12px 30px -20px rgba(0,0,0,.4);opacity:0;transform-origin:top;transform:scaleY(1);transition:opacity .35s ease,transform .55s cubic-bezier(.22,1,.36,1);will-change:transform}
 #home .hud>.hud-bg{opacity:1;background:color-mix(in srgb,var(--bg,#0b0f1a) 55%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink,#fff) 10%,transparent),0 14px 30px -22px rgba(0,0,0,.5)}
 #home .hud{animation:none}
-#home .hud .qk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;margin-top:2px}
+#home .hud .qk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 6px 10px;margin:0 -6px -2px}
 .hud .qk::-webkit-scrollbar{display:none}
 #home .hud .qk button{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-height:0;width:auto;padding:5px 12px 5px 5px;border-radius:999px}
+/* a faixa rola na horizontal e corta o que passa dela: sombra curta, que cabe na faixa, em vez da sombra grande (que aparecia quadrada) */
+#home .hud .qk button{box-shadow:0 3px 8px -2px var(--shc),inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
 #home .hud .qk .ico{width:26px;height:26px;flex:0 0 26px;border-radius:50%}
 #home .hud .qk .ico svg{width:15px;height:15px}
 #home .hud .qk b{display:block;font-size:14px;font-weight:650;white-space:nowrap}
