@@ -910,3 +910,20 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
  :root.dentro #pg-sono .pg-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
  :root.dentro #pg-sono .bl-i{grid-column:1 / -1}
 }
+/* ---------- Agenda interativa (3.14): arrastar para mudar o horário e puxar a alça para mudar a duração ---------- */
+#list .blk:not(.nt){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+@media (hover:hover){#list .blk:not(.nt){cursor:grab}}
+.blk .rz{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:ns-resize;touch-action:none;z-index:2}
+.blk .rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:4px;margin-left:-13px;border-radius:99px;background:color-mix(in srgb,var(--c) 70%,var(--ink));opacity:.28;transition:opacity .2s,width .2s}
+.blk:hover .rz::after,.blk:focus-visible .rz::after,.blk.arr .rz::after{opacity:.75}
+@media (hover:none){.blk .rz{height:18px}.blk .rz::after{opacity:.45}}
+.grid .blk.arr{z-index:6}
+.blk.arr{animation:none;transform:scale(1.02);cursor:grabbing;transition:top .08s ease-out,height .08s ease-out;box-shadow:0 18px 36px -10px color-mix(in srgb,var(--c) 60%,transparent),0 0 0 2px var(--c),inset 0 1px 0 var(--hl)}
+.blk.arr{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,var(--sf)),color-mix(in srgb,var(--c) 16%,var(--sf)))}
+.blk.arr small{color:var(--ink);font-weight:700}
+.grid .blk.fant{z-index:0}
+.blk.fant{pointer-events:none;animation:none;opacity:.4;box-shadow:none;background:none;border:1.5px dashed color-mix(in srgb,var(--c) 70%,transparent)}
+.blk.fant>*{visibility:hidden}
+html.arrastando,html.arrastando *{cursor:grabbing!important}
+html.arrastando #list{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){.blk.arr{transition:none;transform:none}}

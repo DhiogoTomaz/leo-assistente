@@ -153,4 +153,4 @@ no mesmo projeto do cliente web que o site já usa:
    aparece no log do workflow. O Android usa o cliente web que já existe (`GG_ID`).
 3. Se a tela de consentimento estiver em modo **Teste**, adicionar as contas Google que vão testar em Público-alvo → Usuários de teste.
 
-Versão 3.13.1
+Versão 3.14

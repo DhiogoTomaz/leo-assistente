@@ -54,7 +54,7 @@ function grid(L,l,st){L.filter(e=>!e.h).forEach(e=>{const c=h('button','chip','�
  let cl=[],ln=[];const fin=()=>cl.forEach(o=>o.n=ln.length);
  A.forEach(o=>{if(ln.length&&ln.every(x=>x<=o.s)){fin();cl=[];ln=[]}let k=ln.findIndex(x=>x<=o.s);if(k<0){k=ln.length;ln.push(0)}ln[k]=o.f;o.k=k;cl.push(o)});fin();
  A.forEach((o,i)=>{const e=o.e,b=h('button','blk');b.style.cssText='top:'+o.s/60*HH+'px;height:'+Math.max((o.f-o.s)/60*HH-2,22)+'px;left:calc(52px + (100% - 56px) * '+o.k/o.n+');width:calc((100% - 56px) / '+o.n+' - 3px);animation-delay:'+i*.03+'s';
-  b.style.setProperty('--c',COL[[...e.t][0]]||'var(--a2)');b.append(h('b',0,e.t),h('small',0,e.h+' – '+(e.f||fm(o.f))));if(e.n&&o.f-o.s>=90)b.append(h('em',0,e.n));b.onclick=()=>openSheet(true,e);g.append(b)});
+  b.style.setProperty('--c',COL[[...e.t][0]]||'var(--a2)');b.append(h('b',0,e.t),h('small',0,e.h+' – '+(e.f||fm(o.f))));if(e.n&&o.f-o.s>=90)b.append(h('em',0,e.n));b._o=o;if(o.f-o.s>=30){const z=h('i','rz');z.setAttribute('aria-hidden','true');b.append(z)}b.onclick=()=>{if(Date.now()-(window.arFim||0)<450)return;openSheet(true,e)};g.append(b)});
  const n=new Date(),m=n.getHours()*60+n.getMinutes(),today=sel===ymd(n);if(today){const x=h('div','now');x.style.top=m/60*HH+'px';g.append(x)}
  l.append(g);l.scrollTop=grid.last===sel?st:(today?Math.max(0,(m/60-1)*HH):(+P.ini||7)*HH);grid.last=sel}
 {const L=$('#list'),H=$('#home'),T=$('#hud'),B=$('#hudbg'),V=$('#vw');let last=L.scrollTop,acc=0,uf=0,q=0,th=0;
@@ -72,7 +72,7 @@ $$('#vw button').forEach(b=>b.onclick=()=>{if(b.dataset.v!==view)setView(b.datas
 $('#pv').onclick=()=>shift(-1);$('#nxp').onclick=()=>shift(1);
 $('#hj').onclick=()=>{const t=ymd(new Date());dir=t>sel?1:-1;sel=t;anim=1;grid.last=null;render()};
 {let sx=0,sy=0,s0=0;const L=$('#list');L.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;s0=Date.now()},{passive:true});
- L.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50&&Date.now()-s0<700)shift(dx<0?1:-1)},{passive:true})}
+ L.addEventListener('touchend',e=>{if(document.documentElement.classList.contains('arrastando'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50&&Date.now()-s0<700)shift(dx<0?1:-1)},{passive:true})}
 {const GL='.ib,.feats,.dock,.grp,.d,.vseg,.cap,.chip,.mic,.sec,.ghost,.wd,.mo,.ym,.agl,.pan,.drawer',sp=$('#spot');let q=0,px=0,py=0,tg=null;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;tg=e.target;if(q)return;q=requestAnimationFrame(()=>{q=0;sp.style.transform='translate('+px+'px,'+py+'px)';sp.classList.add('on');const g=tg&&tg.closest?tg.closest(GL):null;if(g){const r=g.getBoundingClientRect();g.style.setProperty('--lx',px-r.left+'px');g.style.setProperty('--ly',py-r.top+'px')}})},{passive:true});
  addEventListener('pointerout',e=>{const g=e.target&&e.target.closest?e.target.closest(GL):null;if(g&&!g.contains(e.relatedTarget))g.style.setProperty('--lx','-400px');if(!e.relatedTarget)sp.classList.remove('on')},{passive:true})}
