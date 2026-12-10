@@ -882,12 +882,23 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--a2) 70%,transparent) transparent}}
 @media (min-width:1024px){
  :root.dentro .pg{background:color-mix(in srgb,var(--bg) 40%,transparent);--px:max(40px,calc((100% - 1120px) / 2))}
- :root.dentro :is(#pg-termos,#pg-priv,#pg-nuvem,#pg-sobre,#pg-novo){--px:max(40px,calc((100% - 800px) / 2))}
+ :root.dentro :is(#pg-termos,#pg-priv,#pg-nuvem,#pg-sobre){--px:max(40px,calc((100% - 800px) / 2))}
  /* a página ocupa toda a largura: a barra de rolagem fica no canto da tela e o conteúdo no centro */
  :root.dentro .pg .wrap{max-width:none;margin:0;padding-left:0;padding-right:0}
  :root.dentro .pg .pg-h{padding-left:var(--px);padding-right:var(--px)}
  :root.dentro .pg .pg-b{margin:0;padding:16px calc(var(--px) - 4px) 56px var(--px)}
  :root.dentro .doc .tl{background:color-mix(in srgb,var(--a2) 14%,transparent)}
+ :root.dentro .pg .doc{max-width:none}
+ /* Tarefas, Metas e Novidades têm pouca coisa: viram um painel à esquerda, como no celular,
+    e o resto fica transparente, mostrando a agenda (que continua clicável) */
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;--px:26px}
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo) .wrap{pointer-events:auto;position:absolute;top:14px;bottom:14px;left:calc(var(--sb) + 2px);width:min(520px,calc(100% - var(--sb) - 30px));height:auto;border-radius:30px;overflow:hidden;background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 24px 60px -18px var(--shc),inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo) .pg-h{padding-top:18px}
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo) .pg-b{padding-right:calc(var(--px) - 6px)}
+ :root.dentro #pg-novo .nv-img{width:72%;margin:0 auto;aspect-ratio:auto}
+ :root.dentro #pg-novo .nv h2{font-size:22px}
+ :root.dentro #pg-novo .nv-st li{padding:11px 14px 11px 54px}
+ :root.dentro #pg-novo .nv-st li::before{top:11px}
 }
 @media (min-width:1280px){
  /* Configurações, Conta e Otimizar: blocos em duas colunas que se encaixam (sem buracos) */
@@ -898,10 +909,4 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
  :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .foot{margin-top:14px}
  :root.dentro #pg-sono .pg-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
  :root.dentro #pg-sono .bl-i{grid-column:1 / -1}
- :root.dentro #pg-tar .pg-in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);column-gap:28px;align-items:start}
- :root.dentro #pg-tar .bl-i{grid-column:1;grid-row:1 / span 6;position:sticky;top:0;padding-top:16px}
- :root.dentro #pg-tar .bl:not(.bl-i){grid-column:2}
- :root.dentro #pg-metas .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:18px;align-items:start}
- :root.dentro #pg-metas .bl>:not(.gm){grid-column:1 / -1}
- :root.dentro #pg-metas .gm-add{max-width:420px;margin-left:auto;margin-right:auto}
 }

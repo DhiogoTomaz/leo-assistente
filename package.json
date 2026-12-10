@@ -1,6 +1,6 @@
 {
   "name": "leo-assistente",
-  "version": "3.13.0",
+  "version": "3.13.1",
   "private": true,
   "description": "Léo — seu secretário pessoal (app para iPhone)",
   "scripts": {
