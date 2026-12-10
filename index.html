@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Léo</title>
 <meta name="claude:search" content="Léo é uma agenda pessoal em formato de aplicativo para iPhone, com tela de entrada, linha do tempo do dia e rotina fixa. Tem Metas: a pessoa escreve o que quer conquistar e o Léo monta um plano e encaixa as sessões nos horários livres da semana, remarcando as perdidas. Permite adicionar e editar compromissos por voz ou texto e organiza frases soltas com IA. Mostra a agenda por dia, semana, mês e ano, com compromissos que se repetem e lembretes. Permite foto de perfil e importar compromissos do Google Agenda ou de arquivo .ics. Tem uma lista de tarefas com prazo que aparecem na agenda, uma página de sono com registro das noites e calculadora de ciclos, e uma análise que otimiza a rotina ponto a ponto. Tem menu lateral, configurações com tema claro ou escuro e cor de destaque, além de termos de uso e política de privacidade. Visual de vidro fosco no estilo iPhone, com topo que se recolhe ao rolar a agenda, luz que segue o cursor, animações suaves e brilho laranja, parecido com um app de calendário ou assistente.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Léo">
@@ -9,21 +9,30 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel='stylesheet' href='css/app.css?v=3.10.0'>
+<link rel='stylesheet' href='css/app.css?v=3.11.0'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg'>
+<div class='lg-a'>
 <div class='lg-hero'><i class='ring'></i><i class='ring r2'></i><i class='ring r3'></i><img class='logo' alt='Léo'></div>
 <h1>Léo</h1>
 <p class='lead'>Seu secretário pessoal. Organiza a rotina, entende o que você fala e guarda tudo só para você.</p>
+</div>
+<div class='lg-b'>
+<p class='lg-mig' id='lg-mig' hidden><i data-i='shield'></i><span><b>Sua agenda deste aparelho está guardada.</b> Agora o Léo funciona com uma conta. Entre e ela vai junto, sem perder nada.</span></p>
 <ul class='feats'>
 <li><i data-i='cal'></i><span><strong>Traga sua agenda</strong>Importe seus compromissos do Google Agenda e veja tudo num só lugar.</span></li>
 <li><i data-i='spark'></i><span><strong>Fale do seu jeito</strong>“amanhã 9h dentista” vira compromisso.</span></li>
-<li><i data-i='lock'></i><span><strong>Só você vê</strong><span class='in-claude'>Com a conta Claude, a agenda fica guardada só para você.</span><span class='solo-only'>A agenda fica neste aparelho ou, se você entrar com o Google, numa pasta privada do Léo no seu Drive.</span></span></li>
+<li><i data-i='lock'></i><span><strong>Só você vê</strong><span class='in-claude'>Com a conta Claude, a agenda fica guardada só para você.</span><span class='solo-only'>Sua agenda fica numa pasta privada do Léo na sua própria conta, e aparece igual no celular e no computador.</span></span></li>
 </ul>
 <button class='btn pri' id='go'>Entrar com a conta Claude</button>
-<label class='nmq'><span>Como você quer ser chamado?</span><input type='text' id='nmq' maxlength='40' autocomplete='given-name' placeholder='Seu nome'></label><button class='btn ghost' id='loc'>Usar sem conta</button><button class='btn ghost' id='g-login'><svg viewBox='0 0 48 48' aria-hidden='true'><path fill='#FFC107' d='M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z'/><path fill='#FF3D00' d='M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z'/><path fill='#4CAF50' d='M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z'/><path fill='#1976D2' d='M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z'/></svg>Entrar com Google</button>
+<div class='lg-in solo-only'>
+<button class='btn lgp' id='g-login'><svg viewBox='0 0 48 48' aria-hidden='true'><path fill='#FFC107' d='M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z'/><path fill='#FF3D00' d='M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z'/><path fill='#4CAF50' d='M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z'/><path fill='#1976D2' d='M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z'/></svg>Continuar com Google</button>
+<button class='btn lgp' id='ms-login' hidden><svg viewBox='0 0 23 23' aria-hidden='true'><path fill='#f35325' d='M1 1h10v10H1z'/><path fill='#81bc06' d='M12 1h10v10H12z'/><path fill='#05a6f0' d='M1 12h10v10H1z'/><path fill='#ffba08' d='M12 12h10v10H12z'/></svg>Continuar com Microsoft</button>
+<button class='lg-como' data-go='nuvem'>Por que entrar e como meus dados ficam guardados?</button>
+</div>
 <p class='legal'>Ao continuar, você concorda com os <a href='#' data-go='termos'>Termos de uso</a> e a <a href='#' data-go='priv'>Política de privacidade</a>.</p>
+</div>
 </div></section>
 <section id='home' class='scr'><div class='wrap col'>
 <div class='hud' id='hud'><div class='hud-bg' id='hudbg'></div>
@@ -40,6 +49,7 @@
 </section>
 <div class='ov' id='dw'><aside class='drawer' aria-label='Menu'>
 <div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><small id='dwm'></small></div></div>
+<button class='btn pri dw-add' id='dw-add'><i data-i='plus'></i>Novo compromisso</button>
 <nav class='nav nav-t'>
 <button data-go='hoje'><i data-i='cal'></i>Agenda de hoje</button>
 <button data-go='tar'><i data-i='tasks'></i>Tarefas</button>
@@ -51,16 +61,17 @@
 <button data-go='sobre'><i data-i='info'></i>Sobre o Léo</button>
 <button data-go='termos'><i data-i='doc'></i>Termos de uso</button>
 <button data-go='priv'><i data-i='shield'></i>Privacidade</button>
+<button data-go='nuvem'><i data-i='lock'></i>Onde ficam seus dados</button>
 </nav>
 <nav class='nav nav-b'>
 <button data-go='conta'><i data-i='user'></i>Conta</button>
 <button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
 </nav>
-<p class='dw-v'>Léo 3.10</p>
+<p class='dw-v'>Léo 3.11</p>
 </aside></div>
 <section class='pg' id='pg-cfg'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Configurações</h3></div><div class='pg-b'>
-<div class='grp cf-ac'><button class='it' data-go='conta'><span>Conta<small>Perfil, sua agenda e Google</small></span><i data-i='chev'></i></button></div>
+<div class='grp cf-ac'><button class='it' data-go='conta'><span>Conta<small>Perfil, sua agenda e sincronização</small></span><i data-i='chev'></i></button></div>
 <h4>Aparência</h4><div class='grp'>
 <div class='it st'><span>Tema</span><div class='seg' id='s-tema'><button data-v='auto'>Automático</button><button data-v='claro'>Claro</button><button data-v='escuro'>Escuro</button></div></div>
 <div class='it st'><span>Cor de destaque</span><div class='sw' id='s-cor'><button data-v='laranja' aria-label='Laranja' class='sw-laranja'></button><button data-v='azul' aria-label='Azul' class='sw-azul'></button><button data-v='verde' aria-label='Verde' class='sw-verde'></button><button data-v='rosa' aria-label='Rosa' class='sw-rosa'></button></div></div>
@@ -82,7 +93,7 @@
 <button class='it' data-go='priv'><span>Política de privacidade</span><i data-i='chev'></i></button>
 <button class='it' data-go='sobre'><span>Sobre o Léo</span><i data-i='chev'></i></button>
 </div>
-<p class='foot'>Léo 3.10</p>
+<p class='foot'>Léo 3.11</p>
 </div></div></section>
 <section class='pg' id='pg-conta'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Conta</h3></div><div class='pg-b'>
 <h4>Perfil</h4><div class='grp'><div class='it'><span>Foto de perfil<small>Aparece no topo e no menu</small></span><span class='pf'><img class='pfi' id='s-foto' alt=''><button class='cap' id='s-fotob'>Escolher</button><button class='cap' id='s-fotox' hidden>Remover</button></span><input type='file' id='s-fotof' accept='image/*' hidden></div><label class='it'><span>Nome exibido</span><input type='text' id='s-nome' maxlength='40' autocomplete='name'></label></div>
@@ -90,13 +101,13 @@
 <div class='it'><span>Onde a agenda fica</span><span class='v' id='s-onde'></span></div>
 <button class='it danger' id='s-wipe'><span>Apagar meus compromissos</span></button>
 </div>
-<h4>Google</h4><div class='grp'>
-<div class='it' id='g-acc'><span>Conta Google<small id='g-st'></small></span><button class='cap' id='g-in'>Entrar</button></div>
+<h4>Sincronização</h4><div class='grp'>
+<div class='it' id='g-acc'><span id='g-prov'>Conta<small id='g-st'></small></span><button class='cap' id='g-in' hidden>Entrar</button></div>
 <button class='it' id='g-sync' hidden><span>Sincronizar agora<small id='g-last'></small></span><i data-i='chev'></i></button>
+<button class='it' data-go='nuvem'><span>Como sua agenda é guardada<small>O que o Léo pode ver e por que ele pede permissão</small></span><i data-i='chev'></i></button>
 <button class='it' id='s-gimp'><span>Importar compromissos<small>De um arquivo .ics do Google Agenda ou de outro calendário</small></span><i data-i='chev'></i></button>
-<button class='it danger' id='g-out' hidden><span>Desconectar do Google</span></button>
 </div>
-<p class='foot'>Com o login do Google, seu perfil e sua agenda ficam numa pasta privada do Léo no seu Google Drive, e você encontra tudo em outro aparelho. O Léo não mexe na sua Agenda do Google nem nos seus outros arquivos.</p>
+<p class='foot' id='g-foot'>Sua agenda fica numa pasta privada do Léo na sua conta, e você encontra tudo em qualquer aparelho. O Léo não mexe na sua Agenda do Google nem nos seus outros arquivos.</p>
 <div class='grp ac-out'><button class='it danger' data-sair><span>Sair</span></button></div>
 </div></div></section>
 <section class='pg' id='pg-sono'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sono</h3></div><div class='pg-b' id='sono-b'></div></div></section>
@@ -116,11 +127,11 @@
 <section class='pg' id='pg-metas'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Metas</h3></div><div class='pg-b' id='metas-b'></div></div></section>
 <section class='pg' id='pg-otim'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Otimizar rotina</h3></div><div class='pg-b' id='otim-b'></div></div></section>
 <section class='pg' id='pg-termos'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Termos de uso</h3></div><div class='pg-b doc'>
-<p class='upd'>Última atualização: 9 de dezembro de 2026</p>
+<p class='upd'>Última atualização: 10 de dezembro de 2026</p>
 <p class='tl'>Use o Léo para organizar a sua rotina. Não dependa só dele para compromissos críticos.</p>
 <h5>1. O que é o Léo</h5><p>O Léo é uma agenda pessoal gratuita que funciona no navegador, pode ser instalada no celular e também roda dentro do Claude. Ele mostra sua rotina, guarda compromissos, tarefas, metas e registros de sono.</p>
 <h5>2. Aceitação</h5><p>Ao usar o Léo, você concorda com estes termos e com a <a href='#' data-go='priv'>Política de privacidade</a>. Se não concordar, não use o app.</p>
-<h5>3. Sua conta e seus dados</h5><p>Sem login, sua agenda fica só no seu aparelho e pode se perder se os dados do navegador forem apagados. Com login do Google, ela fica guardada numa pasta privada do app no seu Google Drive. Você é responsável pelo acesso ao seu aparelho e às suas contas.</p>
+<h5>3. Sua conta e seus dados</h5><p>Para usar o Léo é preciso entrar com uma conta Google ou Microsoft. Sua agenda fica guardada numa pasta privada do app na nuvem dessa conta (Google Drive ou OneDrive) e também no seu aparelho, para funcionar sem internet. Você é responsável pelo acesso ao seu aparelho e às suas contas.</p>
 <h5>4. Léo, organiza, Metas e ditado</h5><p>O Léo transforma frases soltas em compromissos e monta planos para as suas metas. No site isso é feito por regras no seu aparelho; dentro do Claude, com inteligência artificial. Nos dois casos ele pode errar dia, hora ou título. Confira os compromissos criados antes de confiar neles. O ditado por voz usa o reconhecimento de voz do seu navegador ou sistema.</p>
 <h5>5. Uso adequado</h5><p>Não use o Léo para guardar conteúdo ilegal, nem tente burlar, sobrecarregar ou prejudicar o funcionamento do app.</p>
 <h5>6. Sem garantias</h5><p>O Léo é oferecido como está, sem garantia de funcionamento contínuo ou livre de erros. Ele não substitui lembretes importantes, como remédios, provas ou prazos. Na medida permitida pela lei, não há responsabilidade por compromissos perdidos ou dados apagados.</p>
@@ -129,24 +140,41 @@
 <p>Dúvidas: <a href='https://github.com/DhiogoTomaz/leo-assistente/issues' target='_blank' rel='noopener noreferrer'>abra uma conversa no GitHub</a>.</p>
 </div></div></section>
 <section class='pg' id='pg-priv'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Privacidade</h3></div><div class='pg-b doc'>
-<p class='upd'>Última atualização: 9 de dezembro de 2026</p>
+<p class='upd'>Última atualização: 10 de dezembro de 2026</p>
 <p class='tl'>Seus compromissos são seus. O Léo não vende dados, não mostra anúncios e não usa rastreadores.</p>
 <h5>O que o Léo guarda</h5><ul><li>Compromissos: título, dia, início e fim.</li><li>Tarefas: título, prazo e se foi concluída.</li><li>Metas e as sessões planejadas para elas.</li><li>Rotina fixa e as mudanças feitas nela.</li><li>Registros de sono: hora em que deitou, hora em que acordou e como acordou.</li><li>Preferências: nome exibido, foto de perfil, tema, cor, lembretes e opções da agenda.</li></ul>
-<h5>Onde fica guardado</h5><ul><li><strong>Sem login</strong>: no armazenamento local do seu aparelho. Nada sai dele.</li><li><strong>Com login do Google</strong> (opcional): numa pasta privada do app dentro do seu próprio Google Drive, para você encontrar seus dados em outros aparelhos. O Léo não tem servidor próprio e ninguém além de você tem acesso a essa pasta.</li><li><strong>Dentro do Claude</strong>: no armazenamento do app ligado à sua conta Claude, visível só para você.</li></ul>
-<h5>Login com o Google</h5><p>Se você escolher entrar com o Google, o Léo pede acesso apenas a:</p><ul><li>seu nome, e-mail e foto do perfil, para mostrar quem está conectado;</li><li>uma pasta de dados do próprio app no seu Google Drive (escopo <code>drive.appdata</code>). O Léo não vê, não lê e não altera nenhum outro arquivo do seu Drive.</li></ul>
+<h5>Onde fica guardado</h5><ul><li><strong>Na sua conta</strong>: numa pasta privada do app dentro do seu próprio Google Drive ou OneDrive, conforme a conta com que você entrou, para você encontrar seus dados em outros aparelhos. O Léo não tem servidor próprio e ninguém além de você tem acesso a essa pasta.</li><li><strong>No seu aparelho</strong>: uma cópia fica no armazenamento local, para o Léo abrir rápido e funcionar sem internet. Ao sair, essa cópia é apagada.</li><li><strong>Dentro do Claude</strong>: no armazenamento do app ligado à sua conta Claude, visível só para você.</li></ul>
+<h5>Login com o Google</h5><p>Se você entrar com o Google, o Léo pede acesso apenas a:</p><ul><li>seu nome, e-mail e foto do perfil, para mostrar quem está conectado;</li><li>uma pasta de dados do próprio app no seu Google Drive (escopo <code>drive.appdata</code>). O Léo não vê, não lê e não altera nenhum outro arquivo do seu Drive.</li></ul>
 <p>O Léo não acessa nem altera a sua Agenda do Google. Os dados recebidos do Google são usados só para mostrar seu perfil e guardar sua agenda no app. Eles não são vendidos, não são usados para publicidade e não são compartilhados com ninguém.</p>
 <p>O uso e a transferência de informações recebidas das APIs do Google seguem a <a href='https://developers.google.com/terms/api-services-user-data-policy' target='_blank' rel='noopener noreferrer'>Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
 <p>Você pode tirar o acesso do Léo a qualquer momento em <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener noreferrer'>myaccount.google.com/permissions</a>.</p>
+<h5>Login com a Microsoft</h5><p>Se você entrar com uma conta Microsoft, o Léo pede acesso apenas a:</p><ul><li>seu nome e e-mail, para mostrar quem está conectado (<code>User.Read</code>);</li><li>a pasta do aplicativo no seu OneDrive, <strong>Aplicativos › Léo</strong> (<code>Files.ReadWrite.AppFolder</code>). O Léo não vê nem altera nenhum outro arquivo do seu OneDrive;</li><li>manter esse acesso (<code>offline_access</code>), para sincronizar sem pedir login toda hora. A chave de renovação fica só no seu aparelho.</li></ul><p>Você pode tirar o acesso em <a href='https://account.live.com/consent/Manage' target='_blank' rel='noopener noreferrer'>account.live.com/consent/Manage</a> (contas pessoais) ou com o administrador da sua organização.</p>
 <h5>Léo, organiza e Metas</h5><p>Quando você escreve frases como “amanhã 9h dentista” ou pede para o Léo montar o plano de uma meta, tudo é feito no seu próprio aparelho. O texto não é enviado para nenhum servidor.</p>
 <h5>Ditado por voz</h5><p>Se você tocar no microfone do Léo, sua voz é transformada em texto pelo reconhecimento de voz do seu navegador ou do seu sistema (por exemplo, da Apple ou do Google), que pode enviar o áudio para os servidores dessas empresas, conforme a política de privacidade delas. O Léo recebe só o texto e não guarda o áudio.</p>
 <h5>Importar arquivo .ics</h5><p>Se você importar um arquivo de calendário, o Léo lê o arquivo no próprio aparelho e guarda título, dia e horário de cada evento.</p>
 <h5>Por quanto tempo</h5><p>Até você apagar. Nada é apagado automaticamente.</p>
-<h5>Seus direitos</h5><p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode acessar, corrigir e apagar seus dados. No Léo isso é direto: toque num compromisso para editar ou apagar, ou use Conta, Apagar meus compromissos. Os dados guardados no Google Drive também são apagados quando você remove o acesso do Léo à sua conta Google.</p>
+<h5>Seus direitos</h5><p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode acessar, corrigir e apagar seus dados. No Léo isso é direto: toque num compromisso para editar ou apagar, ou use Conta, Apagar meus compromissos. Os dados guardados no Google Drive também são apagados quando você remove o acesso do Léo à sua conta Google. No OneDrive, basta apagar a pasta Aplicativos › Léo.</p>
 <h5>Mudanças</h5><p>Esta política pode mudar. A data no topo mostra a versão em vigor.</p>
 <p>Dúvidas: <a href='https://github.com/DhiogoTomaz/leo-assistente/issues' target='_blank' rel='noopener noreferrer'>abra uma conversa no GitHub</a>.</p>
 </div></div></section>
+<section class='pg' id='pg-nuvem'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Onde ficam seus dados</h3></div><div class='pg-b doc nv-doc'>
+<p class='tl'>O Léo não tem servidor. Sua agenda fica guardada na sua própria conta, numa pasta que só o Léo usa. Nem a gente consegue ver.</p>
+<h5>Por que precisa entrar com uma conta?</h5><p>Para a sua agenda não se perder. Antes, quem usava sem conta podia perder tudo ao limpar o navegador ou trocar de celular. Com a conta, ela fica salva e aparece igual no celular, no computador e no app.</p>
+<h5>Com o Google: a pasta de dados do app no Google Drive</h5>
+<p>Ao entrar, o Google mostra uma tela pedindo que o Léo possa <strong>“ver, criar e excluir os próprios dados de configuração no seu Google Drive”</strong>. Parece muito, mas significa só isto:</p>
+<ul><li>O Google cria uma <strong>pasta escondida, exclusiva do Léo</strong>, dentro do seu Drive (a “pasta de dados do aplicativo”). É lá que fica um único arquivo, <code>leo.json</code>, com a sua agenda.</li>
+<li>O Léo <strong>só enxerga essa pasta</strong>. Ele não vê, não lê e não altera suas fotos, documentos, planilhas ou qualquer outro arquivo. Quem garante isso é o próprio Google, pelo tipo de permissão (<code>drive.appdata</code>).</li>
+<li>A pasta não aparece na lista dos seus arquivos. Para ver o espaço usado ou apagar, abra o Google Drive no computador, vá em <strong>Configurações › Gerenciar apps › Léo</strong>.</li>
+<li>O Léo também recebe seu nome, e-mail e foto, só para mostrar quem está conectado.</li>
+<li>Ele <strong>não acessa sua Agenda do Google</strong>. Se você quiser trazer seus compromissos de lá, use Importar compromissos com um arquivo .ics.</li></ul>
+<h5>Com a Microsoft: a pasta do app no OneDrive</h5>
+<p>A Microsoft pede que o Léo tenha <strong>“acesso completo à pasta do aplicativo”</strong>. Isso é uma pasta chamada <strong>Aplicativos › Léo</strong> no seu OneDrive. O Léo só consegue abrir essa pasta, nada fora dela. Ela pede também para “manter o acesso”, que é o que deixa o Léo sincronizar sozinho sem pedir login toda hora.</p>
+<h5>Como a sincronização funciona</h5><ul><li>Cada mudança fica salva primeiro no aparelho, então o Léo funciona até sem internet.</li><li>Alguns segundos depois, ele envia para a sua conta sozinho. Quando você abre o Léo em outro aparelho, ele busca o que mudou.</li><li>Se você mudou coisas diferentes em dois aparelhos, o Léo junta as duas. Se mudou a mesma coisa nos dois, vale a do aparelho que sincronizar por último.</li></ul>
+<h5>Tirar o acesso a qualquer momento</h5><ul><li>Google: <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener noreferrer'>myaccount.google.com/permissions</a></li><li>Microsoft: <a href='https://account.live.com/consent/Manage' target='_blank' rel='noopener noreferrer'>account.live.com/consent/Manage</a></li></ul>
+<p>Mais detalhes na <a href='#' data-go='priv'>Política de privacidade</a>.</p>
+</div></div></section>
 <section class='pg' id='pg-sobre'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sobre o Léo</h3></div><div class='pg-b'>
-<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.10</p></div>
+<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.11</p></div>
 <div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><div class='it'><span>Novidades da 3.8</span><button class='v nv-lk' data-go='conta'>Léo organiza, ditado e plano de metas também no site, e login com Google</button></div></div>
 </div></div></section>
 <div class='sh' id='sh'><div class='pan np' role='dialog' aria-labelledby='sht'>
@@ -166,23 +194,28 @@
 </div></div>
 <div class='sh' id='sh2'><div class='pan' role='dialog' aria-labelledby='q'><div class='grab'></div><h2 id='q'></h2><div class='qb'><button class='btn sec' id='q1'></button><button class='btn del' id='q2'></button><button class='btn ghost' id='q3'>Cancelar</button></div></div></div>
 <div class='sh' id='sh3'><div class='pan gi' role='dialog' aria-labelledby='gih'><div class='grab'></div><div class='gi-ic'><i data-i='cal'></i></div><h2 id='gih'>Trazer sua agenda do Google?</h2><p class='gi-p' id='gip'></p><div class='qb'><button class='btn pri' id='gi1'>Importar do Google Agenda</button><button class='btn sec' id='gi2'>Usar arquivo .ics</button><button class='btn ghost' id='gi3'>Agora não</button></div><input type='file' id='icsf' accept='.ics,text/calendar' hidden></div></div>
-<button id='gpill' hidden>Toque para sincronizar com o Google</button><div id='toast' role='status'></div>
+<div class='sh' id='sh4'><div class='pan pc' role='dialog' aria-labelledby='pch'><div class='grab'></div><div class='gi-ic' id='pc-ic'><i data-i='lock'></i></div><h2 id='pch'>Antes de abrir o Google</h2>
+<p class='gi-p' id='pc-p'></p>
+<ul class='pc-l' id='pc-l'></ul>
+<div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div>
+<button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/leo-local.js?v=3.10.0'></script>
-<script src='js/dados.js?v=3.10.0'></script>
-<script src='js/nativo.js?v=3.10.0'></script>
-<script src='js/core.js?v=3.10.0'></script>
-<script src='js/agenda.js?v=3.10.0'></script>
-<script src='js/navegacao.js?v=3.10.0'></script>
-<script src='js/compromisso.js?v=3.10.0'></script>
-<script src='js/sono.js?v=3.10.0'></script>
-<script src='js/rotina.js?v=3.10.0'></script>
-<script src='js/avisos.js?v=3.10.0'></script>
-<script src='js/perfil.js?v=3.10.0'></script>
-<script src='js/importar.js?v=3.10.0'></script>
-<script src='js/tarefas.js?v=3.10.0'></script>
-<script src='js/metas.js?v=3.10.0'></script>
-<script src='js/ditado.js?v=3.10.0'></script>
-<script src='js/google.js?v=3.10.0'></script>
-<script src='js/main.js?v=3.10.0'></script>
+<script src='js/leo-local.js?v=3.11.0'></script>
+<script src='js/dados.js?v=3.11.0'></script>
+<script src='js/nativo.js?v=3.11.0'></script>
+<script src='js/core.js?v=3.11.0'></script>
+<script src='js/agenda.js?v=3.11.0'></script>
+<script src='js/navegacao.js?v=3.11.0'></script>
+<script src='js/compromisso.js?v=3.11.0'></script>
+<script src='js/sono.js?v=3.11.0'></script>
+<script src='js/rotina.js?v=3.11.0'></script>
+<script src='js/avisos.js?v=3.11.0'></script>
+<script src='js/perfil.js?v=3.11.0'></script>
+<script src='js/importar.js?v=3.11.0'></script>
+<script src='js/tarefas.js?v=3.11.0'></script>
+<script src='js/metas.js?v=3.11.0'></script>
+<script src='js/ditado.js?v=3.11.0'></script>
+<script src='js/google.js?v=3.11.0'></script>
+<script src='js/microsoft.js?v=3.11.0'></script>
+<script src='js/main.js?v=3.11.0'></script>
 </body></html>

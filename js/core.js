@@ -18,7 +18,7 @@ const BASE=[{id:'sono',t:'😴 Sono',h:'00:00',f:'07:00',w:[0,1,2,3,4,5,6]},{id:
 const COL={'😴':'#8a7cf5','🏫':'#4aa3ff','🍽':'#2fb884','💼':'#ff8a3a','⛪':'#e0ad2e'};
 const HH=56,mm=x=>{const a=x.split(':');return +a[0]*60+ +a[1]},fm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-function acct(){return col?'Conta Claude, sincronizada':G.email?'Google, sincronizada':'Só neste aparelho'}
+function acct(){return col?'Conta Claude, sincronizada':G.email?((typeof nv==='function'?nv().nuvem:'Google Drive')+', sincronizada'):'Só neste aparelho'}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-claro',P.tema==='claro');r.classList.toggle('t-escuro',P.tema==='escuro');r.classList.toggle('calmo',!!P.calmo);r.dataset.acc=P.cor||'laranja';
  const dark=P.tema==='escuro'||(P.tema==='auto'&&(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#05070d':'#eceff5');
