@@ -76,6 +76,7 @@ function leoLimpaTarefa(x) {
   var o = { id: leoTexto(x.id, 64), t: leoTexto(x.t), d: typeof x.d === 'string' && LEO_DATA.test(x.d) ? x.d : '', ok: !!x.ok };
   if ('at' in x) o.at = +x.at || 0;
   if ('okAt' in x) o.okAt = +x.okAt || 0;
+  if ('min' in x) { var mn = Math.round(+x.min); if (mn >= 10 && mn <= 480) o.min = mn; }
   return o;
 }
 function leoLimpaMeta(x) {
