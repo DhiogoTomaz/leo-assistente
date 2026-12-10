@@ -917,6 +917,10 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 .blk .rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:4px;margin-left:-13px;border-radius:99px;background:color-mix(in srgb,var(--c) 70%,var(--ink));opacity:.28;transition:opacity .2s,width .2s}
 .blk:hover .rz::after,.blk:focus-visible .rz::after,.blk.arr .rz::after{opacity:.75}
 @media (hover:none){.blk .rz{height:18px}.blk .rz::after{opacity:.45}}
+/* compromissos curtos (menos de 45 min): alça mais baixa, sempre visível, para dar para esticar de novo */
+.blk.curto .rz{height:9px}
+.blk.curto .rz::after{bottom:2px;height:3px;opacity:.6}
+@media (hover:none){.blk.curto .rz{height:11px}}
 .grid .blk.arr{z-index:6}
 .blk.arr{animation:none;transform:scale(1.02);cursor:grabbing;transition:top .08s ease-out,height .08s ease-out;box-shadow:0 18px 36px -10px color-mix(in srgb,var(--c) 60%,transparent),0 0 0 2px var(--c),inset 0 1px 0 var(--hl)}
 .blk.arr{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,var(--sf)),color-mix(in srgb,var(--c) 16%,var(--sf)))}
