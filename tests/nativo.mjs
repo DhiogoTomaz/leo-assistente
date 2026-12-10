@@ -67,6 +67,10 @@ function falsoCapacitor(plataforma) {
       await page.waitForTimeout(3000);
       espera('sincroniza com o token do app', drive.filter(d => /tok-nativo/.test(d) && /drive\/v3\/files/.test(d)).length > 0, true);
       espera('nome veio do Google', await page.locator('#nm').textContent(), 'Ana');
+      await page.evaluate(() => { G.exp = 0; window.__chamadas.length = 0; ggNatT = 0; ggSync(); }); await page.waitForTimeout(1500);
+      const ren = await page.evaluate(() => window.__chamadas);
+      espera('renova sozinho quando o acesso vence', ren.find(c => /google\.login/.test(c)) || '', /autoSelectEnabled":true/);
+      espera('sem aviso de tocar para sincronizar', await page.locator('#gpill').isHidden(), true);
       if (await page.locator('#gi3').isVisible()) { await page.locator('#gi3').click(); await page.waitForTimeout(400); }
       await page.locator('#add').click(); await page.waitForTimeout(400);
       espera('microfone aparece', await page.locator('#mic').isVisible(), true);
@@ -78,6 +82,28 @@ function falsoCapacitor(plataforma) {
       espera('iPhone sem ID do cliente iOS avisa', await page.locator('#toast').textContent(), /ainda não está ativado/);
       espera('não chama o SDK sem configurar', ch.filter(c => /^google\./.test(c)).length, 0);
     }
+    espera('erros', errs.length ? errs.join(' | ') : '0', '0');
+    await ctx.close();
+  }
+  { // site: o acesso vence e é renovado no próximo toque, sem o aviso "Toque para sincronizar"
+    console.log('• site');
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage(), errs = [], drive = [];
+    await page.addInitScript(() => {
+      localStorage.setItem('leo-g', JSON.stringify({ email: 'ana@exemplo.com', name: 'Ana' })); localStorage.setItem('leo-prefs', JSON.stringify({ modo: 'local', gimp: 1, novo: '9' }));
+      window.__pedidos = [];
+      window.google = { accounts: { oauth2: { initTokenClient: c => ({ requestAccessToken: o => { window.__pedidos.push(o); setTimeout(() => c.callback({ access_token: 'tok-web', expires_in: 3600 }), 50); } }), hasGrantedAllScopes: () => true, revoke: () => {} } } };
+    });
+    await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    await ctx.route(/www\.googleapis\.com/, r => { drive.push(r.request().headers().authorization); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify(/upload/.test(r.request().url()) ? { id: 'f1' } : { files: [] }) }); });
+    page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+    await page.goto(url); await page.waitForTimeout(1200);
+    espera('sem aviso de tocar para sincronizar', await page.locator('#gpill').isHidden(), true);
+    espera('ainda não pediu nada ao Google', await page.evaluate(() => window.__pedidos.length), 0);
+    await page.mouse.click(200, 400); await page.waitForTimeout(800);
+    espera('renovou no primeiro toque, sem escolher conta', await page.evaluate(() => JSON.stringify(window.__pedidos)), '[{"prompt":"","login_hint":"ana@exemplo.com"}]');
+    espera('sincronizou com o token novo', drive.some(d => /tok-web/.test(d)), true);
     espera('erros', errs.length ? errs.join(' | ') : '0', '0');
     await ctx.close();
   }

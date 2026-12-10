@@ -132,6 +132,10 @@ não deixa fazer login por popup dentro dele. Ele usa plugins nativos:
 - **Login do Google:** `@capgo/capacitor-social-login` (Google Sign-In no iPhone, Credential Manager no Android),
   com o mesmo escopo `drive.appdata` do site. O código fica em `js/google.js` e `js/nativo.js`.
 
+A sincronização é automática: no app o acesso ao Google é renovado em silêncio; no site, o Google só permite
+renovar depois de um toque, então o próximo toque em qualquer lugar do Léo renova (a janelinha abre e fecha sozinha).
+O aviso "Toque para sincronizar" só aparece se a renovação automática falhar.
+
 O que precisa ser feito uma vez no [Google Cloud](https://console.cloud.google.com/apis/credentials),
 no mesmo projeto do cliente web que o site já usa:
 

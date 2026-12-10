@@ -4,7 +4,7 @@
    GG_ID é o cliente "Aplicativo da Web" (site e Android). GG_IOS é o cliente "iOS": preencha com npm run google:ios -- <id>. */
 const GG_IOS='';
 const GG_ID='714160559349-2oqbpit10ku8cllpl2akn3tvgd3kdc3q.apps.googleusercontent.com',GG_DA='https://www.googleapis.com/auth/drive.appdata',GG_SC='openid email profile '+GG_DA,GG_API='https://www.googleapis.com/';
-var ggNat=null,ggNatT=0,ggTc=null,ggCb=null,ggApplying=0,ggTimer=0,ggBusy=0,ggFull=!G.email,ggLastP=JSON.stringify({...P,modo:0});
+var ggNat=null,ggNatT=0,ggArmado=0,ggAutoT=0,ggPill=0,ggTc=null,ggCb=null,ggApplying=0,ggTimer=0,ggBusy=0,ggFull=!G.email,ggLastP=JSON.stringify({...P,modo:0});
 function ggSave(){const{tok,exp,...rest}=G;try{localStorage.setItem('leo-g',JSON.stringify(rest))}catch{}try{tok?sessionStorage.setItem('leo-g-tok',JSON.stringify({tok,exp})):sessionStorage.removeItem('leo-g-tok')}catch{}}
 function ggGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 function ggSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -19,12 +19,22 @@ function ggNatIni(){if(ggNat!==null)return ggNat;ggNat=false;const SL=leoPlugin(
 async function ggNatAuth(full,done,so){const n=ggNatIni();if(!n){if(!so)toast('O login com Google ainda não está ativado nesta versão do app.');return done(false,{type:'popup_closed'})}
  try{await n.pronto;let tok='',perfil=null;
   if(!full){try{const r=await n.SL.getAuthorizationCode({provider:'google'});tok=r&&typeof r.accessToken==='string'?r.accessToken:''}catch{}}
-  if(!tok&&so)return done(false,{type:'popup_closed'});
-  if(!tok){const and=leoPlataforma()==='android',r=await n.SL.login({provider:'google',options:{scopes:[GG_DA],forcePrompt:!!full,...(and&&!full?{style:'bottom',autoSelectEnabled:true,filterByAuthorizedAccounts:true}:{})}});
+  if(!tok&&so&&leoPlataforma()!=='android')return done(false,{type:'popup_closed'});
+  if(!tok){const and=leoPlataforma()==='android',r=await n.SL.login({provider:'google',options:{scopes:[GG_DA],forcePrompt:!!full,...(and&&(so||!full)?{style:'bottom',autoSelectEnabled:true,filterByAuthorizedAccounts:true}:{})}});
    const g=r&&r.result||{};tok=g.accessToken&&typeof g.accessToken.token==='string'?g.accessToken.token:'';perfil=g.profile||null}
   if(!tok)throw new Error('sem token');
   G.tok=tok;G.exp=Date.now()+50*60000;ggSave();done(true,{nativo:1,perfil})}
  catch(e){const c=String(e&&(e.code||e.message)||e);done(false,/cancel/i.test(c)?{type:'popup_closed'}:{erro:c})}}
+/* Renovação automática do acesso ao Google, sem a pessoa tocar em nada de propósito.
+   App: renova em silêncio (iPhone pelo Google Sign-In; Android escolhendo sozinho a conta já autorizada).
+   Site: o Google só abre a janela de renovação depois de um toque; então o próximo toque em qualquer lugar do Léo renova
+   (a janela abre e fecha sozinha, porque a permissão já foi dada). O aviso "Toque para sincronizar" só aparece se isso falhar. */
+function ggAuto(){if(!G.email||typeof claude!=='undefined'||ggOk())return;
+ if(LEO_NATIVO){if(Date.now()-ggNatT<60000)return;ggNatT=Date.now();ggNatAuth(false,(ok)=>{if(ok){ggFull=false;ggPill=0;ggSync(false)}else{ggPill=1;ggUI()}},true);return}
+ if(ggArmado||ggFull||Date.now()-ggAutoT<5*60000)return;ggArmado=1;
+ const f=e=>{if(e.target&&e.target.closest&&e.target.closest('#gpill,#g-sync,#g-in,#g-login,#g-out'))return;document.removeEventListener('click',f,true);ggArmado=0;if(ggOk()||!ggInit())return;ggAutoT=Date.now();
+  ggAuth(false,(ok,r)=>{if(ok){ggPill=0;ggSync(false)}else{ggPill=1;if(!(r&&r.type==='popup_closed'))ggFull=true;ggUI()}})};
+ document.addEventListener('click',f,true)}
 function ggAuth(full,done){if(LEO_NATIVO)return ggNatAuth(full,done);if(!ggInit()){toast('Carregando o Google… tente de novo em instantes');ggLoad().then(ggInit).catch(()=>toast('Sem conexão com o Google'));return}ggCb=done;ggTc.requestAccessToken(full?{prompt:'select_account'}:{prompt:'',login_hint:G.email||''})}
 async function ggFetch(path,o){o=o||{};const r=await fetch(GG_API+path,{...o,headers:{Authorization:'Bearer '+G.tok,...(o.headers||{})}});if(r.status===401){G.exp=0;ggSave();throw new Error('401')}if(!r.ok){let m='';try{const j=await r.json(),e=j.error||{},d=(e.details||[]).find(x=>x.reason)||{};m=d.reason||(e.errors&&e.errors[0]&&e.errors[0].reason)||e.status||''}catch{}throw new Error('http '+r.status+(m?' '+m:''))}return r}
 async function ggFind(){const j=await (await ggFetch('drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+encodeURIComponent("name='leo.json'"))).json();return j.files&&j.files[0]}
@@ -50,7 +60,7 @@ function ggApply(D){ggApplying=1;try{ev=D.ev;meta={gone:[],skip:{},done:{},ov:{}
 function ggDirty(){if(ggApplying||!G.email||typeof claude!=='undefined')return;ggSet('leo-g-pend',1);clearTimeout(ggTimer);ggTimer=setTimeout(()=>ggSync(),2500);ggUI()}
 function ggDirtyP(){if(ggApplying)return;const s=JSON.stringify({...P,modo:0});if(s!==ggLastP){ggLastP=s;ggDirty()}}
 async function ggSync(manual){if(!G.email||typeof claude!=='undefined')return;
- if(!ggOk()){ggUI();if(!manual&&LEO_NATIVO&&Date.now()-ggNatT>60000){ggNatT=Date.now();ggNatAuth(false,ok=>{if(ok){ggFull=false;ggSync(false)}},true)}if(manual)ggAuth(ggFull,(ok,r)=>{if(ok){ggFull=false;ggSync(true)}else{ggFull=true;if(!(r&&r.type==='popup_closed'))toast('Toque de novo para entrar no Google')}});return}
+ if(!ggOk()){ggUI();if(!manual)ggAuto();if(manual)ggAuth(ggFull,(ok,r)=>{if(ok){ggFull=false;ggSync(true)}else{ggFull=true;if(!(r&&r.type==='popup_closed'))toast('Toque de novo para entrar no Google')}});return}
  if(ggBusy){ggBusy=2;return}ggBusy=1;ggUI();
  try{const f=await ggFind(),L=ggSnap(),B=ggGet('leo-g-base');
   if(!f){await ggWrite(null,L);ggSet('leo-g-base',L)}
@@ -80,7 +90,7 @@ function ggUI(){const st=$('#g-st');if(!st)return;const solo=typeof claude==='un
  st.textContent=!solo?'Importação direta pelo Claude':on?G.email:'Guarde seu perfil e sua agenda';
  $('#g-in').hidden=!solo||on;$('#g-sync').hidden=!on;$('#g-out').hidden=!on;
  $('#g-last').textContent=ggBusy?'Sincronizando…':!ok?'Toque para conectar de novo':G.err?(/storageQuota/.test(G.err)?'Google Drive cheio: libere espaço para sincronizar':'Erro: '+G.err):ggGet('leo-g-pend')?'Alterações esperando envio':G.last?'Última vez às '+new Date(G.last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
- $('#gpill').hidden=!(on&&!ok&&$('#home').classList.contains('on'))}
+ $('#gpill').hidden=!(on&&!ok&&ggPill&&$('#home').classList.contains('on'))}
 $('#g-in').onclick=ggLogin;$('#g-login').onclick=ggLogin;$('#g-sync').onclick=()=>ggSync(true);$('#g-out').onclick=ggOut;$('#gpill').onclick=()=>ggSync(true);
-document.addEventListener('visibilitychange',()=>{if(!G.email||typeof claude!=='undefined'||!$('#home').classList.contains('on'))return;if(document.hidden){if(ggOk()&&ggGet('leo-g-pend')){clearTimeout(ggTimer);ggSync()}}else if(ggOk()&&Date.now()-(G.last||0)>30000)ggSync();else if(LEO_NATIVO&&!ggOk())ggSync();else ggUI()});
-if(typeof claude==='undefined'){if(!LEO_NATIVO)ggLoad().then(ggInit).catch(()=>{});setTimeout(()=>{if(G.email&&$('#home').classList.contains('on')&&(ggOk()||LEO_NATIVO))ggSync();ggUI()},800)}
+document.addEventListener('visibilitychange',()=>{if(!G.email||typeof claude!=='undefined'||!$('#home').classList.contains('on'))return;if(document.hidden){if(ggOk()&&ggGet('leo-g-pend')){clearTimeout(ggTimer);ggSync()}}else if(ggOk()&&Date.now()-(G.last||0)>30000)ggSync();else if(!ggOk())ggSync();else ggUI()});
+if(typeof claude==='undefined'){if(!LEO_NATIVO)ggLoad().then(ggInit).catch(()=>{});setTimeout(()=>{if(G.email&&$('#home').classList.contains('on'))ggSync();ggUI()},800)}
