@@ -34,7 +34,7 @@ img{max-width:100%}
 .spot.on{opacity:1}
 .ib,.feats,.dock,.grp,.d,.vseg,.cap,.chip,.mic,.sec,.ghost,.wd,.mo,.ym,.agl,.pan,.drawer,#nx,#toast,.seg{position:relative;background:var(--g);border:0;box-shadow:0 8px 28px var(--shc),inset 0 1px 0 var(--hl)}
 .ib,.feats,.dock,.grp,.vseg,.wd,.mo,.agl,.pan,.drawer,#toast{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
-.ib::before,.feats::before,.dock::before,.grp::before,.d::before,.vseg::before,.cap::before,.chip::before,.mic::before,.sec::before,.ghost::before,.wd::before,.mo::before,.ym::before,.agl::before,.pan::before,.drawer::before,#toast::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,var(--rim),var(--rim2) 32%,transparent 55%,var(--rim2) 78%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:1}
+.ib::before,.feats::before,.dock::before,.grp::before,.d::before,.vseg::before,.cap::before,.chip::before,.mic::before,.sec::before,.ghost::before,.wd::before,.mo::before,.ym::before,.agl::before,.pan::before,.drawer::before,#toast::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,color-mix(in srgb,var(--rim) 62%,transparent),color-mix(in srgb,var(--rim) 22%,transparent) 22px,var(--rim2) 60%,color-mix(in srgb,var(--rim) 18%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:1}
 .ib::after,.feats::after,.dock::after,.grp::after,.d::after,.vseg::after,.cap::after,.chip::after,.mic::after,.sec::after,.ghost::after,.wd::after,.mo::after,.ym::after,.agl::after,.pan::after,.drawer::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(180px circle at var(--lx,-400px) var(--ly,-400px),var(--shine),transparent 70%)}
 .scr{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .55s,visibility .55s,transform .7s cubic-bezier(.2,.9,.3,1)}
 .scr.on{opacity:1;visibility:visible;transform:none}
@@ -501,7 +501,7 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 .tk.ok .tk-t b{text-decoration:line-through;color:var(--mut)}
 .tk-x{flex:0 0 auto;border:0;background:none;color:var(--mut);width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
 .tk-x .ico svg{width:18px;height:18px}
-#tar-b>.btn.ghost{margin-top:12px}
+#tar-b .btn.ghost{margin-top:12px}
 .av{cursor:pointer}
 .av.ph,.dw-top img.ph{padding:0;object-fit:cover}
 .pf{display:flex;align-items:center;gap:8px;flex:0 0 auto}
@@ -868,3 +868,40 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 @media (min-width:900px){.db-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){:root.dentro #pg-dash .wrap{max-width:1240px}}
 @media (prefers-reduced-motion:reduce){.ch-b,.hb-b,.db-c,.db-hero{animation:none}}
+/* ---------- Páginas (3.13): conteúdo centralizado, em colunas no computador, barra de rolagem própria ---------- */
+/* a área que rola tem folga dos lados e em cima para as sombras dos cartões não serem cortadas */
+.pg-b{margin:0 -14px;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.pg-h{padding-bottom:2px}
+/* barra de rolagem: fina, arredondada, na cor de destaque, só aparece forte ao passar o mouse */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+.pg-b::-webkit-scrollbar-track{margin:18px 0}
+::-webkit-scrollbar-thumb{border-radius:999px;border:3px solid transparent;background:linear-gradient(180deg,var(--a1),var(--a2)) padding-box}
+::-webkit-scrollbar-thumb:hover{border-width:2px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--a2) 70%,transparent) transparent}}
+@media (min-width:1024px){
+ :root.dentro .pg{background:color-mix(in srgb,var(--bg) 40%,transparent);--px:max(40px,calc((100% - 1120px) / 2))}
+ :root.dentro :is(#pg-termos,#pg-priv,#pg-nuvem,#pg-sobre,#pg-novo){--px:max(40px,calc((100% - 800px) / 2))}
+ /* a página ocupa toda a largura: a barra de rolagem fica no canto da tela e o conteúdo no centro */
+ :root.dentro .pg .wrap{max-width:none;margin:0;padding-left:0;padding-right:0}
+ :root.dentro .pg .pg-h{padding-left:var(--px);padding-right:var(--px)}
+ :root.dentro .pg .pg-b{margin:0;padding:16px calc(var(--px) - 4px) 56px var(--px)}
+ :root.dentro .doc .tl{background:color-mix(in srgb,var(--a2) 14%,transparent)}
+}
+@media (min-width:1280px){
+ /* Configurações, Conta e Otimizar: blocos em duas colunas que se encaixam (sem buracos) */
+ :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .pg-in{columns:2;column-gap:28px}
+ :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .bl{break-inside:avoid;padding-top:18px}
+ :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .bl>h4:first-child{margin-top:0}
+ :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .bl-i{column-span:all;padding-top:0}
+ :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .foot{margin-top:14px}
+ :root.dentro #pg-sono .pg-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
+ :root.dentro #pg-sono .bl-i{grid-column:1 / -1}
+ :root.dentro #pg-tar .pg-in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);column-gap:28px;align-items:start}
+ :root.dentro #pg-tar .bl-i{grid-column:1;grid-row:1 / span 6;position:sticky;top:0;padding-top:16px}
+ :root.dentro #pg-tar .bl:not(.bl-i){grid-column:2}
+ :root.dentro #pg-metas .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:18px;align-items:start}
+ :root.dentro #pg-metas .bl>:not(.gm){grid-column:1 / -1}
+ :root.dentro #pg-metas .gm-add{max-width:420px;margin-left:auto;margin-right:auto}
+}
