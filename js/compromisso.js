@@ -40,7 +40,7 @@ $$('#man .sth').forEach(b=>b.onclick=()=>{const n=+b.dataset.o;if(editing)setSte
 $('#go2').onclick=()=>{if(step===0&&!$('#txt').value.trim()){$('#txt').focus();return toast('Dê um nome ao compromisso')}setStep(Math.min(step+1,maxStep()))};
 setInterval(()=>{if(!$('#sh').classList.contains('on')||$('#txt').value)return;const L=PH[smode];phi=(phi+1)%L.length;$('#txt').placeholder=L[phi]},2600);
 {let y0=null,dy=0;const pan=$('#sh .pan');pan.addEventListener('touchstart',e=>{if(pan.scrollTop>0||e.target.closest('input,textarea,select,.chips,.drow'))return;y0=e.touches[0].clientY;dy=0;pan.style.transition='none'},{passive:true});
- pan.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);pan.style.transform='translateY('+dy+'px)'},{passive:true});
+ pan.addEventListener('touchmove',e=>{if(y0==null||innerWidth>=1024)return;dy=Math.max(0,e.touches[0].clientY-y0);pan.style.transform='translateY('+dy+'px)'},{passive:true});
  pan.addEventListener('touchend',()=>{if(y0==null)return;pan.style.transition='';pan.style.transform='';y0=null;if(dy>110)openSheet(false)},{passive:true})}
 $('#ok').onclick=async()=>{const t0=$('#txt').value.trim();if(!t0){$('#txt').focus();return toast('Dê um nome ao compromisso')}const t=(catE?catE+' ':'')+t0;const e=cur,d=$('#dt').value||sel,hh=$('#tm').value,ff=$('#tf').value||(e&&e.f==='24:00'?'24:00':'');
  if(hh&&ff&&mm(ff)<=mm(hh))return toast('O fim precisa ser depois do início');

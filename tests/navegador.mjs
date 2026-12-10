@@ -18,6 +18,23 @@ const srv = http.createServer((q, r) => {
 });
 const ICS = `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:abc1\r\nSUMMARY:Reunião <img src=x onerror=alert(1)>\r\nDTSTART:20261215T140000\r\nDTEND:20261215T150000\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:abc2\r\nSUMMARY:Feriado\\, praia\r\nDTSTART;VALUE=DATE:20261225\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
 
+// Google falso: login por janela e Drive em memória (pasta de dados do app)
+const falsoGoogle = () => {
+  window.__pedidos = [];
+  window.google = { accounts: { oauth2: { initTokenClient: c => ({ requestAccessToken: o => { window.__pedidos.push(o); setTimeout(() => c.callback({ access_token: 'tok-web', expires_in: 3600 }), 50); } }), hasGrantedAllScopes: () => true, revoke: () => {} } } };
+};
+const driveFalso = (ctx, nuvem) => ctx.route(/www\.googleapis\.com/, async r => {
+  const u = r.request().url(), m = r.request().method(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  if (m === 'OPTIONS') return r.fulfill({ status: 204, headers: H });
+  let j = {};
+  if (/userinfo/.test(u)) j = { email: 'ana@exemplo.com', name: 'Ana Souza' };
+  else if (/upload\/drive\/v3\/files\/f1/.test(u)) { nuvem.arq = JSON.parse(r.request().postData()); j = { id: 'f1' }; }
+  else if (/upload\/drive\/v3\/files/.test(u)) { const b = r.request().postData(); nuvem.arq = JSON.parse(b.split('\r\n\r\n')[2].split('\r\n--')[0]); j = { id: 'f1' }; }
+  else if (/files\/f1\?alt=media/.test(u)) j = nuvem.arq;
+  else if (/drive\/v3\/files/.test(u)) j = { files: nuvem.arq ? [{ id: 'f1' }] : [] };
+  r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify(j) });
+});
+
 (async () => {
   await new Promise(r => srv.listen(0, r));
   const url = `http://localhost:${srv.address().port}/`;
@@ -26,12 +43,13 @@ const ICS = `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:abc1\r\nSUMMARY:Reunião <im
   const page = await ctx.newPage();
   await page.addInitScript(() => document.addEventListener('securitypolicyviolation', e => console.error('CSP bloqueou: ' + e.violatedDirective + ' ' + e.blockedURI)));
   await page.clock.setFixedTime(new Date('2026-12-09T10:00:00'));
-  await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // sem Google no teste
+  await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // o Google de verdade não carrega no teste
+  await page.addInitScript(falsoGoogle); const nuvem = {}; await driveFalso(ctx, nuvem);
   const errs = [], log = m => console.log('•', m);
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' || /Content Security Policy|Refused/.test(m.text())) errs.push('console: ' + m.text()); });
   page.on('dialog', d => { errs.push('DIALOG: ' + d.message()); d.dismiss(); });
-  page.on('requestfailed', r => { if (!/accounts\.google\.com/.test(r.url())) errs.push('reqfail: ' + r.url()); });
+  page.on('requestfailed', r => { if (!/accounts\.google\.com|googleapis/.test(r.url())) errs.push('reqfail: ' + r.url()); });
   const shot = n => page.screenshot({ path: path.join(SAIDA, `${out}-${n}.png`) });
   const click = async s => { await page.locator(s).first().click(); await page.waitForTimeout(350); };
   const go = async p => { await page.evaluate(p => { const b = document.querySelector(`#dw [data-go="${p}"]`); document.querySelector('#menu').click(); b.click(); }, p); await page.waitForTimeout(500); };
@@ -39,7 +57,13 @@ const ICS = `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:abc1\r\nSUMMARY:Reunião <im
 
   await page.goto(url); await page.waitForTimeout(800);
   log('login'); await shot('01-login');
-  await page.fill('#nmq', 'Ana <b>Teste</b>'); await click('#loc'); await page.waitForTimeout(3000);
+  espera('sem opção de usar sem conta', await page.locator('#loc, #nmq').count(), 0);
+  espera('sem aviso de migração quando não há dados', await page.locator('#lg-mig').isHidden(), true);
+  await click('#g-login'); espera('explica a permissão do Drive', await page.locator('#sh4.on #pc-l li').count(), 3); await shot('01b-permissao');
+  await click('#pc-ok'); await page.waitForTimeout(3000);
+  espera('entrou com o Google', await page.locator('#home.on').count(), 1);
+  espera('criou o arquivo na pasta do app', !!(nuvem.arq && nuvem.arq.app === 'leo'), true);
+  await page.evaluate(() => { P.nome = 'Ana <b>Teste</b>'; savePrefs(true); });
   if (await page.locator('#sh3.on').count()) { log('aviso de importar abriu'); await click('#gi3'); }
   log('home dia'); await shot('02-home');
   // Léo organiza

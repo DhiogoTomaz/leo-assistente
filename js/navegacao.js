@@ -6,11 +6,11 @@ function openSheet(v,e){if(v&&e&&e.g)return gAsk(e);cur=v&&e||null;$('#sh').clas
  $('#sht').textContent=e?'Editar compromisso':'O que vamos marcar?';$('#hint').hidden=!!e;
  $('#txt').value=e?e.t:'';$('#dt').value=e?e.d:sel;$('#tm').value=e&&e.h||'';$('#tf').value=e&&e.f&&e.f!=='24:00'?e.f:'';
  $('#ok').textContent=e?'Salvar':'Adicionar';$('#ai').hidden=!!e;$('#dl').hidden=!e;$('#rp').value=e&&e.w?pat(e.w):'n';$('#rp').closest('.rpw').hidden=!!(e&&e.r);sheetInit(e)}
-function paint(){$$('.pg').forEach(x=>{const i=stack.indexOf(x.id.slice(3));x.classList.toggle('on',i>=0);if(i>=0)x.style.zIndex=20+i})}
+function paint(){$$('.pg').forEach(x=>{const i=stack.indexOf(x.id.slice(3));x.classList.toggle('on',i>=0);if(i>=0)x.style.zIndex=20+i});const t=stack[stack.length-1]||'hoje';$$('#dw .nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===t))}
 function go(p){$('#dw').classList.remove('on');if(p==='hoje'){stack=[];paint();sel=ymd(new Date());setView('dia');return}stack=stack.filter(x=>x!==p);stack.push(p);if(p==='sono')sonoView();if(p==='otim')otimView();if(p==='tar')tarView();if(p==='metas')metasView();if(p==='novo')$('#nv-go').textContent=(meta.goals||[]).length?'Ver minhas metas':'Criar minha primeira meta';paint()}
 function back(){stack.pop();paint()}
 function closeAll(){stack=[];paint();$('#dw').classList.remove('on');openSheet(false);$('#sh2').classList.remove('on')}
-async function enter(local){P.modo=local?'local':'conta';savePrefs();$('#login').classList.remove('on');$('#home').classList.add('on');ev=[];meta={gone:[],skip:{},done:{},ov:{}};
+async function enter(local){P.modo=local?'local':'conta';savePrefs();document.documentElement.classList.add('dentro');paint();$('#login').classList.remove('on');$('#home').classList.add('on');ev=[];meta={gone:[],skip:{},done:{},ov:{}};
  if(!local){try{const u=await tm(claude.use('user'),8000),db=await tm(claude.use('db'),8000);if(u&&db){const id=await u.id();col=db.collection('data/users/'+id+'/lists/ev');mdoc=db.collection('data/users/'+id).doc('meta');
   unsub.push(mdoc.onSnapshot(s=>{window.MR=1;if(s.exists){const d=s.data();meta={gone:[],skip:{},done:{},ov:{},...d};if(d.prefs){P={...P,...d.prefs};savePrefs(false)}render()}else render()}));
   unsub.push(col.onSnapshot(s=>{ev=s.docs.map(d=>({...d.data(),id:d.id}));window.ER=1;render();if(stack.includes('metas'))metasView()}))}}catch{}}
@@ -18,12 +18,16 @@ async function enter(local){P.modo=local?'local':'conta';savePrefs();$('#login')
  applyPrefs();anim=1;render();setTimeout(tryNovo,4500);setTimeout(()=>{if(!P.gimp&&(!col||window.MR)&&$('#home').classList.contains('on')&&!stack.length)openG()},2500);
  if(!dict){try{dict=await tm(claude.use('dictation'),6000);smp=await tm(claude.use('sample'),6000)}catch{}if(!dict&&typeof claude==='undefined')dict=leoNatDict()||leoWebDict();
   if(dict){$('#mic').hidden=false;dict.onFinal(({text})=>{$('#txt').value=($('#txt').value+' '+text).trim()});dict.onState(({state})=>$('#mic').classList.toggle('rec',state==='listening'))}}}
-function sair(){unsub.forEach(f=>{try{if(typeof f==='function')f()}catch{}});unsub=[];col=null;mdoc=null;ev=[];meta={gone:[],skip:{},done:{},ov:{}};P.modo='';savePrefs();closeAll();$('#home').classList.remove('on');$('#login').classList.add('on');toast('Você saiu')}
+/* Fora do Claude, sair desconecta a conta e limpa este aparelho: a agenda continua guardada na conta.
+   Antes, tenta enviar o que ainda não foi salvo na conta. */
+async function sairConta(){if(ggGet('leo-g-pend')&&ggOk()){toast('Salvando sua agenda…');clearTimeout(ggTimer);await ggSync();for(let i=0;i<40&&ggBusy;i++)await new Promise(r=>setTimeout(r,150))}
+ if(ggGet('leo-g-pend'))return scope('Algumas mudanças ainda não foram salvas na sua conta. Se sair agora, elas se perdem.','Sair mesmo assim',()=>ggDisc(true),'Tentar salvar de novo',()=>ggSync(true));ggDisc(true)}
+function sair(){if(typeof claude==='undefined')return sairConta();unsub.forEach(f=>{try{if(typeof f==='function')f()}catch{}});unsub=[];col=null;mdoc=null;ev=[];meta={gone:[],skip:{},done:{},ov:{}};P.modo='';savePrefs();closeAll();document.documentElement.classList.remove('dentro');$('#home').classList.remove('on');$('#login').classList.add('on');toast('Você saiu')}
 async function wipe(){for(const id of ev.map(e=>e.id))await del(id);meta.gone=[];meta.skip={};meta.done={};meta.ov={};saveMeta();toast('Compromissos apagados')}
-$('#go').onclick=()=>enter(false);$('#loc').onclick=()=>{const q=$('#nmq'),v=q?q.value.trim():'';if(v)P.nome=v;enter(true)};
+$('#go').onclick=()=>enter(false);
 $('#menu').onclick=()=>$('#dw').classList.add('on');$('#dw').onclick=e=>{if(e.target.id==='dw')$('#dw').classList.remove('on')};
-$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.go)}));$$('[data-back]').forEach(b=>b.onclick=back);$$('[data-sair]').forEach(b=>b.onclick=()=>scope('Sair do Léo?','Sair',sair));
-$('#add').onclick=()=>openSheet(true);$('#bs').onclick=()=>go('cfg');$('#bt').onclick=()=>{const t=ymd(new Date());dir=t===sel?0:t>sel?1:-1;sel=t;setView('dia')};
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.go)}));$$('[data-back]').forEach(b=>b.onclick=back);$$('[data-sair]').forEach(b=>b.onclick=()=>scope(typeof claude==='undefined'?'Sair do Léo? Sua agenda continua guardada na sua conta e volta quando você entrar de novo.':'Sair do Léo?','Sair',sair));
+$('#add').onclick=()=>openSheet(true);$('#dw-add').onclick=()=>{$('#dw').classList.remove('on');openSheet(true)};$('#bs').onclick=()=>go('cfg');$('#bt').onclick=()=>{const t=ymd(new Date());dir=t===sel?0:t>sel?1:-1;sel=t;setView('dia')};
 $('#sh').onclick=e=>{if(e.target.id==='sh')openSheet(false)};$('#sh2').onclick=e=>{if(e.target.id==='sh2')$('#sh2').classList.remove('on')};$('#cl').onclick=()=>openSheet(false);
 $('#mic').onclick=()=>{if(dict)dict.start().catch(()=>{})};
 $('#dl').onclick=()=>{const e=cur;openSheet(false);if(e)ask(e)};

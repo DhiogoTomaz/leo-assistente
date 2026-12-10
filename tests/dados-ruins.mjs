@@ -10,7 +10,7 @@ const DATA={
  'leo-eventos':[{id:'a',t:X,d:'2026-12-09',h:'10:00',f:'11:00'},{id:'b',t:123,d:'nao-e-data'},null,'texto',{id:'c',t:'Ruim',d:'2026-12-09',h:'99:99',w:'abc'},{id:'d',t:['x'],d:'2026-12-09',h:'12:00',x:'oi'},{t:'sem id',d:'2026-12-09'}],
  'leo-meta':{gone:'x',skip:[],ov:'?',tasks:[{t:'<svg onload="window.__xss=1">'},{id:'t2',t:{a:1},d:5},7],goals:[{id:'g',t:{},n:'abc',steps:'x'}],sono:{'2026-12-08':{a:'x'}},rot:'ruim'},
  'leo-prefs':{tema:'<x>',cor:'red;}',foto:'javascript:window.__xss=1',ini:'abc',meta:null,ant:{},modo:'local',nome:X},
- 'leo-g':'[1,2]','leo-avisos':'{"a":1}'
+ 'leo-g':{email:X,name:X,pic:'javascript:window.__xss=1',prov:'<b>'},'leo-avisos':'{"a":1}'
 };
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.route(/accounts\.google\.com/,r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));const p=await ctx.newPage();
  await p.clock.setFixedTime(new Date('2026-12-09T10:00:00'));

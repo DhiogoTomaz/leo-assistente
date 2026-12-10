@@ -58,7 +58,9 @@ function falsoCapacitor(plataforma) {
     page.on('pageerror', e => errs.push('pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
     await page.goto(url); await page.waitForTimeout(600);
-    await page.locator('#g-login').click(); await page.waitForTimeout(900);
+    await page.locator('#g-login').click(); await page.waitForTimeout(500);
+    espera('explica a permissão antes do Google', await page.locator('#sh4.on #pch').textContent(), 'Antes de abrir o Google');
+    await page.locator('#pc-ok').click(); await page.waitForTimeout(900);
     const ch = await page.evaluate(() => window.__chamadas);
     if (plataforma === 'android') {
       espera('login usa o plugin', ch.filter(c => /^google\.(initialize|login)/.test(c)).length, 2);

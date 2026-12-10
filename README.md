@@ -9,9 +9,13 @@ pode ser instalada na tela de início e abre mesmo sem internet.
 
 ## O que ele faz
 
-- **Entrar com Google (opcional)**: seu perfil e sua agenda ficam numa pasta privada do Léo no seu
-  Google Drive, e você encontra tudo em qualquer aparelho. O Léo não mexe na sua Agenda do Google nem nos seus
-  outros arquivos. Sem login, tudo fica só no seu aparelho.
+- **Entrar com Google ou Microsoft (obrigatório desde a 3.11)**: seu perfil e sua agenda ficam numa pasta privada
+  do Léo no seu Google Drive (`drive.appdata`) ou no seu OneDrive (`Aplicativos/Léo`), e você encontra tudo em
+  qualquer aparelho. O Léo não vê seus outros arquivos. Quem usava sem conta não perde nada: no primeiro login, a
+  agenda do aparelho é juntada com a da conta. A página "Onde ficam seus dados" explica a permissão que é pedida.
+- **No computador**: menu fixo à esquerda, agenda larga e janelas no centro da tela (a partir de 1024 px).
+- **Login com Microsoft**: fica escondido até ter o ID do app do Microsoft Entra (`npm run microsoft -- <id>`;
+  veja como registrar no topo de `scripts/microsoft.mjs`).
 - **Léo, organiza**: escreva ou fale “amanhã 9h dentista e sexta pagar boleto” e o Léo separa tudo em compromissos.
   Entende datas (hoje, amanhã, sexta, dia 15, 15/12, 5 de janeiro), horários (9h, 14h30, às 3 da tarde, meio-dia),
   intervalos (das 9 às 10, até 21h, por 2 horas) e repetições (todo dia, toda segunda e quarta, de segunda a sexta).
@@ -149,4 +153,4 @@ no mesmo projeto do cliente web que o site já usa:
    aparece no log do workflow. O Android usa o cliente web que já existe (`GG_ID`).
 3. Se a tela de consentimento estiver em modo **Teste**, adicionar as contas Google que vão testar em Público-alvo → Usuários de teste.
 
-Versão 3.10
+Versão 3.11
