@@ -725,3 +725,23 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
  .pn-tar>.ico:first-child{color:var(--ac)}
  .pn-tar>.ico:last-child{color:var(--mut)}
 }
+/* Topo da agenda no computador: saudação com foto à esquerda e a escolha Dia/Semana/Mês/Ano na mesma linha;
+   navegação (Hoje, ‹ ›) junto do título, como Google Agenda; dias da semana com números maiores */
+@media (min-width:1024px){
+ :root.dentro #home .hud{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+ :root.dentro #home .hud>:not(.hud-bg){grid-column:1 / -1}
+ :root.dentro #home .hud>.hd{grid-column:1;padding:22px 0 8px 6px;gap:16px}
+ :root.dentro #home .hud>.vseg{grid-column:2;grid-row:1;width:440px;max-width:none;margin:14px 2px 0 0}
+ :root.dentro #home .hd .av{order:-1;width:58px;height:58px;padding:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--a2) 55%,transparent),0 8px 24px var(--gl)}
+ :root.dentro #home .hd-t p{font-size:15px}
+ :root.dentro #home .hd-t h2{font-size:34px}
+ :root.dentro #home.mn .hud .av{transform:scale(.75)}
+ :root.dentro #home .pb{justify-content:flex-start;align-items:center;gap:20px;padding:18px 0 12px}
+ :root.dentro #home .pn{order:-1}
+ :root.dentro #home .pt b{font-size:30px}
+ :root.dentro #home .days{gap:10px}
+ :root.dentro #home .d{padding:10px 0 14px;border-radius:20px}
+ :root.dentro #home .d small{font-size:14px;font-weight:600;margin-bottom:2px}
+ :root.dentro #home .d b{font-size:26px;font-weight:750;letter-spacing:-.02em}
+ :root.dentro #home .d i{bottom:6px;width:6px;height:6px;margin-left:-3px}
+}
