@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   testes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # o Playwright 1.63 ainda não instala as dependências no Ubuntu 26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
