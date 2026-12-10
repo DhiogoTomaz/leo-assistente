@@ -676,7 +676,8 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
  .sh .pan{left:50%;right:auto;top:50%;bottom:auto;width:min(620px,calc(100vw - 48px));max-height:min(86vh,860px);margin:0;border-radius:30px;padding-bottom:20px;opacity:0;transform:translate(-50%,-46%) scale(.97);transition:transform .4s cubic-bezier(.2,.9,.3,1),opacity .3s}
  .sh.on .pan{opacity:1;transform:translate(-50%,-50%)}
  .sh .grab{display:none}
- #toast{top:20px}
+ #toast{top:auto;bottom:28px;transform:translate(-50%,140px)}
+ #toast.on{transform:translate(-50%,0)}
 }
 @media (min-width:1024px) and (hover:hover){
  :root.dentro .drawer .nav button:hover{background:var(--g)}
