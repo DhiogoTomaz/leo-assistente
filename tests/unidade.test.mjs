@@ -1,0 +1,61 @@
+// Testes rápidos, sem navegador: node --test tests/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const L = require('../js/leo-local.js');
+const D = require('../js/dados.js');
+const agora = new Date('2026-12-09T10:00:00');
+
+test('Léo organiza: separa vários compromissos numa frase', () => {
+  assert.deepEqual(L.leoParse('amanhã 9h dentista e sexta 14h pagar boleto até 15h', agora, '2026-12-09'), [
+    { t: 'Dentista', d: '2026-12-10', h: '09:00', f: '' },
+    { t: 'Pagar boleto', d: '2026-12-11', h: '14:00', f: '15:00' }
+  ]);
+});
+
+test('Léo organiza: repetição e horário por extenso', () => {
+  assert.deepEqual(L.leoParse('toda segunda e quarta 19h academia', agora, '2026-12-09'), [{ t: 'Academia', d: '2026-12-14', h: '19:00', f: '', w: [1, 3] }]);
+  assert.deepEqual(L.leoParse('dia 15 às 3 da tarde reunião', agora, '2026-12-09'), [{ t: 'Reunião', d: '2026-12-15', h: '15:00', f: '' }]);
+});
+
+test('Plano de metas local', () => {
+  const p = L.leoPlan('Correr 5 km até março, 3 vezes por semana à noite', agora);
+  assert.equal(p.n, 3); assert.equal(p.per, 'noite'); assert.equal(p.ate, '2027-03-01'); assert.ok(p.steps.length >= 8);
+});
+
+test('Dados válidos passam sem mudança nenhuma', () => {
+  const ev = [
+    { id: 'a1', t: '📅 Dentista', d: '2026-12-10', h: '09:00', f: '', ok: false },
+    { id: 'a2', t: 'Academia', d: '2026-12-14', h: '19:00', f: '20:00', ok: false, w: [1, 3], x: ['2026-12-16'] },
+    { id: 'a3', t: '🏃 Correr', d: '2026-12-12', h: '18:00', f: '18:45', ok: false, g: 'g1', gd: 1, src: 'g', novoCampo: 'fica' },
+    { id: 'a4', t: 'Sono', d: '2026-12-12', h: '23:00', f: '24:00', ok: true }
+  ];
+  assert.deepEqual(D.leoLimpaEventos(structuredClone(ev)), ev);
+  const meta = {
+    gone: ['sono'], skip: { sono: ['2026-12-10'] }, done: {}, ov: { 'sono@23:00': { t: '😴 Sono', h: '23:30', f: '24:00' } },
+    rot: [{ id: 'sono', t: '😴 Sono', h: '22:30', f: '24:00', w: [0, 1, 2, 3, 4, 5, 6] }],
+    tasks: [{ id: 't1', t: 'Trabalho', d: '2026-12-10', ok: true, at: 1, okAt: 2 }],
+    goals: [{ id: 'g1', t: 'Correr 5 km', em: '🏃', n: 3, min: 45, per: 'noite', ate: '', steps: ['Caminhada'], si: 1, at: 5, pz: false, por: 'Ritmo bom' }],
+    sono: { '2026-12-09': { a: '23:00', b: '07:00', q: 3 } }, gday: '2026-12-09', algoNovo: { x: 1 }
+  };
+  assert.deepEqual(D.leoLimpaDados(structuredClone(meta)), meta);
+  const prefs = { nome: 'Ana', tema: 'auto', cor: 'azul', calmo: false, rot: true, ini: 7, modo: 'local', lem: true, ant: 15, meta: 8.5, foto: 'data:image/jpeg;base64,AAAA', gimp: 1, novo: '3.7' };
+  assert.deepEqual(D.leoLimpaPrefs(structuredClone(prefs)), prefs);
+  const g = { foto: 'https://lh3.googleusercontent.com/a/ACg8ocK=s96-c' };
+  assert.deepEqual(D.leoLimpaPrefs(g), g);
+});
+
+test('Dados corrompidos ou maliciosos são corrigidos ou descartados', () => {
+  const ev = D.leoLimpaEventos([null, 'x', 7, { id: 'b', t: 'x', d: 'ontem' }, { id: {}, t: 'x', d: '2026-12-09' }, { id: 'c', t: { a: 1 }, d: '2026-12-09' },
+    { id: 'd', t: 'Ok', d: '2026-12-09', h: '99:99', f: '10:00', w: 'abc', x: 'oi', extra: { muito: 'grande' } }, { id: 'd', t: 'repetido', d: '2026-12-09' }]);
+  assert.deepEqual(ev, [{ id: 'd', t: 'Ok', d: '2026-12-09', h: '', f: '', x: [] }]);
+  assert.deepEqual(D.leoLimpaEventos({ nao: 'lista' }), []);
+  const m = D.leoLimpaDados({ gone: 'x', skip: [], ov: '?', tasks: [7, { id: 't', t: {} }], goals: 'x', sono: { '2026-12-08': { a: 'x' } }, rot: 'ruim', __proto__: { polui: 1 } });
+  assert.deepEqual(m.gone, []); assert.deepEqual(m.skip, {}); assert.deepEqual(m.ov, {}); assert.deepEqual(m.tasks, []); assert.deepEqual(m.goals, []); assert.deepEqual(m.sono, {}); assert.equal('rot' in m, false);
+  assert.equal({}.polui, undefined);
+  const p = D.leoLimpaPrefs({ tema: '<x>', cor: 'red;}', foto: 'javascript:alert(1)', ini: 'abc', meta: null, ant: {}, nome: 'a\u0000b'.repeat(40) });
+  assert.deepEqual(Object.keys(p).sort(), ['nome']); assert.equal(p.nome.length, 60); assert.ok(!p.nome.includes('\u0000'));
+  assert.equal('foto' in D.leoLimpaPrefs({ foto: 'https://evil.com/x.png' }), false);
+  assert.equal('foto' in D.leoLimpaPrefs({ foto: 'https://x.googleusercontent.com.evil.com/a' }), false);
+});

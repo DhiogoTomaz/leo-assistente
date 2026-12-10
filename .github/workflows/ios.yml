@@ -3,7 +3,7 @@ name: Gerar app do iPhone (.ipa)
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md']
+    paths-ignore: ['README.md', 'tests/**', '.github/workflows/testes.yml']
   workflow_dispatch:
 
 permissions:
