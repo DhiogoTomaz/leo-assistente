@@ -124,6 +124,7 @@ function leoLimpaDados(m) {
   }
   if ('gday' in o && !(typeof o.gday === 'string' && LEO_DATA.test(o.gday))) delete o.gday;
   if ('prefs' in o) o.prefs = leoLimpaPrefs(o.prefs);
+  if ('plano' in o && !leoObj(o.plano)) delete o.plano;
   return o;
 }
 
