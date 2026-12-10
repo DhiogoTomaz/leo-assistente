@@ -882,12 +882,23 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--a2) 70%,transparent) transparent}}
 @media (min-width:1024px){
  :root.dentro .pg{background:color-mix(in srgb,var(--bg) 40%,transparent);--px:max(40px,calc((100% - 1120px) / 2))}
- :root.dentro :is(#pg-termos,#pg-priv,#pg-nuvem,#pg-sobre,#pg-novo){--px:max(40px,calc((100% - 800px) / 2))}
+ :root.dentro :is(#pg-termos,#pg-priv,#pg-nuvem,#pg-sobre){--px:max(40px,calc((100% - 800px) / 2))}
  /* a página ocupa toda a largura: a barra de rolagem fica no canto da tela e o conteúdo no centro */
  :root.dentro .pg .wrap{max-width:none;margin:0;padding-left:0;padding-right:0}
  :root.dentro .pg .pg-h{padding-left:var(--px);padding-right:var(--px)}
  :root.dentro .pg .pg-b{margin:0;padding:16px calc(var(--px) - 4px) 56px var(--px)}
  :root.dentro .doc .tl{background:color-mix(in srgb,var(--a2) 14%,transparent)}
+ :root.dentro .pg .doc{max-width:none}
+ /* Tarefas, Metas e Novidades têm pouca coisa: viram um painel à esquerda, como no celular,
+    e o resto fica transparente, mostrando a agenda (que continua clicável) */
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;--px:26px}
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo) .wrap{pointer-events:auto;position:absolute;top:14px;bottom:14px;left:calc(var(--sb) + 2px);width:min(520px,calc(100% - var(--sb) - 30px));height:auto;border-radius:30px;overflow:hidden;background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 24px 60px -18px var(--shc),inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo) .pg-h{padding-top:18px}
+ :root.dentro :is(#pg-tar,#pg-metas,#pg-novo) .pg-b{padding-right:calc(var(--px) - 6px)}
+ :root.dentro #pg-novo .nv-img{width:72%;margin:0 auto;aspect-ratio:auto}
+ :root.dentro #pg-novo .nv h2{font-size:22px}
+ :root.dentro #pg-novo .nv-st li{padding:11px 14px 11px 54px}
+ :root.dentro #pg-novo .nv-st li::before{top:11px}
 }
 @media (min-width:1280px){
  /* Configurações, Conta e Otimizar: blocos em duas colunas que se encaixam (sem buracos) */
@@ -898,10 +909,25 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
  :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .foot{margin-top:14px}
  :root.dentro #pg-sono .pg-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
  :root.dentro #pg-sono .bl-i{grid-column:1 / -1}
- :root.dentro #pg-tar .pg-in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);column-gap:28px;align-items:start}
- :root.dentro #pg-tar .bl-i{grid-column:1;grid-row:1 / span 6;position:sticky;top:0;padding-top:16px}
- :root.dentro #pg-tar .bl:not(.bl-i){grid-column:2}
- :root.dentro #pg-metas .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:18px;align-items:start}
- :root.dentro #pg-metas .bl>:not(.gm){grid-column:1 / -1}
- :root.dentro #pg-metas .gm-add{max-width:420px;margin-left:auto;margin-right:auto}
 }
+/* ---------- Agenda interativa (3.14): arrastar para mudar o horário e puxar a alça para mudar a duração ---------- */
+#list .blk:not(.nt){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+@media (hover:hover){#list .blk:not(.nt){cursor:grab}}
+.blk .rz{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:ns-resize;touch-action:none;z-index:2}
+.blk .rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:4px;margin-left:-13px;border-radius:99px;background:color-mix(in srgb,var(--c) 70%,var(--ink));opacity:.28;transition:opacity .2s,width .2s}
+.blk:hover .rz::after,.blk:focus-visible .rz::after,.blk.arr .rz::after{opacity:.75}
+@media (hover:none){.blk .rz{height:18px}.blk .rz::after{opacity:.45}}
+/* compromissos curtos (menos de 45 min): alça mais baixa, sempre visível, para dar para esticar de novo */
+.blk.curto .rz{height:9px}
+.blk.curto .rz::after{bottom:2px;height:3px;opacity:.6}
+@media (hover:none){.blk.curto .rz{height:11px}}
+.grid .blk.arr{z-index:6}
+.blk.arr{animation:none;transform:scale(1.02);cursor:grabbing;transition:top .08s ease-out,height .08s ease-out;box-shadow:0 18px 36px -10px color-mix(in srgb,var(--c) 60%,transparent),0 0 0 2px var(--c),inset 0 1px 0 var(--hl)}
+.blk.arr{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,var(--sf)),color-mix(in srgb,var(--c) 16%,var(--sf)))}
+.blk.arr small{color:var(--ink);font-weight:700}
+.grid .blk.fant{z-index:0}
+.blk.fant{pointer-events:none;animation:none;opacity:.4;box-shadow:none;background:none;border:1.5px dashed color-mix(in srgb,var(--c) 70%,transparent)}
+.blk.fant>*{visibility:hidden}
+html.arrastando,html.arrastando *{cursor:grabbing!important}
+html.arrastando #list{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){.blk.arr{transition:none;transform:none}}

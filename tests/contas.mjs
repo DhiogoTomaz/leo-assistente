@@ -102,6 +102,16 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
     await page.evaluate(() => go('dash')); await page.waitForTimeout(600);
     espera('dashboard mostra 3 anéis e 4 cartões', await page.locator('#dash-b .rg').count() + '/' + await page.locator('#dash-b .db-c').count(), '3/4');
     await page.screenshot({ path: path.join(SAIDA, 'contas-03b-dashboard.png') }); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    // agenda interativa: arrastar muda o horário, a alça muda a duração, dois cliques no vazio cria
+    await page.evaluate(async () => { closeAll(); await put({ id: 'arr1', t: 'Arrastar teste', d: sel, h: '10:00', f: '11:00', ok: false }); setView('dia'); $('#list').scrollTop = 9 * HH; }); await page.waitForTimeout(700);
+    const bl = page.locator('#list .blk', { hasText: 'Arrastar teste' }); const bb = await bl.boundingBox();
+    await page.mouse.move(bb.x + 60, bb.y + 12); await page.mouse.down(); for (let k = 1; k <= 8; k++) { await page.mouse.move(bb.x + 60, bb.y + 12 + k * 14); await page.waitForTimeout(16); } await page.mouse.up(); await page.waitForTimeout(500);
+    espera('arrastar muda o horário', await page.evaluate(() => { const e = ev.find(x => x.id === 'arr1'); return e.h + '-' + e.f; }), '12:00-13:00');
+    espera('arrastar não abre a edição', await page.evaluate(() => $('#sh').classList.contains('on')), false);
+    const rz = await page.locator('#list .blk', { hasText: 'Arrastar teste' }).locator('.rz').boundingBox();
+    await page.mouse.move(rz.x + rz.width / 2, rz.y + 6); await page.mouse.down(); for (let k = 1; k <= 4; k++) { await page.mouse.move(rz.x + rz.width / 2, rz.y + 6 + k * 14); await page.waitForTimeout(16); } await page.mouse.up(); await page.waitForTimeout(500);
+    espera('a alça muda a duração', await page.evaluate(() => ev.find(x => x.id === 'arr1').f), '14:00');
+    await page.evaluate(() => { ev = ev.filter(x => x.id !== 'arr1'); render(); });
     // acesso vence: renova sozinho com o token de renovação, sem janela
     tokenPedido = ''; await page.evaluate(() => { G.exp = 0; ggNatT = 0; ggSync(); }); await page.waitForTimeout(1500);
     espera('renovou sozinho', /grant_type=refresh_token/.test(tokenPedido) && /refresh_token=ren-ms/.test(tokenPedido), true);
