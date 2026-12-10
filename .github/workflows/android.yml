@@ -1,0 +1,76 @@
+name: Gerar app do Android (.apk)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'tests/**', '.github/workflows/testes.yml', '.github/workflows/ios.yml', 'ios/**']
+  pull_request:
+    paths-ignore: ['README.md', 'tests/**', '.github/workflows/testes.yml', '.github/workflows/ios.yml', 'ios/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Preparar o projeto Android
+        run: npm run android:sync
+
+      # Com os segredos LEO_KEYSTORE_BASE64 e LEO_KEYSTORE_SENHA, o .apk sai sempre com a mesma assinatura
+      # (o login do Google exige isso). Sem eles, sai um .apk de teste com uma chave que muda a cada build.
+      - name: Compilar
+        working-directory: android
+        env:
+          KS_B64: ${{ secrets.LEO_KEYSTORE_BASE64 }}
+          LEO_KEYSTORE_SENHA: ${{ secrets.LEO_KEYSTORE_SENHA }}
+          LEO_BUILD: ${{ github.run_number }}
+        run: |
+          export LEO_VERSAO=$(node -p "require('../package.json').version")
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/leo.jks"
+            export LEO_KEYSTORE="$RUNNER_TEMP/leo.jks"
+            ./gradlew --no-daemon assembleRelease
+            APK=app/build/outputs/apk/release/app-release.apk
+            echo "SHA-1 da chave (cadastre no cliente Android do Google Cloud):"
+            keytool -list -v -keystore "$LEO_KEYSTORE" -storepass "$LEO_KEYSTORE_SENHA" | grep -E 'SHA1|SHA-1'
+          else
+            echo "::warning::Sem LEO_KEYSTORE_BASE64: .apk de teste. O login do Google não funciona nele."
+            ./gradlew --no-daemon assembleDebug
+            APK=app/build/outputs/apk/debug/app-debug.apk
+          fi
+          mkdir -p ../out && cp "$APK" ../out/Leo.apk && ls -lh ../out/Leo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leo-apk
+          path: out/Leo.apk
+
+      - name: Publicar na página de Releases
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          TAG="v$VER-android$GITHUB_RUN_NUMBER"
+          gh release create "$TAG" out/Leo.apk \
+            --title "Léo $VER (build $GITHUB_RUN_NUMBER) — Android" \
+            --notes "Arquivo **Leo.apk** para instalar no Android. Veja o passo a passo no README." \
+            --latest=false

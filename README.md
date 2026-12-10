@@ -113,4 +113,40 @@ npm run ios:sync      # copia o app web para o projeto iOS (precisa de Node 24+)
 npx cap open ios      # abre no Xcode (só no Mac)
 ```
 
-Versão 3.9
+### App nativo de Android (.apk)
+
+A cada mudança na `main`, o GitHub compila um `Leo.apk` e publica em [Releases](../../releases).
+Em cada pull request ele também compila, para conferir que nada quebrou (aba Actions → Gerar app do Android).
+
+```bash
+npm run android:sync   # copia o app web para o projeto Android (precisa de Node 24+)
+npx cap open android   # abre no Android Studio
+```
+
+### Voz e login do Google dentro do app
+
+No app (iPhone e Android) o Léo não usa o navegador para isso, porque o WebView não tem ditado e o Google
+não deixa fazer login por popup dentro dele. Ele usa plugins nativos:
+
+- **Ditado:** `@capacitor-community/speech-recognition` (Speech no iPhone, SpeechRecognizer no Android), em pt-BR.
+- **Login do Google:** `@capgo/capacitor-social-login` (Google Sign-In no iPhone, Credential Manager no Android),
+  com o mesmo escopo `drive.appdata` do site. O código fica em `js/google.js` e `js/nativo.js`.
+
+A sincronização é automática: no app o acesso ao Google é renovado em silêncio; no site, o Google só permite
+renovar depois de um toque, então o próximo toque em qualquer lugar do Léo renova (a janelinha abre e fecha sozinha).
+O aviso "Toque para sincronizar" só aparece se a renovação automática falhar.
+
+O que precisa ser feito uma vez no [Google Cloud](https://console.cloud.google.com/apis/credentials),
+no mesmo projeto do cliente web que o site já usa:
+
+1. **iPhone:** criar um ID do cliente OAuth do tipo **iOS**, com o ID do pacote `com.dhiogotomaz.leo`.
+   Depois rodar `npm run google:ios -- <id>.apps.googleusercontent.com` e fazer commit (grava o ID em
+   `js/google.js` e o esquema de retorno no `Info.plist`). Sem isso, o app avisa que o login ainda não está ativado.
+2. **Android:** criar uma chave de assinatura fixa
+   (`keytool -genkeypair -v -keystore leo.jks -alias leo -keyalg RSA -keysize 2048 -validity 10000`),
+   guardar nos segredos do repositório `LEO_KEYSTORE_BASE64` (o arquivo em base64) e `LEO_KEYSTORE_SENHA`,
+   e criar um ID do cliente OAuth do tipo **Android** com o pacote `com.dhiogotomaz.leo` e o SHA-1 que
+   aparece no log do workflow. O Android usa o cliente web que já existe (`GG_ID`).
+3. Se a tela de consentimento estiver em modo **Teste**, adicionar as contas Google que vão testar em Público-alvo → Usuários de teste.
+
+Versão 3.10
