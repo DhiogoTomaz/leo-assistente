@@ -96,6 +96,9 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
     espera('menu fixo no computador', await page.locator('#dw .drawer').isVisible(), true);
     espera('sem botão de menu no computador', await page.locator('#menu').isVisible(), false);
     await page.screenshot({ path: path.join(SAIDA, 'contas-03-computador.png') });
+    espera('painel lateral aparece na tela larga', await page.locator('#painel').isVisible(), true);
+    const alvo = await page.evaluate(() => { const b = [...document.querySelectorAll('#pn-cal .pn-d')].find(x => x.textContent === '15'); b.click(); return pnMes.slice(0, 8) + '15'; }); await page.waitForTimeout(500);
+    espera('mini calendário abre o dia', await page.evaluate(() => sel), alvo);
     // acesso vence: renova sozinho com o token de renovação, sem janela
     tokenPedido = ''; await page.evaluate(() => { G.exp = 0; ggNatT = 0; ggSync(); }); await page.waitForTimeout(1500);
     espera('renovou sozinho', /grant_type=refresh_token/.test(tokenPedido) && /refresh_token=ren-ms/.test(tokenPedido), true);

@@ -22,6 +22,7 @@ const FILES = [
   './js/ditado.js',
   './js/google.js',
   './js/microsoft.js',
+  './js/painel.js',
   './js/main.js',
   './leo-logo.webp',
   './novidade-metas.webp',
