@@ -26,7 +26,8 @@ function sair(){if(typeof claude==='undefined')return sairConta();unsub.forEach(
 async function wipe(){for(const id of ev.map(e=>e.id))await del(id);meta.gone=[];meta.skip={};meta.done={};meta.ov={};saveMeta();toast('Compromissos apagados')}
 $('#go').onclick=()=>enter(false);
 $('#menu').onclick=()=>$('#dw').classList.add('on');$('#dw').onclick=e=>{if(e.target.id==='dw')$('#dw').classList.remove('on')};
-$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.go)}));$$('[data-back]').forEach(b=>b.onclick=back);$$('[data-sair]').forEach(b=>b.onclick=()=>scope(typeof claude==='undefined'?'Sair do Léo? Sua agenda continua guardada na sua conta e volta quando você entrar de novo.':'Sair do Léo?','Sair',sair));
+/* no menu lateral cada item abre a página do zero (sem empilhar páginas umas sobre as outras) */
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(b.closest('#dw'))stack=[];go(b.dataset.go)}));$$('[data-back]').forEach(b=>b.onclick=back);$$('[data-sair]').forEach(b=>b.onclick=()=>scope(typeof claude==='undefined'?'Sair do Léo? Sua agenda continua guardada na sua conta e volta quando você entrar de novo.':'Sair do Léo?','Sair',sair));
 $('#add').onclick=()=>openSheet(true);$('#dw-add').onclick=()=>{$('#dw').classList.remove('on');openSheet(true)};$('#bs').onclick=()=>go('cfg');$('#bt').onclick=()=>{const t=ymd(new Date());dir=t===sel?0:t>sel?1:-1;sel=t;setView('dia')};
 $('#sh').onclick=e=>{if(e.target.id==='sh')openSheet(false)};$('#sh2').onclick=e=>{if(e.target.id==='sh2')$('#sh2').classList.remove('on')};$('#cl').onclick=()=>openSheet(false);
 $('#mic').onclick=()=>{if(dict)dict.start().catch(()=>{})};

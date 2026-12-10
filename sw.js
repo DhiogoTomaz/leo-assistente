@@ -1,6 +1,6 @@
 // Léo — service worker: abre o app mesmo sem internet.
 // Rede primeiro (para pegar versões novas) e, se falhar, usa a cópia guardada.
-const CACHE = 'leo-v3.12.0';
+const CACHE = 'leo-v3.13.0';
 const FILES = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const FILES = [
   './js/microsoft.js',
   './js/painel.js',
   './js/dashboard.js',
+  './js/paginas.js',
   './js/main.js',
   './leo-logo.webp',
   './novidade-metas.webp',
