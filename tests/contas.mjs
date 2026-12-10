@@ -100,7 +100,7 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
     const alvo = await page.evaluate(() => { const b = [...document.querySelectorAll('#pn-cal .pn-d')].find(x => x.textContent === '15'); b.click(); return pnMes.slice(0, 8) + '15'; }); await page.waitForTimeout(500);
     espera('mini calendário abre o dia', await page.evaluate(() => sel), alvo);
     await page.evaluate(() => go('dash')); await page.waitForTimeout(600);
-    espera('dashboard mostra 4 números e 4 gráficos', await page.locator('#dash-b .db-n').count() + '/' + await page.locator('#dash-b .db-c').count(), '4/4');
+    espera('dashboard mostra 3 anéis e 4 cartões', await page.locator('#dash-b .rg').count() + '/' + await page.locator('#dash-b .db-c').count(), '3/4');
     await page.screenshot({ path: path.join(SAIDA, 'contas-03b-dashboard.png') }); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     // acesso vence: renova sozinho com o token de renovação, sem janela
     tokenPedido = ''; await page.evaluate(() => { G.exp = 0; ggNatT = 0; ggSync(); }); await page.waitForTimeout(1500);
