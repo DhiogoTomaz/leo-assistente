@@ -1,4 +1,4 @@
-// Modo Agora e "Hoje está difícil" (/teste/). Uso: node tests/teste-agora.mjs   (Playwright + Chromium). Sai com código 1 se algo falhar.
+// Modo foco (antes "Modo Agora") e "Hoje está difícil" (/teste/). Uso: node tests/teste-agora.mjs   (Playwright + Chromium). Sai com código 1 se algo falhar.
 // O tempo é controlado com page.clock: o anel, os avisos de 10 min, 5 min e "hora de ir" e a contagem de 5 minutos correm em tempo falso.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -36,7 +36,7 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
     window.__vib = 0; try { Object.defineProperty(navigator, 'vibrate', { value: () => { window.__vib++; return true; }, configurable: true }); } catch {}
     if (sessionStorage.getItem('__ini')) return; sessionStorage.setItem('__ini', '1');
     localStorage.setItem('leo-g', JSON.stringify({ email: 'ana@exemplo.com', prov: 'google', name: 'Ana' })); localStorage.setItem('leo-dica-arr', '1');
-    localStorage.setItem('leo-prefs', JSON.stringify({ gimp: 1, nome: 'Ana', novo: '3.7', ...prefs })); sessionStorage.setItem('leo-g-tok', JSON.stringify({ tok: 't', exp: Date.now() + 9e9 }));
+    localStorage.setItem('leo-prefs', JSON.stringify({ gimp: 1, nome: 'Ana', novo: '3.7', agTut: 1, ...prefs })); sessionStorage.setItem('leo-g-tok', JSON.stringify({ tok: 't', exp: Date.now() + 9e9 }));
     localStorage.setItem('leo-eventos', JSON.stringify(ev)); localStorage.setItem('leo-meta', JSON.stringify(meta));
   }, [ev, meta, prefs]);
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
@@ -64,19 +64,56 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
     espera('passos inválidos no compromisso somem', 'ps' in e[1], false);
   }
 
-  console.log('• Modo Agora com compromisso em andamento (10:41)');
+  console.log('• Primeira vez: tutorial de 3 cartões, pode pular e não volta');
+  {
+    const { p, txt, fim } = await abrir({ prefs: { agTut: 0 } });
+    await p.locator('#qk .qa').click(); await p.waitForTimeout(300);
+    espera('abre o tutorial', [await txt('#ag-t'), await txt('#ag .ag-tp')], v => v[0] === 'Uma coisa por vez' && /1 de 3/i.test(v[1]));
+    espera('foco dentro do tutorial', await p.evaluate(() => $('#ag').contains(document.activeElement)), true);
+    await p.locator('#ag [data-f=tutp]').click();
+    espera('2º cartão: o anel', await txt('#ag-t'), 'O anel é o seu tempo');
+    await p.locator('#ag [data-f=tutp]').click();
+    espera('3º cartão: se atrasar', [await txt('#ag-t'), await txt('#ag-s')], v => v[0] === 'Atrasou? Tudo bem' && /desfazer/.test(v[1]));
+    espera('ainda não marcou como visto', await p.evaluate(() => !!P.agTut), false);
+    await p.locator('#ag [data-f=tutp]').click();
+    espera('termina no foco', await txt('#ag-t'), 'Revisão do projeto com cliente');
+    espera('guardado nas prefs', await p.evaluate(() => JSON.parse(localStorage.getItem('leo-prefs')).agTut), 1);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.locator('#qk .qa').click(); await p.waitForTimeout(300);
+    espera('não volta mais', await txt('#ag-t'), 'Revisão do projeto com cliente');
+    await p.locator('#ag-h').click(); await p.waitForTimeout(100);
+    espera('"?" do topo revê a explicação', await txt('#ag-t'), 'Uma coisa por vez');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+    espera('Esc no tutorial volta para o foco', await p.evaluate(() => [AG.modo, $('#ag').classList.contains('on')]), v => v[0] === 'foco' && v[1]);
+    await fim();
+  }
+  {
+    const { p, txt, fim } = await abrir({ prefs: { agTut: 0 } });
+    await p.evaluate(() => agAbrir('foco')); await p.waitForTimeout(100);
+    await p.locator('#ag [data-f=tutx]').click(); await p.waitForTimeout(100);
+    espera('pular explicação', [await txt('#ag-t'), await p.evaluate(() => P.agTut)], v => v[0] === 'Revisão do projeto com cliente' && v[1] === 1);
+    await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => agAbrir('foco'));
+    espera('pulou: não volta depois de recarregar', await txt('#ag-t'), 'Revisão do projeto com cliente');
+    await fim();
+  }
+
+  console.log('• Modo foco com compromisso em andamento (10:41)');
   {
     const { p, em, txt, fim } = await abrir();
-    espera('botão Agora entre os atalhos', await p.locator('#qk .qa').isVisible(), true);
-    espera('Modo Agora no menu', await p.locator('#dw [data-agora]').count(), 1);
+    espera('atalho Foco entre os atalhos', await p.locator('#qk .qa').isVisible(), true);
+    espera('atalho mostra quanto falta', await txt('#qk .qa b'), 'Foco · 49 min');
+    espera('atalho diz o que está em foco', await p.locator('#qk .qa small').textContent(), 'Revisão do projeto com cliente');
+    espera('Modo foco no menu', (await p.locator('#dw [data-agora]').textContent()).trim(), 'Modo foco');
+    espera('nome na tela e no fechar', [(await p.locator('#ag .ag-tag').textContent()).trim(), await p.locator('#ag-x').getAttribute('aria-label')], v => v[0] === 'Modo foco' && v[1] === 'Fechar o Modo foco');
     await p.locator('#qk .qa').click(); await p.waitForTimeout(400);
     espera('abre a tela cheia', await p.locator('#ag.on').count(), 1);
     espera('foco dentro da tela', await p.evaluate(() => $('#ag').contains(document.activeElement)), true);
     espera('resto da tela inerte', await p.evaluate(() => $('#home').inert), true);
     espera('só a atividade atual', await txt('#ag-t'), 'Revisão do projeto com cliente');
-    espera('quanto falta', await txt('#ag .ag-big'), '49 min');
-    espera('anel com rótulo para leitor de tela', await p.locator('#ag .ag-ring').getAttribute('aria-label'), 'Faltam 49 min, até 11:30');
-    espera('depois', await txt('#ag .ag-dep'), /Depois\s*Mandar e-mail para o contador às 11:30\s*em 49 min/i);
+    espera('diz o que é', [await txt('#ag .ag-ey'), await txt('#ag-s')], v => /Seu foco agora/i.test(v[0]) && v[1] === 'Compromisso · 10:30 – 11:30');
+    espera('quanto falta, com rótulo', await p.locator('#ag .ag-c').innerText(), /faltam\s*49 min\s*para terminar/);
+    espera('anel com rótulo para leitor de tela', await p.locator('#ag .ag-ring').getAttribute('aria-label'), 'Faltam 49 min para terminar, às 11:30');
+    espera('em seguida', await txt('#ag .ag-dep'), /Em seguida\s*Mandar e-mail para o contador às 11:30\s*em 49 min/i);
+    espera('ajuda sob "Hoje está difícil"', await p.evaluate(() => { const b = $('#ag [data-f=dif]'); return document.getElementById(b.getAttribute('aria-describedby')).textContent; }), /essencial/);
     const fr0 = await p.evaluate(() => +getComputedStyle($('#ag .ag-ring')).getPropertyValue('--fr'));
     await p.clock.runFor(60000);
     espera('o tempo corre sozinho', await txt('#ag .ag-big'), '48 min');
@@ -85,7 +122,7 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
     espera('sem vermelho de atraso', await p.evaluate(() => [...$('#ag').querySelectorAll('*')].some(e => { const c = getComputedStyle(e).color.match(/\d+/g).map(Number); return c[0] > 150 && c[1] < 30 && c[2] < 40; })), false);
     await p.keyboard.press('Escape'); await p.waitForTimeout(400);
     espera('Esc fecha', await p.locator('#ag.on').count(), 0);
-    espera('foco volta para o botão Agora', await p.evaluate(() => document.activeElement.classList.contains('qa')), true);
+    espera('foco volta para o atalho Foco', await p.evaluate(() => document.activeElement.classList.contains('qa')), true);
     espera('a página de baixo continua aberta', await p.locator('#home.on').count(), 1);
     await p.evaluate(() => $('#menu').click()); await p.waitForTimeout(300); await p.locator('#dw [data-agora]').click(); await p.waitForTimeout(300);
     espera('abre pelo menu', await p.locator('#ag.on').count(), 1);
@@ -124,8 +161,15 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
   {
     const { p, txt, fim } = await abrir({ now: '2026-12-09T11:56:00' });
     await p.locator('#qk .qa').click(); await p.waitForTimeout(300);
-    espera('sem compromisso: a próxima tarefa', await txt('#ag-t'), 'Arrumar a casa');
-    espera('sem bronca pelo prazo', await txt('#ag-s'), 'Ficou de outro dia. Sem problema.');
+    espera('sem compromisso: nada marcado agora', [await txt('#ag-t'), await txt('#ag-s')], v => v[0] === 'Nada marcado agora' && /Escolha uma tarefa para focar/.test(v[1]));
+    espera('anel explica o tempo livre', await p.locator('#ag .ag-c').innerText(), /você tem\s*34 min\s*livres até 12:30/);
+    espera('lista para escolher, sugestão primeiro', await p.locator('#ag .ag-et').allInnerTexts(), L => L.length === 4 && /Arrumar a casa[\s\S]*sugestão/.test(L[0]));
+    await p.locator('#ag [data-f=esc0]').click(); await p.waitForTimeout(100);
+    espera('escolheu: seu foco agora', await txt('#ag-t'), 'Arrumar a casa');
+    espera('foco no título', await p.evaluate(() => document.activeElement.id), 'ag-t');
+    espera('atalho do topo diz a tarefa', await p.locator('#qk .qa small').textContent(), 'Arrumar a casa');
+    espera('sem bronca pelo prazo', await txt('#ag-s'), 'Tarefa · Ficou de outro dia. Sem problema.');
+    espera('ações com linha de ajuda', await p.locator('#ag .ag-act .ag-aj').allInnerTexts(), L => L.length === 2 && /destravar/.test(L[0]) && /passos/.test(L[1]));
     espera('horário estourado: oferece ajuda', await txt('#ag .ag-est'), /“Mandar e-mail para o contador” passou do horário\. Tudo bem/);
     await p.locator('#ag [data-f=seg]').click();
     espera('seguir assim tira o cartão', await p.locator('#ag .ag-est').count(), 0);
@@ -146,7 +190,12 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
     espera('5 minutos feitos', await txt('#ag .ag-nota'), /5 minutos feitos/);
     espera('anel volta ao tempo livre', await txt('#ag .ag-sm'), 'livres até 12:30');
     await p.locator('#ag [data-f=feito]').click();
-    espera('feito: vem a próxima, sem contar falhas', await txt('#ag-t'), 'Mandar e-mail para o contador');
+    espera('feito: volta para escolher, sem contar falhas', [await txt('#ag-t'), await txt('#ag .ag-nota')], v => v[0] === 'Nada marcado agora' && /Uma a menos/.test(v[1]));
+    espera('a feita sai da lista', await p.locator('#ag .ag-et').allInnerTexts(), L => L.length === 3 && /Mandar e-mail/.test(L[0]));
+    await p.locator('#ag [data-f=esc0]').click(); await p.locator('#ag [data-f=outra]').click();
+    espera('trocar de tarefa volta para a lista', await p.locator('#ag .ag-et').count(), 3);
+    await p.locator('#ag [data-f=nv]').fill('Regar as plantas'); await p.keyboard.press('Enter'); await p.waitForTimeout(100);
+    espera('escrever outra coisa cria a tarefa e foca nela', [await txt('#ag-t'), await p.evaluate(() => meta.tasks.some(x => x.t === 'Regar as plantas' && x.d === '2026-12-09'))], v => v[0] === 'Regar as plantas' && v[1]);
     await p.reload(); await p.waitForTimeout(800);
     espera('passos continuam depois de recarregar', await p.evaluate(() => (meta.tasks.find(x => x.id === 't3').ps || []).length), 5);
     await fim();
@@ -213,7 +262,7 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
   }
   for (const z of [0.8, 1.5, 2]) {
     const { p, fim } = await abrir({ w: Math.round(1280 / z), hgt: Math.round(800 / z), now: '2026-12-09T11:56:00' });
-    await p.evaluate(() => { agAbrir('foco'); $('#ag [data-f=qb]').click(); }); await p.waitForTimeout(400);
+    await p.evaluate(() => { AG.pick = 't3'; agAbrir('foco'); $('#ag [data-f=qb]').click(); }); await p.waitForTimeout(400);
     espera('zoom ' + z * 100 + '%: sem rolagem para o lado', await p.evaluate(() => { const s = $('#ag .pan-sc'); return s.scrollWidth <= s.clientWidth + 1; }), true);
     espera('zoom ' + z * 100 + '%: botão difícil alcançável', await p.evaluate(() => { const b = $('#ag [data-f=dif]'); b.scrollIntoView(); const r = b.getBoundingClientRect(); return r.bottom <= innerHeight && r.top >= 0; }), true);
     await fim();
@@ -222,7 +271,7 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:41:00', ev = EV(
     const meta = META(); meta.tasks[2].ps = 'x'; meta.tasks[3].ps = [null, { t: {} }, { t: 'Abrir', ok: 'sim' }];
     const ev = EV(); ev[5].ps = { a: 1 };
     const { p, txt, fim } = await abrir({ now: '2026-12-09T11:56:00', meta, ev });
-    await p.evaluate(() => { agAbrir('foco'); AG.idx = 1; agDesenha(); }); await p.waitForTimeout(200);
+    await p.evaluate(() => { AG.pick = 't4'; agAbrir('foco'); }); await p.waitForTimeout(200);
     espera('passos vindos corrompidos não quebram', await p.locator('#ag .ag-pp').allInnerTexts(), L => L.length === 1 && /Abrir/.test(L[0]));
     await p.evaluate(() => agIr('leve')); await p.evaluate(() => agIr('empurrar'));
     await fim();
