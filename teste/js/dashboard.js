@@ -19,7 +19,7 @@ function dbBarras(D,o){o=o||{};let max=Math.max(o.meta||0,...D.map(d=>d.v),1);if
  D.forEach(d=>{const c=h('div','ch-c'+(d.hj?' hj':'')),t=h('div','ch-t'),b=h('i','ch-b'+(d.fora?' fora':''));b.style.setProperty('--p',(d.v/max*100).toFixed(2)+'%');if(!d.v)b.classList.add('zero');
   if(d.v&&d.lb)b.append(h('em',0,d.lb));t.append(b);c.append(t,h('small',0,d.n));dbTip(c,d.tip);cols.append(c)});
  pl.append(cols);w.append(y,pl);
- const tb=h('table','sr'),tr=h('tr');D.forEach(d=>tr.append(h('td',0,d.n+': '+d.tip)));tb.append(tr);w.append(tb);return w}
+ const sw=h('div','sr'),tb=h('table'),tr=h('tr');D.forEach(d=>tr.append(h('td',0,d.n+': '+d.tip)));tb.append(tr);sw.append(tb);w.append(sw);return w}
 function dbAnel(p,val,rot,sub,cor,ic){const r=h('div','rg');const a=h('div','rg-a');a.style.setProperty('--p',Math.max(0,Math.min(100,p||0)).toFixed(1));a.style.setProperty('--c',cor);
  const c=h('span','rg-c');if(ic){const i=h('i');i.dataset.i=ic;i.classList.add('ico');i.innerHTML=`<svg viewBox='0 0 24 24' aria-hidden='true'>${I[ic]||''}</svg>`;c.append(i)}c.append(h('b',0,val));a.append(c);
  r.append(a,h('strong',0,rot),h('small',0,sub));dbTip(r,rot+': '+val+' ('+sub+')');return r}
