@@ -8,7 +8,7 @@ function dbSono(n){if(!n)return 0;return (mm(n.b)-mm(n.a)+1440)%1440}
 function dbCat(e){const c=[...(e.t||'')][0];return CAT[c]||(e.g?'Metas':'Outros')}
 /* semana atual: minutos marcados por dia (sem o bloco de sono) */
 function dbSemana(){const w0=wkStart(ymd(new Date()));return DB_SEM.map((n,i)=>{const k=addD(w0,i),L=vis(evOn(k));return{k,n,min:L.reduce((a,e)=>a+dbMin(e),0),qt:L.length}})}
-function dbTip(el,txt){el.dataset.tip=txt;el.setAttribute('aria-label',txt);el.tabIndex=0}
+function dbTip(el,txt){el.dataset.tip=txt;el.setAttribute('aria-label',txt);if(el.tagName==='DIV')el.setAttribute('role','img');el.tabIndex=0}
 /* barras verticais com eixo (0, metade, topo em horas), valor em cima das barras e linha de meta opcional */
 function dbBarras(D,o){o=o||{};let max=Math.max(o.meta||0,...D.map(d=>d.v),1);if(!o.cru)max=Math.max(60,Math.ceil(max/60)*60);
  const w=h('div','ch'+(o.cls?' '+o.cls:'')),y=h('div','ch-y'),pl=h('div','ch-p');
@@ -57,7 +57,7 @@ function dashView(){const B=$('#dash-b');if(!B)return;B.textContent='';const hj=
  gr.append(dbCard('Metas nesta semana','Sessões feitas de quantas planejadas',mt,'db-me','target'));
  B.append(gr)}
 /* tooltip único para os gráficos */
-{const tip=h('div','db-tip');tip.setAttribute('role','tooltip');document.body.append(tip);
+{const tip=h('div','db-tip');tip.setAttribute('aria-hidden','true');document.body.append(tip);
  const show=el=>{const r=el.getBoundingClientRect();tip.textContent=el.dataset.tip;tip.classList.add('on');const tw=tip.offsetWidth;tip.style.setProperty('--x',Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2))+'px');tip.style.setProperty('--y',Math.max(8,r.top-tip.offsetHeight-8)+'px')};
  const hide=()=>tip.classList.remove('on');
  document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?show(el):hide()});
