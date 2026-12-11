@@ -5,7 +5,7 @@
       com prioridades primeiro, pausas, folga antes de compromissos, refeição e hora de desacelerar,
       e explica cada decisão. Nada vai para a agenda sem a pessoa ver. */
 const PL_DUR=[25,45,60,90];
-const PL_EN=[{e:'🪫',t:'Baixa',s:'Blocos curtos, começa pelo mais fácil',cap:120,max:30,gap:15},{e:'🙂',t:'Normal',s:'Ritmo equilibrado',cap:300,max:90,gap:10},{e:'⚡',t:'Alta',s:'Mais foco, tarefas grandes primeiro',cap:420,max:120,gap:10}];
+const PL_EN=[{e:'😴',t:'Baixa',s:'Blocos curtos, começa pelo mais fácil',cap:120,max:30,gap:15},{e:'🙂',t:'Normal',s:'Ritmo equilibrado',cap:300,max:90,gap:10},{e:'⚡',t:'Alta',s:'Mais foco, tarefas grandes primeiro',cap:420,max:120,gap:10}];
 let plK='',plE=1,plTop=[],plStep=1,plR=null,plMan={};
 const plHoje=()=>ymd(new Date()),plNow=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function plQuando(k){const t=plHoje();return k===t?'hoje':k===addD(t,1)?'amanhã':dName(k).toLowerCase()}
@@ -49,8 +49,8 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
  const livre0=L.reduce((n,[s,f])=>n+f-s,0),ocup=fixo.reduce((n,o)=>n+Math.max(0,Math.min(o.f,1440)-Math.max(o.s,k===t?plNow():0)),0);
  /* refeição: se o dia passa pelo almoço ou jantar e não tem refeição marcada */
  const tem=re=>fixo.some(o=>re.test(o.e.t)),ref=[];
- if(!tem(/🍽|almo[cç]/i)&&a<=12*60&&z>=14*60)ref.push(['🍽 Almoço',12*60,13*60]);
- if(!tem(/🍽|jant/i)&&a<=19*60&&z>=20*60+30)ref.push(['🍽 Jantar',19*60,19*60+45]);
+ if(!tem(/🍽️|almo[cç]/i)&&a<=12*60&&z>=14*60)ref.push(['🍽️ Almoço',12*60,13*60]);
+ if(!tem(/🍽️|jant/i)&&a<=19*60&&z>=20*60+30)ref.push(['🍽️ Jantar',19*60,19*60+45]);
  for(const[n,s,f]of ref){const g=L.find(([x,y])=>x<=s&&y>=f)||L.find(([x,y])=>y-x>=f-s&&x>=s-60&&x<=s+90);if(!g)continue;const ss=Math.max(g[0],s),ff=ss+(f-s);if(ff>g[1])continue;
   bl.push({tipo:'ref',t:n,s:ss,f:ff,on:true});L.splice(L.indexOf(g),1,...[[g[0],ss],[ff+5,g[1]]].filter(([x,y])=>y-x>=20));L.sort((x,y)=>x[0]-y[0])}
  /* ordem: prioridades escolhidas, depois prazos mais perto */
@@ -71,7 +71,7 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
  const top1=top.find(x=>bl.some(b=>b.x===x));if(top1){const b1=bl.find(b=>b.x===top1);ins.unshift(['⭐','Se fizer só uma coisa '+plQuando(k)+', faça “'+top1.t+'”. '+(bl.filter(b=>b.tipo==='tar')[0]===b1?'Ela vem antes das outras, às '+fm(b1.s)+'.':'Ela vai às '+fm(b1.s)+'.')])}
  const nextP=fixo.find(o=>o.s>=a);if(nextP&&bl.some(b=>b.tipo==='tar'))ins.push(['⏱','Deixei 15 min livres antes de '+clean(nextP.e.t)+' ('+fm(nextP.s)+') para você se preparar sem correria.']);
  if(ocup>=8*60)ins.push(['🔥','Dia cheio: '+dur(ocup)+' de compromissos. O Léo colocou só o essencial para você não se sobrecarregar.']);
- const R0=bl.filter(b=>b.tipo==='ref');if(R0.length)ins.push(['🍽','Você não tinha refeição marcada, então o Léo reservou '+R0.map(b=>b.t.replace('🍽 ','').toLowerCase()+' às '+fm(b.s)).join(' e ')+'.']);
+ const R0=bl.filter(b=>b.tipo==='ref');if(R0.length)ins.push(['🍽️','Você não tinha refeição marcada, então o Léo reservou '+R0.map(b=>b.t.replace('🍽️ ','').toLowerCase()+' às '+fm(b.s)).join(' e ')+'.']);
  if(bl.some(b=>b.tipo==='pausa'))ins.push(['☕','Depois de 90 min de foco seguido entra uma pausa de 15 min. Levante e beba água.']);
  if(nt.len<meta8-30)ins.push(['😴','Esta noite você dorme '+dur(nt.len)+', abaixo da sua meta de '+dur(meta8)+'. Nada de tarefa depois das '+fm(calm)+'.']);
  else if(calm<1440)ins.push(['🌙','A partir das '+fm(calm)+' é hora de desacelerar: sem tarefas, para dormir bem às '+fm(nt.s%1440)+'.']);

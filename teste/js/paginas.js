@@ -13,3 +13,5 @@ function pgBlocos(B){
   if(!ini){ini=h('div','bl bl-i');M.insertBefore(ini,k)}ini.append(k)});
 }
 document.querySelectorAll('.pg .pg-b').forEach(B=>{if(B.id==='dash-b'||B.classList.contains('doc'))return;pgBlocos(B);new MutationObserver(()=>pgBlocos(B)).observe(B,{childList:true})});
+/* Janelas (.pan) que rolam: o contorno de vidro acompanha a parte visível. */
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('pan'))t.style.setProperty('--st',t.scrollTop+'px')},true);
