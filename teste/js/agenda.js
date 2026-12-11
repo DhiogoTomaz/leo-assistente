@@ -77,7 +77,11 @@ $('#pv').onclick=()=>shift(-1);$('#nxp').onclick=()=>shift(1);
 $('#hj').onclick=()=>{const t=ymd(new Date());dir=t>sel?1:-1;sel=t;anim=1;grid.last=null;render()};
 {let sx=0,sy=0,s0=0;const L=$('#list');L.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;s0=Date.now()},{passive:true});
  L.addEventListener('touchend',e=>{if(document.documentElement.classList.contains('arrastando'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50&&Date.now()-s0<700)shift(dx<0?1:-1)},{passive:true})}
-{const GL='.ib,.feats,.dock,.grp,.d,.vseg,.cap,.chip,.mic,.sec,.ghost,.wd,.mo,.ym,.agl,.pan,.drawer',sp=$('#spot');let q=0,px=0,py=0,tg=null;
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;tg=e.target;if(q)return;q=requestAnimationFrame(()=>{q=0;sp.style.transform='translate('+px+'px,'+py+'px)';sp.classList.add('on');const g=tg&&tg.closest?tg.closest(GL):null;if(g){const r=g.getBoundingClientRect();g.style.setProperty('--lx',px-r.left+'px');g.style.setProperty('--ly',py-r.top+'px')}})},{passive:true});
- addEventListener('pointerout',e=>{const g=e.target&&e.target.closest?e.target.closest(GL):null;if(g&&!g.contains(e.relatedTarget))g.style.setProperty('--lx','-400px');if(!e.relatedTarget)sp.classList.remove('on')},{passive:true})}
+{const GL='.ib,.feats,.dock,.grp,.d,.vseg,.cap,.chip,.mic,.sec,.ghost,.wd,.mo,.ym,.agl,.pan,.drawer',sp=$('#spot');let q=0,px=0,py=0,tg=null,lit=[];
+ /* brilho do mouse: acende o vidro sob o ponteiro e os vidros que o contêm (a janela continua acesa por baixo dos botões); ao rolar, recalcula pelo ponto do mouse, já que o conteúdo andou por baixo dele */
+ const luz=()=>{q=0;sp.style.transform='translate('+px+'px,'+py+'px)';sp.classList.add('on');const L=[];let g=tg&&tg.closest?tg.closest(GL):null;while(g){L.push(g);g=g.parentElement?g.parentElement.closest(GL):null}
+  lit.forEach(x=>{if(!L.includes(x))x.style.setProperty('--lx','-400px')});L.forEach(x=>{const r=x.getBoundingClientRect();x.style.setProperty('--lx',px-r.left+'px');x.style.setProperty('--ly',py-r.top+'px')});lit=L};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;tg=e.target;if(!q)q=requestAnimationFrame(luz)},{passive:true});
+ addEventListener('scroll',()=>{if(!tg||q)return;q=requestAnimationFrame(()=>{tg=document.elementFromPoint(px,py);luz()})},{passive:true,capture:true});
+ addEventListener('pointerout',e=>{if(e.pointerType!=='mouse'||e.relatedTarget)return;sp.classList.remove('on');lit.forEach(x=>x.style.setProperty('--lx','-400px'));lit=[];tg=null},{passive:true})}
 {let c=0;setInterval(()=>{c++;const n=new Date(),x=document.querySelector('#list .now');if(c%5&&x&&view==='dia'&&sel===ymd(n)){x.style.top=(n.getHours()*60+n.getMinutes())/60*HH+'px';return}if(c%5===0&&!document.documentElement.classList.contains('arrastando'))render()},60000)}

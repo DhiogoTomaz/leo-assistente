@@ -18,7 +18,7 @@ function upd(){const t=$('#txt').value.trim(),hh=$('#tm').value,ff=$('#tf').valu
  const cf=hh?clash({t,d,h:hh,f:ff},cur):'';$('#pvc').textContent=!cf?'':cf.includes('sono')?'Cai no seu horário de sono':'Choca com '+cf.split('choca com ')[1];
  $$('#durs button').forEach(b=>{const v=+b.dataset.d;b.setAttribute('aria-pressed',v?!!(hh&&ff&&mm(ff)-mm(hh)===v):!hh)});sums()}
 function sheetInit(e){catE=e?lead(e.t):'';$('#txt').value=e?clean(e.t):'';$('#mode').hidden=!!e;$('#sht').textContent=e?(e.r?'Editar rotina':'Editar compromisso'):'Novo compromisso';
- editing=!!e;step=e?-1:0;setMode(e?'m':'ia');buildCats();buildDays();syncRp();upd();grow();setStep(step);const p=$('#sh .pan');p.scrollTop=0;p.style.transform='';if(!e&&matchMedia('(hover:hover)').matches)setTimeout(()=>$('#txt').focus({preventScroll:true}),420)}
+ editing=!!e;step=e?-1:0;setMode(e?'m':'ia');buildCats();buildDays();syncRp();upd();grow();setStep(step);const p=$('#sh .pan');$('#sh .pan-sc').scrollTop=0;p.style.transform='';if(!e&&matchMedia('(hover:hover)').matches)setTimeout(()=>$('#txt').focus({preventScroll:true}),420)}
 $$('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 $('#txt').addEventListener('input',()=>{grow();upd()});
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&smode==='m'){e.preventDefault();($('#go2').hidden?$('#ok'):$('#go2')).click()}});
@@ -39,7 +39,7 @@ function adv(n){sums();if(editing){if(step===n)setTimeout(()=>setStep(-1),300);r
 $$('#man .sth').forEach(b=>b.onclick=()=>{const n=+b.dataset.o;if(editing)setStep(step===n?-1:n);else if(n<step)setStep(n)});
 $('#go2').onclick=()=>{if(step===0&&!$('#txt').value.trim()){$('#txt').focus();return toast('Dê um nome ao compromisso')}setStep(Math.min(step+1,maxStep()))};
 setInterval(()=>{if(!$('#sh').classList.contains('on')||$('#txt').value)return;const L=PH[smode];phi=(phi+1)%L.length;$('#txt').placeholder=L[phi]},2600);
-{let y0=null,dy=0;const pan=$('#sh .pan');pan.addEventListener('touchstart',e=>{if(pan.scrollTop>0||e.target.closest('input,textarea,select,.chips,.drow'))return;y0=e.touches[0].clientY;dy=0;pan.style.transition='none'},{passive:true});
+{let y0=null,dy=0;const pan=$('#sh .pan'),psc=$('#sh .pan-sc');pan.addEventListener('touchstart',e=>{if(psc.scrollTop>0||e.target.closest('input,textarea,select,.chips,.drow'))return;y0=e.touches[0].clientY;dy=0;pan.style.transition='none'},{passive:true});
  pan.addEventListener('touchmove',e=>{if(y0==null||innerWidth>=1024)return;dy=Math.max(0,e.touches[0].clientY-y0);pan.style.transform='translateY('+dy+'px)'},{passive:true});
  pan.addEventListener('touchend',()=>{if(y0==null)return;pan.style.transition='';pan.style.transform='';y0=null;if(dy>110)openSheet(false)},{passive:true})}
 $('#ok').onclick=async()=>{const t0=$('#txt').value.trim();if(!t0){$('#txt').focus();return toast('Dê um nome ao compromisso')}const t=(catE?catE+' ':'')+t0;const e=cur,d=$('#dt').value||sel,hh=$('#tm').value,ff=$('#tf').value||(e&&e.f==='24:00'?'24:00':'');

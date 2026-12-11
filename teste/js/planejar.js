@@ -18,7 +18,7 @@ function plAbrir(){const t=plHoje();plK=plNow()>=20*60?addD(t,1):sel>t?sel:t;plE
  const P0=plPend(),score=x=>(x.d?x.d<=addD(plK,1)?0:1:2);plTop=P0.slice().sort((a,b)=>score(a)-score(b)||(a.d||'9').localeCompare(b.d||'9')).slice(0,Math.min(3,P0.length)).map(x=>x.id);
  plMan={};plStep=plSobras().length?0:1;$('#dw').classList.remove('on');plDesenha();$('#sh5').classList.add('on')}
 function plFechar(){$('#sh5').classList.remove('on')}
-function plIr(s){plStep=s;plDesenha();$('#sh5 .pan').scrollTop=0}
+function plIr(s){plStep=s;plDesenha();$('#sh5 .pan-sc').scrollTop=0}
 function plChips(L,on,cb,cls){const w=h('div','pl-ch'+(cls?' '+cls:''));L.forEach((x,i)=>{const b=h('button');if(x.e){b.append(h('span','pl-em',x.e),h('b',0,x.t));if(x.s)b.append(h('small',0,x.s))}else b.textContent=x.t;b.setAttribute('aria-pressed',i===on);b.onclick=()=>cb(i);w.append(b)});return w}
 function plDesenha(){const b=$('#pl-b'),ok=$('#pl-ok'),vt=$('#pl-tar');b.replaceChildren();vt.hidden=true;ok.hidden=false;ok.disabled=false;
  if(plStep===0)return plFecharDia(b,ok);if(plStep===1)return plCheckin(b,ok,vt);plPlano(b,ok,vt)}

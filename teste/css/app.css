@@ -442,7 +442,7 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
 .tl input{width:100%;min-height:32px;border:0;background:none;padding:0;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .tl input:focus{outline:none}
 .arr{color:var(--mut);font-size:18px}
-.np>.act{position:sticky;bottom:0;z-index:3;margin:16px -20px 0;padding:14px 20px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--sf) 80%,transparent) 35%)}
+.np .act{position:sticky;bottom:0;z-index:3;margin:16px -20px 0;padding:14px 20px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--sf) 80%,transparent) 35%)}
 .np .act .del{flex:0 0 auto;width:auto}
 .np .act .pri{min-height:56px}
 .np .act #ok.sec{flex:0 0 auto;width:auto;padding:0 16px;font-size:15px}
@@ -910,8 +910,6 @@ textarea:focus,.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ac
  :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .bl>h4:first-child{margin-top:0}
  :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .bl-i{column-span:all;padding-top:0}
  :root.dentro :is(#pg-cfg,#pg-conta,#pg-otim) .foot{margin-top:14px}
- :root.dentro #pg-sono .pg-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
- :root.dentro #pg-sono .bl-i{grid-column:1 / -1}
 }
 /* ---------- Agenda interativa (3.14): arrastar para mudar o horário e puxar a alça para mudar a duração ---------- */
 #list .blk:not(.nt){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
@@ -1045,11 +1043,6 @@ html.arrastando #list{scroll-behavior:auto}
  .gs span{grid-column:1;grid-row:2;font-size:13px}
  .gs button{grid-row:1 / 3}
 }
-/* Sono no computador: o recado da meta ocupa o lado vazio do cartão de cima */
-@media (min-width:1024px){
- :root.dentro #pg-sono .bl-i{position:relative}
- :root.dentro #pg-sono .sl-st{position:absolute;right:22px;top:calc(50% + 3px);transform:translateY(-50%);max-width:min(42%,380px);margin:0;padding:14px 18px;border-radius:20px;background:color-mix(in srgb,var(--sf) 55%,transparent);box-shadow:inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln);font-weight:550}
-}
 .gl-n{display:block;margin-top:6px;font-size:12.5px;color:var(--mut)}
 /* Computador estreito (1024-1279): Dia/Semana/Mês/Ano mais compacto para o nome não virar "A…" */
 @media (min-width:1024px) and (max-width:1279px){
@@ -1067,6 +1060,68 @@ html.arrastando #list{scroll-behavior:auto}
 /* dia sem nada no Mês e Próximos vazio: recado com cara de convite */
 .agl>.more:last-child{display:block;margin:8px 0 2px;padding:12px 14px;border-radius:16px;border:1.5px dashed var(--ln);color:var(--mut);font-size:14px}
 .pn-vz{padding:14px;border-radius:18px;border:1.5px dashed var(--ln);text-align:center;line-height:1.45}
-/* 3.16.1: janelas que rolam. O contorno de vidro e o brilho ficam presos na borda (antes rolavam junto e deixavam um canto solto no meio), e a barra de rolagem não corta mais o canto arredondado. */
-.pan::before,.pan::after{transform:translateY(var(--st,0px))}
-.pan{scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
+/* Janelas que rolam (v2): quem rola é o miolo (.pan-sc), não a janela. O contorno de vidro (::before) e o brilho do mouse (::after)
+   ficam na .pan, que não rola, então não acompanham o conteúdo nem pulam um quadro atrás da rolagem (a versão com --st + translateY fazia isso). */
+.sh>.pan{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.pan-sc{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:inherit;scrollbar-width:none;padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.pan-sc::-webkit-scrollbar{display:none}
+.pan-sc>*{position:relative;z-index:2}
+.np>.pan-sc{padding:10px 20px 0}
+.sh.on .np>.pan-sc{animation:none}
+.sh.on .np>.pan-sc>*{animation:up .55s cubic-bezier(.2,.9,.3,1) both}
+.sh.on .np>.pan-sc>:nth-child(3){animation-delay:.05s}.sh.on .np>.pan-sc>:nth-child(4){animation-delay:.09s}.sh.on .np>.pan-sc>:nth-child(5){animation-delay:.13s}.sh.on .np>.pan-sc>:nth-child(6){animation-delay:.17s}.sh.on .np>.pan-sc>:nth-child(7){animation-delay:.21s}
+@media (min-width:1024px){.sh .pan-sc{padding-bottom:20px}}
+/* ---------- Sono 3.17: página organizada em blocos fixos (sono.js monta .pg-in.sl-g). Uma coluna no celular; duas colunas
+   alinhadas quando o miolo tem largura (container query, vale para qualquer tela e zoom): resumo no topo, registrar | semana,
+   ciclos | horário, histórico | atenção + dicas. Cartões da mesma linha esticam juntos, sem buraco. ---------- */
+#sono-b{container:sono/inline-size}
+.sl-g .bl{min-width:0}
+.sl-hero{flex-wrap:wrap;gap:16px 22px;padding:22px}
+.sl-rw{position:relative;flex:0 0 112px;width:112px;height:112px}
+.sl-rw .sl-ring{position:absolute;inset:0}
+.sl-pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.sl-pc b{font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sl-pc small{font-size:11.5px;color:var(--mut)}
+.sl-hero .sl-t{flex:1 1 150px;min-width:0}
+@container sono (max-width:440px){.sl-hero{padding:20px 18px;gap:14px 18px}.sl-rw{flex-basis:96px;width:96px;height:96px}.sl-pc b{font-size:19px}.sl-pc small{font-size:10.5px}.sl-hero .sl-t b{font-size:40px}}
+.sl-hero .sl-st{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 16px;border-radius:18px;font-size:14.5px;font-weight:550;background:color-mix(in srgb,var(--sf) 55%,transparent);box-shadow:inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
+.sl-hero .sl-st::before{content:'';flex:0 0 8px;height:8px;margin-top:6px;border-radius:50%;background:#ffb340;box-shadow:0 0 10px #ffb340}
+.sl-hero .sl-st.ok::before{background:#34c759;box-shadow:0 0 10px #34c759}
+.sl-wk{display:flex;flex-direction:column;padding:16px 10px 14px}
+.sl-cols{flex:1 1 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.sl-cols .sl-c{min-height:0}
+.sl-cols .sl-b{flex:1 1 120px;height:auto;min-height:120px}
+.sl-wk .lgd{justify-content:center;margin:14px 4px 0;padding-top:12px;border-top:1px solid var(--ln)}
+.sl-cy .it.st,.sl-reg .it.st{justify-content:center}
+.sl-b-hist .stt{margin-bottom:10px}
+.sl-ni{min-height:54px}
+.sl-nd{min-width:0}
+.sl-nd b{display:block;font-size:15px;font-weight:650}
+.sl-nd small{display:block;margin-top:1px;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.sl-nr{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.sl-nr b{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sl-nr b.lo{color:color-mix(in srgb,#ff8a1f 62%,var(--ink))}
+.sl-nr em{font-style:normal;font-size:12px;font-weight:650;padding:4px 10px;border-radius:99px;min-width:66px;text-align:center;--q:#8a7cf5;color:color-mix(in srgb,var(--q) 55%,var(--ink));background:color-mix(in srgb,var(--q) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--q) 30%,transparent)}
+.sl-nr em.q1{--q:#ff5f57}.sl-nr em.q2{--q:#ffb340}.sl-nr em.q3{--q:#34c759}.sl-nr em.q4{--q:#8a7cf5}
+.sl-vz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:28px 22px;border-radius:22px;border:1.5px dashed var(--ln);background:color-mix(in srgb,var(--g) 50%,transparent)}
+.sl-vz-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;margin-bottom:4px;color:#fff;background:linear-gradient(145deg,#8a7cf5,#5b4bff);box-shadow:0 10px 24px -8px rgba(91,75,255,.6)}
+.sl-vz-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.sl-vz b{font-size:17px;font-weight:750}
+.sl-vz p{margin:0;max-width:380px;color:var(--mut);font-size:14px;line-height:1.45}
+.sl-vz .btn{width:auto;min-height:44px;padding:0 20px;margin-top:6px;font-size:15px}
+@container sono (min-width:640px){
+ .sl-hero{flex-wrap:nowrap;padding:24px 26px}
+ .sl-hero .sl-st{flex:0 1 320px;align-self:center}
+}
+@container sono (min-width:680px){
+ .sl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:stretch}
+ .sl-topo{grid-column:1 / -1}
+ .sl-g>.bl,.sl-col>.bl{display:flex;flex-direction:column}
+ .sl-col{display:flex;flex-direction:column;min-width:0}
+ .sl-b-hist .stt b{font-size:clamp(17px,2.6cqi,22px)}
+ .sl-b-hist .stt>div{padding:12px}
+ .sl-col>.bl:last-child{flex:1 1 auto}
+ .sl-b-reg>.grp,.sl-b-sem>.sl-wk,.sl-b-cy>.grp,.sl-b-hist>.sl-vz{flex:1 1 auto}
+ .sl-b-reg>.grp,.sl-b-cy>.grp{display:flex;flex-direction:column}
+ .sl-b-reg>.grp>.it.st,.sl-b-cy>.grp>.it.st{flex:1 1 auto}
+}
