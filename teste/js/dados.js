@@ -40,7 +40,18 @@ function leoExtras(src, dst, conhecidos) {
   return dst;
 }
 
-var LEO_EV_CAMPOS = ['id', 't', 'd', 'h', 'f', 'ok', 'w', 'x', 'n', 'g', 'gd', 'gs', 'src'];
+/* Passos de uma tarefa ou compromisso (Modo Agora, "Quebrar em passos"): [{t, ok}], no máximo 8, texto curto. */
+function leoPassos(L) {
+  if (!Array.isArray(L)) return null;
+  var o = [];
+  for (var i = 0; i < L.length && o.length < 8; i++) {
+    var p = L[i]; if (!leoObj(p) || !leoSimples(p.t)) continue;
+    var t = leoTexto(p.t, 80).trim(); if (t) o.push({ t: t, ok: !!p.ok });
+  }
+  return o.length ? o : null;
+}
+
+var LEO_EV_CAMPOS = ['id', 't', 'd', 'h', 'f', 'ok', 'w', 'x', 'n', 'g', 'gd', 'gs', 'src', 'ps'];
 /* Um compromisso: {id, t, d, h, f, ok, w?, x?, n?, g?, gd?, gs?, src?} */
 function leoLimpaEvento(e) {
   if (!leoObj(e) || !leoSimples(e.id) || !leoSimples(e.t) || typeof e.d !== 'string' || !LEO_DATA.test(e.d)) return null;
@@ -56,6 +67,7 @@ function leoLimpaEvento(e) {
   if ('gd' in e) o.gd = e.gd ? 1 : 0;
   if ('gs' in e) o.gs = leoTexto(e.gs, 20);
   if ('src' in e) o.src = leoTexto(e.src, 20);
+  if ('ps' in e) { var ps = leoPassos(e.ps); if (ps) o.ps = ps; }
   return leoExtras(e, o, LEO_EV_CAMPOS);
 }
 function leoLimpaEventos(L) {
@@ -82,6 +94,7 @@ function leoLimpaTarefa(x) {
   if ('at' in x) o.at = +x.at || 0;
   if ('okAt' in x) o.okAt = +x.okAt || 0;
   if ('min' in x) { var mn = Math.round(+x.min); if (mn >= 10 && mn <= 480) o.min = mn; }
+  if ('ps' in x) { var ps = leoPassos(x.ps); if (ps) o.ps = ps; }
   return o;
 }
 function leoLimpaMeta(x) {
@@ -166,4 +179,4 @@ function leoLimpaPrefs(p) {
   return o;
 }
 
-if (typeof module !== 'undefined') module.exports = { leoLimpaEventos: leoLimpaEventos, leoLimpaDados: leoLimpaDados, leoLimpaPrefs: leoLimpaPrefs, leoLimpaFech: leoLimpaFech, leoTexto: leoTexto };
+if (typeof module !== 'undefined') module.exports = { leoLimpaEventos: leoLimpaEventos, leoLimpaDados: leoLimpaDados, leoLimpaPrefs: leoLimpaPrefs, leoLimpaFech: leoLimpaFech, leoTexto: leoTexto, leoPassos: leoPassos };
