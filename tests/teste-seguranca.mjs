@@ -132,6 +132,14 @@ async function passear(p) {
     await fim();
   }
 
+  console.log('• Sair apaga o que é da conta');
+  {
+    const { p, fim } = await abrir({ ls: { 'leo-ms-pk': { ver: 'v', st: 's', t: 1 }, 'leo-ms-cb': { q: '?code=c&state=s', t: 1 }, 'leo-ms-r': 'rt' } });
+    await p.evaluate(() => ggDisc(true)); await p.waitForTimeout(800);
+    espera('sem token, verificador PKCE nem código da Microsoft no aparelho', await p.evaluate(() => ['leo-ms-r', 'leo-ms-pk', 'leo-ms-cb', 'leo-eventos', 'leo-meta', 'leo-g-base'].filter(k => localStorage.getItem(k) != null).join(',') + '|' + (sessionStorage.getItem('leo-g-tok') || '')), '|');
+    await fim();
+  }
+
   console.log('• Moldura (clickjacking) no endereço público');
   {
     const ctx = await browser.newContext(), PUB = 'https://dhiogotomaz.github.io/leo-assistente/teste/';
