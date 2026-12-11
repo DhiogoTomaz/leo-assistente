@@ -9,14 +9,16 @@ function lnId(s){let x=5381;for(let i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|
 function lnLista(){if(P.lem===false||!$('#home').classList.contains('on'))return[];const n=Date.now(),ant=+P.ant||15,t0=ymd(new Date()),L=[],vi=new Set(),
   at=(k,m)=>{const[y,mo,d]=k.split('-');return new Date(+y,mo-1,+d,0,m).getTime()},add=o=>{const key=o.k+'|'+o.t+'|'+o.s;if(o.at>n+5000&&o.at<=n+8*864e5&&!vi.has(key)){vi.add(key);L.push({...o,key,id:lnId(key)})}};
  for(let i=0;i<8;i++){const k=addD(t0,i);for(const e of dayItems(k))if(e.h&&e.id!=='sono'){const s=mm(e.h),t=clean(e.t);add({k,t,s,at:at(k,s-ant),b:'Começa em '+ant+' min, às '+fm(s)})}
-  const s=night(k).s-30;add({k:s>=1440?addD(k,1):k,t:'Hora de desacelerar',s:s%1440,at:at(k,s),b:'Você deita às '+fm(s+30)+'. Hora de largar o celular.',sono:1})}
+  const s=night(k).s-30;add({k:s>=1440?addD(k,1):k,t:'Hora de desacelerar',s:s%1440,at:at(k,s),b:'Você deita às '+fm(s+30)+'. Hora de largar o celular.',sono:1})
+  /* convite para fechar o dia (fechar.js), se ligado e o dia ainda não foi fechado */
+  if(P.fech!==false&&typeof fcReg==='function'&&!fcReg(k)){const f=(+P.fh||21)*60;add({k,t:'Vamos fechar o dia?',s:f,at:at(k,f),b:'Dois minutinhos para ver o que você fez e deixar amanhã pronto.',fech:1})}}
  return L.sort((a,b)=>a.at-b.at).slice(0,60)}
 function lnPedir(ms){if(!LN)return;clearTimeout(lnT);lnT=setTimeout(()=>{lnQ=lnQ.then(lnAgendar,lnAgendar)},ms==null?1500:ms)}
 async function lnAgendar(){if(!LN)return;if(lnPerm!=='granted'){lnAnt=null;return}const L=lnLista(),n=Date.now(),sig=o=>o.at+'|'+o.t+'|'+o.b,novo=new Map(L.map(o=>[o.id,sig(o)]));
  try{let tira;if(!lnAnt){const p=await LN.getPending().catch(()=>null);tira=(p&&p.notifications||[]).map(x=>+x.id).filter(x=>x>0)}
   else tira=[...lnAnt].filter(([id,v])=>novo.get(id)!==v&&+v.split('|')[0]>n).map(([id])=>id);
   if(tira.length)await LN.cancel({notifications:tira.map(id=>({id}))});const pede=L.filter(o=>!lnAnt||lnAnt.get(o.id)!==sig(o)||tira.includes(o.id));
-  if(pede.length)await LN.schedule({notifications:pede.map(o=>({id:o.id,title:'Léo: '+o.t,body:o.b,schedule:{at:new Date(o.at),allowWhileIdle:true},isExactNotification:false,...(leoPlataforma()==='ios'?{sound:'default'}:{}),threadIdentifier:'leo-avisos',extra:{d:o.k,sono:o.sono||0}}))});
+  if(pede.length)await LN.schedule({notifications:pede.map(o=>({id:o.id,title:'Léo: '+o.t,body:o.b,schedule:{at:new Date(o.at),allowWhileIdle:true},isExactNotification:false,...(leoPlataforma()==='ios'?{sound:'default'}:{}),threadIdentifier:'leo-avisos',extra:{d:o.k,sono:o.sono||0,fech:o.fech||0}}))});
   lnAnt=novo;L.forEach(o=>fired.add(o.key));if(L.length)guardaAvisos()}catch{lnAnt=null}}
 async function lnPermLer(){if(!LN)return;try{const r=await LN.checkPermissions();lnPerm=r&&r.display||'prompt'}catch{lnPerm='prompt'}permTxt();lnPedir(300)}
 lnPermLer();

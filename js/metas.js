@@ -76,12 +76,12 @@ function gCard(g,i){const s=gStats(g),t0=ymd(new Date()),n=+g.n||3,c=h('div','gm
  if(!s.next.length&&!g.pz)l.append(h('p','src','Nenhuma sessão marcada nos próximos dias.'));c.append(l);
  const a=h('div','gm-a'),pl=h('button','btn pri','Encaixar'),pz=h('button','btn ghost',g.pz?'Retomar':'Pausar'),rm=h('button','btn ghost','Apagar');
  pl.onclick=async()=>{const n2=await gPlan(g);toast(n2?plural(n2,'sessão encaixada','sessões encaixadas'):g.pz?'A meta está pausada':'Sua semana já está completa para esta meta');metasView()};
- pz.onclick=async()=>{g.pz=!g.pz;if(g.pz){for(const e of gSess(g.id).filter(e=>!e.gd&&e.d>=t0))await del(e.id)}saveMeta();if(!g.pz)await gPlan(g);toast(g.pz?'Meta pausada. As próximas sessões saíram da agenda.':'Meta retomada');metasView()};
- rm.onclick=()=>scope('Apagar a meta “'+g.t+'”?','Apagar meta',async()=>{for(const e of gSess(g.id).filter(e=>!e.gd))await del(e.id);meta.goals=(meta.goals||[]).filter(x=>x.id!==g.id);saveMeta();metasView()});
+ pz.onclick=async()=>{g.pz=!g.pz;if(g.pz)await delMany(gSess(g.id).filter(e=>!e.gd&&e.d>=t0).map(e=>e.id));saveMeta();if(!g.pz)await gPlan(g);toast(g.pz?'Meta pausada. As próximas sessões saíram da agenda.':'Meta retomada');metasView()};
+ rm.onclick=()=>scope('Apagar a meta “'+g.t+'”?','Apagar meta',async()=>{await delMany(gSess(g.id).filter(e=>!e.gd).map(e=>e.id));meta.goals=(meta.goals||[]).filter(x=>x.id!==g.id);saveMeta();metasView()});
  if(!g.pz)a.append(pl);a.append(pz,rm);c.append(a);return c}
 function metasView(){const b=$('#metas-b');if(!b)return;b.replaceChildren();const G=meta.goals||[];
  if(!G.length&&!gd){const hr=h('div','gm-hero');hr.append(h('b',0,'Você diz o que quer conquistar. O Léo acha o tempo.'),h('p',0,'Conte sua meta, como passar numa prova ou começar a correr. O Léo monta o plano, encaixa as sessões nos seus horários livres, avisa na hora e remarca quando a vida acontece.'));b.append(hr)}
  if(gd||!G.length)gForm(b);else{const nb=h('button','btn pri gm-add','＋ Nova meta');nb.onclick=()=>{gphi++;gd={step:1};metasView();const t=$('#metas-b textarea');if(t)t.focus()};b.append(nb)}
  if(G.length){const tot=G.reduce((s,g)=>s+gStats(g).min,0),wk=gWeekTxt();b.append(h('h4',0,'Suas metas'));if(tot||wk)b.append(tiles([[wk||'—','Sessões da semana'],[dur(tot),'Investidas'],[(x=>x?x+(x===1?' sem.':' sem.'):'—')(Math.max(0,...G.map(g=>gStats(g).st))),'Sequência de semanas']]));G.forEach((g,i)=>b.append(gCard(g,i)))}
  b.append(h('p','src','As sessões aparecem na agenda com o ícone da meta. Toque nelas para concluir ou remarcar.'))}
-$('#nv-go').onclick=()=>{stack=[];go('metas')};
+{const nv=$('#nv-go');if(nv)nv.onclick=()=>{stack=[];go('metas')}}

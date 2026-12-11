@@ -8,15 +8,21 @@ on:
     paths-ignore: ['README.md', 'tests/**', '.github/workflows/testes.yml', '.github/workflows/ios.yml', 'ios/**']
   workflow_dispatch:
 
+# Só leitura por padrão: a compilação (e o npm ci, que roda scripts das dependências) nunca tem token de escrita.
+# Quem escreve é só o job "publicar", que não instala nada e não roda em pull request.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   android:
+    outputs:
+      versao: ${{ steps.versao.outputs.v }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -27,6 +33,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Versão
+        id: versao
+        run: echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Instalar dependências
         run: npm ci
@@ -63,14 +73,26 @@ jobs:
           name: Leo-apk
           path: out/Leo.apk
 
+  publicar:
+    needs: android
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # só para criar a Release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Leo-apk
+          path: out
+
       - name: Publicar na página de Releases
-        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
+          VER: ${{ needs.android.outputs.versao }}
         run: |
-          VER=$(node -p "require('./package.json').version")
           TAG="v$VER-android$GITHUB_RUN_NUMBER"
-          gh release create "$TAG" out/Leo.apk \
+          gh release create "$TAG" out/Leo.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Léo $VER (build $GITHUB_RUN_NUMBER) — Android" \
             --notes "Arquivo **Leo.apk** para instalar no Android. Veja o passo a passo no README." \
             --latest=false

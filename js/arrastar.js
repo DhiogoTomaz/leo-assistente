@@ -10,7 +10,7 @@ function arSalvar(e,s,f){const n={t:e.t,d:e.d,h:fm(s),f:f>=1440?'24:00':fm(f)};i
  if(e.rr){const S=ev.find(x=>x.id===e.id);if(!S)return;scope('Mudar o horário de “'+nome+'”?','Só neste dia',()=>{put({...S,x:[...(S.x||[]),e.d]});put({id:uid(),...n,ok:false});toast(cf||msg)},'Toda a série',()=>{put({...S,h:n.h,f:n.f});toast(cf||msg)});return}
  if(e.r){scope('Mudar o horário de “'+nome+'”?','Só neste dia',()=>{skip(e);put({id:uid(),...n,ok:false});saveMeta();toast(cf||msg)},'Sempre',()=>{meta.ov=meta.ov||{};meta.ov[e.k]={t:e.t,h:n.h,f:n.f};saveMeta();toast(cf||msg)});return}
  const S=ev.find(x=>x.id===e.id)||e;put({...S,h:n.h,f:n.f});toast(cf||msg)}
-function arNovo(min){const s=Math.max(0,Math.min(1410,Math.round(min/30)*30));openSheet(true);$('#tm').value=fm(s);$('#tf').value=s+60>=1440?'':fm(s+60);['#tm','#tf'].forEach(q=>$(q).dispatchEvent(new Event('input',{bubbles:true})))}
+function arNovo(min){const s=Math.max(0,Math.min(1410,Math.round(min/30)*30));openSheet(true);$('#tm').value=fm(s);$('#tf').value=s+60>=1440?'':fm(s+60);$('#tf').dispatchEvent(new Event('input',{bubbles:true}))}
 {const L=$('#list');let A=null,rola=0;
  const minDe=y=>{const g=L.querySelector('.grid');return g?(y-g.getBoundingClientRect().top)/HH*60:0};
  const ini=(b,rz,y)=>{const o=b._o,fa=b.cloneNode(true);fa.className='blk fant';fa.removeAttribute('aria-label');fa.tabIndex=-1;fa.setAttribute('aria-hidden','true');b.before(fa);A={b,o,rz,fa,y0:y,sc0:L.scrollTop,y,s:o.s,f:o.f,on:1};b.classList.add('arr');document.documentElement.classList.add('arrastando');try{navigator.vibrate&&navigator.vibrate(12)}catch{}

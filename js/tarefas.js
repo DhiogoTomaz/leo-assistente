@@ -10,6 +10,7 @@ function tarView(){const b=$('#tar-b'),today=ymd(new Date()),T=meta.tasks||[];b.
  di.type='date';di.min=today;di.setAttribute('aria-label','Escolher outra data');di.onchange=()=>{if(di.value){tdue0=di.value;paintC()}};lb.append(h('small',0,'Outra data'),h('b',0,'…'),di);ch.append(lb);
  const save=()=>{const t=inp.value.trim();if(!t){inp.focus();return toast('Escreva a tarefa primeiro')}meta.tasks=[...(meta.tasks||[]),{id:uid(),t,d:tdue0,ok:false,at:Date.now()}];saveMeta();toast('Tarefa adicionada');tarView();const ni=$('#tar-b input[type=text]');if(ni&&matchMedia('(hover:hover)').matches)ni.focus()};
  add.onclick=save;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save()}};f.append(inp,ch,add);b.append(f);paintC();
+ if(pend.length){const pl=h('button','btn pl-go');pl.innerHTML=`<span class='ico'><svg viewBox='0 0 24 24' aria-hidden='true'>${I.spark}</svg></span>`;pl.append(h('span',0,'Planejar meu dia'));pl.onclick=plAbrir;b.append(pl)}
  let i=0;[['Atrasadas',pend.filter(x=>x.d&&x.d<today)],['Hoje',pend.filter(x=>x.d===today)],['Próximas',pend.filter(x=>x.d>today)],['Sem prazo',pend.filter(x=>!x.d)]].forEach(([n,L])=>{if(!L.length)return;L.sort((a,c)=>(a.d||'').localeCompare(c.d||'')||a.at-c.at);b.append(h('h4',0,n));const w=h('div','tk-l');L.forEach(x=>w.append(tkRow(x,today,i++)));b.append(w)});
  if(!T.length)b.append(h('p','src','Anote trabalhos, matéria para estudar e coisas para resolver. As tarefas com prazo aparecem na agenda do dia.'));
  const D=T.filter(x=>x.ok).sort((a,c)=>(c.okAt||0)-(a.okAt||0));

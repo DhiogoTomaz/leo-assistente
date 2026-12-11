@@ -144,6 +144,8 @@ function falsoCapacitor(arg) {
     let s = await ln();
     const dorme = s.pend.filter(n => /desacelerar/.test(n.title)).length, prova = s.pend.find(n => /Prova/.test(n.title));
     espera('agendou os avisos de dormir da semana', dorme >= 7 && dorme <= 8, true);
+    const fech = s.pend.filter(n => /fechar o dia/.test(n.title));
+    espera('agendou o convite para fechar o dia (21h)', fech.length >= 7 && fech.length <= 8 && fech.every(n => new Date(n.schedule.at).getHours() === 21 && n.extra.fech === 1), true);
     espera('agendou a prova 15 min antes', prova ? new Date(prova.schedule.at).getHours() + ':' + new Date(prova.schedule.at).getMinutes() + ' ' + prova.body : '-', '8:45 Começa em 15 min, às 09:00');
     espera('sem alarme exato (Android)', s.pend.every(n => n.isExactNotification === false && n.schedule.allowWhileIdle === true), true);
     espera('título sem emoji', prova ? prova.title : '-', 'Léo: Prova');
@@ -176,6 +178,9 @@ function falsoCapacitor(arg) {
     espera('toque abre o dia do compromisso', await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return sel === ymd(d) && view === 'dia' && !stack.length; }), true);
     await page.evaluate(() => window.__emite('localNotificationActionPerformed', { actionId: 'tap', notification: { id: 2, extra: { d: ymd(new Date()), sono: 1 } } })); await page.waitForTimeout(500);
     espera('aviso de dormir abre o Sono', await page.evaluate(() => stack.join()), 'sono');
+    await page.evaluate(() => window.__emite('localNotificationActionPerformed', { actionId: 'tap', notification: { id: 3, extra: { d: ymd(new Date()), sono: 0, fech: 1 } } })); await page.waitForTimeout(500);
+    espera('convite de fechar o dia abre o Fechar o dia', await page.evaluate(() => $('#sh6').classList.contains('on')), true);
+    await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))); await page.waitForTimeout(400);
     await page.evaluate(() => window.__emite('appUrlOpen', { url: 'leo://novo' })); await page.waitForTimeout(500);
     espera('leo://novo abre o novo compromisso', await page.evaluate(() => $('#sh').classList.contains('on') && !stack.length && sel === ymd(new Date())), true);
     espera('link do Google é ignorado', await page.evaluate(() => leoLink('com.googleusercontent.apps.123:/oauth2redirect')), false);
