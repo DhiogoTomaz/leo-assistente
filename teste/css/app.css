@@ -1415,3 +1415,57 @@ html.arrastando #list{scroll-behavior:auto}
 .nt-l i,.nt-l b{flex-shrink:0}.nt-l small{min-width:0}
 /* Otimizar no celular estreito: "86h15" e "25h45" cabem no cartão sem encostar na borda */
 @media (max-width:360px){#otim-b .stt b{font-size:19px}}
+/* ---------- Modo foco (antes "Modo Agora", agora.js): tela autoexplicativa. Rótulos no anel ("faltam / 49 min / para terminar"),
+   linha de ajuda sob as ações, lista para escolher a tarefa quando nada está marcado, tutorial de 3 cartões na 1ª vez e "?" no topo. ---------- */
+#ag .ag-tb{display:flex;gap:10px}
+#ag .ag-ring .ag-pre,#ag .ag-ring .ag-sm{font-size:clamp(12px,6.2cqi,20px);line-height:1.25;color:var(--mut);font-weight:600;text-align:center}
+#ag .ag-ring .ag-pre:empty{display:none}
+#ag .ag-ring .ag-c{gap:4px}
+.ag-ac{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.ag-aj{display:block;font-size:13.5px;line-height:1.35;color:var(--mut);padding:0 8px}
+.ag-act .ag-aj{text-align:center}
+.ag-row>.ag-ac{flex:1 1 100%}
+.ag-row>.ag-ac .btn.sm{width:100%}
+.ag-card .ag-aj{text-align:center;margin-bottom:2px}
+.ag-dfw{align-items:center;gap:2px}
+.ag-dfw .ag-aj{text-align:center}
+.ag-esc{list-style:none;margin:0;padding:6px;width:100%;border-radius:24px;text-align:left;background:var(--g);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 10px 28px -14px var(--shc),inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
+.ag-esc li{position:relative}
+.ag-esc li+li::before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--ln)}
+.ag-et{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px 10px 14px;border:0;border-radius:18px;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ag-et:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.ag-ett{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ag-ett b{font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.ag-ett small{font-size:13.5px;color:var(--mut)}
+.ag-etg{flex:0 0 auto;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ac);background:color-mix(in srgb,var(--a1) 14%,transparent)}
+.ag-esc li:first-child .ag-etg{color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2))}
+#ag .cap.ag-mais{min-height:44px;padding:0 18px;border:0;border-radius:999px;font-weight:650;font-size:15px;color:var(--ac)}
+.ag-nv{display:flex;gap:8px;width:100%}
+#ag .ag-nv input{flex:1;min-width:0;min-height:50px;margin:0;padding:0 18px;border:0;border-radius:999px;font:inherit;font-size:16px;color:var(--ink);background:var(--g);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 8px 22px -14px var(--shc),inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
+#ag .ag-nv input::placeholder{color:var(--mut)}
+#ag .ag-nv .btn.sm{flex:0 0 auto;width:auto;min-height:50px;margin:0;padding:0 20px;font-size:15px}
+/* tutorial */
+.ag-tut{max-width:480px;margin:0 auto;align-items:center;text-align:center;gap:12px}
+.ag-tut .qb{width:100%}
+.ag-tp{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.ag-tpd{display:flex;gap:6px}
+.ag-tpd i{width:7px;height:7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:width .3s}
+.ag-tpd i.on{width:22px;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.ag-tut .ag-ic{width:88px;height:88px;border-radius:28px;margin:4px auto 6px}
+.ag-tut .ag-ic svg{width:40px;height:40px}
+.ag-tr2{position:relative;width:150px;height:150px;margin:0 auto 4px;border-radius:50%}
+.ag-tr2::before{content:'';position:absolute;inset:13%;border-radius:50%;background:var(--g);box-shadow:inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln)}
+.ag-tr2 svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;overflow:visible}
+.ag-tr2 circle{fill:none;stroke-width:9}
+.ag-tr2 .ag-pr{stroke:var(--a2);stroke-dasharray:1000;stroke-dashoffset:300;stroke-linecap:round}
+.ag-tr2 span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.ag-tr2 b{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.ag-tr2 small{font-size:12px;font-weight:600;color:var(--mut)}
+#ag .ag-tut h2{font-size:clamp(28px,6vw,38px)}
+.ag-tut .ag-s{max-width:420px}
+@media (min-width:960px) and (min-height:540px){
+ .ag-in:not(.ag-lv) .ag-act .ag-aj,.ag-in:not(.ag-lv) .ag-dfw .ag-aj{text-align:left}
+ .ag-in:not(.ag-lv) .ag-dfw{align-items:flex-start}
+ #ag .ag-in:not(.ag-lv) .ag-ring .ag-pre,#ag .ag-in:not(.ag-lv) .ag-ring .ag-sm{font-size:clamp(14px,5cqi,20px)}
+}
+@media (min-width:640px) and (max-height:539px){.ag-in:not(.ag-lv) .ag-act .ag-aj,.ag-in:not(.ag-lv) .ag-dfw .ag-aj{text-align:left}.ag-in:not(.ag-lv) .ag-dfw{align-items:flex-start}}
