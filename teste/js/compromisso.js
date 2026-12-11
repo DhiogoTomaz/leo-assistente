@@ -2,7 +2,7 @@ let catE='',smode='m',pdur=60,phi=0;
 const CATS=[['','Geral'],['🏫','Escola'],['💼','Trabalho'],['🍽️','Refeição'],['⛪','Igreja'],['📚','Estudo'],['📝','Tarefa'],['❤️','Pessoal']];
 const cp=s=>s?[...s][0]:'',lead=t=>{const m=t.match(/^(\p{Extended_Pictographic}️?)/u);return m?m[1]:''};
 const PH={m:['Título','Dentista','Prova de matemática','Treino','Aniversário da vó','Cortar o cabelo'],ia:['amanhã 9h dentista e sexta pagar boleto','sábado 15h futebol com a galera','quinta 19h trabalho em grupo até 21h']};
-function grow(){const x=$('#txt');x.style.height='auto';x.style.height=Math.min(x.scrollHeight+2,smode==='ia'?240:132)+'px'}
+function grow(){const x=$('#txt');x.classList.toggle('tlg',smode!=='ia'&&x.value.length>34);x.style.height='auto';x.style.height=Math.min(x.scrollHeight+2,smode==='ia'?240:150)+'px'}
 function setMode(m){smode=m;$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#mode').style.setProperty('--i',m==='ia'?0:1);
  $('#man').hidden=m==='ia';$('#hint').hidden=m!=='ia';$('#ok').hidden=m==='ia';$('#ai').hidden=m!=='ia';$('#txt').classList.toggle('ia',m==='ia');$('#txt').placeholder=PH[m][0];phi=0;grow();prim()}
 function buildCats(){const w=$('#cats');w.replaceChildren();CATS.forEach(([em,nm])=>{const b=h('button','ck'),c=em?COL[cp(em)]||'var(--a2)':'var(--a2)';b.style.setProperty('--c',c);b.append(h('i'),document.createTextNode(nm));b.setAttribute('aria-pressed',cp(catE)===cp(em));b.onclick=()=>{catE=em;buildCats();upd();adv(1)};w.append(b)});

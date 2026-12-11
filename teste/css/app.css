@@ -1070,3 +1070,35 @@ html.arrastando #list{scroll-behavior:auto}
 /* 3.16.1: janelas que rolam. O contorno de vidro e o brilho ficam presos na borda (antes rolavam junto e deixavam um canto solto no meio), e a barra de rolagem não corta mais o canto arredondado. */
 .pan::before,.pan::after{transform:translateY(var(--st,0px))}
 .pan{scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
+/* ---------- 3.16.2 pente-fino visual (wt-visual) ---------- */
+/* subtítulo do topo da agenda ("Nenhum compromisso marcado ainda") cabe em duas linhas em vez de perder o fim */
+.pt small{max-height:40px;line-height:1.3}
+/* aviso rápido (toast) sempre legível: no celular o vidro fica sem desfoque e o texto se misturava com a agenda */
+#toast{background:color-mix(in srgb,var(--sf) 86%,transparent);overflow-wrap:anywhere}
+/* título longo no Novo compromisso: letra menor e rola por dentro, em vez de sumir a primeira linha */
+#txt.tlg{font-size:19px;line-height:1.3;transition:box-shadow .3s}
+#txt{overflow-y:auto;scrollbar-width:none}#txt::-webkit-scrollbar{display:none}
+/* gráfico de barras: espaço em cima para o rótulo da barra mais alta não encostar no subtítulo do cartão */
+.ch:not(.ch-mini){margin-top:18px}
+/* Sobre: "Novidades da 3.8" com o link embaixo, alinhado à esquerda (antes espremia em três linhas) */
+#pg-sobre .it:has(.nv-lk){flex-direction:column;align-items:flex-start;gap:2px}
+#pg-sobre .nv-lk{text-align:left}
+/* compromisso por cima do bloco de sono: fundo mais firme para o texto não se misturar com o rótulo do sono */
+.grid .blk:not(.nt):not(.fant):not(.arr){background:linear-gradient(135deg,color-mix(in srgb,var(--c) 36%,transparent),color-mix(in srgb,var(--c) 16%,transparent)),color-mix(in srgb,var(--bg) 55%,transparent)}
+/* Otimizar sem compromissos: "Onde vai o seu tempo" mostrava um cartão vazio */
+.cats:empty::after{content:'Nada marcado nesta semana ainda. Quando você marcar compromissos, o Léo mostra aqui para onde vai o seu tempo.';color:var(--mut);font-size:14px;line-height:1.45}
+/* compromisso de até 1h15 na agenda do dia: título numa linha só, com reticências, para o horário não ser cortado (tela estreita e lado a lado) */
+.blk.b1 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Dashboard em tela larga: centralizado como as outras páginas (antes ficava encostado à esquerda com um vão à direita) */
+@media (min-width:1024px){:root.dentro #pg-dash .wrap{max-width:none}:root.dentro #pg-dash{--px:max(40px,calc((100% - 1240px) / 2))}}
+/* Ano no computador: mais meses por linha conforme a largura, para os quadradinhos não ficarem gigantes */
+@media (min-width:1280px){:root.dentro .yr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1440px) and (max-width:1799px){:root.dentro .yr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:2200px){:root.dentro .yr{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* celular bem estreito (320-360): "Automático" inteiro no seletor de tema, título da janela numa linha
+   e, em Metas, os botões da sessão descem para baixo do horário (antes cobriam o "Hoje 19:45") */
+@media (max-width:360px){.seg button{font-size:13px;letter-spacing:-.01em}.np-top h2{font-size:23px}}
+@media (max-width:345px){.gs{grid-template-columns:auto auto minmax(0,1fr);row-gap:2px}.gs time,.gs span{grid-column:1 / -1}.gs button{grid-row:3;margin-top:6px}}
+/* faixas de chips que rolam para o lado: somem num degradê na borda, em vez de um corte seco ("To…") que parecia erro */
+:is(#cats,#durs,#rps){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);padding-right:24px}
+@media (max-width:1023px){#home .hud .qk{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);padding-right:30px}}
