@@ -18,7 +18,7 @@ function plAbrir(){const t=plHoje();plK=plNow()>=20*60?addD(t,1):sel>t?sel:t;plE
  const P0=plPend(),score=x=>(x.d?x.d<=addD(plK,1)?0:1:2);plTop=P0.slice().sort((a,b)=>score(a)-score(b)||(a.d||'9').localeCompare(b.d||'9')).slice(0,Math.min(3,P0.length)).map(x=>x.id);
  plMan={};plStep=plSobras().length?0:1;$('#dw').classList.remove('on');plDesenha();$('#sh5').classList.add('on')}
 function plFechar(){$('#sh5').classList.remove('on')}
-function plIr(s){plStep=s;plDesenha();$('#sh5 .pan').scrollTop=0}
+function plIr(s){plStep=s;plDesenha();$('#sh5 .pan-sc').scrollTop=0}
 function plChips(L,on,cb,cls){const w=h('div','pl-ch'+(cls?' '+cls:''));L.forEach((x,i)=>{const b=h('button');if(x.e){b.append(h('span','pl-em',x.e),h('b',0,x.t));if(x.s)b.append(h('small',0,x.s))}else b.textContent=x.t;b.setAttribute('aria-pressed',i===on);b.onclick=()=>cb(i);w.append(b)});return w}
 function plDesenha(){const b=$('#pl-b'),ok=$('#pl-ok'),vt=$('#pl-tar');b.replaceChildren();vt.hidden=true;ok.hidden=false;ok.disabled=false;
  if(plStep===0)return plFecharDia(b,ok);if(plStep===1)return plCheckin(b,ok,vt);plPlano(b,ok,vt)}
@@ -58,7 +58,7 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
  const top=plTop.map(id=>T.find(x=>x.id===id)).filter(Boolean),resto=T.filter(x=>!plTop.includes(x.id)).sort((a,c)=>(urg(a)?0:1)-(urg(c)?0:1)||(a.d||'9').localeCompare(c.d||'9')||(a.at||0)-(c.at||0));
  if(plE===2&&top.length>1)top.sort((a,c)=>plMin(c)-plMin(a));
  const fila=[...top,...resto];
- if(plE===0&&fila.length>1){const i=fila.reduce((m,x,j)=>(plMin(x)<plMin(fila[m])?j:m),0);if(i>0){const[f]=fila.splice(i,1);fila.unshift(f);ins.push(['🪫','Energia baixa: começa por “'+f.t+'”, a mais rápida, para pegar embalo.'])}}
+ if(plE===0&&fila.length>1){const i=fila.reduce((m,x,j)=>(plMin(x)<plMin(fila[m])?j:m),0);if(i>0){const[f]=fila.splice(i,1);fila.unshift(f);ins.push(['🔋','Energia baixa: começa por “'+f.t+'”, a mais rápida, para pegar embalo.'])}}
  /* encaixe com teto de foco do dia e pausa de 15 min depois de 90 min seguidos */
  let foco=0,seg=0,ult=-1;const fora=[];
  for(const x of fila){const d=Math.min(plMan[x.id]||plMin(x),E.max);if(foco+d>E.cap){fora.push(x);continue}
@@ -69,7 +69,7 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
   bl.push({tipo:'tar',x,t:x.t,s:ini,f:ini+d,on:true,top:plTop.includes(x.id),cort:d<plMin(x)});foco+=d;g[0]=ini+d+E.gap;ult=g[0];if(g[1]-g[0]<20)L.splice(L.indexOf(g),1)}
  /* explicações de cada decisão */
  const top1=top.find(x=>bl.some(b=>b.x===x));if(top1){const b1=bl.find(b=>b.x===top1);ins.unshift(['⭐','Se fizer só uma coisa '+plQuando(k)+', faça “'+top1.t+'”. '+(bl.filter(b=>b.tipo==='tar')[0]===b1?'Ela vem antes das outras, às '+fm(b1.s)+'.':'Ela vai às '+fm(b1.s)+'.')])}
- const nextP=fixo.find(o=>o.s>=a);if(nextP&&bl.some(b=>b.tipo==='tar'))ins.push(['⏱','Deixei 15 min livres antes de '+clean(nextP.e.t)+' ('+fm(nextP.s)+') para você se preparar sem correria.']);
+ const nextP=fixo.find(o=>o.s>=a);if(nextP&&bl.some(b=>b.tipo==='tar'))ins.push(['⏱️','Deixei 15 min livres antes de '+clean(nextP.e.t)+' ('+fm(nextP.s)+') para você se preparar sem correria.']);
  if(ocup>=8*60)ins.push(['🔥','Dia cheio: '+dur(ocup)+' de compromissos. O Léo colocou só o essencial para você não se sobrecarregar.']);
  const R0=bl.filter(b=>b.tipo==='ref');if(R0.length)ins.push(['🍽️','Você não tinha refeição marcada, então o Léo reservou '+R0.map(b=>b.t.replace('🍽️ ','').toLowerCase()+' às '+fm(b.s)).join(' e ')+'.']);
  if(bl.some(b=>b.tipo==='pausa'))ins.push(['☕','Depois de 90 min de foco seguido entra uma pausa de 15 min. Levante e beba água.']);

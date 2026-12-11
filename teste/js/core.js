@@ -1,3 +1,6 @@
+/* Contra clickjacking: o GitHub Pages não deixa mandar frame-ancestors (no <meta> ele não vale). No endereço público,
+   dentro de moldura de outro site, o Léo não aparece. No Claude, no app e no computador local nada muda. */
+if(/\.github\.io$/.test(location.hostname)&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch{}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
