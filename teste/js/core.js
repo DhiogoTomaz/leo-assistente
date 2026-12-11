@@ -12,7 +12,7 @@ let OLDLOGO='';try{OLDLOGO=document.getElementById('old').content.querySelector(
 const LOGO='leo-logo.webp';
 $$('img.logo').forEach(i=>{i.onerror=()=>{i.onerror=null;if(OLDLOGO)i.src=OLDLOGO};i.src=LOGO});
 let ev=[],sel=ymd(new Date()),col=null,mdoc=null,dict=null,smp=null,cur=null,unsub=[],stack=[],meta={gone:[],skip:{},done:{},ov:{}};
-const LS='leo-eventos',LP='leo-prefs',DEF={nome:'',tema:'auto',cor:'laranja',calmo:false,rot:true,ini:7,modo:'',lem:true,ant:15,meta:8};
+const LS='leo-eventos',LP='leo-prefs',DEF={nome:'',tema:'auto',cor:'laranja',calmo:false,rot:true,ini:7,modo:'',lem:true,ant:15,meta:8,fech:true,fh:21};
 let P={...DEF};try{P={...DEF,...leoLimpaPrefs(JSON.parse(localStorage.getItem(LP)||'{}'))}}catch{}
 /* Conta Google: e-mail, nome e foto ficam no aparelho; o token de acesso fica só na memória e na sessão (sessionStorage). */
 var G={};try{const g=JSON.parse(localStorage.getItem('leo-g')||'{}');G=g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch{}
@@ -28,7 +28,7 @@ function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-cla
  const nome=(P.nome||'').trim();$('#nm').textContent=nome?nome.split(/\s+/)[0]:'você';$('#dwn').textContent=nome||'Você';$('#dwm').textContent=acct();$('#s-onde').textContent=acct();ggUI();
  $$('#s-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.tema));$$('#s-cor button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.cor));
  $('#s-anim').checked=!!P.calmo;$('#s-rot').checked=P.rot!==false;$('#s-ini').value=String(P.ini);$('#s-lem').checked=P.lem!==false;$('#s-ant').value=String(P.ant);$('#s-meta').value=String(P.meta);permTxt();applyFoto();if(document.activeElement!==$('#s-nome'))$('#s-nome').value=P.nome||''}
-function savePrefs(sync){try{localStorage.setItem(LP,JSON.stringify(P))}catch{}if(!mdoc)ggDirtyP();applyPrefs();if(sync&&mdoc){meta.prefs={nome:P.nome,tema:P.tema,cor:P.cor,calmo:P.calmo,rot:P.rot,ini:P.ini,lem:P.lem,ant:P.ant,meta:P.meta,foto:P.foto||'',gimp:P.gimp||0};mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}}
+function savePrefs(sync){try{localStorage.setItem(LP,JSON.stringify(P))}catch{}if(!mdoc)ggDirtyP();applyPrefs();if(sync&&mdoc){meta.prefs={nome:P.nome,tema:P.tema,cor:P.cor,calmo:P.calmo,rot:P.rot,ini:P.ini,lem:P.lem,ant:P.ant,meta:P.meta,foto:P.foto||'',gimp:P.gimp||0,fech:P.fech!==false,fh:P.fh||21};mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}}
 function saveEv(){try{localStorage.setItem(LS,JSON.stringify(ev))}catch{toast('Sem espaço no aparelho: não consegui salvar')}ggDirty();render()}
 async function put(e){if(col){try{await col.doc(e.id).set(e)}catch{toast('Não consegui salvar')}return}const i=ev.findIndex(x=>x.id===e.id);i<0?ev.push(e):ev[i]=e;saveEv()}
 async function del(id){if(col){try{await col.doc(id).delete()}catch{}return}ev=ev.filter(x=>x.id!==id);saveEv()}
