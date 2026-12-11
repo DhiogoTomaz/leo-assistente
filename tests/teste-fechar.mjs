@@ -4,6 +4,8 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
+/* BASE=/ roda contra a versão oficial (raiz); sem BASE, contra /teste/. O service worker da raiz fica bloqueado para as rotas falsas valerem. */
+const BASE = process.env.BASE === '/' ? '/' : '/teste/', DIR = BASE === '/' ? '' : 'teste/';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -25,7 +27,7 @@ const META = { gone: [], skip: {}, done: {}, ov: {}, goals: [{ id: 'm1', t: 'Cor
 
 /* Abre /teste/ já logado (conta Google falsa, Drive em memória). */
 async function abrir({ w = 390, hgt = 844, now = '2026-12-09T21:30:00', ls = {}, prefs = {}, nuvem = null, motion } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference' });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference' });
   await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   const N = { arq: nuvem };
   await ctx.route(/www\.googleapis\.com/, r => {
@@ -59,12 +61,12 @@ const tarefa = (p, id) => p.evaluate(id => (meta.tasks.find(x => x.id === id) ||
 const linha = (p, id) => p.locator(`#fc-b [data-id="${id}"]`);
 
 (async () => {
-  await new Promise(r => srv.listen(0, r)); base = `http://localhost:${srv.address().port}/teste/`;
+  await new Promise(r => srv.listen(0, r)); base = `http://localhost:${srv.address().port}${BASE}`;
   browser = await chromium.launch();
 
   console.log('• Validação do registro (dados.js)');
   {
-    const D = require('../teste/js/dados.js');
+    const D = require('../' + DIR + 'js/dados.js');
     const F = D.leoLimpaFech({ '2026-12-09': { h: 1, e: 2, f: 3, a: 1, ad: 1, so: 0, at: 5 }, '2026-12-08': { h: 9, e: '2', f: -1, a: 1.5, ad: 1e9, x: 'oi' }, 'xx': { h: 1 }, '2026-13-01': { h: 1 }, '2026-12-07': 'texto', '2026-12-06': [1], '__proto__': { h: 1 } });
     espera('registro válido volta igual', JSON.stringify(F['2026-12-09']), '{"h":1,"e":2,"f":3,"a":1,"ad":1,"so":0,"at":5}');
     espera('valores fora do limite somem', JSON.stringify(F['2026-12-08']), '{}');

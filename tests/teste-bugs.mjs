@@ -2,6 +2,8 @@
 // Uso: node tests/teste-bugs.mjs   (Playwright + Chromium). Sai com código 1 se algo falhar.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
+/* BASE=/ roda contra a versão oficial (raiz); sem BASE, contra /teste/. O service worker da raiz fica bloqueado para as rotas falsas valerem. */
+const BASE = process.env.BASE === '/' ? '/' : '/teste/', DIR = BASE === '/' ? '' : 'teste/';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -16,7 +18,7 @@ let browser, base;
 
 /* Abre /teste/ já logado (conta Google falsa, Drive em memória) com os dados dados no aparelho. */
 async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:00:00', ls = {} } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: hgt } });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt } });
   await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   const nuvem = {};
   await ctx.route(/www\.googleapis\.com/, r => {
@@ -48,7 +50,7 @@ async function abrir({ w = 390, hgt = 844, now = '2026-12-09T10:00:00', ls = {} 
 const toast = p => p.locator('#toast').textContent();
 
 (async () => {
-  await new Promise(r => srv.listen(0, r)); base = `http://localhost:${srv.address().port}/teste/`;
+  await new Promise(r => srv.listen(0, r)); base = `http://localhost:${srv.address().port}${BASE}`;
   browser = await chromium.launch();
 
   console.log('• Léo, organiza: datas difíceis');

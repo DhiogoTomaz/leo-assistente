@@ -1,6 +1,6 @@
 // Léo — service worker: abre o app mesmo sem internet.
 // Rede primeiro (para pegar versões novas) e, se falhar, usa a cópia guardada.
-const CACHE = 'leo-v3.14.1';
+const CACHE = 'leo-v3.15.0';
 const FILES = [
   './',
   './index.html',
@@ -26,7 +26,12 @@ const FILES = [
   './js/dashboard.js',
   './js/paginas.js',
   './js/arrastar.js',
+  './js/planejar.js',
+  './js/fechar.js',
+  './js/agora.js',
+  './js/app-nativo.js',
   './js/main.js',
+  './js/acessivel.js',
   './leo-logo.webp',
   './novidade-metas.webp',
   './manifest.webmanifest',
@@ -51,7 +56,10 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== 'GET' || u.origin !== location.origin) return;
+  /* não guarda a volta do login (ms.html?code=…) nem mexe na versão de teste (/teste/ tem os próprios arquivos e nenhum service worker) */
+  if ((u.search && /(^|\/)ms\.html$/.test(u.pathname)) || u.pathname.includes('/teste/')) return;
   e.respondWith(
     fetch(req)
       .then(res => {

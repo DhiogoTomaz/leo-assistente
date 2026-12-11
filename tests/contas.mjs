@@ -100,7 +100,7 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
     const alvo = await page.evaluate(() => { const b = [...document.querySelectorAll('#pn-cal .pn-d')].find(x => x.textContent === '15'); b.click(); return pnMes.slice(0, 8) + '15'; }); await page.waitForTimeout(500);
     espera('mini calendário abre o dia', await page.evaluate(() => sel), alvo);
     await page.evaluate(() => go('dash')); await page.waitForTimeout(600);
-    espera('dashboard mostra 3 anéis e 4 cartões', await page.locator('#dash-b .rg').count() + '/' + await page.locator('#dash-b .db-c').count(), '3/4');
+    espera('dashboard mostra 3 anéis e 5 cartões (3.15: + Dias fechados)', await page.locator('#dash-b .rg').count() + '/' + await page.locator('#dash-b .db-c').count(), '3/5');
     await page.screenshot({ path: path.join(SAIDA, 'contas-03b-dashboard.png') }); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     // agenda interativa: arrastar muda o horário, a alça muda a duração, dois cliques no vazio cria
     await page.evaluate(async () => { closeAll(); await put({ id: 'arr1', t: 'Arrastar teste', d: sel, h: '10:00', f: '11:00', ok: false }); setView('dia'); $('#list').scrollTop = 9 * HH; }); await page.waitForTimeout(700);

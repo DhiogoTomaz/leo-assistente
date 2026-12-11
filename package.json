@@ -1,6 +1,6 @@
 {
   "name": "leo-assistente",
-  "version": "3.14.1",
+  "version": "3.15.0",
   "private": true,
   "description": "Léo — seu secretário pessoal (app para iPhone)",
   "scripts": {
@@ -16,8 +16,10 @@
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.1",
     "@capacitor/ios": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0",
     "@capgo/capacitor-social-login": "^9.0.2"
   },
   "devDependencies": {

@@ -7,6 +7,22 @@ pode ser instalada na tela de início e abre mesmo sem internet.
 
 <img src="novidade-metas.webp" alt="Metas no Léo" width="360">
 
+## Novo na 3.15
+
+- **Planejar meu dia**: diga como está sua energia e quais são as 3 coisas mais importantes. O Léo encaixa as tarefas
+  nos horários livres, com pausas e refeições, mostra a prévia, explica cada escolha e só coloca na agenda quando você confirma.
+- **Modo foco**: uma tela calma só com a atividade de agora, um anel de tempo que esvazia e o que vem depois.
+  “Começar só 5 minutos” e “Quebrar em passos” ajudam a destravar. Se o horário estoura, o Léo oferece empurrar o resto do dia.
+- **Hoje está difícil**: ficam os compromissos fixos e no máximo uma prioridade; o resto vai para os próximos dias livres,
+  com prévia e desfazer.
+- **Fechar o dia**: ritual de 2 minutos à noite (o que você fez, o que ficou aberto, como foi o dia e a prévia de amanhã),
+  com convite no horário que você escolher e uma sequência de dias fechados sem cobrança no dashboard.
+- **Sono novo**: página reorganizada com resumo da noite, registro rápido, semana, ciclos, histórico e dicas.
+- **Lembretes no app**: no iPhone e no Android, os lembretes (e o convite para fechar o dia) chegam como notificações
+  do sistema, mesmo com o Léo fechado. Tocar na notificação abre o dia certo.
+- **Atalhos do ícone**: toque e segure o ícone do Léo para criar um compromisso, falar ou abrir o dia de hoje.
+- Mais acessibilidade (teclado, leitores de tela) e correções de segurança.
+
 ## O que ele faz
 
 - **Entrar com Google ou Microsoft (obrigatório desde a 3.11)**: seu perfil e sua agenda ficam numa pasta privada
@@ -25,6 +41,7 @@ pode ser instalada na tela de início e abre mesmo sem internet.
   nos seus horários livres da semana.
 - **Tarefas com prazo**, que aparecem na agenda.
 - **Sono**: registro das noites e calculadora de ciclos.
+- **Planejar meu dia**, **Modo foco** e **Fechar o dia** (veja acima).
 - **Otimizar rotina**: análise ponto a ponto da semana.
 - **Importar** compromissos de um arquivo `.ics` (Google Agenda, Outlook, Apple).
 - **Personalização**: foto de perfil, tema claro ou escuro, cor de destaque e menos animações.
@@ -42,7 +59,8 @@ Tudo isso funciona no próprio aparelho, sem servidor. O Léo também roda dentr
 
 ## Privacidade
 
-O Léo não vende dados, não mostra anúncios e não usa rastreadores.
+O Léo não vende dados, não mostra anúncios e não usa ferramentas de análise ou de publicidade.
+No site, o script de login do Google é carregado ao abrir a página (a política explica o que o Google recebe).
 Leia a [Política de privacidade](https://dhiogotomaz.github.io/leo-assistente/privacidade/) e os
 [Termos de uso](https://dhiogotomaz.github.io/leo-assistente/termos/).
 Dúvidas ou problemas: [abra uma conversa aqui](../../issues).
@@ -62,7 +80,10 @@ O app é HTML, CSS e JavaScript puro, sem etapa de build: o GitHub Pages publica
 | `js/navegacao.js` | Menu, páginas, entrar e sair |
 | `js/compromisso.js` | Criar e editar compromissos |
 | `js/sono.js`, `js/rotina.js`, `js/tarefas.js`, `js/metas.js` | Cada página do app |
-| `js/avisos.js` | Lembretes e avisos na tela |
+| `js/avisos.js` | Lembretes e avisos na tela (no app, notificações do sistema) |
+| `js/planejar.js`, `js/agora.js`, `js/fechar.js` | Planejar meu dia, Modo foco / Hoje está difícil, Fechar o dia |
+| `js/app-nativo.js` | Só no app: atalhos do ícone, links `leo://`, toque nas notificações, botão Voltar do Android |
+| `js/acessivel.js` | Acessibilidade: foco e teclado nas janelas (carrega depois do `main.js`) |
 | `js/perfil.js`, `js/importar.js`, `js/ditado.js` | Foto de perfil, importar .ics, ditado por voz |
 | `js/google.js` | Login com Google e sincronização pelo Drive |
 | `js/main.js` | Liga o app (carrega por último) |
@@ -71,6 +92,7 @@ O app é HTML, CSS e JavaScript puro, sem etapa de build: o GitHub Pages publica
 | `privacidade/`, `termos/` | Páginas públicas usadas também na tela de login do Google |
 | `icons/`, `leo-logo.webp`, `novidade-metas.webp` | Ícones e imagens |
 | `ios/`, `capacitor.config.json` | Projeto do app nativo de iPhone (Capacitor), compilado pelo GitHub Actions |
+| `teste/` | Cópia de teste do site, sem service worker, em `/leo-assistente/teste/` |
 | `tests/` | Testes automáticos |
 
 Os arquivos de `js/` são scripts comuns carregados em ordem no fim do `index.html`. Eles compartilham as
@@ -101,6 +123,8 @@ e, se for pasta nova, em `scripts/build-www.mjs`.
 npm test                 # rápidos, sem navegador
 npx playwright install chromium
 npm run test:navegador   # abre o app num navegador, usa todas as telas, testa offline e dados corrompidos
+node tests/teste-bugs.mjs        # e teste-seguranca, teste-fechar, teste-agora: rodam no /teste/;
+BASE=/ node tests/teste-bugs.mjs # com BASE=/ rodam na versão oficial (raiz)
 ```
 
 Eles rodam sozinhos em cada pull request (aba Actions → Testes).
@@ -153,4 +177,4 @@ no mesmo projeto do cliente web que o site já usa:
    aparece no log do workflow. O Android usa o cliente web que já existe (`GG_ID`).
 3. Se a tela de consentimento estiver em modo **Teste**, adicionar as contas Google que vão testar em Público-alvo → Usuários de teste.
 
-Versão 3.14.1
+Versão 3.15

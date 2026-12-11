@@ -34,6 +34,14 @@
 				<string>com.googleusercontent.apps.PREENCHA-COM-npm-run-google-ios</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>leo</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>leo</string>
+			</array>
+		</dict>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -42,6 +50,35 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>leo.novo</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Novo compromisso</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>plus</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>leo.falar</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Falar com o Léo</string>
+			<key>UIApplicationShortcutItemSubtitle</key>
+			<string>Léo, organiza</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>mic.fill</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>leo.hoje</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Hoje</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>calendar</string>
+		</dict>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>

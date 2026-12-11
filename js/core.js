@@ -1,3 +1,6 @@
+/* Contra clickjacking: o GitHub Pages não deixa mandar frame-ancestors (no <meta> ele não vale). No endereço público,
+   dentro de moldura de outro site, o Léo não aparece. No Claude, no app e no computador local nada muda. */
+if(/\.github\.io$/.test(location.hostname)&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch{}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -9,7 +12,7 @@ let OLDLOGO='';try{OLDLOGO=document.getElementById('old').content.querySelector(
 const LOGO='leo-logo.webp';
 $$('img.logo').forEach(i=>{i.onerror=()=>{i.onerror=null;if(OLDLOGO)i.src=OLDLOGO};i.src=LOGO});
 let ev=[],sel=ymd(new Date()),col=null,mdoc=null,dict=null,smp=null,cur=null,unsub=[],stack=[],meta={gone:[],skip:{},done:{},ov:{}};
-const LS='leo-eventos',LP='leo-prefs',DEF={nome:'',tema:'auto',cor:'laranja',calmo:false,rot:true,ini:7,modo:'',lem:true,ant:15,meta:8};
+const LS='leo-eventos',LP='leo-prefs',DEF={nome:'',tema:'auto',cor:'laranja',calmo:false,rot:true,ini:7,modo:'',lem:true,ant:15,meta:8,fech:true,fh:21};
 let P={...DEF};try{P={...DEF,...leoLimpaPrefs(JSON.parse(localStorage.getItem(LP)||'{}'))}}catch{}
 /* Conta Google: e-mail, nome e foto ficam no aparelho; o token de acesso fica só na memória e na sessão (sessionStorage). */
 var G={};try{const g=JSON.parse(localStorage.getItem('leo-g')||'{}');G=g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch{}
@@ -17,7 +20,7 @@ try{const{tok,exp,...g}=G;if(tok){localStorage.setItem('leo-g',JSON.stringify(g)
 const BASE=[{id:'sono',t:'😴 Sono',h:'00:00',f:'07:00',w:[0,1,2,3,4,5,6]},{id:'sono',t:'😴 Sono',h:'23:00',f:'24:00',w:[0,1,2,3,4,5,6]}];
 const COL={'😴':'#8a7cf5','🏫':'#4aa3ff','🍽':'#2fb884','💼':'#ff8a3a','⛪':'#e0ad2e'};
 const HH=56,mm=x=>{const a=x.split(':');return +a[0]*60+ +a[1]},fm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2600)}
 function acct(){return col?'Conta Claude, sincronizada':G.email?((typeof nv==='function'?nv().nuvem:'Google Drive')+', sincronizada'):'Só neste aparelho'}
 function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-claro',P.tema==='claro');r.classList.toggle('t-escuro',P.tema==='escuro');r.classList.toggle('calmo',!!P.calmo);r.dataset.acc=P.cor||'laranja';
  const dark=P.tema==='escuro'||(P.tema==='auto'&&(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
@@ -25,9 +28,13 @@ function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-cla
  const nome=(P.nome||'').trim();$('#nm').textContent=nome?nome.split(/\s+/)[0]:'você';$('#dwn').textContent=nome||'Você';$('#dwm').textContent=acct();$('#s-onde').textContent=acct();ggUI();
  $$('#s-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.tema));$$('#s-cor button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.cor));
  $('#s-anim').checked=!!P.calmo;$('#s-rot').checked=P.rot!==false;$('#s-ini').value=String(P.ini);$('#s-lem').checked=P.lem!==false;$('#s-ant').value=String(P.ant);$('#s-meta').value=String(P.meta);permTxt();applyFoto();if(document.activeElement!==$('#s-nome'))$('#s-nome').value=P.nome||''}
-function savePrefs(sync){try{localStorage.setItem(LP,JSON.stringify(P))}catch{}if(!mdoc)ggDirtyP();applyPrefs();if(sync&&mdoc){meta.prefs={nome:P.nome,tema:P.tema,cor:P.cor,calmo:P.calmo,rot:P.rot,ini:P.ini,lem:P.lem,ant:P.ant,meta:P.meta,foto:P.foto||'',gimp:P.gimp||0};mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}}
-async function put(e){if(col){try{await col.doc(e.id).set(e)}catch{toast('Não consegui salvar')}return}const i=ev.findIndex(x=>x.id===e.id);i<0?ev.push(e):ev[i]=e;try{localStorage.setItem(LS,JSON.stringify(ev))}catch{}ggDirty();render()}
-async function del(id){if(col){try{await col.doc(id).delete()}catch{}return}ev=ev.filter(x=>x.id!==id);try{localStorage.setItem(LS,JSON.stringify(ev))}catch{}ggDirty();render()}
+function savePrefs(sync){try{localStorage.setItem(LP,JSON.stringify(P))}catch{}if(typeof lnPedir==='function')lnPedir();if(!mdoc)ggDirtyP();applyPrefs();if(sync&&mdoc){meta.prefs={nome:P.nome,tema:P.tema,cor:P.cor,calmo:P.calmo,rot:P.rot,ini:P.ini,lem:P.lem,ant:P.ant,meta:P.meta,foto:P.foto||'',gimp:P.gimp||0,fech:P.fech!==false,fh:P.fh||21};mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}}
+function saveEv(){try{localStorage.setItem(LS,JSON.stringify(ev))}catch{toast('Sem espaço no aparelho: não consegui salvar')}ggDirty();render()}
+async function put(e){if(col){try{await col.doc(e.id).set(e)}catch{toast('Não consegui salvar')}return}const i=ev.findIndex(x=>x.id===e.id);i<0?ev.push(e):ev[i]=e;saveEv()}
+async function del(id){if(col){try{await col.doc(id).delete()}catch{}return}ev=ev.filter(x=>x.id!==id);saveEv()}
+/* vários de uma vez: salva e redesenha uma vez só (importar, apagar tudo, planejar o dia) */
+async function putMany(L){if(col){for(const e of L)await put(e);return}const ix=new Map(ev.map((x,i)=>[x.id,i]));for(const e of L){const i=ix.get(e.id);if(i==null){ix.set(e.id,ev.length);ev.push(e)}else ev[i]=e}saveEv()}
+async function delMany(ids){if(col){for(const id of ids)await del(id);return}const S=new Set(ids);ev=ev.filter(x=>!S.has(x.id));saveEv()}
 function saveMeta(){if(mdoc){mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}else{try{localStorage.setItem('leo-meta',JSON.stringify(meta))}catch{}ggDirty()}render()}
 function dayItems(k){const wd=new Date(k+'T12:00').getDay();const R=P.rot===false?[]:(meta.rot||BASE).filter(r=>r.w.includes(wd)&&!meta.gone.includes(r.id)&&!(meta.skip[r.id]||[]).includes(k)).map(r=>{const q=r.id+'@'+r.h;return{id:r.id,k:q,t:r.t,h:r.h,f:r.f,n:r.n,...(meta.ov||{})[q],d:k,r:1}});return evOn(k).concat(R)}
 let view='dia',dir=0,anim=0;
@@ -43,7 +50,7 @@ function span(a,b){return(mm(b)-mm(a)+1440)%1440}
 function dName(k){return cap(new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'}))}
 function pat(w){return w.length===7?'d':w.length===5&&w.every(x=>x>=1&&x<=5)?'u':w.length===1?'s':'k'}
 function evOn(k){const wd=new Date(k+'T12:00').getDay(),o=[];for(const e of ev){if(e.w){if(k>=e.d&&e.w.includes(wd)&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.d===k)o.push(e)}return o}
-function night(k){const A=dayItems(k).filter(e=>e.id==='sono'&&e.h&&mm(e.h)>=720),B=dayItems(addD(k,1)).filter(e=>e.id==='sono'&&e.h&&mm(e.h)<720);const s=A.length?mm(A[0].h):B.length&&mm(B[0].h)>0?mm(B[0].h)+1440:1410,w=B.length&&B[0].f?mm(B[0].f):420;return{s,w,len:1440-s+w}}
+function night(k){const A=dayItems(k).filter(e=>e.id==='sono'&&e.h&&mm(e.h)>=720),B=dayItems(addD(k,1)).filter(e=>e.id==='sono'&&e.h&&mm(e.h)<720);const s=A.length?mm(A[0].h):B.length?mm(B[0].h)+1440:1410,w=B.length&&B[0].f?mm(B[0].f):420;return{s,w,len:1440-s+w}}
 function lastEnd(k){let m=null;dayItems(k).forEach(e=>{if(e.id==='sono'||!e.h||mm(e.h)<720)return;const f=e.f?mm(e.f):mm(e.h)+60;if(m==null||f>m)m=f});return m}
 function clash(n,e){if(!n.h)return'';const s=mm(n.h),f=n.f?mm(n.f):s+60;for(const x of dayItems(n.d)){if(!x.h||(e&&x.id===e.id&&(x.k||'')===(e.k||'')))continue;const xs=mm(x.h),xf=x.f?mm(x.f):xs+60;if(s<xf&&xs<f)return x.id==='sono'?'Marcado, mas cai no seu horário de sono':'Marcado, mas choca com '+clean(x.t)}return''}
 function ask(e){if(e.rr){const S=ev.find(x=>x.id===e.id);return scope('Apagar “'+e.t+'”?','Só neste dia',()=>{if(S)put({...S,x:[...(S.x||[]),e.d]})},'Apagar toda a série',()=>del(e.id))}

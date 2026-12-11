@@ -7,7 +7,7 @@ function openSheet(v,e){if(v&&e&&e.g)return gAsk(e);cur=v&&e||null;$('#sh').clas
  $('#txt').value=e?e.t:'';$('#dt').value=e?e.d:sel;$('#tm').value=e&&e.h||'';$('#tf').value=e&&e.f&&e.f!=='24:00'?e.f:'';
  $('#ok').textContent=e?'Salvar':'Adicionar';$('#ai').hidden=!!e;$('#dl').hidden=!e;$('#rp').value=e&&e.w?pat(e.w):'n';$('#rp').closest('.rpw').hidden=!!(e&&e.r);sheetInit(e)}
 function paint(){$$('.pg').forEach(x=>{const i=stack.indexOf(x.id.slice(3));x.classList.toggle('on',i>=0);if(i>=0)x.style.zIndex=20+i});const t=stack[stack.length-1]||'hoje';$$('#dw .nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===t))}
-function go(p){$('#dw').classList.remove('on');if(p==='hoje'){stack=[];paint();sel=ymd(new Date());setView('dia');return}stack=stack.filter(x=>x!==p);stack.push(p);if(p==='sono')sonoView();if(p==='otim')otimView();if(p==='tar')tarView();if(p==='metas')metasView();if(p==='dash')dashView();if(p==='novo')$('#nv-go').textContent=(meta.goals||[]).length?'Ver minhas metas':'Criar minha primeira meta';paint()}
+function go(p){$('#dw').classList.remove('on');if(p==='hoje'){stack=[];paint();sel=ymd(new Date());setView('dia');return}stack=stack.filter(x=>x!==p);stack.push(p);if(p==='sono')sonoView();if(p==='otim')otimView();if(p==='tar')tarView();if(p==='metas')metasView();if(p==='dash')dashView();if(p==='novo'&&$('#nv-go'))$('#nv-go').textContent=(meta.goals||[]).length?'Ver minhas metas':'Criar minha primeira meta';paint()}
 function back(){stack.pop();paint()}
 function closeAll(){stack=[];paint();$('#dw').classList.remove('on');openSheet(false);$('#sh2').classList.remove('on')}
 async function enter(local){P.modo=local?'local':'conta';savePrefs();document.documentElement.classList.add('dentro');paint();$('#login').classList.remove('on');$('#home').classList.add('on');ev=[];meta={gone:[],skip:{},done:{},ov:{}};
@@ -15,7 +15,7 @@ async function enter(local){P.modo=local?'local':'conta';savePrefs();document.do
   unsub.push(mdoc.onSnapshot(s=>{window.MR=1;if(s.exists){const d=s.data();meta={gone:[],skip:{},done:{},ov:{},...d};if(d.prefs){P={...P,...d.prefs};savePrefs(false)}render()}else render()}));
   unsub.push(col.onSnapshot(s=>{ev=s.docs.map(d=>({...d.data(),id:d.id}));window.ER=1;render();if(stack.includes('metas'))metasView()}))}}catch{}}
  if(!col){try{ev=leoLimpaEventos(JSON.parse(localStorage.getItem(LS)||'[]'));meta={gone:[],skip:{},done:{},ov:{},...leoLimpaDados(JSON.parse(localStorage.getItem('leo-meta')||'{}'))}}catch{}if(!local)toast('Sem conta aqui: salvando só neste aparelho')}
- applyPrefs();anim=1;render();setTimeout(tryNovo,4500);setTimeout(()=>{if(!P.gimp&&(!col||window.MR)&&$('#home').classList.contains('on')&&!stack.length)openG()},2500);
+ applyPrefs();anim=1;render();setTimeout(tryNovo,4500);setTimeout(()=>{if(!P.gimp&&(!col||window.MR)&&$('#home').classList.contains('on')&&!stack.length&&!$('#sh.on'))openG()},2500);
  if(!dict){try{dict=await tm(claude.use('dictation'),6000);smp=await tm(claude.use('sample'),6000)}catch{}if(!dict&&typeof claude==='undefined')dict=leoNatDict()||leoWebDict();
   if(dict){$('#mic').hidden=false;dict.onFinal(({text})=>{$('#txt').value=($('#txt').value+' '+text).trim()});dict.onState(({state})=>$('#mic').classList.toggle('rec',state==='listening'))}}}
 /* Fora do Claude, sair desconecta a conta e limpa este aparelho: a agenda continua guardada na conta.
@@ -23,7 +23,7 @@ async function enter(local){P.modo=local?'local':'conta';savePrefs();document.do
 async function sairConta(){if(ggGet('leo-g-pend')&&ggOk()){toast('Salvando sua agenda…');clearTimeout(ggTimer);await ggSync();for(let i=0;i<40&&ggBusy;i++)await new Promise(r=>setTimeout(r,150))}
  if(ggGet('leo-g-pend'))return scope('Algumas mudanças ainda não foram salvas na sua conta. Se sair agora, elas se perdem.','Sair mesmo assim',()=>ggDisc(true),'Tentar salvar de novo',()=>ggSync(true));ggDisc(true)}
 function sair(){if(typeof claude==='undefined')return sairConta();unsub.forEach(f=>{try{if(typeof f==='function')f()}catch{}});unsub=[];col=null;mdoc=null;ev=[];meta={gone:[],skip:{},done:{},ov:{}};P.modo='';savePrefs();closeAll();document.documentElement.classList.remove('dentro');$('#home').classList.remove('on');$('#login').classList.add('on');toast('Você saiu')}
-async function wipe(){for(const id of ev.map(e=>e.id))await del(id);meta.gone=[];meta.skip={};meta.done={};meta.ov={};saveMeta();toast('Compromissos apagados')}
+async function wipe(){await delMany(ev.map(e=>e.id));meta.gone=[];meta.skip={};meta.done={};meta.ov={};saveMeta();toast('Compromissos apagados')}
 $('#go').onclick=()=>enter(false);
 $('#menu').onclick=()=>$('#dw').classList.add('on');$('#dw').onclick=e=>{if(e.target.id==='dw')$('#dw').classList.remove('on')};
 /* no menu lateral cada item abre a página do zero (sem empilhar páginas umas sobre as outras) */

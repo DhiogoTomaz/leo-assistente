@@ -3,6 +3,8 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
+/* BASE=/ roda contra a versão oficial (raiz); sem BASE, contra /teste/. O service worker da raiz fica bloqueado para as rotas falsas valerem. */
+const BASE = process.env.BASE === '/' ? '/' : '/teste/', DIR = BASE === '/' ? '' : 'teste/';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -28,7 +30,7 @@ const NUVEM = `{"app":"leo","v":1,"t":1,
 
 let browser, base;
 async function abrir({ nuvem = null, ls = {}, w = 1440, hgt = 900 } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: hgt } }), errs = [], fora = [];
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt } }), errs = [], fora = [];
   await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   await ctx.route(/www\.googleapis\.com/, r => {
     const u = r.request().url(), m = r.request().method(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
@@ -65,7 +67,7 @@ async function passear(p) {
 (async () => {
   console.log('• Validação (sem navegador)');
   {
-    const D = require('../teste/js/dados.js');
+    const D = require('../' + DIR + 'js/dados.js');
     const m = D.leoLimpaDados(JSON.parse('{"__proto__":{"poluido":1,"rot":"x"},"skip":{"__proto__":["2026-12-09"]},"ov":{"__proto__":{"t":"a"}}}'));
     espera('meta: protótipo continua o de um objeto comum', Object.getPrototypeOf(m) === Object.prototype && !('poluido' in m), true);
     espera('meta.skip/ov: __proto__ não troca o protótipo', Object.getPrototypeOf(m.skip) === Object.prototype && Object.getPrototypeOf(m.ov) === Object.prototype, true);
@@ -77,13 +79,13 @@ async function passear(p) {
     espera('rotina/tarefas/metas com id do Object.prototype descartadas', mm.rot.length + mm.tasks.length + mm.goals.length, 0);
     espera('dado válido volta igual', JSON.stringify(D.leoLimpaDados({ gone: ['a'], skip: { r1: ['2026-12-09'] }, done: {}, ov: {}, x: 1 })), '{"gone":["a"],"skip":{"r1":["2026-12-09"]},"done":{},"ov":{},"x":1}');
     espera('nada poluiu o Object.prototype', ({}).poluido, undefined);
-    const L = require('../teste/js/leo-local.js');
+    const L = require('../' + DIR + 'js/leo-local.js');
     let pior = 0; for (const t of [', ', 'e e ', 'toda segunda, terca e ', 'eu entao ai ', '10h ', 'amanha ']) { const s = t.repeat(Math.ceil(500 / t.length)).slice(0, 500) + '!x'; const a = performance.now(); try { L.leoParse(s, new Date(2026, 11, 9), '2026-12-09'); L.leoPlan(s, new Date(2026, 11, 9)); } catch {} pior = Math.max(pior, performance.now() - a); }
     espera('“Léo, organiza” com 500 caracteres maliciosos termina rápido (ms)', Math.round(pior), v => v < 300);
   }
 
   browser = await chromium.launch();
-  await new Promise(r => srv.listen(0, r)); base = 'http://localhost:' + srv.address().port + '/teste/';
+  await new Promise(r => srv.listen(0, r)); base = 'http://localhost:' + srv.address().port + BASE;
 
   console.log('• leo.json adulterado na nuvem');
   {
@@ -142,7 +144,7 @@ async function passear(p) {
 
   console.log('• Moldura (clickjacking) no endereço público');
   {
-    const ctx = await browser.newContext(), PUB = 'https://dhiogotomaz.github.io/leo-assistente/teste/';
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), PUB = 'https://dhiogotomaz.github.io/leo-assistente' + BASE;
     await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     await ctx.route(/^https:\/\/dhiogotomaz\.github\.io\/leo-assistente\//, r => {
       const f = arquivo(decodeURIComponent(new URL(r.request().url()).pathname.replace('/leo-assistente', '')));

@@ -4,4 +4,10 @@
     <string name="title_activity_main">Léo</string>
     <string name="package_name">com.dhiogotomaz.leo</string>
     <string name="custom_url_scheme">com.dhiogotomaz.leo</string>
+    <string name="atalho_novo">Novo</string>
+    <string name="atalho_novo_longo">Novo compromisso</string>
+    <string name="atalho_falar">Falar</string>
+    <string name="atalho_falar_longo">Falar com o Léo</string>
+    <string name="atalho_hoje">Hoje</string>
+    <string name="atalho_hoje_longo">Ver o dia de hoje</string>
 </resources>
