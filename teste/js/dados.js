@@ -99,6 +99,23 @@ function leoLimpaMeta(x) {
   if ('por' in x) o.por = leoTexto(x.por, 300);
   return leoExtras(x, o, ['id', 't', 'em', 'n', 'min', 'per', 'ate', 'steps', 'si', 'at', 'pz', 'por']);
 }
+/* Fechar o dia: um registro por dia {h humor 0-3, e energia 0-2, f feitos, a abertos, ad adiadas, so soltas, at}.
+   Só datas válidas, só os 400 dias mais recentes, números inteiros dentro dos limites; o resto some. */
+var LEO_FECH_MAX = 400;
+function leoLimpaFech(F) {
+  var o = {}; if (!leoObj(F)) return o;
+  var ks = Object.keys(F).filter(function (k) { return LEO_DATA.test(k) && leoObj(F[k]); }).sort().slice(-LEO_FECH_MAX);
+  var int = function (v, a, b) { v = typeof v === 'number' ? v : NaN; return Number.isInteger(v) && v >= a && v <= b ? v : null; };
+  ks.forEach(function (k) {
+    var r = F[k], n = {}, x;
+    if ((x = int(r.h, 0, 3)) != null) n.h = x;
+    if ((x = int(r.e, 0, 2)) != null) n.e = x;
+    ['f', 'a', 'ad', 'so'].forEach(function (c) { if ((x = int(r[c], 0, 999)) != null) n[c] = x; });
+    if (typeof r.at === 'number' && isFinite(r.at) && r.at > 0) n.at = Math.round(r.at);
+    o[k] = n;
+  });
+  return o;
+}
 function leoLista(L, f) { return Array.isArray(L) ? L.map(f).filter(Boolean) : []; }
 
 /* Dados gerais (rotina, tarefas, metas, sono, exceções). Campos que o app não conhece ficam como estão. */
@@ -129,6 +146,7 @@ function leoLimpaDados(m) {
   if ('gday' in o && !(typeof o.gday === 'string' && LEO_DATA.test(o.gday))) delete o.gday;
   if ('prefs' in o) o.prefs = leoLimpaPrefs(o.prefs);
   if ('plano' in o && !leoObj(o.plano)) delete o.plano;
+  if ('fech' in o) o.fech = leoLimpaFech(o.fech);
   return o;
 }
 
@@ -141,11 +159,11 @@ function leoLimpaPrefs(p) {
   var sn = function (k) { if (k in o && typeof o[k] !== 'boolean') o[k] = !!o[k]; };
   if ('nome' in o) o.nome = leoTexto(o.nome, 60);
   um('tema', ['auto', 'claro', 'escuro']); um('cor', ['laranja', 'azul', 'verde', 'rosa']); um('modo', ['', 'local', 'conta']);
-  sn('calmo'); sn('rot'); sn('lem');
-  num('ini', 0, 23); num('ant', 0, 240); num('meta', 3, 14); num('gimp', 0, 1);
+  sn('calmo'); sn('rot'); sn('lem'); sn('fech');
+  num('ini', 0, 23); num('ant', 0, 240); num('meta', 3, 14); num('gimp', 0, 1); num('fh', 16, 23);
   if ('novo' in o) o.novo = leoTexto(o.novo, 20);
   if ('foto' in o && o.foto !== '' && !(typeof o.foto === 'string' && o.foto.length <= 600000 && LEO_FOTO.test(o.foto))) delete o.foto;
   return o;
 }
 
-if (typeof module !== 'undefined') module.exports = { leoLimpaEventos: leoLimpaEventos, leoLimpaDados: leoLimpaDados, leoLimpaPrefs: leoLimpaPrefs, leoTexto: leoTexto };
+if (typeof module !== 'undefined') module.exports = { leoLimpaEventos: leoLimpaEventos, leoLimpaDados: leoLimpaDados, leoLimpaPrefs: leoLimpaPrefs, leoLimpaFech: leoLimpaFech, leoTexto: leoTexto };

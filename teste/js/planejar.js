@@ -14,9 +14,10 @@ function plMin(x){return x.min||45}
 /* Blocos do plano que já passaram e cuja tarefa não foi concluída. */
 function plSobras(){const t=plHoje(),n=plNow(),T=meta.tasks||[],vis=new Set();
  return ev.filter(e=>e.tk&&e.d<=t&&e.d>=addD(t,-3)&&(e.d<t||mm(e.f||e.h)<=n)).map(e=>T.find(x=>x.id===e.tk&&!x.ok)).filter(x=>x&&!vis.has(x.id)&&vis.add(x.id))}
-function plAbrir(){const t=plHoje();plK=plNow()>=20*60?addD(t,1):sel>t?sel:t;plE=meta.plano&&meta.plano.e!=null?Math.min(2,Math.max(0,Math.round(+meta.plano.e)||0)):1;
+/* k0: abrir já num dia (o "Fechar o dia" abre em amanhã); energia: a que a pessoa disse ao fechar o dia anterior, senão a do último plano */
+function plAbrir(k0,pular){const t=plHoje();plK=typeof k0==='string'&&LEO_DATA.test(k0)&&k0>=t?k0:plNow()>=20*60?addD(t,1):sel>t?sel:t;{const fe=typeof fcEnergia==='function'?fcEnergia(plK):null;plE=fe!=null?fe:meta.plano&&meta.plano.e!=null?Math.min(2,Math.max(0,Math.round(+meta.plano.e)||0)):1}
  const P0=plPend(),score=x=>(x.d?x.d<=addD(plK,1)?0:1:2);plTop=P0.slice().sort((a,b)=>score(a)-score(b)||(a.d||'9').localeCompare(b.d||'9')).slice(0,Math.min(3,P0.length)).map(x=>x.id);
- plMan={};plStep=plSobras().length?0:1;$('#dw').classList.remove('on');plDesenha();$('#sh5').classList.add('on')}
+ plMan={};plStep=pular===true||!plSobras().length?1:0;$('#dw').classList.remove('on');plDesenha();$('#sh5').classList.add('on')}
 function plFechar(){$('#sh5').classList.remove('on')}
 function plIr(s){plStep=s;plDesenha();$('#sh5 .pan-sc').scrollTop=0}
 function plChips(L,on,cb,cls){const w=h('div','pl-ch'+(cls?' '+cls:''));L.forEach((x,i)=>{const b=h('button');if(x.e){b.append(h('span','pl-em',x.e),h('b',0,x.t));if(x.s)b.append(h('small',0,x.s))}else b.textContent=x.t;b.setAttribute('aria-pressed',i===on);b.onclick=()=>cb(i);w.append(b)});return w}
@@ -32,7 +33,7 @@ function plFecharDia(b,ok){const S=plSobras();if(!S.length)return plIr(1);
 function plCheckin(b,ok,vt){const t=plHoje(),P0=plPend();$('#pl-t').textContent='Vamos planejar '+plQuando(plK);
  $('#pl-s').textContent='Três perguntas rápidas e o Léo monta o seu dia em volta dos compromissos, das metas e do seu sono.';
  const D=[t,addD(t,1)];if(plNow()>=22*60)D.shift();
- b.append(h('h5',0,'Qual dia?'),plChips(D.map(k=>({t:cap(plQuando(k))})),D.indexOf(plK),i=>{plK=D[i];plDesenha()},'pl-dia'));
+ b.append(h('h5',0,'Qual dia?'),plChips(D.map(k=>({t:cap(plQuando(k))})),D.indexOf(plK),i=>{plK=D[i];{const fe=typeof fcEnergia==='function'?fcEnergia(plK):null;if(fe!=null)plE=fe}plDesenha()},'pl-dia'));
  b.append(h('h5',0,'Como está sua energia?'),plChips(PL_EN,plE,i=>{plE=i;plDesenha()},'pl-en'));
  if(P0.length){b.append(h('h5',0,'O que é mais importante? (até 3)'));const w=h('div','pl-top');
   P0.slice().sort((a,c)=>(a.d||'9').localeCompare(c.d||'9')).forEach(x=>{const i=plTop.indexOf(x.id),bt=h('button','pl-st'+(i>=0?' on':''));
