@@ -29,21 +29,21 @@ function leoDates(n,now){var out=[],today=new Date(now.getFullYear(),now.getMont
  re=/\b(?:semana que vem|proxima semana|semana seguinte)\b/g;while((m=re.exec(n)))add(m.index,m.index+m[0].length,{date:leoAdd(today,7),soft:1});
  re=/\b(?:(?:n|est|ness)?[eo]s?\s+)?fi(?:m|nal) de semana\b/g;while((m=re.exec(n)))add(m.index,m.index+m[0].length,{date:leoNext(today,6,false)});
  // datas com número
- re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g;
+ re=/\b(?:(?:no |o )?dia\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g;
  while((m=re.exec(n))){var D=+m[1],M=+m[2]-1,Y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):null,dt=leoDM(today,D,M,Y);if(dt)add(m.index,m.index+m[0].length,{date:dt})}
  re=new RegExp('\\b(?:(?:no |o )?dia\\s+)?(\\d{1,2})(?:\\s*(?:o|º))?\\s+de\\s+('+LEO_MES.join('|')+')(?:\\s+de\\s+(\\d{4}))?\\b','g');
  while((m=re.exec(n))){var dt2=leoDM(today,+m[1],LEO_MES.indexOf(m[2]),m[3]?+m[3]:null);if(dt2)add(m.index,m.index+m[0].length,{date:dt2})}
  re=/\b(?:todo |todos os |no |o )?dias?\s+(\d{1,2})\b(?!\s*(?:\/|de\s+(?:janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)))/g;
- while((m=re.exec(n))){var d0=+m[1];if(d0<1||d0>31)continue;var c=new Date(today.getFullYear(),today.getMonth(),d0,12);if(c.getMonth()!==today.getMonth())continue;if(c<today)c=new Date(today.getFullYear(),today.getMonth()+1,d0,12);add(m.index,m.index+m[0].length,{date:c})}
+ while((m=re.exec(n))){var d0=+m[1];if(d0<1||d0>31)continue;var c=null;for(var j=0;j<13&&!c;j++){var cj=new Date(today.getFullYear(),today.getMonth()+j,d0,12);if(cj.getDate()===d0&&cj>=today)c=cj}if(!c)continue;add(m.index,m.index+m[0].length,{date:c})}
  // dias da semana
  re=new RegExp('\\b(?:(na|no|nesta|neste|esta|este|essa|nessa|proxima|proximo|na proxima|no proximo|na outra|outra)\\s+)?'+WD+'(?:\\s+que vem)?\\b','g');
- while((m=re.exec(n))){var wd=LEO_WD[m[2]],nx=/proxim|que vem|outra/.test(m[0]);add(m.index,m.index+m[0].length,{date:leoNext(today,wd,nx),wd:wd})}
+ while((m=re.exec(n))){var wd=LEO_WD[m[2]],nx=/proxim|que vem|outra/.test(m[0]);var dn=leoNext(today,wd,nx);add(m.index,m.index+m[0].length,{date:dn,wd:wd,same:!nx&&+dn===+today&&!/^(?:nesta|neste|esta|este|essa|nessa)\s/.test(m[0])})}
  // semana que vem + dia da semana: "quarta da semana que vem"
  out.sort(function(a,b){return a.s-b.s});
  for(var i=0;i<out.length-1;i++){if(out[i].wd!=null&&out[i+1].soft&&/^\s*(?:da|na)?\s*$/.test(n.slice(out[i].e,out[i+1].s))){var t=out[i].date;if((t-today)/864e5<7)out[i].date=leoAdd(t,7);out[i].e=out[i+1].e;out.splice(i+1,1)}}
  return out}
 function leoNext(today,wd,strict){var d=(wd-today.getDay()+7)%7;if(d===0&&strict)d=7;return leoAdd(today,d)}
-function leoDM(today,D,M,Y){if(M<0||M>11||D<1||D>31)return null;var y=Y||today.getFullYear(),c=new Date(y,M,D,12);if(c.getMonth()!==M)return null;if(!Y&&c<today)c=new Date(y+1,M,D,12);return c}
+function leoDM(today,D,M,Y){if(M<0||M>11||D<1||D>31)return null;var y=Y||today.getFullYear();for(var i=0;i<(Y?1:9);i++){var c=new Date(y+i,M,D,12);if(c.getMonth()===M&&(Y||c>=today))return c}return null}
 
 /* Acha horários. Devolve [{s,e,h,m,end?}] */
 function leoTimes(n){var out=[],m,re;
@@ -83,7 +83,7 @@ function leoTitle(orig,n,mask){var s='',i;for(i=0;i<orig.length;i++)s+=mask[i]?'
 /* Analisa um trecho já separado */
 function leoPiece(orig,now){var n=leoNorm(orig),mask=new Array(orig.length).fill(false),D=leoDates(n,now),T=leoTimes(n),o={d:null,h:'',f:'',w:null,weekly:0};
  function hide(a,b){for(var i=a;i<b;i++)mask[i]=true}
- D.forEach(function(x){hide(x.s,x.e);if(x.w){o.w=x.w;if(x.date&&!o.d)o.d=x.date}else if(x.weekly)o.weekly=1;else if(x.date&&!o.d)o.d=x.date});
+ D.forEach(function(x){hide(x.s,x.e);if(x.w){o.w=x.w;if(x.date&&!o.d)o.d=x.date}else if(x.weekly)o.weekly=1;else if(x.date&&!o.d){o.d=x.date;o.same=!!x.same}});
  if(T.length){var a=T[0];hide(a.pre!=null?a.pre:a.s,a.e);
   var between=function(x,y){return n.slice(x.e,y.s)};
   var b=T[1];
@@ -146,7 +146,10 @@ function leoParse(text,now,defDay){now=now||new Date();var today=new Date(now.ge
    continue}
   if(p.d)ctxD=p.d;var d=p.d||ctxD||base;
   var w=p.w||(p.weekly?[d.getDay()]:null);
-  gid++;out.push({t:p.t,d:d,h:p.h,f:p.f,w:w,ex:!!(p.d||p.w),g:gid})}
+  gid++;out.push({t:p.t,d:d,h:p.h,f:p.f,w:w,ex:!!(p.d||p.w),g:gid,sm:p.same&&d===p.d})}
+ var nowM=now.getHours()*60+now.getMinutes();
+ /* "sexta 9h" dito numa sexta depois das 9h: é a próxima sexta, não um horário que já passou */
+ out.forEach(function(e){if(e.sm&&!e.w&&e.h&&+e.d===+today){var a=e.h.split(':');if(+a[0]*60+ +a[1]<nowM)e.d=leoAdd(today,7)}});
  return out.map(function(e){var o={t:e.t.slice(0,120),d:leoYmd(e.d instanceof Date?e.d:base),h:e.h||'',f:e.h&&e.f?e.f:''};if(e.w&&e.w.length)o.w=e.w.slice().sort();return o})}
 
 /* ===== Metas: plano montado no aparelho ===== */

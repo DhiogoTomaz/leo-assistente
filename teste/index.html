@@ -12,7 +12,7 @@
 <link rel='stylesheet' href='css/app.css?v=3.15.0-t2'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
-<section id='login' class='scr on'><div class='lg'>
+<section id='login' class='scr on'><div class='lg' role='main'>
 <div class='lg-a'>
 <div class='lg-hero'><i class='ring'></i><i class='ring r2'></i><i class='ring r3'></i><img class='logo' alt='Léo'></div>
 <h1>Léo</h1>
@@ -34,10 +34,10 @@
 <p class='legal'>Ao continuar, você concorda com os <a href='#' data-go='termos'>Termos de uso</a> e a <a href='#' data-go='priv'>Política de privacidade</a>.</p>
 </div>
 </div></section>
-<section id='home' class='scr'><div class='wrap col'>
+<section id='home' class='scr'><div class='wrap col' role='main'>
 <div class='hud' id='hud'><div class='hud-bg' id='hudbg'></div>
 <header class='hd'><button class='ib' id='menu' aria-label='Abrir menu'><i data-i='menu'></i></button><div class='hd-t'><p id='hi'>Olá,</p><h2 id='nm'></h2><span class='hd-c' id='hdc'></span></div><img class='av logo' alt=''></header>
-<div class='vseg' id='vw' role='tablist' aria-label='Visão da agenda'><i class='th'></i><button data-v='dia'>Dia</button><button data-v='semana'>Semana</button><button data-v='mes'>Mês</button><button data-v='ano'>Ano</button></div>
+<div class='vseg' id='vw' role='group' aria-label='Visão da agenda'><i class='th'></i><button data-v='dia'>Dia</button><button data-v='semana'>Semana</button><button data-v='mes'>Mês</button><button data-v='ano'>Ano</button></div>
 <div class='pb'><div class='pt'><b id='ptl'></b><small id='pts'></small></div><div class='pn'><button class='cap' id='hj'>Hoje</button><button class='ib sm' id='pv' aria-label='Anterior'><i data-i='back'></i></button><button class='ib sm' id='nxp' aria-label='Próximo'><i data-i='chev'></i></button></div></div>
 <span id='nx'></span>
 <div class='qk' id='qk'><button data-go='sono'><i data-i='moon'></i><span><b id='qs'></b><small>Sono esta noite</small></span></button><button data-plan class='qp'><i data-i='spark'></i><span><b>Planejar dia</b><small>Encaixar tarefas</small></span></button><button data-go='metas' class='qm'><i data-i='target'></i><span><b id='qm'>Metas</b><small>Suas metas</small></span></button><button data-go='otim'><i data-i='trend'></i><span><b>Otimizar</b><small>Pontos da rotina</small></span></button><button data-go='tar'><i data-i='tasks'></i><span><b id='qt'></b><small>Tarefas</small></span></button></div>
@@ -52,12 +52,12 @@
 <button class='pn-sec pn-tar' data-go='tar'><i data-i='tasks'></i><span id='pn-tar'></span><i data-i='chev'></i></button>
 <button class='pn-sec pn-tar pn-pl' data-plan><i data-i='spark'></i><span><b>Planejar meu dia</b>O Léo encaixa suas tarefas nos horários livres</span><i data-i='chev'></i></button>
 </aside>
-<nav class='dock'><button id='bt'><i data-i='cal'></i>Hoje</button><button class='plus' id='add' aria-label='Novo compromisso'><i data-i='plus'></i></button><button id='bs'><i data-i='set'></i>Ajustes</button></nav>
+<nav class='dock' aria-label='Atalhos'><button id='bt'><i data-i='cal'></i>Hoje</button><button class='plus' id='add' aria-label='Novo compromisso'><i data-i='plus'></i></button><button id='bs'><i data-i='set'></i>Ajustes</button></nav>
 </section>
 <div class='ov' id='dw'><aside class='drawer' aria-label='Menu'>
 <div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><small id='dwm'></small></div></div>
 <button class='btn pri dw-add' id='dw-add'><i data-i='plus'></i>Novo compromisso</button>
-<nav class='nav nav-t'>
+<nav class='nav nav-t' aria-label='Seções'>
 <button data-go='hoje'><i data-i='cal'></i>Agenda de hoje</button>
 <button data-go='dash'><i data-i='trend'></i>Dashboard</button>
 <button data-go='tar'><i data-i='tasks'></i>Tarefas</button>
@@ -72,7 +72,7 @@
 <button data-go='priv'><i data-i='shield'></i>Privacidade</button>
 <button data-go='nuvem'><i data-i='lock'></i>Onde ficam seus dados</button>
 </nav>
-<nav class='nav nav-b'>
+<nav class='nav nav-b' aria-label='Conta e ajustes'>
 <button data-go='conta'><i data-i='user'></i>Conta</button>
 <button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
@@ -234,4 +234,5 @@
 <script src='js/google.js?v=3.15.0-t2'></script>
 <script src='js/microsoft.js?v=3.15.0-t2'></script>
 <script src='js/main.js?v=3.15.0-t2'></script>
+<script src='js/acessivel.js?v=3.15.0-t2'></script>
 </body></html>
