@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Atalhos do Léo (tocar e segurar o ícone do app). Cada um abre o app com um link leo://, que o
+     JavaScript recebe pelo evento appUrlOpen do plugin App (js/app-nativo.js). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="novo" android:enabled="true" android:icon="@drawable/ic_atalho_novo"
+        android:shortcutShortLabel="@string/atalho_novo" android:shortcutLongLabel="@string/atalho_novo_longo">
+        <intent android:action="android.intent.action.VIEW" android:data="leo://novo"
+            android:targetPackage="com.dhiogotomaz.leo" android:targetClass="com.dhiogotomaz.leo.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="falar" android:enabled="true" android:icon="@drawable/ic_atalho_falar"
+        android:shortcutShortLabel="@string/atalho_falar" android:shortcutLongLabel="@string/atalho_falar_longo">
+        <intent android:action="android.intent.action.VIEW" android:data="leo://falar"
+            android:targetPackage="com.dhiogotomaz.leo" android:targetClass="com.dhiogotomaz.leo.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="hoje" android:enabled="true" android:icon="@drawable/ic_atalho_hoje"
+        android:shortcutShortLabel="@string/atalho_hoje" android:shortcutLongLabel="@string/atalho_hoje_longo">
+        <intent android:action="android.intent.action.VIEW" android:data="leo://hoje"
+            android:targetPackage="com.dhiogotomaz.leo" android:targetClass="com.dhiogotomaz.leo.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,4 +1,4 @@
-// Teste do Léo "como app": finge o Capacitor e os plugins nativos (voz e login do Google) num navegador
+// Teste do Léo "como app": finge o Capacitor e os plugins nativos (voz, login do Google, notificações e App) num navegador
 // para conferir que o JavaScript usa os plugins quando roda no celular.
 // Uso: node tests/nativo.mjs   (precisa do Playwright)
 import { createRequire } from 'node:module';
@@ -17,7 +17,8 @@ const srv = http.createServer((q, r) => {
 });
 
 // Capacitor de mentira: plataforma, plugins e um registro do que o app chamou.
-function falsoCapacitor(plataforma) {
+function falsoCapacitor(arg) {
+  const plataforma = typeof arg === 'string' ? arg : arg.plataforma, opc = typeof arg === 'string' ? {} : arg;
   window.__chamadas = [];
   const anota = (p, m, a) => window.__chamadas.push(p + '.' + m + (a ? ' ' + JSON.stringify(a) : ''));
   const ouvintes = {};
@@ -38,7 +39,27 @@ function falsoCapacitor(plataforma) {
     login: async o => (anota('google', 'login', o), { provider: 'google', result: { responseType: 'online', accessToken: { token: 'tok-nativo' }, idToken: 'x', profile: { email: 'ana@exemplo.com', name: 'Ana Souza' } } }),
     logout: async () => anota('google', 'logout'),
   };
-  const P = { SpeechRecognition, SocialLogin };
+  // Notificações do sistema: guarda as agendadas como o iPhone guardaria (no máximo 64).
+  const ln = window.__ln = { perm: opc.perm || 'prompt', pend: new Map(), agendou: 0, cancelou: 0, pedidos: 0 };
+  const em = window.__emite = (n, d) => (ouvintes[n] || []).forEach(f => f(d));
+  const LocalNotifications = {
+    checkPermissions: async () => ({ display: ln.perm }),
+    requestPermissions: async () => { ln.pedidos++; ln.perm = 'granted'; return { display: ln.perm }; },
+    getPending: async () => ({ notifications: [...ln.pend.values()].map(n => ({ id: n.id, title: n.title, body: n.body, schedule: n.schedule, extra: n.extra })) }),
+    cancel: async o => { for (const n of o.notifications) { ln.pend.delete(n.id); ln.cancelou++; } },
+    schedule: async o => { if (ln.perm !== 'granted') throw new Error('agendou sem permissão');
+      for (const n of o.notifications) { if (!Number.isInteger(n.id) || n.id < 1 || n.id > 2147483647) throw new Error('id inválido ' + n.id); ln.pend.set(n.id, n); ln.agendou++; }
+      if (ln.pend.size > 64) throw new Error('passou de 64 pendentes: ' + ln.pend.size);
+      return { notifications: o.notifications.map(n => ({ id: n.id })) }; },
+    addListener: async (n, f) => { (ouvintes[n] = ouvintes[n] || []).push(f); return { remove: async () => {} }; },
+  };
+  const App = {
+    getLaunchUrl: async () => (opc.link ? { url: opc.link } : {}),
+    // no iPhone o link que abriu o app chega duas vezes: em getLaunchUrl e no appUrlOpen guardado até alguém ouvir
+    addListener: async (n, f) => { (ouvintes[n] = ouvintes[n] || []).push(f); if (n === 'appUrlOpen' && opc.link) setTimeout(() => f({ url: opc.link }), 0); return { remove: async () => {} }; },
+    minimizeApp: async () => anota('app', 'minimizeApp'),
+  };
+  const P = { SpeechRecognition, SocialLogin, LocalNotifications, App };
   window.Capacitor = { isNativePlatform: () => true, getPlatform: () => plataforma, isPluginAvailable: n => n in P, registerPlugin: n => P[n] };
 }
 
@@ -84,6 +105,91 @@ function falsoCapacitor(plataforma) {
       espera('iPhone sem ID do cliente iOS avisa', await page.locator('#toast').textContent(), /ainda não está ativado/);
       espera('não chama o SDK sem configurar', ch.filter(c => /^google\./.test(c)).length, 0);
     }
+    espera('erros', errs.length ? errs.join(' | ') : '0', '0');
+    await ctx.close();
+  }
+  // Lembretes como notificações do sistema, atalhos do ícone (links leo://) e toque na notificação.
+  for (const plataforma of ['ios', 'android']) {
+    console.log('• ' + plataforma + ': lembretes e atalhos');
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage(), errs = [];
+    await page.addInitScript(falsoCapacitor, { plataforma, link: plataforma === 'ios' ? 'leo://falar' : '' });
+    await page.addInitScript(() => {
+      localStorage.setItem('leo-g', JSON.stringify({ email: 'ana@exemplo.com', name: 'Ana' })); localStorage.setItem('leo-prefs', JSON.stringify({ modo: 'local', gimp: 1, novo: '9', nome: 'Ana' }));
+      const d = new Date(), k = n => { const x = new Date(d); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+      localStorage.setItem('leo-eventos', JSON.stringify([{ id: 'e1', t: '🏫 Prova', d: k(1), h: '09:00', f: '10:00' }, { id: 'e2', t: 'Dentista', d: k(3), h: '14:30', f: '15:00' }]));
+    });
+    await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    await ctx.route(/www\.googleapis\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify(/upload/.test(r.request().url()) ? { id: 'f1' } : { files: [] }) }));
+    page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+    await page.goto(url); await page.waitForTimeout(2600);
+    const ln = () => page.evaluate(() => ({ ...window.__ln, pend: [...window.__ln.pend.values()] }));
+    if (plataforma === 'ios') { // aberto pelo atalho "Falar com o Léo" com o app fechado
+      espera('atalho abre o novo compromisso', await page.locator('#sh').evaluate(e => e.classList.contains('on')), true);
+      espera('atalho já começa a ouvir (uma vez só)', (await page.evaluate(() => window.__chamadas)).filter(c => /voz\.start/.test(c)).length, 1);
+      await page.waitForTimeout(3600);
+      espera('texto ditado pelo atalho', await page.locator('#txt').inputValue(), 'amanhã 9h dentista');
+      await page.evaluate(() => window.__emite('appUrlOpen', { url: 'leo://hoje' })); await page.waitForTimeout(400);
+      espera('leo://hoje fecha a folha', await page.locator('#sh').evaluate(e => e.classList.contains('on')), false);
+    }
+    espera('não agenda sem permissão', (await ln()).agendou, 0);
+    espera('não pede permissão sozinho', (await ln()).pedidos, 0);
+    await page.evaluate(() => go('cfg')); await page.waitForTimeout(400);
+    espera('texto da permissão', await page.locator('#s-permt').textContent(), 'Toque para permitir');
+    espera('rótulo sem "navegador"', await page.locator('#s-perm span').evaluate(e => e.firstChild.nodeValue), 'Notificações');
+    await page.locator('#s-perm').click(); await page.waitForTimeout(800);
+    espera('pediu a permissão', (await ln()).pedidos, 1);
+    espera('permissão concedida', await page.locator('#s-permt').textContent(), 'Permitidas');
+    let s = await ln();
+    const dorme = s.pend.filter(n => /desacelerar/.test(n.title)).length, prova = s.pend.find(n => /Prova/.test(n.title));
+    espera('agendou os avisos de dormir da semana', dorme >= 7 && dorme <= 8, true);
+    espera('agendou a prova 15 min antes', prova ? new Date(prova.schedule.at).getHours() + ':' + new Date(prova.schedule.at).getMinutes() + ' ' + prova.body : '-', '8:45 Começa em 15 min, às 09:00');
+    espera('sem alarme exato (Android)', s.pend.every(n => n.isExactNotification === false && n.schedule.allowWhileIdle === true), true);
+    espera('título sem emoji', prova ? prova.title : '-', 'Léo: Prova');
+    espera('nada no passado', s.pend.every(n => new Date(n.schedule.at).getTime() > Date.now()), true);
+    const ag0 = s.agendou, total0 = s.pend.length;
+    await page.evaluate(() => { render(); render(); savePrefs(false); }); await page.waitForTimeout(1900);
+    espera('sem mudança, não refaz', (await ln()).agendou, ag0);
+    await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); put({ id: 'e3', t: 'Treino', d: ymd(d), h: '18:00', f: '19:00' }); }); await page.waitForTimeout(1900);
+    s = await ln();
+    espera('novo compromisso: agenda só ele', s.agendou - ag0, 1);
+    espera('novo compromisso: total', s.pend.length, total0 + 1);
+    await page.evaluate(() => del('e2')); await page.waitForTimeout(1900);
+    s = await ln();
+    espera('apagar: cancela o aviso', s.pend.some(n => /Dentista/.test(n.title)), false);
+    await page.evaluate(() => { P.ant = 30; savePrefs(true); }); await page.waitForTimeout(1900);
+    s = await ln();
+    espera('mudar a antecedência remarca', (s.pend.find(n => /Treino/.test(n.title)) || {}).body, 'Começa em 30 min, às 18:00');
+    await page.evaluate(() => { for (let i = 0; i < 12; i++) put({ id: 'r' + i, t: 'Aula ' + i, d: ymd(new Date()), h: String(i + 8).padStart(2, '0') + ':59', f: String(i + 9).padStart(2, '0') + ':30', w: [0, 1, 2, 3, 4, 5, 6] }); }); await page.waitForTimeout(2200);
+    s = await ln();
+    espera('limite do iPhone (até 60)', s.pend.length, 60);
+    espera('mantém os mais próximos', Math.max(...s.pend.map(n => new Date(n.schedule.at).getTime())) < Date.now() + 8 * 864e5, true);
+    await page.evaluate(() => { P.lem = false; savePrefs(true); }); await page.waitForTimeout(1900);
+    espera('lembretes desligados: cancela tudo', (await ln()).pend.length, 0);
+    await page.evaluate(() => { P.lem = true; savePrefs(true); }); await page.waitForTimeout(1900);
+    espera('religados: agenda de novo', (await ln()).pend.length, 60);
+    // o aviso dentro do Léo não repete o que o sistema já vai mostrar
+    espera('sem aviso duplicado no app', await page.evaluate(() => [...window.__ln.pend.values()].every(n => [...fired].some(k => k.startsWith(n.extra.d + '|' + n.title.slice(5) + '|')))), true);
+    // tocar na notificação abre o dia certo
+    await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); window.__emite('localNotificationActionPerformed', { actionId: 'tap', notification: { id: 1, extra: { d: ymd(d), sono: 0 } } }); }); await page.waitForTimeout(500);
+    espera('toque abre o dia do compromisso', await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return sel === ymd(d) && view === 'dia' && !stack.length; }), true);
+    await page.evaluate(() => window.__emite('localNotificationActionPerformed', { actionId: 'tap', notification: { id: 2, extra: { d: ymd(new Date()), sono: 1 } } })); await page.waitForTimeout(500);
+    espera('aviso de dormir abre o Sono', await page.evaluate(() => stack.join()), 'sono');
+    await page.evaluate(() => window.__emite('appUrlOpen', { url: 'leo://novo' })); await page.waitForTimeout(500);
+    espera('leo://novo abre o novo compromisso', await page.evaluate(() => $('#sh').classList.contains('on') && !stack.length && sel === ymd(new Date())), true);
+    espera('link do Google é ignorado', await page.evaluate(() => leoLink('com.googleusercontent.apps.123:/oauth2redirect')), false);
+    if (plataforma === 'android') { // Voltar: fecha a folha, depois sai para o segundo plano
+      await page.evaluate(() => window.__emite('backButton', { canGoBack: false })); await page.waitForTimeout(400);
+      espera('Voltar fecha a folha', await page.locator('#sh').evaluate(e => e.classList.contains('on')), false);
+      await page.evaluate(() => window.__emite('backButton', { canGoBack: false })); await page.waitForTimeout(300);
+      espera('Voltar na tela inicial minimiza', (await page.evaluate(() => window.__chamadas)).includes('app.minimizeApp'), true);
+    }
+    // voltar ao app depois de bloquear as notificações nos Ajustes
+    const c0 = (await ln()).cancelou;
+    await page.evaluate(() => { window.__ln.perm = 'denied'; window.__emite('appStateChange', { isActive: true }); }); await page.waitForTimeout(900);
+    espera('bloqueadas nos Ajustes', await page.locator('#s-permt').textContent(), /^Bloqueadas\. Ative/);
+    espera('bloqueadas: não mexe nos avisos', (await ln()).cancelou, c0);
     espera('erros', errs.length ? errs.join(' | ') : '0', '0');
     await ctx.close();
   }

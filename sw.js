@@ -26,6 +26,7 @@ const FILES = [
   './js/dashboard.js',
   './js/paginas.js',
   './js/arrastar.js',
+  './js/app-nativo.js',
   './js/main.js',
   './leo-logo.webp',
   './novidade-metas.webp',

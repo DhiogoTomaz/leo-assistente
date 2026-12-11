@@ -1,4 +1,4 @@
-function render(){if(!$('#home').classList.contains('on'))return;const n=new Date(),hr=n.getHours(),today=ymd(n),sd=new Date(sel+'T12:00'),y=sd.getFullYear(),m=sd.getMonth();
+function render(){if(typeof lnPedir==='function')lnPedir();if(!$('#home').classList.contains('on'))return;const n=new Date(),hr=n.getHours(),today=ymd(n),sd=new Date(sel+'T12:00'),y=sd.getFullYear(),m=sd.getMonth();
  $('#hi').textContent=(hr<5||hr>=18?'Boa noite':hr<12?'Bom dia':'Boa tarde')+',';
  const V=['dia','semana','mes','ano'];$('#vw').style.setProperty('--i',V.indexOf(view));$$('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  let t='',s='',cur=false;const cnt=p=>ev.filter(e=>e.d.startsWith(p)).length;
