@@ -173,3 +173,7 @@ $$('[data-agora]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
 addEventListener('keydown',e=>{if(e.key!=='Escape'||!$('#ag').classList.contains('on')||$('#sh2.on'))return;e.stopPropagation();e.preventDefault();agVoltar()},true);
 /* "Hoje está difícil" também no Planejar meu dia (check-in de hoje) */
 {const ck=plCheckin;plCheckin=function(b,ok,vt){ck(b,ok,vt);if(plK!==plHoje())return;const d=h('button','btn ghost ag-pldif');d.innerHTML=`<span class='ico'><svg viewBox='0 0 24 24' aria-hidden='true'>${I.leve}</svg></span>`;d.append(h('span',0,'Hoje está difícil? Fazer um dia mais leve'));d.onclick=()=>{plFechar();agAbrir('leve')};b.append(d)}}
+/* Atalhos do topo no computador (6 a 7 com Agora e Fechar o dia): o que não cabe numa linha sai inteiro, a partir do fim
+   (tudo continua no menu à esquerda), em vez de ficar cortado no meio da palavra. No celular a faixa rola com degradê na borda. */
+{const q=$('#qk'),mq=matchMedia('(min-width:1024px)');const aj=()=>{const B=[...q.children];B.forEach(b=>b.classList.remove('qk-x'));if(!mq.matches||q.hidden)return;const p=B.find(b=>!b.hidden);if(!p)return;const y0=p.offsetTop;B.forEach(b=>{if(!b.hidden&&b.offsetTop>y0+4)b.classList.add('qk-x')})};
+ new ResizeObserver(aj).observe(q);new MutationObserver(aj).observe(q,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});mq.addEventListener('change',aj);aj()}

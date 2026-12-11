@@ -1125,8 +1125,7 @@ html.arrastando #list{scroll-behavior:auto}
  .sl-b-reg>.grp,.sl-b-cy>.grp{display:flex;flex-direction:column}
  .sl-b-reg>.grp>.it.st,.sl-b-cy>.grp>.it.st{flex:1 1 auto}
 }
-/* 3.16.1: janelas que rolam. O contorno de vidro e o brilho ficam presos na borda (antes rolavam junto e deixavam um canto solto no meio), e a barra de rolagem não corta mais o canto arredondado. */
-.pan::before,.pan::after{transform:translateY(var(--st,0px))}
+/* 3.16.1: a barra de rolagem não corta o canto arredondado (o contorno preso na borda agora vem do miolo .pan-sc, bloco "Janelas que rolam (v2)") */
 .pan{scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
 /* ---------- 3.16.2 pente-fino visual (wt-visual) ---------- */
 /* subtítulo do topo da agenda ("Nenhum compromisso marcado ainda") cabe em duas linhas em vez de perder o fim */
@@ -1373,3 +1372,46 @@ html.arrastando #list{scroll-behavior:auto}
 }
 :root.calmo .ag-glow,:root.calmo .ag-dot{animation:none}
 @media (prefers-reduced-motion:reduce){.ag-pr{transition:none}}
+/* ---------- 3.17 revisão final (wt-qa): janelas que rolam + Sono + Fechar o dia + Modo Agora juntos ---------- */
+/* contorno de vidro sempre por cima do miolo que rola: o texto que passa por baixo da borda não risca a linha de luz, e o rodapé fixo (Continuar) não a cobre */
+.sh>.pan::before{z-index:4}
+/* Novo compromisso no computador: o rodapé fixo encosta no fim da janela (antes sobrava uma faixa de 20px por baixo dele, com uma linha reta atravessando a janela) */
+@media (min-width:1024px){.sh .np>.pan-sc{padding-bottom:0}}
+/* Modo Agora: o que rola some num degradê curto sob o topo ("Modo Agora" e o X), em vez de um corte reto no meio do título */
+#ag .pan-sc{padding-top:16px;-webkit-mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 20px),transparent)}
+/* atalhos do topo no computador: quebram de linha só para medir; o que passaria para a 2ª linha some inteiro (agora.js, classe qk-x) */
+@media (min-width:1024px){#home .hud .qk{flex-wrap:wrap}#home .hud .qk .qk-x{display:none}}
+/* Modo Agora: o número do anel acompanha o tamanho do próprio anel ("30 min" não quebra em duas linhas no celular estreito, "1h 30min" e "Sem pressa" não passam da borda no computador) */
+.ag-ring{container-type:inline-size}
+#ag .ag-ring .ag-big{font-size:clamp(30px,17cqi,92px);white-space:nowrap}
+#ag .ag-ring.long .ag-big{font-size:clamp(22px,12cqi,64px)}
+/* Fechar o dia no celular bem estreito (≤339px): números em 2 colunas, em vez de 4 cartões empilhados ocupando a tela */
+@media (max-width:339px){.fc .stt{grid-template-columns:repeat(2,minmax(0,1fr))}.pl .stt.fc-ti{grid-template-columns:repeat(min(var(--n,3),3),minmax(0,1fr))}.fc .stt .gx small{font-size:11.5px}}
+/* Sono no celular: "±34 min" (variação ao deitar) passava da borda do cartão no 320-360; o número encolhe com a largura do miolo */
+@container sono (max-width:440px){.sl-b-hist .stt b{font-size:clamp(15px,5.4cqi,22px);letter-spacing:-.03em}.sl-b-hist .stt>div{padding:12px 10px}}
+/* Modo Agora com o celular deitado (largo e baixo): anel ao lado da atividade, como no computador, em vez de empilhar e esconder a tarefa embaixo da dobra */
+@media (min-width:640px) and (max-height:539px){
+ #ag-b{max-width:820px}
+ .ag-in:not(.ag-lv){display:grid;grid-template-columns:auto minmax(0,1fr);max-width:780px;margin:0 auto;align-items:center;column-gap:32px;text-align:left}
+ .ag-in:not(.ag-lv) .ag-act{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+ .ag-in:not(.ag-lv) .ag-act .btn{min-height:48px;padding:0 12px;font-size:15px}
+ #ag .ag-in:not(.ag-lv) h2{font-size:30px}
+ .ag-in:not(.ag-lv) .ag-info{align-items:flex-start;gap:10px}
+ .ag-in:not(.ag-lv) .ag-ring{width:clamp(150px,50vh,240px);align-self:start;position:sticky;top:0}
+ .ag-in:not(.ag-lv) .ag-mini{justify-content:flex-start}
+ #ag .ag-in:not(.ag-lv) .btn.ag-dif{margin-left:0}
+}
+/* Fechar o dia, recado de dia vazio: o emoji não encolhe nem encosta no texto */
+.fc-vz .pl-em{flex:0 0 auto;min-width:28px;text-align:center}
+/* Sono, miolo médio (1024x768, zoom 125-150%): o resumo do topo não espreme "Planejado para esta noite" numa coluna estreita; o recado da meta desce para baixo */
+@container sono (min-width:640px) and (max-width:819px){.sl-hero{flex-wrap:wrap}.sl-hero .sl-st{flex:1 1 100%;align-self:auto}}
+/* painel lateral ligado (1440-1599): o miolo da agenda fica tão estreito quanto no 1024, então Dia/Semana/Mês/Ano usa a versão compacta e o nome não vira "Ma…" */
+@media (min-width:1440px) and (max-width:1599px){
+ :root.dentro #home .hud>.vseg{width:312px}
+ :root.dentro #home .vseg button{font-size:14px}
+ :root.dentro #home .hud{column-gap:14px}
+}
+/* marcador do sono na agenda (320px): "Acordar às 07:00" não encolhe por baixo de "8h de sono"; quem cede é o detalhe, com reticências (antes os dois textos se sobrepunham) */
+.nt-l i,.nt-l b{flex-shrink:0}.nt-l small{min-width:0}
+/* Otimizar no celular estreito: "86h15" e "25h45" cabem no cartão sem encostar na borda */
+@media (max-width:360px){#otim-b .stt b{font-size:19px}}
