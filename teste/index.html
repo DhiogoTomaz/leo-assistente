@@ -12,7 +12,7 @@
 <link rel='stylesheet' href='css/app.css?v=3.15.0-t2'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
-<section id='login' class='scr on'><div class='lg'>
+<section id='login' class='scr on'><div class='lg' role='main'>
 <div class='lg-a'>
 <div class='lg-hero'><i class='ring'></i><i class='ring r2'></i><i class='ring r3'></i><img class='logo' alt='Léo'></div>
 <h1>Léo</h1>
@@ -34,13 +34,13 @@
 <p class='legal'>Ao continuar, você concorda com os <a href='#' data-go='termos'>Termos de uso</a> e a <a href='#' data-go='priv'>Política de privacidade</a>.</p>
 </div>
 </div></section>
-<section id='home' class='scr'><div class='wrap col'>
+<section id='home' class='scr'><div class='wrap col' role='main'>
 <div class='hud' id='hud'><div class='hud-bg' id='hudbg'></div>
 <header class='hd'><button class='ib' id='menu' aria-label='Abrir menu'><i data-i='menu'></i></button><div class='hd-t'><p id='hi'>Olá,</p><h2 id='nm'></h2><span class='hd-c' id='hdc'></span></div><img class='av logo' alt=''></header>
-<div class='vseg' id='vw' role='tablist' aria-label='Visão da agenda'><i class='th'></i><button data-v='dia'>Dia</button><button data-v='semana'>Semana</button><button data-v='mes'>Mês</button><button data-v='ano'>Ano</button></div>
+<div class='vseg' id='vw' role='group' aria-label='Visão da agenda'><i class='th'></i><button data-v='dia'>Dia</button><button data-v='semana'>Semana</button><button data-v='mes'>Mês</button><button data-v='ano'>Ano</button></div>
 <div class='pb'><div class='pt'><b id='ptl'></b><small id='pts'></small></div><div class='pn'><button class='cap' id='hj'>Hoje</button><button class='ib sm' id='pv' aria-label='Anterior'><i data-i='back'></i></button><button class='ib sm' id='nxp' aria-label='Próximo'><i data-i='chev'></i></button></div></div>
 <span id='nx'></span>
-<div class='qk' id='qk'><button data-go='sono'><i data-i='moon'></i><span><b id='qs'></b><small>Sono esta noite</small></span></button><button data-plan class='qp'><i data-i='spark'></i><span><b>Planejar dia</b><small>Encaixar tarefas</small></span></button><button data-go='metas' class='qm'><i data-i='target'></i><span><b id='qm'>Metas</b><small>Suas metas</small></span></button><button data-go='otim'><i data-i='trend'></i><span><b>Otimizar</b><small>Pontos da rotina</small></span></button><button data-go='tar'><i data-i='tasks'></i><span><b id='qt'></b><small>Tarefas</small></span></button></div>
+<div class='qk' id='qk'><button class='qa' data-agora><i data-i='agora'></i><span><b>Agora</b><small>Uma coisa por vez</small></span></button><button data-go='sono'><i data-i='moon'></i><span><b id='qs'></b><small>Sono esta noite</small></span></button><button data-fech class='qf' hidden><i data-i='fc'></i><span><b id='qf'>Fechar o dia</b><small id='qfs'>2 minutos</small></span></button><button data-plan class='qp'><i data-i='spark'></i><span><b>Planejar dia</b><small>Encaixar tarefas</small></span></button><button data-go='metas' class='qm'><i data-i='target'></i><span><b id='qm'>Metas</b><small>Suas metas</small></span></button><button data-go='otim'><i data-i='trend'></i><span><b>Otimizar</b><small>Pontos da rotina</small></span></button><button data-go='tar'><i data-i='tasks'></i><span><b id='qt'></b><small>Tarefas</small></span></button></div>
 <div class='days' id='days'></div>
 </div>
 <div id='list'></div>
@@ -52,16 +52,18 @@
 <button class='pn-sec pn-tar' data-go='tar'><i data-i='tasks'></i><span id='pn-tar'></span><i data-i='chev'></i></button>
 <button class='pn-sec pn-tar pn-pl' data-plan><i data-i='spark'></i><span><b>Planejar meu dia</b>O Léo encaixa suas tarefas nos horários livres</span><i data-i='chev'></i></button>
 </aside>
-<nav class='dock'><button id='bt'><i data-i='cal'></i>Hoje</button><button class='plus' id='add' aria-label='Novo compromisso'><i data-i='plus'></i></button><button id='bs'><i data-i='set'></i>Ajustes</button></nav>
+<nav class='dock' aria-label='Atalhos'><button id='bt'><i data-i='cal'></i>Hoje</button><button class='plus' id='add' aria-label='Novo compromisso'><i data-i='plus'></i></button><button id='bs'><i data-i='set'></i>Ajustes</button></nav>
 </section>
 <div class='ov' id='dw'><aside class='drawer' aria-label='Menu'>
 <div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><small id='dwm'></small></div></div>
 <button class='btn pri dw-add' id='dw-add'><i data-i='plus'></i>Novo compromisso</button>
-<nav class='nav nav-t'>
+<nav class='nav nav-t' aria-label='Seções'>
 <button data-go='hoje'><i data-i='cal'></i>Agenda de hoje</button>
+<button data-agora><i data-i='agora'></i>Modo Agora</button>
 <button data-go='dash'><i data-i='trend'></i>Dashboard</button>
 <button data-go='tar'><i data-i='tasks'></i>Tarefas</button>
 <button data-plan><i data-i='spark'></i>Planejar meu dia</button>
+<button data-fech><i data-i='fc'></i>Fechar o dia</button>
 <button data-go='metas'><i data-i='target'></i>Metas</button>
 <button data-go='sono'><i data-i='moon'></i>Sono</button>
 <button data-go='otim'><i data-i='trend'></i>Otimizar rotina</button>
@@ -72,7 +74,7 @@
 <button data-go='priv'><i data-i='shield'></i>Privacidade</button>
 <button data-go='nuvem'><i data-i='lock'></i>Onde ficam seus dados</button>
 </nav>
-<nav class='nav nav-b'>
+<nav class='nav nav-b' aria-label='Conta e ajustes'>
 <button data-go='conta'><i data-i='user'></i>Conta</button>
 <button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
@@ -89,6 +91,8 @@
 <h4>Lembretes</h4><div class='grp'>
 <label class='it'><span>Avisar antes dos compromissos<small>Com o Léo aberto, inclusive a hora de desacelerar para dormir</small></span><input type='checkbox' class='tg' id='s-lem'></label>
 <label class='it'><span>Quanto tempo antes</span><select id='s-ant'><option value='5'>5 min</option><option value='10'>10 min</option><option value='15'>15 min</option><option value='30'>30 min</option><option value='60'>1 hora</option></select></label>
+<label class='it'><span>Convite para fechar o dia<small>Dois minutos à noite para ver o que fez e deixar amanhã pronto</small></span><input type='checkbox' class='tg' id='s-fech'></label>
+<label class='it'><span>Horário do convite</span><select id='s-fh'><option value='18'>18h</option><option value='19'>19h</option><option value='20'>20h</option><option value='21'>21h</option><option value='22'>22h</option><option value='23'>23h</option></select></label>
 <button class='it' id='s-perm'><span>Notificações do navegador<small id='s-permt'></small></span><i data-i='chev'></i></button>
 </div>
 <h4>Sono</h4><div class='grp'><label class='it'><span>Meta de sono por noite</span><select id='s-meta'><option value='7'>7h</option><option value='7.5'>7h30</option><option value='8'>8h</option><option value='8.5'>8h30</option><option value='9'>9h</option><option value='9.5'>9h30</option><option value='10'>10h</option></select></label></div>
@@ -188,7 +192,7 @@
 <div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><div class='it'><span>Novidades da 3.8</span><button class='v nv-lk' data-go='conta'>Léo organiza, ditado e plano de metas também no site, e login com Google</button></div></div>
 </div></div></section>
 <div class='sh' id='sh'><div class='pan np' role='dialog' aria-labelledby='sht'>
-<div class='np-glow'></div><div class='grab'></div>
+<div class='np-glow'></div><div class='pan-sc'><div class='grab'></div>
 <div class='np-top'><h2 id='sht'>Novo compromisso</h2><button class='ib cl' id='cl' aria-label='Fechar'><i data-i='x'></i></button></div>
 <div class='mode' id='mode'><i class='th'></i><button data-m='ia' aria-pressed='true'><i data-i='spark'></i>Léo organiza</button><button data-m='m' aria-pressed='false'>Detalhado</button></div>
 <div class='tw'><p class='hint' id='hint' hidden>Escreva ou fale frases soltas, como “amanhã 9h dentista e sexta pagar boleto”. O Léo separa tudo em compromissos.</p><textarea id='txt' rows='1' maxlength='500' placeholder='Título' aria-label='Título'></textarea><button class='mic' id='mic' hidden aria-label='Ditar'><i data-i='mic'></i></button></div>
@@ -201,14 +205,16 @@
 <div class='rpw stp' data-s='4'><button class='sth' data-o='4'><span data-q='Vai se repetir?'>Repetir</span><b id='sv4'></b></button><div class='sb'><div class='chips' id='rps'><button data-r='n'>Não repete</button><button data-r='d'>Todo dia</button><button data-r='u'>Dias úteis</button><button data-r='s'>Toda semana</button></div></div><select id='rp' hidden><option value='n'>Não repete</option><option value='d'>Todo dia</option><option value='u'>Dias úteis</option><option value='s'>Toda semana</option><option value='k'>Mesmos dias de antes</option></select></div>
 </div>
 <div class='act'><button class='btn del' id='dl' hidden>Apagar</button><button class='btn pri' id='ok'>Adicionar</button><button class='btn pri' id='go2' hidden>Continuar</button><button class='btn pri' id='ai' hidden><i data-i='spark'></i><span id='ait'>Léo, organiza</span></button></div>
-</div></div>
-<div class='sh' id='sh2'><div class='pan' role='dialog' aria-labelledby='q'><div class='grab'></div><h2 id='q'></h2><div class='qb'><button class='btn sec' id='q1'></button><button class='btn del' id='q2'></button><button class='btn ghost' id='q3'>Cancelar</button></div></div></div>
-<div class='sh' id='sh5'><div class='pan pl' role='dialog' aria-labelledby='pl-t'><div class='grab'></div><div class='pl-ic'><i data-i='spark'></i></div><h2 id='pl-t'>Planejar meu dia</h2><p class='gi-p' id='pl-s'></p><div id='pl-b'></div><div class='qb'><button class='btn pri' id='pl-ok'>Colocar na agenda</button><button class='btn sec' id='pl-tar' hidden>Ir para Tarefas</button><button class='btn ghost' id='pl-no'>Agora não</button></div></div></div>
-<div class='sh' id='sh3'><div class='pan gi' role='dialog' aria-labelledby='gih'><div class='grab'></div><div class='gi-ic'><i data-i='cal'></i></div><h2 id='gih'>Trazer sua agenda do Google?</h2><p class='gi-p' id='gip'></p><div class='qb'><button class='btn pri' id='gi1'>Importar do Google Agenda</button><button class='btn sec' id='gi2'>Usar arquivo .ics</button><button class='btn ghost' id='gi3'>Agora não</button></div><input type='file' id='icsf' accept='.ics,text/calendar' hidden></div></div>
-<div class='sh' id='sh4'><div class='pan pc' role='dialog' aria-labelledby='pch'><div class='grab'></div><div class='gi-ic' id='pc-ic'><i data-i='lock'></i></div><h2 id='pch'>Antes de abrir o Google</h2>
+</div></div></div>
+<div class='sh ag' id='ag'><div class='pan ag-p' role='dialog' aria-labelledby='ag-t' aria-describedby='ag-s'><div class='ag-glow' aria-hidden='true'></div><div class='ag-top'><span class='ag-tag'><i class='ag-dot' aria-hidden='true'></i>Modo Agora</span><button class='ib' id='ag-x' aria-label='Fechar o Modo Agora'><i data-i='x'></i></button></div><div class='pan-sc'><div id='ag-b'></div></div><p class='ag-vh' id='ag-live' aria-live='polite'></p></div></div>
+<div class='sh' id='sh2'><div class='pan' role='dialog' aria-labelledby='q'><div class='pan-sc'><div class='grab'></div><h2 id='q'></h2><div class='qb'><button class='btn sec' id='q1'></button><button class='btn del' id='q2'></button><button class='btn ghost' id='q3'>Cancelar</button></div></div></div></div>
+<div class='sh' id='sh5'><div class='pan pl' role='dialog' aria-labelledby='pl-t'><div class='pan-sc'><div class='grab'></div><div class='pl-ic'><i data-i='spark'></i></div><h2 id='pl-t'>Planejar meu dia</h2><p class='gi-p' id='pl-s'></p><div id='pl-b'></div><div class='qb'><button class='btn pri' id='pl-ok'>Colocar na agenda</button><button class='btn sec' id='pl-tar' hidden>Ir para Tarefas</button><button class='btn ghost' id='pl-no'>Agora não</button></div></div></div></div>
+<div class='sh' id='sh6'><div class='pan pl fc' role='dialog' aria-labelledby='fc-t' aria-describedby='fc-s'><div class='pan-sc'><div class='grab'></div><p class='fc-pp' id='fc-pp'><span class='fc-pt' aria-hidden='true'><i></i><i></i><i></i><i></i></span><span id='fc-pn'></span></p><div class='pl-ic fc-ic' aria-hidden='true'><i data-i='fc'></i></div><h2 id='fc-t'>Vamos fechar o dia?</h2><p class='gi-p' id='fc-s'></p><div id='fc-b'></div><div class='qb'><button class='btn pri' id='fc-ok'>Continuar</button><button class='btn sec' id='fc-vt' hidden>Voltar</button><button class='btn ghost' id='fc-no'>Agora não</button></div></div></div></div>
+<div class='sh' id='sh3'><div class='pan gi' role='dialog' aria-labelledby='gih'><div class='pan-sc'><div class='grab'></div><div class='gi-ic'><i data-i='cal'></i></div><h2 id='gih'>Trazer sua agenda do Google?</h2><p class='gi-p' id='gip'></p><div class='qb'><button class='btn pri' id='gi1'>Importar do Google Agenda</button><button class='btn sec' id='gi2'>Usar arquivo .ics</button><button class='btn ghost' id='gi3'>Agora não</button></div><input type='file' id='icsf' accept='.ics,text/calendar' hidden></div></div></div>
+<div class='sh' id='sh4'><div class='pan pc' role='dialog' aria-labelledby='pch'><div class='pan-sc'><div class='grab'></div><div class='gi-ic' id='pc-ic'><i data-i='lock'></i></div><h2 id='pch'>Antes de abrir o Google</h2>
 <p class='gi-p' id='pc-p'></p>
 <ul class='pc-l' id='pc-l'></ul>
-<div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div>
+<div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div></div>
 <button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
 <script src='js/leo-local.js?v=3.15.0-t2'></script>
@@ -230,8 +236,11 @@
 <script src='js/paginas.js?v=3.15.0-t2'></script>
 <script src='js/arrastar.js?v=3.15.0-t2'></script>
 <script src='js/planejar.js?v=3.15.0-t2'></script>
+<script src='js/fechar.js?v=3.15.0-t2'></script>
+<script src='js/agora.js?v=3.15.0-t2'></script>
 <script src='js/ditado.js?v=3.15.0-t2'></script>
 <script src='js/google.js?v=3.15.0-t2'></script>
 <script src='js/microsoft.js?v=3.15.0-t2'></script>
 <script src='js/main.js?v=3.15.0-t2'></script>
+<script src='js/acessivel.js?v=3.15.0-t2'></script>
 </body></html>

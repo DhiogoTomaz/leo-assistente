@@ -8,7 +8,7 @@ function dbSono(n){if(!n)return 0;return (mm(n.b)-mm(n.a)+1440)%1440}
 function dbCat(e){const c=[...(e.t||'')][0];return CAT[c]||(e.g?'Metas':'Outros')}
 /* semana atual: minutos marcados por dia (sem o bloco de sono) */
 function dbSemana(){const w0=wkStart(ymd(new Date()));return DB_SEM.map((n,i)=>{const k=addD(w0,i),L=vis(evOn(k));return{k,n,min:L.reduce((a,e)=>a+dbMin(e),0),qt:L.length}})}
-function dbTip(el,txt){el.dataset.tip=txt;el.setAttribute('aria-label',txt);el.tabIndex=0}
+function dbTip(el,txt){el.dataset.tip=txt;el.setAttribute('aria-label',txt);if(el.tagName==='DIV')el.setAttribute('role','img');el.tabIndex=0}
 /* barras verticais com eixo (0, metade, topo em horas), valor em cima das barras e linha de meta opcional */
 function dbBarras(D,o){o=o||{};let max=Math.max(o.meta||0,...D.map(d=>d.v),1);if(!o.cru)max=Math.max(60,Math.ceil(max/60)*60);
  const w=h('div','ch'+(o.cls?' '+o.cls:'')),y=h('div','ch-y'),pl=h('div','ch-p');
@@ -19,7 +19,7 @@ function dbBarras(D,o){o=o||{};let max=Math.max(o.meta||0,...D.map(d=>d.v),1);if
  D.forEach(d=>{const c=h('div','ch-c'+(d.hj?' hj':'')),t=h('div','ch-t'),b=h('i','ch-b'+(d.fora?' fora':''));b.style.setProperty('--p',(d.v/max*100).toFixed(2)+'%');if(!d.v)b.classList.add('zero');
   if(d.v&&d.lb)b.append(h('em',0,d.lb));t.append(b);c.append(t,h('small',0,d.n));dbTip(c,d.tip);cols.append(c)});
  pl.append(cols);w.append(y,pl);
- const tb=h('table','sr'),tr=h('tr');D.forEach(d=>tr.append(h('td',0,d.n+': '+d.tip)));tb.append(tr);w.append(tb);return w}
+ const sw=h('div','sr'),tb=h('table'),tr=h('tr');D.forEach(d=>tr.append(h('td',0,d.n+': '+d.tip)));tb.append(tr);sw.append(tb);w.append(sw);return w}
 function dbAnel(p,val,rot,sub,cor,ic){const r=h('div','rg');const a=h('div','rg-a');a.style.setProperty('--p',Math.max(0,Math.min(100,p||0)).toFixed(1));a.style.setProperty('--c',cor);
  const c=h('span','rg-c');if(ic){const i=h('i');i.dataset.i=ic;i.classList.add('ico');i.innerHTML=`<svg viewBox='0 0 24 24' aria-hidden='true'>${I[ic]||''}</svg>`;c.append(i)}c.append(h('b',0,val));a.append(c);
  r.append(a,h('strong',0,rot),h('small',0,sub));dbTip(r,rot+': '+val+' ('+sub+')');return r}
@@ -52,12 +52,12 @@ function dashView(){const B=$('#dash-b');if(!B)return;B.textContent='';const hj=
  const cat={};for(let i=-7;i<30;i++){const k=addD(hj,-i);vis(evOn(k)).forEach(e=>{const c=dbCat(e);cat[c]=(cat[c]||0)+dbMin(e)})}
  const CL=Object.entries(cat).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),top5=CL.slice(0,5),resto=CL.slice(5).reduce((a,x)=>a+x[1],0);if(resto)top5.push(['Outros',resto]);
  gr.append(dbCard('Onde vai o seu tempo','Dos últimos 30 dias até a próxima semana',top5.length?dbRosca(top5.map(([n,v])=>({n,v,cor:CC[n]||(n==='Metas'?'#2fb884':'#8b93a7')}))):dbVazio('Nenhum compromisso com horário nesse período.','Novo compromisso','hoje'),'db-ca','spark'));
- let mt;if(GL.length){mt=h('div','gl');GL.forEach(g=>{const n=+g.n||3,fz=Math.min(gStats(g).wk,n),r=h('div','gl-r'+(fz>=n?' ok':''));const bx=h('span','gl-e',g.em||'🎯'),tx=h('div','gl-x'),tr=h('div','hb-t'),bb=h('i','hb-b');bb.style.setProperty('--p',(fz/n*100).toFixed(1)+'%');tr.append(bb);tx.append(h('b',0,g.t),tr);r.append(bx,tx,h('strong',0,fz+'/'+n));dbTip(r,g.t+': '+fz+' de '+n+' sessões nesta semana');mt.append(r)})}
+ let mt;if(GL.length){mt=h('div','gl');GL.forEach(g=>{const n=+g.n||3,fz=Math.min(gStats(g).wk,n),r=h('div','gl-r'+(fz>=n?' ok':''));const bx=h('span','gl-e',g.em||'🎯'),tx=h('div','gl-x'),tr=h('div','hb-t'),bb=h('i','hb-b');bb.style.setProperty('--p',(fz/n*100).toFixed(1)+'%');tr.append(bb);tx.append(h('b',0,g.t),tr);{const nx=gStats(g).next[0],t0=ymd(new Date());if(nx)tx.append(h('small','gl-n','Próxima: '+(nx.d===t0?'hoje':nx.d===addD(t0,1)?'amanhã':new Date(nx.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric'}).replace('.',''))+(nx.h?' às '+nx.h:'')))}r.append(bx,tx,h('strong',0,fz+'/'+n));dbTip(r,g.t+': '+fz+' de '+n+' sessões nesta semana');mt.append(r)});const lk=h('button','pn-lk db-lk','Ver minhas metas');lk.onclick=()=>go('metas');mt.append(lk)}
  else mt=dbVazio('Você ainda não tem metas. Diga o que quer conquistar e o Léo acha o tempo na sua semana.','Criar meta','metas');
  gr.append(dbCard('Metas nesta semana','Sessões feitas de quantas planejadas',mt,'db-me','target'));
  B.append(gr)}
 /* tooltip único para os gráficos */
-{const tip=h('div','db-tip');tip.setAttribute('role','tooltip');document.body.append(tip);
+{const tip=h('div','db-tip');tip.setAttribute('aria-hidden','true');document.body.append(tip);
  const show=el=>{const r=el.getBoundingClientRect();tip.textContent=el.dataset.tip;tip.classList.add('on');const tw=tip.offsetWidth;tip.style.setProperty('--x',Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2))+'px');tip.style.setProperty('--y',Math.max(8,r.top-tip.offsetHeight-8)+'px')};
  const hide=()=>tip.classList.remove('on');
  document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?show(el):hide()});

@@ -5,7 +5,7 @@
       com prioridades primeiro, pausas, folga antes de compromissos, refeição e hora de desacelerar,
       e explica cada decisão. Nada vai para a agenda sem a pessoa ver. */
 const PL_DUR=[25,45,60,90];
-const PL_EN=[{e:'🪫',t:'Baixa',s:'Blocos curtos, começa pelo mais fácil',cap:120,max:30,gap:15},{e:'🙂',t:'Normal',s:'Ritmo equilibrado',cap:300,max:90,gap:10},{e:'⚡',t:'Alta',s:'Mais foco, tarefas grandes primeiro',cap:420,max:120,gap:10}];
+const PL_EN=[{e:'😴',t:'Baixa',s:'Blocos curtos, começa pelo mais fácil',cap:120,max:30,gap:15},{e:'🙂',t:'Normal',s:'Ritmo equilibrado',cap:300,max:90,gap:10},{e:'⚡',t:'Alta',s:'Mais foco, tarefas grandes primeiro',cap:420,max:120,gap:10}];
 let plK='',plE=1,plTop=[],plStep=1,plR=null,plMan={};
 const plHoje=()=>ymd(new Date()),plNow=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 function plQuando(k){const t=plHoje();return k===t?'hoje':k===addD(t,1)?'amanhã':dName(k).toLowerCase()}
@@ -14,11 +14,12 @@ function plMin(x){return x.min||45}
 /* Blocos do plano que já passaram e cuja tarefa não foi concluída. */
 function plSobras(){const t=plHoje(),n=plNow(),T=meta.tasks||[],vis=new Set();
  return ev.filter(e=>e.tk&&e.d<=t&&e.d>=addD(t,-3)&&(e.d<t||mm(e.f||e.h)<=n)).map(e=>T.find(x=>x.id===e.tk&&!x.ok)).filter(x=>x&&!vis.has(x.id)&&vis.add(x.id))}
-function plAbrir(){const t=plHoje();plK=plNow()>=20*60?addD(t,1):sel>t?sel:t;plE=meta.plano&&meta.plano.e!=null?Math.min(2,Math.max(0,Math.round(+meta.plano.e)||0)):1;
+/* k0: abrir já num dia (o "Fechar o dia" abre em amanhã); energia: a que a pessoa disse ao fechar o dia anterior, senão a do último plano */
+function plAbrir(k0,pular){const t=plHoje();plK=typeof k0==='string'&&LEO_DATA.test(k0)&&k0>=t?k0:plNow()>=20*60?addD(t,1):sel>t?sel:t;{const fe=typeof fcEnergia==='function'?fcEnergia(plK):null;plE=fe!=null?fe:meta.plano&&meta.plano.e!=null?Math.min(2,Math.max(0,Math.round(+meta.plano.e)||0)):1}
  const P0=plPend(),score=x=>(x.d?x.d<=addD(plK,1)?0:1:2);plTop=P0.slice().sort((a,b)=>score(a)-score(b)||(a.d||'9').localeCompare(b.d||'9')).slice(0,Math.min(3,P0.length)).map(x=>x.id);
- plMan={};plStep=plSobras().length?0:1;$('#dw').classList.remove('on');plDesenha();$('#sh5').classList.add('on')}
+ plMan={};plStep=pular===true||!plSobras().length?1:0;$('#dw').classList.remove('on');plDesenha();$('#sh5').classList.add('on')}
 function plFechar(){$('#sh5').classList.remove('on')}
-function plIr(s){plStep=s;plDesenha();$('#sh5 .pan').scrollTop=0}
+function plIr(s){plStep=s;plDesenha();$('#sh5 .pan-sc').scrollTop=0}
 function plChips(L,on,cb,cls){const w=h('div','pl-ch'+(cls?' '+cls:''));L.forEach((x,i)=>{const b=h('button');if(x.e){b.append(h('span','pl-em',x.e),h('b',0,x.t));if(x.s)b.append(h('small',0,x.s))}else b.textContent=x.t;b.setAttribute('aria-pressed',i===on);b.onclick=()=>cb(i);w.append(b)});return w}
 function plDesenha(){const b=$('#pl-b'),ok=$('#pl-ok'),vt=$('#pl-tar');b.replaceChildren();vt.hidden=true;ok.hidden=false;ok.disabled=false;
  if(plStep===0)return plFecharDia(b,ok);if(plStep===1)return plCheckin(b,ok,vt);plPlano(b,ok,vt)}
@@ -32,7 +33,7 @@ function plFecharDia(b,ok){const S=plSobras();if(!S.length)return plIr(1);
 function plCheckin(b,ok,vt){const t=plHoje(),P0=plPend();$('#pl-t').textContent='Vamos planejar '+plQuando(plK);
  $('#pl-s').textContent='Três perguntas rápidas e o Léo monta o seu dia em volta dos compromissos, das metas e do seu sono.';
  const D=[t,addD(t,1)];if(plNow()>=22*60)D.shift();
- b.append(h('h5',0,'Qual dia?'),plChips(D.map(k=>({t:cap(plQuando(k))})),D.indexOf(plK),i=>{plK=D[i];plDesenha()},'pl-dia'));
+ b.append(h('h5',0,'Qual dia?'),plChips(D.map(k=>({t:cap(plQuando(k))})),D.indexOf(plK),i=>{plK=D[i];{const fe=typeof fcEnergia==='function'?fcEnergia(plK):null;if(fe!=null)plE=fe}plDesenha()},'pl-dia'));
  b.append(h('h5',0,'Como está sua energia?'),plChips(PL_EN,plE,i=>{plE=i;plDesenha()},'pl-en'));
  if(P0.length){b.append(h('h5',0,'O que é mais importante? (até 3)'));const w=h('div','pl-top');
   P0.slice().sort((a,c)=>(a.d||'9').localeCompare(c.d||'9')).forEach(x=>{const i=plTop.indexOf(x.id),bt=h('button','pl-st'+(i>=0?' on':''));
@@ -49,8 +50,8 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
  const livre0=L.reduce((n,[s,f])=>n+f-s,0),ocup=fixo.reduce((n,o)=>n+Math.max(0,Math.min(o.f,1440)-Math.max(o.s,k===t?plNow():0)),0);
  /* refeição: se o dia passa pelo almoço ou jantar e não tem refeição marcada */
  const tem=re=>fixo.some(o=>re.test(o.e.t)),ref=[];
- if(!tem(/🍽|almo[cç]/i)&&a<=12*60&&z>=14*60)ref.push(['🍽 Almoço',12*60,13*60]);
- if(!tem(/🍽|jant/i)&&a<=19*60&&z>=20*60+30)ref.push(['🍽 Jantar',19*60,19*60+45]);
+ if(!tem(/🍽️|almo[cç]/i)&&a<=12*60&&z>=14*60)ref.push(['🍽️ Almoço',12*60,13*60]);
+ if(!tem(/🍽️|jant/i)&&a<=19*60&&z>=20*60+30)ref.push(['🍽️ Jantar',19*60,19*60+45]);
  for(const[n,s,f]of ref){const g=L.find(([x,y])=>x<=s&&y>=f)||L.find(([x,y])=>y-x>=f-s&&x>=s-60&&x<=s+90);if(!g)continue;const ss=Math.max(g[0],s),ff=ss+(f-s);if(ff>g[1])continue;
   bl.push({tipo:'ref',t:n,s:ss,f:ff,on:true});L.splice(L.indexOf(g),1,...[[g[0],ss],[ff+5,g[1]]].filter(([x,y])=>y-x>=20));L.sort((x,y)=>x[0]-y[0])}
  /* ordem: prioridades escolhidas, depois prazos mais perto */
@@ -58,7 +59,7 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
  const top=plTop.map(id=>T.find(x=>x.id===id)).filter(Boolean),resto=T.filter(x=>!plTop.includes(x.id)).sort((a,c)=>(urg(a)?0:1)-(urg(c)?0:1)||(a.d||'9').localeCompare(c.d||'9')||(a.at||0)-(c.at||0));
  if(plE===2&&top.length>1)top.sort((a,c)=>plMin(c)-plMin(a));
  const fila=[...top,...resto];
- if(plE===0&&fila.length>1){const i=fila.reduce((m,x,j)=>(plMin(x)<plMin(fila[m])?j:m),0);if(i>0){const[f]=fila.splice(i,1);fila.unshift(f);ins.push(['🪫','Energia baixa: começa por “'+f.t+'”, a mais rápida, para pegar embalo.'])}}
+ if(plE===0&&fila.length>1){const i=fila.reduce((m,x,j)=>(plMin(x)<plMin(fila[m])?j:m),0);if(i>0){const[f]=fila.splice(i,1);fila.unshift(f);ins.push(['🔋','Energia baixa: começa por “'+f.t+'”, a mais rápida, para pegar embalo.'])}}
  /* encaixe com teto de foco do dia e pausa de 15 min depois de 90 min seguidos */
  let foco=0,seg=0,ult=-1;const fora=[];
  for(const x of fila){const d=Math.min(plMan[x.id]||plMin(x),E.max);if(foco+d>E.cap){fora.push(x);continue}
@@ -69,9 +70,9 @@ function plMontar(){const k=plK,t=plHoje(),E=PL_EN[plE],nt=night(k),wk=night(add
   bl.push({tipo:'tar',x,t:x.t,s:ini,f:ini+d,on:true,top:plTop.includes(x.id),cort:d<plMin(x)});foco+=d;g[0]=ini+d+E.gap;ult=g[0];if(g[1]-g[0]<20)L.splice(L.indexOf(g),1)}
  /* explicações de cada decisão */
  const top1=top.find(x=>bl.some(b=>b.x===x));if(top1){const b1=bl.find(b=>b.x===top1);ins.unshift(['⭐','Se fizer só uma coisa '+plQuando(k)+', faça “'+top1.t+'”. '+(bl.filter(b=>b.tipo==='tar')[0]===b1?'Ela vem antes das outras, às '+fm(b1.s)+'.':'Ela vai às '+fm(b1.s)+'.')])}
- const nextP=fixo.find(o=>o.s>=a);if(nextP&&bl.some(b=>b.tipo==='tar'))ins.push(['⏱','Deixei 15 min livres antes de '+clean(nextP.e.t)+' ('+fm(nextP.s)+') para você se preparar sem correria.']);
+ const nextP=fixo.find(o=>o.s>=a);if(nextP&&bl.some(b=>b.tipo==='tar'))ins.push(['⏱️','Deixei 15 min livres antes de '+clean(nextP.e.t)+' ('+fm(nextP.s)+') para você se preparar sem correria.']);
  if(ocup>=8*60)ins.push(['🔥','Dia cheio: '+dur(ocup)+' de compromissos. O Léo colocou só o essencial para você não se sobrecarregar.']);
- const R0=bl.filter(b=>b.tipo==='ref');if(R0.length)ins.push(['🍽','Você não tinha refeição marcada, então o Léo reservou '+R0.map(b=>b.t.replace('🍽 ','').toLowerCase()+' às '+fm(b.s)).join(' e ')+'.']);
+ const R0=bl.filter(b=>b.tipo==='ref');if(R0.length)ins.push(['🍽️','Você não tinha refeição marcada, então o Léo reservou '+R0.map(b=>b.t.replace('🍽️ ','').toLowerCase()+' às '+fm(b.s)).join(' e ')+'.']);
  if(bl.some(b=>b.tipo==='pausa'))ins.push(['☕','Depois de 90 min de foco seguido entra uma pausa de 15 min. Levante e beba água.']);
  if(nt.len<meta8-30)ins.push(['😴','Esta noite você dorme '+dur(nt.len)+', abaixo da sua meta de '+dur(meta8)+'. Nada de tarefa depois das '+fm(calm)+'.']);
  else if(calm<1440)ins.push(['🌙','A partir das '+fm(calm)+' é hora de desacelerar: sem tarefas, para dormir bem às '+fm(nt.s%1440)+'.']);
@@ -93,13 +94,15 @@ function plPlano(b,ok,vt){const R=plMontar();plR=R;const k=plK;
    if(p.tipo==='ref')tx.append(h('b',0,p.t),h('small',0,'Sugestão do Léo'));
    else tx.append(h('b',0,(p.top?'⭐ ':'')+p.t),h('small',0,(p.x.d?tdue(p.x.d,plHoje()):'Sem prazo')+(p.cort?' · bloco curto pela energia':'')));
    if(p.x&&p.x.d&&p.x.d<plHoje())r.classList.add('late');r.classList.toggle('off',!p.on);r.append(c,hr,tx);
-   if(p.tipo==='tar'){const du=h('button','pl-d',(p.f-p.s)+' min');du.setAttribute('aria-label','Mudar duração');du.onclick=()=>{const m=p.f-p.s,n=PL_DUR[(PL_DUR.indexOf(m)+1)%PL_DUR.length];plMan[p.x.id]=n;const o=(meta.tasks||[]).find(y=>y.id===p.x.id);if(o){o.min=n;saveMeta()}plDesenha()};r.append(du)}}
+   if(p.tipo==='tar'){const du=h('button','pl-d',(p.f-p.s)+' min');du.setAttribute('aria-label','Mudar duração');du.onclick=()=>{/* próxima duração que muda o bloco e ainda cabe no dia (senão a tarefa sumiria do plano) */
+     const m=p.f-p.s,id=p.x.id,i0=PL_DUR.indexOf(m),old=plMan[id];let n=0;for(let j=1;j<=PL_DUR.length&&!n;j++){const c=PL_DUR[(i0+j)%PL_DUR.length];plMan[id]=c;if(plMontar().bl.some(q=>q.x&&q.x.id===id&&q.f-q.s!==m))n=c}
+     if(!n){if(old==null)delete plMan[id];else plMan[id]=old;return toast('Não cabe outra duração nesse horário')}const o=(meta.tasks||[]).find(y=>y.id===id);if(o){o.min=n;saveMeta()}plDesenha()};r.append(du)}}
   tl.append(r)});
  if(R.calm<1440){const r=h('div','pl-r pl-calm');const hr=h('div','pl-h');hr.append(h('b',0,fm(R.calm)));const tx=h('div','pl-x');tx.append(h('b',0,'🌙 Desacelerar'),h('small',0,'Sem telas e sem tarefas. Separe o que precisa para amanhã.'));r.append(hr,tx);tl.append(r)}
  b.append(tl);vt.hidden=false;vt.textContent='Ajustar respostas';vt.onclick=()=>plIr(1);ok.onclick=plSalvar;plBotao()}
 function plBotao(){const n=plR?plR.bl.filter(p=>p.on&&p.tipo!=='pausa').length:0,ok=$('#pl-ok');ok.disabled=!n;ok.textContent=n?'Colocar '+plural(n,'bloco','blocos')+' na agenda':'Nada novo para colocar'}
 async function plSalvar(){const L=plR.bl.filter(p=>p.on&&p.tipo!=='pausa');if(!L.length)return;plFechar();
- for(const p of L)await put(p.tipo==='ref'?{id:uid(),t:p.t,d:plK,h:fm(p.s),f:fm(p.f),src:'plano'}:{id:uid(),t:'🎯 '+p.x.t,d:plK,h:fm(p.s),f:fm(p.f),tk:p.x.id,src:'plano'});
+ await putMany(L.map(p=>p.tipo==='ref'?{id:uid(),t:p.t,d:plK,h:fm(p.s),f:fm(p.f),src:'plano'}:{id:uid(),t:'🎯 '+p.x.t,d:plK,h:fm(p.s),f:fm(p.f),tk:p.x.id,src:'plano'}));
  meta.plano={d:plK,e:plE,at:Date.now()};saveMeta();
  sel=plK;if(stack.length){stack=[];paint()}setView('dia');toast('Dia planejado. Arraste os blocos para ajustar.',4200)}
 $('#pl-no').onclick=plFechar;$('#sh5').onclick=e=>{if(e.target.id==='sh5')plFechar()};

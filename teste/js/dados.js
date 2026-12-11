@@ -7,6 +7,10 @@ var LEO_HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 var LEO_MAX_TEXTO = 300;
 
 function leoObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+/* Ids e chaves que viram nomes de propriedade: nada de __proto__, constructor, toString... (travariam a agenda). */
+function leoIdOk(id) { return !!id && !(id in Object.prototype); }
+/* Cópia rasa só das chaves próprias, sem __proto__ (Object.assign trocaria o protótipo da cópia). */
+function leoCopia(m) { var o = {}; if (leoObj(m)) for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k) && k !== '__proto__') o[k] = m[k]; return o; }
 function leoSimples(v) { return typeof v === 'string' || (typeof v === 'number' && isFinite(v)); }
 function leoHoraOk(v, fim) { return v === '' || LEO_HORA.test(v) || (fim && v === '24:00'); }
 /* Texto curto: tira caracteres de controle (menos tab e quebra de linha) e limita o tamanho. */
@@ -36,12 +40,23 @@ function leoExtras(src, dst, conhecidos) {
   return dst;
 }
 
-var LEO_EV_CAMPOS = ['id', 't', 'd', 'h', 'f', 'ok', 'w', 'x', 'n', 'g', 'gd', 'gs', 'src'];
+/* Passos de uma tarefa ou compromisso (Modo Agora, "Quebrar em passos"): [{t, ok}], no máximo 8, texto curto. */
+function leoPassos(L) {
+  if (!Array.isArray(L)) return null;
+  var o = [];
+  for (var i = 0; i < L.length && o.length < 8; i++) {
+    var p = L[i]; if (!leoObj(p) || !leoSimples(p.t)) continue;
+    var t = leoTexto(p.t, 80).trim(); if (t) o.push({ t: t, ok: !!p.ok });
+  }
+  return o.length ? o : null;
+}
+
+var LEO_EV_CAMPOS = ['id', 't', 'd', 'h', 'f', 'ok', 'w', 'x', 'n', 'g', 'gd', 'gs', 'src', 'ps'];
 /* Um compromisso: {id, t, d, h, f, ok, w?, x?, n?, g?, gd?, gs?, src?} */
 function leoLimpaEvento(e) {
   if (!leoObj(e) || !leoSimples(e.id) || !leoSimples(e.t) || typeof e.d !== 'string' || !LEO_DATA.test(e.d)) return null;
   var o = { id: leoTexto(e.id, 64), t: leoTexto(e.t), d: e.d };
-  if (!o.id) return null;
+  if (!leoIdOk(o.id)) return null;
   if ('h' in e) o.h = typeof e.h === 'string' && leoHoraOk(e.h) ? e.h : '';
   if ('f' in e) o.f = typeof e.f === 'string' && leoHoraOk(e.f, true) && o.h ? e.f : '';
   if ('ok' in e) o.ok = !!e.ok;
@@ -52,6 +67,7 @@ function leoLimpaEvento(e) {
   if ('gd' in e) o.gd = e.gd ? 1 : 0;
   if ('gs' in e) o.gs = leoTexto(e.gs, 20);
   if ('src' in e) o.src = leoTexto(e.src, 20);
+  if ('ps' in e) { var ps = leoPassos(e.ps); if (ps) o.ps = ps; }
   return leoExtras(e, o, LEO_EV_CAMPOS);
 }
 function leoLimpaEventos(L) {
@@ -66,17 +82,19 @@ function leoLimpaEventos(L) {
 
 function leoLimpaRotina(r) {
   if (!leoObj(r) || typeof r.id !== 'string' || !leoSimples(r.t) || typeof r.h !== 'string' || !LEO_HORA.test(r.h)) return null;
-  var w = leoDias(r.w); if (!w) return null;
+  var w = leoDias(r.w); if (!w || !leoIdOk(r.id)) return null;
   var o = { id: leoTexto(r.id, 64), t: leoTexto(r.t), h: r.h, f: typeof r.f === 'string' && leoHoraOk(r.f, true) ? r.f : '', w: w };
   if ('n' in r) o.n = leoTexto(r.n, 500);
   return o;
 }
 function leoLimpaTarefa(x) {
   if (!leoObj(x) || !leoSimples(x.id) || !leoSimples(x.t)) return null;
+  if (!leoIdOk(leoTexto(x.id, 64))) return null;
   var o = { id: leoTexto(x.id, 64), t: leoTexto(x.t), d: typeof x.d === 'string' && LEO_DATA.test(x.d) ? x.d : '', ok: !!x.ok };
   if ('at' in x) o.at = +x.at || 0;
   if ('okAt' in x) o.okAt = +x.okAt || 0;
   if ('min' in x) { var mn = Math.round(+x.min); if (mn >= 10 && mn <= 480) o.min = mn; }
+  if ('ps' in x) { var ps = leoPassos(x.ps); if (ps) o.ps = ps; }
   return o;
 }
 function leoLimpaMeta(x) {
@@ -89,24 +107,40 @@ function leoLimpaMeta(x) {
     steps: (Array.isArray(x.steps) ? x.steps : []).slice(0, 24).map(function (s) { return leoTexto(s, 60); }),
     si: Math.max(0, Math.round(+x.si) || 0), at: +x.at || 0
   };
-  if (!o.id) return null;
+  if (!leoIdOk(o.id)) return null;
   if ('pz' in x) o.pz = !!x.pz;
   if ('por' in x) o.por = leoTexto(x.por, 300);
   return leoExtras(x, o, ['id', 't', 'em', 'n', 'min', 'per', 'ate', 'steps', 'si', 'at', 'pz', 'por']);
+}
+/* Fechar o dia: um registro por dia {h humor 0-3, e energia 0-2, f feitos, a abertos, ad adiadas, so soltas, at}.
+   Só datas válidas, só os 400 dias mais recentes, números inteiros dentro dos limites; o resto some. */
+var LEO_FECH_MAX = 400;
+function leoLimpaFech(F) {
+  var o = {}; if (!leoObj(F)) return o;
+  var ks = Object.keys(F).filter(function (k) { return LEO_DATA.test(k) && leoObj(F[k]); }).sort().slice(-LEO_FECH_MAX);
+  var int = function (v, a, b) { v = typeof v === 'number' ? v : NaN; return Number.isInteger(v) && v >= a && v <= b ? v : null; };
+  ks.forEach(function (k) {
+    var r = F[k], n = {}, x;
+    if ((x = int(r.h, 0, 3)) != null) n.h = x;
+    if ((x = int(r.e, 0, 2)) != null) n.e = x;
+    ['f', 'a', 'ad', 'so'].forEach(function (c) { if ((x = int(r[c], 0, 999)) != null) n[c] = x; });
+    if (typeof r.at === 'number' && isFinite(r.at) && r.at > 0) n.at = Math.round(r.at);
+    o[k] = n;
+  });
+  return o;
 }
 function leoLista(L, f) { return Array.isArray(L) ? L.map(f).filter(Boolean) : []; }
 
 /* Dados gerais (rotina, tarefas, metas, sono, exceções). Campos que o app não conhece ficam como estão. */
 function leoLimpaDados(m) {
-  var o = leoObj(m) ? Object.assign({}, m) : {};
-  delete o.__proto__;
+  var o = leoCopia(m);
   o.gone = Array.isArray(o.gone) ? o.gone.filter(function (v) { return typeof v === 'string'; }) : [];
-  var skip = {}; if (leoObj(o.skip)) for (var k in o.skip) if (Object.prototype.hasOwnProperty.call(o.skip, k)) skip[k] = leoDatas(o.skip[k]);
+  var skip = {}; if (leoObj(o.skip)) for (var k in o.skip) if (Object.prototype.hasOwnProperty.call(o.skip, k) && k !== '__proto__') skip[k] = leoDatas(o.skip[k]);
   o.skip = skip;
   o.done = leoObj(o.done) ? o.done : {};
   var ov = {};
   if (leoObj(o.ov)) for (var q in o.ov) {
-    var v = o.ov[q]; if (!Object.prototype.hasOwnProperty.call(o.ov, q) || !leoObj(v)) continue;
+    var v = o.ov[q]; if (!Object.prototype.hasOwnProperty.call(o.ov, q) || q === '__proto__' || !leoObj(v)) continue;
     var c = {}; if ('t' in v) c.t = leoTexto(v.t); if ('h' in v && LEO_HORA.test(v.h)) c.h = v.h; if ('f' in v && typeof v.f === 'string' && leoHoraOk(v.f, true)) c.f = v.f;
     ov[q] = c;
   }
@@ -125,24 +159,24 @@ function leoLimpaDados(m) {
   if ('gday' in o && !(typeof o.gday === 'string' && LEO_DATA.test(o.gday))) delete o.gday;
   if ('prefs' in o) o.prefs = leoLimpaPrefs(o.prefs);
   if ('plano' in o && !leoObj(o.plano)) delete o.plano;
+  if ('fech' in o) o.fech = leoLimpaFech(o.fech);
   return o;
 }
 
 /* Preferências. Valores fora da lista somem e o app usa o padrão. */
 var LEO_FOTO = /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[a-z0-9-]+\.googleusercontent\.com\/[^\s"'<>()\\]*)$/;
 function leoLimpaPrefs(p) {
-  var o = leoObj(p) ? Object.assign({}, p) : {};
-  delete o.__proto__;
+  var o = leoCopia(p);
   var num = function (k, a, b) { if (k in o && !(isFinite(+o[k]) && +o[k] >= a && +o[k] <= b && o[k] !== '' && o[k] !== null && typeof o[k] !== 'boolean')) delete o[k]; };
   var um = function (k, L) { if (k in o && L.indexOf(o[k]) < 0) delete o[k]; };
   var sn = function (k) { if (k in o && typeof o[k] !== 'boolean') o[k] = !!o[k]; };
   if ('nome' in o) o.nome = leoTexto(o.nome, 60);
   um('tema', ['auto', 'claro', 'escuro']); um('cor', ['laranja', 'azul', 'verde', 'rosa']); um('modo', ['', 'local', 'conta']);
-  sn('calmo'); sn('rot'); sn('lem');
-  num('ini', 0, 23); num('ant', 0, 240); num('meta', 3, 14); num('gimp', 0, 1);
+  sn('calmo'); sn('rot'); sn('lem'); sn('fech');
+  num('ini', 0, 23); num('ant', 0, 240); num('meta', 3, 14); num('gimp', 0, 1); num('fh', 16, 23);
   if ('novo' in o) o.novo = leoTexto(o.novo, 20);
   if ('foto' in o && o.foto !== '' && !(typeof o.foto === 'string' && o.foto.length <= 600000 && LEO_FOTO.test(o.foto))) delete o.foto;
   return o;
 }
 
-if (typeof module !== 'undefined') module.exports = { leoLimpaEventos: leoLimpaEventos, leoLimpaDados: leoLimpaDados, leoLimpaPrefs: leoLimpaPrefs, leoTexto: leoTexto };
+if (typeof module !== 'undefined') module.exports = { leoLimpaEventos: leoLimpaEventos, leoLimpaDados: leoLimpaDados, leoLimpaPrefs: leoLimpaPrefs, leoLimpaFech: leoLimpaFech, leoTexto: leoTexto, leoPassos: leoPassos };
