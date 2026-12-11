@@ -1049,3 +1049,8 @@ html.arrastando #list{scroll-behavior:auto}
 .tk-dl small{text-transform:none;color:var(--ink);font-weight:600}
 /* texto branco legível também na ponta clara do degradê de Planejar */
 .btn.pl-go{text-shadow:0 1px 2px rgba(110,30,60,.35)}
+/* Mês no computador: semanas mais altas, como no Calendário da Apple, em vez de sobrar tela embaixo */
+@media (min-width:1024px){:root.dentro .mc{min-height:clamp(62px,9vh,100px)}}
+/* dia sem nada no Mês e Próximos vazio: recado com cara de convite */
+.agl>.more:last-child{display:block;margin:8px 0 2px;padding:12px 14px;border-radius:16px;border:1.5px dashed var(--ln);color:var(--mut);font-size:14px}
+.pn-vz{padding:14px;border-radius:18px;border:1.5px dashed var(--ln);text-align:center;line-height:1.45}
