@@ -43,7 +43,7 @@ function icsOcc(o,R,lim,ex){const out=[],fq=R.FREQ,iv=Math.max(1,+R.INTERVAL||1)
   else if(fq==='MONTHLY'||fq==='YEARLY'){if(wd.length)return null;const x=fq==='MONTHLY'?new Date(d0.getFullYear(),d0.getMonth()+i*iv,d0.getDate(),12):new Date(d0.getFullYear()+i*iv,d0.getMonth(),d0.getDate(),12);if(x.getDate()!==d0.getDate())continue;if(!tem(ymd(x)))break}
   else return null}
  return out}
-function parseICS(s){const ls=s.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),out=[],lim=addD(ymd(new Date()),-1),V=[],RID={};let c=null;
+function parseICS(s){const ls=s.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),out=[],lim=addD(ymd(new Date()),-1),V=[],RID=Object.create(null);let c=null;
  for(const ln of ls){if(ln==='BEGIN:VEVENT')c={ex:[]};else if(ln==='END:VEVENT'){if(c&&c.s)V.push(c);c=null}
   else if(c){const i=ln.indexOf(':');if(i<0)continue;const k=ln.slice(0,i).split(';')[0],v=ln.slice(i+1);if(k==='SUMMARY')c.t=v.replace(/\\([,;\\])/g,'$1').replace(/\\n/gi,' ').trim();else if(k==='DTSTART')c.s=v;else if(k==='DTEND')c.e=v;else if(k==='UID')c.uid=v;else if(k==='RRULE')c.rr=v;else if(k==='EXDATE')c.ex.push(...v.split(','));else if(k==='RECURRENCE-ID')c.rid=v;else if(k==='STATUS')c.st=v.trim().toUpperCase()}}
  V.forEach(c=>{if(c.rid&&c.uid){const r=icsD(c.rid);if(r)(RID[c.uid]=RID[c.uid]||new Set).add(r.d)}});
