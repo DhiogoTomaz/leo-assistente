@@ -92,7 +92,7 @@ async function ggFim(prov,ok,r){if(!ok){if(!(r&&r.type==='popup_closed'))toast(p
  else if(!P.foto&&G.pic){P.foto=G.pic;savePrefs()}
  toast('Conectado como '+G.email);ggUI();ggSync()}
 function ggDisc(wipe){try{if(G.prov==='microsoft')msSair();else if(LEO_NATIVO){const n=ggNatIni();if(n)n.pronto.then(()=>n.SL.logout({provider:'google'})).catch(()=>{})}else if(G.tok&&window.google)google.accounts.oauth2.revoke(G.tok,()=>{})}catch{}G={};ggFull=true;ggSave();ggSet('leo-g-base',null);ggSet('leo-g-pend',null);ggFid=null;
- if(wipe){try{[LS,'leo-meta',LP,'leo-avisos'].forEach(k=>localStorage.removeItem(k))}catch{}location.reload();return}applyPrefs();ggUI();toast('Conta desconectada')}
+ if(wipe){try{[LS,'leo-meta',LP,'leo-avisos','leo-ms-pk','leo-ms-cb','leo-ms-r'].forEach(k=>localStorage.removeItem(k))}catch{}location.reload();return}applyPrefs();ggUI();toast('Conta desconectada')}
 function ggFullWarn(force){const k='leo-g-cheio',t=+ggGet(k)||0;if(!force&&Date.now()-t<12*36e5)return;ggSet(k,Date.now());
  const al=$('#al');const ms=G.prov==='microsoft';$('#alt').textContent='Seu '+nv().nuvem+' está cheio';$('#als').textContent='Sua agenda continua salva neste aparelho, mas não vai para o Google. Libere espaço para voltar a sincronizar.';
  $('#alv').textContent='Liberar';al.onclick=null;al.classList.remove('nv-al');al.classList.add('on');
