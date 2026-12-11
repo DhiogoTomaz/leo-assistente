@@ -11,7 +11,7 @@ pode ser instalada na tela de início e abre mesmo sem internet.
 
 - **Planejar meu dia**: diga como está sua energia e quais são as 3 coisas mais importantes. O Léo encaixa as tarefas
   nos horários livres, com pausas e refeições, mostra a prévia, explica cada escolha e só coloca na agenda quando você confirma.
-- **Modo Agora**: uma tela calma só com a atividade de agora, um anel de tempo que esvazia e o que vem depois.
+- **Modo foco**: uma tela calma só com a atividade de agora, um anel de tempo que esvazia e o que vem depois.
   “Começar só 5 minutos” e “Quebrar em passos” ajudam a destravar. Se o horário estoura, o Léo oferece empurrar o resto do dia.
 - **Hoje está difícil**: ficam os compromissos fixos e no máximo uma prioridade; o resto vai para os próximos dias livres,
   com prévia e desfazer.
@@ -41,7 +41,7 @@ pode ser instalada na tela de início e abre mesmo sem internet.
   nos seus horários livres da semana.
 - **Tarefas com prazo**, que aparecem na agenda.
 - **Sono**: registro das noites e calculadora de ciclos.
-- **Planejar meu dia**, **Modo Agora** e **Fechar o dia** (veja acima).
+- **Planejar meu dia**, **Modo foco** e **Fechar o dia** (veja acima).
 - **Otimizar rotina**: análise ponto a ponto da semana.
 - **Importar** compromissos de um arquivo `.ics` (Google Agenda, Outlook, Apple).
 - **Personalização**: foto de perfil, tema claro ou escuro, cor de destaque e menos animações.
@@ -81,7 +81,7 @@ O app é HTML, CSS e JavaScript puro, sem etapa de build: o GitHub Pages publica
 | `js/compromisso.js` | Criar e editar compromissos |
 | `js/sono.js`, `js/rotina.js`, `js/tarefas.js`, `js/metas.js` | Cada página do app |
 | `js/avisos.js` | Lembretes e avisos na tela (no app, notificações do sistema) |
-| `js/planejar.js`, `js/agora.js`, `js/fechar.js` | Planejar meu dia, Modo Agora / Hoje está difícil, Fechar o dia |
+| `js/planejar.js`, `js/agora.js`, `js/fechar.js` | Planejar meu dia, Modo foco / Hoje está difícil, Fechar o dia |
 | `js/app-nativo.js` | Só no app: atalhos do ícone, links `leo://`, toque nas notificações, botão Voltar do Android |
 | `js/acessivel.js` | Acessibilidade: foco e teclado nas janelas (carrega depois do `main.js`) |
 | `js/perfil.js`, `js/importar.js`, `js/ditado.js` | Foto de perfil, importar .ics, ditado por voz |

@@ -40,7 +40,7 @@ function leoExtras(src, dst, conhecidos) {
   return dst;
 }
 
-/* Passos de uma tarefa ou compromisso (Modo Agora, "Quebrar em passos"): [{t, ok}], no máximo 8, texto curto. */
+/* Passos de uma tarefa ou compromisso (Modo foco, "Dividir em passos"): [{t, ok}], no máximo 8, texto curto. */
 function leoPassos(L) {
   if (!Array.isArray(L)) return null;
   var o = [];
