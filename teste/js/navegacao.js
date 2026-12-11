@@ -23,7 +23,7 @@ async function enter(local){P.modo=local?'local':'conta';savePrefs();document.do
 async function sairConta(){if(ggGet('leo-g-pend')&&ggOk()){toast('Salvando sua agenda…');clearTimeout(ggTimer);await ggSync();for(let i=0;i<40&&ggBusy;i++)await new Promise(r=>setTimeout(r,150))}
  if(ggGet('leo-g-pend'))return scope('Algumas mudanças ainda não foram salvas na sua conta. Se sair agora, elas se perdem.','Sair mesmo assim',()=>ggDisc(true),'Tentar salvar de novo',()=>ggSync(true));ggDisc(true)}
 function sair(){if(typeof claude==='undefined')return sairConta();unsub.forEach(f=>{try{if(typeof f==='function')f()}catch{}});unsub=[];col=null;mdoc=null;ev=[];meta={gone:[],skip:{},done:{},ov:{}};P.modo='';savePrefs();closeAll();document.documentElement.classList.remove('dentro');$('#home').classList.remove('on');$('#login').classList.add('on');toast('Você saiu')}
-async function wipe(){for(const id of ev.map(e=>e.id))await del(id);meta.gone=[];meta.skip={};meta.done={};meta.ov={};saveMeta();toast('Compromissos apagados')}
+async function wipe(){await delMany(ev.map(e=>e.id));meta.gone=[];meta.skip={};meta.done={};meta.ov={};saveMeta();toast('Compromissos apagados')}
 $('#go').onclick=()=>enter(false);
 $('#menu').onclick=()=>$('#dw').classList.add('on');$('#dw').onclick=e=>{if(e.target.id==='dw')$('#dw').classList.remove('on')};
 /* no menu lateral cada item abre a página do zero (sem empilhar páginas umas sobre as outras) */

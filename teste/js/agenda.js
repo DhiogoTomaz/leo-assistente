@@ -1,11 +1,11 @@
 function render(){if(!$('#home').classList.contains('on'))return;const n=new Date(),hr=n.getHours(),today=ymd(n),sd=new Date(sel+'T12:00'),y=sd.getFullYear(),m=sd.getMonth();
  $('#hi').textContent=(hr<5||hr>=18?'Boa noite':hr<12?'Bom dia':'Boa tarde')+',';
  const V=['dia','semana','mes','ano'];$('#vw').style.setProperty('--i',V.indexOf(view));$$('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
- let t='',s='',cur=false;const cnt=p=>ev.filter(e=>e.d.startsWith(p)).length;
+ let t='',s='',cur=false;const cnt=(a,b)=>Object.values(occ(a,b)).reduce((x,y)=>x+y,0);
  if(view==='dia'){const L=vis(dayItems(sel));t=sel===today?'Hoje':cap(sd.toLocaleDateString('pt-BR',{weekday:'long'}));s=sd.getDate()+' de '+MES[m]+', '+(L.length?plural(L.length,'compromisso','compromissos'):'dia livre');cur=sel===today}
- else if(view==='semana'){const a=wkStart(sel),A=new Date(a+'T12:00'),B=new Date(addD(a,6)+'T12:00');t=A.getMonth()===B.getMonth()?A.getDate()+' a '+B.getDate()+' de '+MES[B.getMonth()]:A.getDate()+' '+MES[A.getMonth()].slice(0,3)+' a '+B.getDate()+' '+MES[B.getMonth()].slice(0,3);let c=0;for(let i=0;i<7;i++)c+=cnt(addD(a,i));s=B.getFullYear()+', '+(c?plural(c,'compromisso marcado','compromissos marcados'):'só a rotina');cur=wkStart(today)===a}
- else if(view==='mes'){const p=y+'-'+String(m+1).padStart(2,'0'),c=cnt(p);t=cap(MES[m]);s=y+', '+(c?plural(c,'compromisso marcado','compromissos marcados'):'só a rotina');cur=today.startsWith(p)}
- else{const c=cnt(y+'-');t=String(y);s=c?plural(c,'compromisso marcado','compromissos marcados'):'Nenhum compromisso marcado ainda';cur=today.startsWith(y+'-')}
+ else if(view==='semana'){const a=wkStart(sel),A=new Date(a+'T12:00'),B=new Date(addD(a,6)+'T12:00');t=A.getMonth()===B.getMonth()?A.getDate()+' a '+B.getDate()+' de '+MES[B.getMonth()]:A.getDate()+' '+MES[A.getMonth()].slice(0,3)+' a '+B.getDate()+' '+MES[B.getMonth()].slice(0,3);const c=cnt(a,addD(a,6));s=B.getFullYear()+', '+(c?plural(c,'compromisso marcado','compromissos marcados'):'só a rotina');cur=wkStart(today)===a}
+ else if(view==='mes'){const p=y+'-'+String(m+1).padStart(2,'0'),c=cnt(p+'-01',ymd(new Date(y,m+1,0)));t=cap(MES[m]);s=y+', '+(c?plural(c,'compromisso marcado','compromissos marcados'):'só a rotina');cur=today.startsWith(p)}
+ else{const c=cnt(y+'-01-01',y+'-12-31');t=String(y);s=c?plural(c,'compromisso marcado','compromissos marcados'):'Nenhum compromisso marcado ainda';cur=today.startsWith(y+'-')}
  $('#ptl').textContent=t;$('#hdc').textContent=t;$('#pts').textContent=s;$('#hj').hidden=cur;$('#qk').hidden=view!=='dia';$('#qs').textContent=dur(night(sel).len);{const tp=(meta.tasks||[]).filter(x=>!x.ok).length;$('#qt').textContent=tp?plural(tp,'pendente','pendentes'):'Em dia'}{const w=gWeekTxt();$('#qm').textContent=w?'Metas '+w:'Criar meta'}
  let nx='';if(view==='dia'&&sel===today){const nm=hr*60+n.getMinutes(),up=dayItems(sel).filter(e=>e.h&&mm(e.h)>nm).sort((a,b)=>mm(a.h)-mm(b.h))[0];if(up)nx='Próximo '+up.h+' · '+clean(up.t)}$('#nx').textContent=nx;
  const ds=$('#days');ds.hidden=view!=='dia';ds.classList.toggle('still',!anim);
@@ -34,7 +34,10 @@ function monthView(l){const sd=new Date(sel+'T12:00'),y=sd.getFullYear(),m=sd.ge
  const L=vis(dayItems(sel)).sort(byH),ag=h('div','agl'),hd=h('div','agl-h'),ab=h('button','cap','Abrir dia');ab.onclick=()=>setView('dia');
  hd.append(h('b',0,cap(sd.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))),ab);ag.append(hd);
  if(!L.length)ag.append(h('p','more','Dia livre.'));L.forEach(e=>ag.append(rowOf(e,1)));l.append(box,ag)}
-function yearView(l){const y=new Date(sel+'T12:00').getFullYear(),n=new Date(),today=ymd(n),E={};ev.forEach(e=>{E[e.d]=(E[e.d]||0)+1});const g=h('div','yr');
+/* quantos compromissos (contando as repetições) caem em cada dia de a até b: {AAAA-MM-DD: n} */
+function occ(a,b){const E={},K=[];for(let k=a;k<=b;k=addD(k,1))K.push([k,new Date(k+'T12:00').getDay()]);
+ for(const e of ev){if(!e.w){if(e.d>=a&&e.d<=b)E[e.d]=(E[e.d]||0)+1;continue}if(e.d>b)continue;const X=e.x&&e.x.length?new Set(e.x):null;for(const[k,wd]of K)if(k>=e.d&&e.w.includes(wd)&&!(X&&X.has(k)))E[k]=(E[k]||0)+1}return E}
+function yearView(l){const y=new Date(sel+'T12:00').getFullYear(),n=new Date(),today=ymd(n),E=occ(y+'-01-01',y+'-12-31');const g=h('div','yr');
  for(let m=0;m<12;m++){const cur=y===n.getFullYear()&&m===n.getMonth(),c=h('button','ym'+(cur?' cur':''));c.style.animationDelay=m*.035+'s';
   const mg=h('div','ym-g'),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let k2=0;for(let i=0;i<f;i++)mg.append(h('span','x'));
   for(let d=1;d<=dim;d++){const k=ymd(new Date(y,m,d));k2+=E[k]||0;mg.append(h('span',(E[k]?'e':'')+(k===today?' t':'')))}
@@ -76,4 +79,4 @@ $('#hj').onclick=()=>{const t=ymd(new Date());dir=t>sel?1:-1;sel=t;anim=1;grid.l
 {const GL='.ib,.feats,.dock,.grp,.d,.vseg,.cap,.chip,.mic,.sec,.ghost,.wd,.mo,.ym,.agl,.pan,.drawer',sp=$('#spot');let q=0,px=0,py=0,tg=null;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;tg=e.target;if(q)return;q=requestAnimationFrame(()=>{q=0;sp.style.transform='translate('+px+'px,'+py+'px)';sp.classList.add('on');const g=tg&&tg.closest?tg.closest(GL):null;if(g){const r=g.getBoundingClientRect();g.style.setProperty('--lx',px-r.left+'px');g.style.setProperty('--ly',py-r.top+'px')}})},{passive:true});
  addEventListener('pointerout',e=>{const g=e.target&&e.target.closest?e.target.closest(GL):null;if(g&&!g.contains(e.relatedTarget))g.style.setProperty('--lx','-400px');if(!e.relatedTarget)sp.classList.remove('on')},{passive:true})}
-{let c=0;setInterval(()=>{c++;const n=new Date(),x=document.querySelector('#list .now');if(c%5&&x&&view==='dia'&&sel===ymd(n)){x.style.top=(n.getHours()*60+n.getMinutes())/60*HH+'px';return}if(c%5===0)render()},60000)}
+{let c=0;setInterval(()=>{c++;const n=new Date(),x=document.querySelector('#list .now');if(c%5&&x&&view==='dia'&&sel===ymd(n)){x.style.top=(n.getHours()*60+n.getMinutes())/60*HH+'px';return}if(c%5===0&&!document.documentElement.classList.contains('arrastando'))render()},60000)}
