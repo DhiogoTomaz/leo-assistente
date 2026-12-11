@@ -1013,3 +1013,57 @@ html.arrastando #list{scroll-behavior:auto}
  .sw button{width:44px;height:44px}
  #sh .mic{width:44px;height:44px}
 }
+/* ---------- 3.16 acabamento visual ---------- */
+/* Ano: o título de cada mês fica sempre no topo do cartão (botão centralizava) e o "Livre" vai para o pé */
+.ym{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.ym small{margin-top:auto;padding-top:8px}
+/* gráficos: rótulos do eixo numa linha só ("30 min") */
+.ch-y span{white-space:nowrap}
+/* gráfico sem nada marcado ganha um recado no meio, em vez de um quadro vazio */
+.ch:not(.ch-mini):not(:has(.ch-b:not(.zero)))::after{content:'Nada marcado nesta semana';position:absolute;left:46px;right:0;top:calc(50% - 22px);text-align:center;font-size:14px;font-weight:600;color:var(--mut);pointer-events:none}
+.ch-mini:not(:has(.ch-b:not(.zero)))::after{content:'Nada marcado ainda';position:absolute;inset:0 0 22px;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mut);pointer-events:none}
+/* Dashboard: o cartão de metas leva até a página de metas e não deixa um buraco embaixo */
+.db-me .gl{flex:1}
+.db-lk{margin-top:auto}
+/* Dia livre: um convite na própria linha do tempo, na altura de agora */
+.vz-dia{position:absolute;left:52px;right:4px;z-index:3;display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;border-radius:20px;text-align:left;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 16%,var(--g)),color-mix(in srgb,var(--a2) 9%,var(--g)));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 10px 26px -12px var(--shc),inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln);animation:up .5s cubic-bezier(.2,.9,.3,1) both;transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.vz-dia:active{transform:scale(.98)}
+.vz-dia>.ico{flex:0 0 42px;height:42px;border-radius:14px;color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 18px -6px var(--gl),inset 0 1px 0 rgba(255,255,255,.45)}
+.vz-dia b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.vz-dia small{display:block;margin-top:1px;font-size:13.5px;color:var(--mut)}
+@media (hover:hover){.vz-dia:hover{transform:translateY(-1px)}}
+/* Tarefas: datas em 2x2 no celular (nada cortado na borda) e sem rolagem que corta o brilho do chip escolhido */
+.tk-new .chips{flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+@media (max-width:480px){.tk-new .chips{display:grid;grid-template-columns:1fr 1fr}.tk-new .chips>*{justify-content:center;text-align:center}}
+/* Tarefas sem nada: recado com ícone, em vez de texto solto */
+#tar-b .tk-new~.src:last-child{position:relative;margin:18px 0 0;padding:18px 18px 18px 64px;border-radius:22px;border:1.5px dashed var(--ln);font-size:14.5px;line-height:1.5}
+#tar-b .tk-new~.src:last-child::before{content:'✓';position:absolute;left:16px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#5fe0a4,#139a6e);box-shadow:0 6px 14px -4px rgba(19,154,110,.45)}
+/* Metas no celular: dia e descrição em duas linhas, para o texto não sumir atrás dos botões */
+@media (max-width:560px){
+ .gs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;row-gap:1px}
+ .gs time{grid-column:1;grid-row:1}
+ .gs span{grid-column:1;grid-row:2;font-size:13px}
+ .gs button{grid-row:1 / 3}
+}
+/* Sono no computador: o recado da meta ocupa o lado vazio do cartão de cima */
+@media (min-width:1024px){
+ :root.dentro #pg-sono .bl-i{position:relative}
+ :root.dentro #pg-sono .sl-st{position:absolute;right:22px;top:calc(50% + 3px);transform:translateY(-50%);max-width:min(42%,380px);margin:0;padding:14px 18px;border-radius:20px;background:color-mix(in srgb,var(--sf) 55%,transparent);box-shadow:inset 0 1px 0 var(--hl),inset 0 0 0 1px var(--ln);font-weight:550}
+}
+.gl-n{display:block;margin-top:6px;font-size:12.5px;color:var(--mut)}
+/* Computador estreito (1024-1279): Dia/Semana/Mês/Ano mais compacto para o nome não virar "A…" */
+@media (min-width:1024px) and (max-width:1279px){
+ :root.dentro #home .hud>.vseg{width:312px}
+ :root.dentro #home .vseg button{font-size:14px}
+ :root.dentro #home .hud{column-gap:14px}
+}
+/* "Outra data" com a mesma cara dos outros chips (sem reticências soltas nem maiúscula no meio) */
+.tk-dl:not(.on) b{display:none}
+.tk-dl small{text-transform:none;color:var(--ink);font-weight:600}
+/* texto branco legível também na ponta clara do degradê de Planejar */
+.btn.pl-go{text-shadow:0 1px 2px rgba(110,30,60,.35)}
+/* Mês no computador: semanas mais altas, como no Calendário da Apple, em vez de sobrar tela embaixo */
+@media (min-width:1024px){:root.dentro .mc{min-height:clamp(62px,9vh,100px)}}
+/* dia sem nada no Mês e Próximos vazio: recado com cara de convite */
+.agl>.more:last-child{display:block;margin:8px 0 2px;padding:12px 14px;border-radius:16px;border:1.5px dashed var(--ln);color:var(--mut);font-size:14px}
+.pn-vz{padding:14px;border-radius:18px;border:1.5px dashed var(--ln);text-align:center;line-height:1.45}

@@ -13,7 +13,7 @@ function render(){if(!$('#home').classList.contains('on'))return;const n=new Dat
   b.append(h('small',0,d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')),h('b',0,d.getDate()));if(evOn(k).length)b.append(h('i'));b.onclick=()=>{if(k===sel)return;dir=k>sel?1:-1;sel=k;anim=1;grid.last=null;render()};ds.append(b)}}
  const l=$('#list'),st=l.scrollTop;l.replaceChildren();l.classList.toggle('still',!anim);
  if(anim){$('#home').classList.remove('mn');l.classList.remove('in','l','r');void l.offsetWidth;l.classList.add('in');if(dir)l.classList.add(dir>0?'r':'l')}
- if(view==='dia'){const L=dayItems(sel),t0=ymd(new Date()),PT=new Set(evOn(sel).filter(e=>e.tk).map(e=>e.tk)),TK=(meta.tasks||[]).filter(x=>!x.ok&&!PT.has(x.id)&&x.d&&(x.d===sel||(sel===t0&&x.d<t0)));TK.forEach(x=>{const c=h('button','chip tkc',(x.d<sel?'⏰ ':'📋 ')+x.t);c.onclick=()=>go('tar');l.append(c)});if(!L.length&&!TK.length)l.append(h('p','empty','Nada marcado para este dia. Toque em + para adicionar.'));grid(L,l,st)}
+ if(view==='dia'){const L=dayItems(sel),t0=ymd(new Date()),PT=new Set(evOn(sel).filter(e=>e.tk).map(e=>e.tk)),TK=(meta.tasks||[]).filter(x=>!x.ok&&!PT.has(x.id)&&x.d&&(x.d===sel||(sel===t0&&x.d<t0)));TK.forEach(x=>{const c=h('button','chip tkc',(x.d<sel?'⏰ ':'📋 ')+x.t);c.onclick=()=>go('tar');l.append(c)});grid(L,l,st,!L.some(e=>!e.r)&&!TK.length)}
  else{if(view==='semana')weekView(l);else if(view==='mes')monthView(l);else yearView(l);l.scrollTop=anim?0:st}
  anim=0;dir=0;setTimeout(gKeep,0)}
 function rowOf(e,btn){const r=h(btn?'button':'div','row'),dt=h('i');dt.style.setProperty('--c',cc(e));r.append(h('time',0,e.h||'—'),dt,h('span',0,clean(e.t)));if(btn)r.onclick=()=>openSheet(true,e);return r}
@@ -49,7 +49,7 @@ function shift(k){const sd=new Date(sel+'T12:00'),y=sd.getFullYear(),m=sd.getMon
  else if(view==='mes'){const d=new Date(y,m+k,1);sel=d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()?today:ymd(d)}
  else{const yy=y+k;sel=yy===n.getFullYear()?today:yy+'-01-01'}
  render()}
-function grid(L,l,st){L.filter(e=>!e.h).forEach(e=>{const c=h('button','chip','📌 '+e.t);c.onclick=()=>openSheet(true,e);l.append(c)});
+function grid(L,l,st,vz){L.filter(e=>!e.h).forEach(e=>{const c=h('button','chip','📌 '+e.t);c.onclick=()=>openSheet(true,e);l.append(c)});
  const g=h('div','grid');g.style.height=24*HH+'px';for(let i=0;i<24;i++){const r=h('div','hr');r.style.top=i*HH+'px';r.append(h('span',0,String(i).padStart(2,'0')+':00'));g.append(r)}
  const Z=L.filter(e=>e.h&&e.id==='sono');Z.forEach(e=>{const s0=mm(e.h);let f=e.f?mm(e.f):s0+60;if(f<=s0)f=1440;const am=s0<720,b=h('button','blk nt'+(am?' am':'')+(f-s0<75?' ntc':''));b.style.cssText='top:'+s0/60*HH+'px;height:'+Math.max((f-s0)/60*HH-2,26)+'px';
   const z=am?night(addD(sel,-1)):night(sel),lb=h('span','nt-l');lb.append(h('i',0,am?'☀️':'🌙'),h('b',0,am?'Acordar às '+fm(f):'Hora de dormir · '+fm(s0)),h('small',0,dur(z.len)+' de sono'));b.append(lb);b.setAttribute('aria-description','Toque para mudar o horário de sono');b.onclick=()=>{go('sono');setTimeout(()=>{const x=$('#sl-hr');if(x)x.scrollIntoView({behavior:'smooth',block:'center'})},350)};g.append(b)});
@@ -59,6 +59,7 @@ function grid(L,l,st){L.filter(e=>!e.h).forEach(e=>{const c=h('button','chip','�
  A.forEach((o,i)=>{const e=o.e,b=h('button','blk');b.style.cssText='top:'+o.s/60*HH+'px;height:'+Math.max((o.f-o.s)/60*HH-2,22)+'px;left:calc(52px + (100% - 56px) * '+o.k/o.n+');width:calc((100% - 56px) / '+o.n+' - 3px);animation-delay:'+i*.03+'s';
   b.style.setProperty('--c',COL[[...e.t][0]]||'var(--a2)');b.append(h('b',0,e.t),h('small',0,e.h+' – '+(e.f||fm(o.f))));if(e.n&&o.f-o.s>=90)b.append(h('em',0,e.n));b._o=o;{const z=h('i','rz');z.setAttribute('aria-hidden','true');b.append(z);if(o.f-o.s<45)b.classList.add('curto')}b.onclick=()=>{if(Date.now()-(window.arFim||0)<450)return;openSheet(true,e)};g.append(b)});
  const n=new Date(),m=n.getHours()*60+n.getMinutes(),today=sel===ymd(n);if(today){const x=h('div','now');x.style.top=m/60*HH+'px';g.append(x)}
+ if(vz){const v=h('button','vz-dia');v.style.top=(today?m/60*HH+14:(+P.ini||7)*HH+HH/3)+'px';v.innerHTML=`<span class='ico'><svg viewBox='0 0 24 24' aria-hidden='true'>${I.plus}</svg></span>`;const tx=h('span');tx.append(h('b',0,today?'Seu dia está livre':'Dia livre'),h('small',0,'Toque para marcar um compromisso'));v.append(tx);v.onclick=()=>openSheet(true);g.append(v)}
  l.append(g);l.scrollTop=grid.last===sel?st:(today?Math.max(0,(m/60-1)*HH):(+P.ini||7)*HH);grid.last=sel}
 {const L=$('#list'),H=$('#home'),T=$('#hud'),B=$('#hudbg'),V=$('#vw');let last=L.scrollTop,acc=0,uf=0,q=0,th=0;
  ['wheel','touchmove'].forEach(t=>L.addEventListener(t,()=>{uf=Date.now()},{passive:true}));
