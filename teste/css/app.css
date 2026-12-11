@@ -1102,3 +1102,19 @@ html.arrastando #list{scroll-behavior:auto}
 /* faixas de chips que rolam para o lado: somem num degradê na borda, em vez de um corte seco ("To…") que parecia erro */
 :is(#cats,#durs,#rps){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);padding-right:24px}
 @media (max-width:1023px){#home .hud .qk{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);padding-right:30px}}
+/* menu lateral em tela baixa (1024x768, 1366x768): nome longo em no máximo 2 linhas e itens mais justos,
+   para "Saber mais" não ficar com o título sozinho e os itens escondidos embaixo */
+.dw-top b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:1024px) and (max-height:820px){.drawer .nav button,.drawer .dw-out{min-height:38px}.drawer .nav-h{margin:8px 12px 0}}
+/* tela baixa (celular deitado, zoom 200%): menu com Conta/Configurações/Sair numa linha só, para caber mais itens à vista,
+   e a caixa do "Léo organiza" mais baixa, para o botão fixo não cobrir o texto */
+@media (max-height:520px) and (max-width:1023px){
+ .drawer .dw-top{padding-bottom:8px;margin-bottom:4px}.drawer .dw-top img{width:40px;height:40px}.drawer .dw-v{display:none}
+ .drawer .nav-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px;padding-top:6px}
+ .drawer .nav-b button,.drawer .nav-b .dw-out{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:4px;font-size:12.5px;text-align:center}
+ #txt.ia{min-height:84px}
+}
+/* links longos (endereços) quebram dentro do texto em vez de passar da borda no celular estreito */
+.doc a{overflow-wrap:anywhere}
+/* gráfico no celular estreito: rótulo do dia cabe na coluna */
+@media (max-width:360px){.ch-c small{font-size:11px}}
