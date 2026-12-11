@@ -1176,3 +1176,79 @@ html.arrastando #list{scroll-behavior:auto}
 .doc a{overflow-wrap:anywhere}
 /* gráfico no celular estreito: rótulo do dia cabe na coluna */
 @media (max-width:360px){.ch-c small{font-size:11px}}
+/* ---------- Fechar o dia (fechar.js): janela #sh6 em 4 passos, atalho na tela inicial, convite e cartão "Dias fechados" no Dashboard ---------- */
+.fc-pp{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.fc-pt{display:flex;gap:5px}
+.fc-pt i{width:18px;height:5px;border-radius:99px;background:var(--ln);transition:background .3s,width .3s}
+.fc-pt i.on{width:26px;background:linear-gradient(90deg,#8a7cf5,#ff6fa8)}
+.fc-ic{background:linear-gradient(135deg,#6aa8ff,#8a7cf5 50%,#ff6fa8);box-shadow:0 12px 28px rgba(138,124,245,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+#fc-b{display:flex;flex-direction:column;gap:8px;text-align:left}
+#fc-b h5{margin:14px 4px 2px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+#fc-b h5:first-child{margin-top:4px}
+.pl .stt.fc-ti{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.fc-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fc-r .pl-x{--c:var(--a2)}
+.fc-ok .pl-x{--c:#2fb884}
+.fc-ck{position:relative;flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#5ee0a0,#14a06a);box-shadow:0 4px 10px -3px rgba(20,160,106,.55)}
+.fc-ck::after{content:'';position:absolute;left:8px;top:8px;width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+.fc-ab{flex-wrap:wrap;row-gap:10px}
+.fc-ab .pl-x{flex:1 1 200px}
+.fc-ab.late .pl-x small{color:var(--red);font-weight:600}
+.fc-ab.feito{background:transparent;box-shadow:inset 0 0 0 1px var(--ln)}
+.fc-ab.feito .pl-x{--c:#8a7cf5}
+.fc-ab.feito .pl-x small{color:var(--ac);font-weight:600}
+.fc-ab.so .pl-x{--c:var(--mut)}
+.fc-bt{display:flex;gap:6px;margin-left:auto}
+.fc-bt .pl-d,.fc-un{display:inline-flex;align-items:center;justify-content:center;min-height:38px;cursor:pointer;white-space:nowrap;color:var(--ac)}
+.fc-od{position:relative;overflow:hidden}
+.fc-od:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+.fc-so{color:var(--mut)!important;background:transparent!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+.fc-vz{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;border:1.5px dashed var(--ln)}
+.fc-vz p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.fc-sn{background:linear-gradient(135deg,color-mix(in srgb,#8a7cf5 18%,var(--g)),color-mix(in srgb,#4aa3ff 8%,var(--g)));box-shadow:inset 0 0 0 1px color-mix(in srgb,#8a7cf5 35%,transparent)}
+.fc-sn .pl-x{--c:#8a7cf5}
+.fc-sn .pl-x small{-webkit-line-clamp:3}
+.btn.fc-pl{margin:8px 0 0}
+.fc-hu button .pl-em{font-size:28px}
+.fc .pl-f{margin-top:2px}
+/* confetes: caem uma vez, por cima do conteúdo, sem bloquear toques */
+.fc-cf{position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:inherit;pointer-events:none}
+.fc-cf i{position:absolute;top:-14px;width:7px;height:13px;border-radius:2px;opacity:0;animation:fc-cai 1.7s cubic-bezier(.25,.6,.45,1) forwards}
+.fc-cf i.o{width:8px;height:8px;border-radius:50%}
+@keyframes fc-cai{0%{opacity:1;transform:translate(0,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(var(--x,0),min(62vh,520px)) rotate(var(--r,180deg))}}
+:root.calmo .fc-cf{display:none}
+@media (prefers-reduced-motion:reduce){.fc-cf{display:none}.fc-pt i{transition:none}}
+@media (max-width:520px){.fc-bt{width:100%;margin-left:0}.fc-bt>*{flex:1 1 0}.fc-ab .pl-x{flex-basis:100%}.fc-hu button{padding:10px 4px}.fc-hu b{font-size:13px}}
+@media (pointer:coarse){.fc-bt .pl-d,.fc-un{min-height:44px}}
+@media (min-width:340px) and (max-width:520px){.fc-ab.feito{flex-wrap:nowrap}.fc-ab.feito .pl-x{flex-basis:0}}
+/* atalho na tela inicial (a partir das 19h) */
+.qk .qf .ico{background:linear-gradient(135deg,#6aa8ff,#8a7cf5 55%,#ff6fa8);color:#fff}
+.qk .qf.ok .ico{background:linear-gradient(135deg,#5ee0a0,#14a06a)}
+#pg-cfg .it.off{opacity:.55}
+/* Dashboard: Dias fechados (largura toda, faixa baixa) */
+.db-g>.db-fc{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.db-fc>.db-h{margin:0;flex:0 0 auto}
+.db-fc>.fc-db{flex:1 1 560px;min-width:0}
+.db-fc .db-ic{--k1:#6aa8ff;--k2:#8a7cf5;--k3:rgba(138,124,245,.5)}
+.fc-db{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.fc-db>.db-vz{flex:1 1 100%;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 18px}
+.fc-db>.db-vz p{max-width:62ch;flex:1 1 260px}
+.fc-sq{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;flex:0 1 260px}
+.fc-sq b{grid-row:1/3;font-size:52px;line-height:1;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#8a7cf5,#ff6fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc-sq span{font-size:16px;font-weight:700;align-self:end}
+.fc-sq small{grid-column:2;font-size:13px;color:var(--mut);align-self:start}
+.fc-dir{flex:1 1 280px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fc-wk{display:flex;gap:6px}
+.fc-d{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.fc-d i{width:100%;max-width:30px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1;box-shadow:inset 0 0 0 1.5px var(--ln)}
+.fc-d i.on{background:color-mix(in srgb,var(--c,#8a7cf5) 24%,transparent);box-shadow:inset 0 0 0 2px var(--c,#8a7cf5)}
+.fc-d i.sem::after{content:'';width:9px;height:9px;border-radius:50%;background:#8a7cf5}
+.fc-d small{font-size:12px;font-weight:600;color:var(--mut)}
+.fc-d.hj small{color:var(--ac);font-weight:800}
+.fc-rs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.fc-go{flex:0 0 auto;margin-left:auto;background:var(--g2);box-shadow:inset 0 0 0 1px var(--ln)}
+@media (max-width:600px){.fc-sq{flex-basis:100%}.fc-go{flex:1 1 100%}}
+/* cartão estreito (tablet, zoom alto): o botão não fica sozinho num canto, ocupa a linha toda */
+.db-fc{container-type:inline-size}
+@container (max-width:1000px){.fc-go{flex:1 1 100%}}
+@media (max-width:339px){.fc-pt{display:none}.pl .stt.fc-ti,.fc .stt{grid-template-columns:minmax(0,1fr)}.fc-wk{gap:2px}.fc-d i{font-size:12px}.fc-bt{flex-wrap:wrap}.fc-un{flex:1 1 100%}}

@@ -33,7 +33,7 @@
   const F=focaveis(L);if(!F.length)return;const a=document.activeElement,i=F.indexOf(a);
   if(!L.contains(a)||(e.shiftKey&&i<=0)||(!e.shiftKey&&i===F.length-1)){e.preventDefault();(e.shiftKey?F[F.length-1]:F[0]).focus()}});
  /* Esc nas folhas que não tinham atalho; chega antes dos outros atalhos para não fechar também a página de baixo */
- const CANC={sh3:'#gi3',sh4:'#pc-no',sh5:'#pl-no'};
+ const CANC={sh3:'#gi3',sh4:'#pc-no',sh5:'#pl-no',sh6:'#fc-no'};
  addEventListener('keydown',e=>{if(e.key!=='Escape')return;const L=topo();if(L&&CANC[L.id]){e.stopPropagation();e.preventDefault();$(CANC[L.id]).click()}},true);
  /* topo da agenda recolhido: ao receber o foco pelo teclado, abre de novo para mostrar os controles escondidos */
  $('#hud').addEventListener('focusin',()=>$('#home').classList.remove('mn'));
