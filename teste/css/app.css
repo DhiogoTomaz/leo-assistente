@@ -1067,3 +1067,6 @@ html.arrastando #list{scroll-behavior:auto}
 /* dia sem nada no Mês e Próximos vazio: recado com cara de convite */
 .agl>.more:last-child{display:block;margin:8px 0 2px;padding:12px 14px;border-radius:16px;border:1.5px dashed var(--ln);color:var(--mut);font-size:14px}
 .pn-vz{padding:14px;border-radius:18px;border:1.5px dashed var(--ln);text-align:center;line-height:1.45}
+/* 3.16.1: janelas que rolam. O contorno de vidro e o brilho ficam presos na borda (antes rolavam junto e deixavam um canto solto no meio), e a barra de rolagem não corta mais o canto arredondado. */
+.pan::before,.pan::after{transform:translateY(var(--st,0px))}
+.pan{scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
