@@ -31,3 +31,5 @@
  frame(performance.now());
  window.leoMarcaFim=fim;
 })();
+/* "Instalar no celular" no menu abre a página com o passo a passo */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-inst]');if(b)location.href='instalar.html'});

@@ -7,6 +7,8 @@
  const dentroDeApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat|Twitter|LinkedInApp|GSA\//.test(ua);
  const naoSafari=ios&&/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
  const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ /* Se a pessoa adicionou esta página (e não o Léo) à tela inicial, o ícone abre aqui: manda direto para o app. */
+ if(instalado){location.replace('./');return}
 
  /* abas */
  const abas=[$('t-ios'),$('t-and')],paineis=[$('p-ios'),$('p-and')];
