@@ -1603,3 +1603,12 @@ html.arrastando #list{scroll-behavior:auto}
 @media (min-width:1360px) and (min-height:860px){#login .lg{zoom:1.1}}
 @media (min-width:1800px) and (min-height:1000px){#login .lg{zoom:1.3}}
 @media (min-width:2300px) and (min-height:1300px){#login .lg{zoom:1.7}}
+/* Logo nova: palavra "Léo" com o L de check (SVG) */
+h1 .marca,h2 .marca{display:inline-block;vertical-align:top;height:.82em;width:auto;max-width:100%}
+#login .lg-tt h1{line-height:1;margin:.05em 0 .12em}
+.ab h2 .marca{height:58px;margin-top:6px}
+.lg-hero .logo,.ab img.logo,.dw-top img.logo:not(.ph){filter:drop-shadow(0 8px 22px rgba(255,115,48,.35))}
+.av:not(.ph){padding:9px}
+.lg-hero .logo{box-sizing:border-box;padding:12%}
+#login .lg-tt h1 .marca{height:1.12em}
+.ab img.logo{box-sizing:border-box;padding:10px}
