@@ -1626,3 +1626,5 @@ html.arrastando #list{scroll-behavior:auto}
 @media (min-width:1024px),(min-width:700px) and (orientation:landscape){#lgm{height:128px;margin:0}}
 @media (orientation:landscape) and (max-height:560px){#lgm{height:84px}}
 @media (max-width:359px){#lgm{height:96px}}
+.lg-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}
+.lg-links .lg-como{margin:2px 0 0}
