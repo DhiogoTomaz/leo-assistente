@@ -1,4 +1,4 @@
-function applyFoto(){const f=P.foto||'';[$('.av'),$('.dw-top img')].forEach(i=>{if(!i)return;i.classList.toggle('ph',!!f);const w=f||LOGO;if(i.getAttribute('src')!==w)i.src=w});const s=$('#s-foto');if(s){const w=f||LOGO;if(s.getAttribute('src')!==w)s.src=w;s.classList.toggle('ph',!!f)}const x=$('#s-fotox');if(x)x.hidden=!f;const b=$('#s-fotob');if(b)b.textContent=f?'Trocar':'Escolher'}
+function applyFoto(){const f=P.foto||'';[$('.av'),$('.dw-top img')].forEach(i=>{if(!i)return;i.classList.toggle('ph',!!f);const w=f||(i.classList.contains('av')?LOGO_B:LOGO);if(i.getAttribute('src')!==w)i.src=w});const s=$('#s-foto');if(s){const w=f||LOGO;if(s.getAttribute('src')!==w)s.src=w;s.classList.toggle('ph',!!f)}const x=$('#s-fotox');if(x)x.hidden=!f;const b=$('#s-fotob');if(b)b.textContent=f?'Trocar':'Escolher'}
 $('#s-fotob').onclick=()=>$('#s-fotof').click();
 $('#s-fotox').onclick=()=>{P.foto='';savePrefs(true);toast('Foto removida')};
 $('.av').onclick=()=>go('cfg');
