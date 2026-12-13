@@ -1620,3 +1620,9 @@ html.arrastando #list{scroll-behavior:auto}
 #login .lg-hero .lmk{width:58%;height:auto;aspect-ratio:1}
 .av:not(.ph){padding:8px}
 :root.dentro #home .hd .av:not(.ph){padding:10px}
+/* Login: logo animada (L + check que vira "Léo") no lugar do anel e do título */
+#login h1.lg-marca{background:none;color:inherit;animation:up .9s .1s both;margin:0 0 6px;line-height:0}
+#lgm{display:block;height:112px;width:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 10px 26px rgba(255,115,48,.28))}
+@media (min-width:1024px),(min-width:700px) and (orientation:landscape){#lgm{height:128px;margin:0}}
+@media (orientation:landscape) and (max-height:560px){#lgm{height:84px}}
+@media (max-width:359px){#lgm{height:96px}}

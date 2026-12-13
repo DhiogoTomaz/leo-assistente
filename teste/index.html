@@ -7,16 +7,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.15.0-t3">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.15.0-t3">
-<link rel='stylesheet' href='css/app.css?v=3.15.0-t3'>
+<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.15.0-t4">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.15.0-t4">
+<link rel='stylesheet' href='css/app.css?v=3.15.0-t4'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg' role='main'>
 <div class='lg-a'>
 <div class='lg-top'>
-<div class='lg-hero'><i class='ring'></i><i class='ring r2'></i><i class='ring r3'></i><svg class='logo lmk' viewBox='200 200 624 624' role='img' aria-label='Léo'><defs><linearGradient id='lmk-g' gradientUnits='userSpaceOnUse' x1='285' y1='180' x2='825' y2='830'><stop offset='0' stop-color='#FFC23A'/><stop offset='.52' stop-color='#FF7330'/><stop offset='1' stop-color='#EE2F5C'/></linearGradient></defs><g class='lmk-in'><path class='lmk-l' pathLength='1' fill='none' stroke='url(#lmk-g)' stroke-width='132' stroke-linecap='round' stroke-linejoin='round' d='M347 276 V708 H503'/><path class='lmk-c' pathLength='1' fill='none' stroke='url(#lmk-g)' stroke-width='132' stroke-linecap='round' stroke-linejoin='round' d='M503 708 L747 412'/></g></svg></div>
-<div class='lg-tt'><h1>Léo</h1><p class='lead'>Fale do seu jeito e o Léo organiza sua agenda, suas tarefas e seu sono.</p></div>
+
+<div class='lg-tt'><h1 class='lg-marca'><svg id='lgm' viewBox='68 120 933 650' role='img' aria-labelledby='lgm-t'><title id='lgm-t'>Léo</title><defs><linearGradient id='lgm-g' gradientUnits='userSpaceOnUse' x1='68' y1='120' x2='1001' y2='800'><stop offset='0' stop-color='#FFC23A'/><stop offset='.52' stop-color='#FF7330'/><stop offset='1' stop-color='#EE2F5C'/></linearGradient></defs><g id='lgm-k'><path id='lgm-l' pathLength='1' fill='none' stroke='url(#lgm-g)' stroke-linecap='round' stroke-linejoin='round' stroke-width='64' d='M100 190 L100 700 L205 700'/><path id='lgm-c' pathLength='1' fill='none' stroke='url(#lgm-g)' stroke-linecap='round' stroke-linejoin='round' stroke-width='64' d='M205 700 L355 518'/></g><path id='lgm-e' pathLength='1' fill='none' stroke='url(#lgm-g)' stroke-linecap='round' stroke-linejoin='round' stroke-width='64' d='M425 550 H661 A118 118 0 1 0 636 622.6'/><path id='lgm-a' pathLength='1' fill='none' stroke='url(#lgm-g)' stroke-linecap='round' stroke-linejoin='round' stroke-width='64' d='M521 356 L570.6 295.8'/><path id='lgm-o' pathLength='1' fill='none' stroke='url(#lgm-g)' stroke-linecap='round' stroke-linejoin='round' stroke-width='64' d='M733 550 a118 118 0 1 0 236 0 a118 118 0 1 0 -236 0'/></svg></h1><p class='lead'>Fale do seu jeito e o Léo organiza sua agenda, suas tarefas e seu sono.</p></div>
 </div>
 <div class='lg-demo' role='img' aria-label='Prévia do Léo: você escreve “amanhã 9h dentista” e vira compromisso, o dia fica planejado com as tarefas encaixadas o anel mostra 7h40 de sono e a meta de correr 5 km está no ritmo.'>
 <div class='lgx lgx-fala'><p class='lgx-k'><i data-i='spark'></i>Léo, organiza</p><div class='lgx-in'><span class='lgx-q'>“<span class='lgx-t'>amanhã 9h dentista</span>”</span><i class='lgx-seta' data-i='chev'></i><span class='lgx-ev'><i></i><b>Dentista</b><small>amanhã · 9:00</small></span></div></div>
@@ -228,30 +228,31 @@
 <div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div></div>
 <button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/leo-local.js?v=3.15.0-t3'></script>
-<script src='js/dados.js?v=3.15.0-t3'></script>
-<script src='js/nativo.js?v=3.15.0-t3'></script>
-<script src='js/core.js?v=3.15.0-t3'></script>
-<script src='js/agenda.js?v=3.15.0-t3'></script>
-<script src='js/navegacao.js?v=3.15.0-t3'></script>
-<script src='js/compromisso.js?v=3.15.0-t3'></script>
-<script src='js/sono.js?v=3.15.0-t3'></script>
-<script src='js/rotina.js?v=3.15.0-t3'></script>
-<script src='js/avisos.js?v=3.15.0-t3'></script>
-<script src='js/perfil.js?v=3.15.0-t3'></script>
-<script src='js/importar.js?v=3.15.0-t3'></script>
-<script src='js/tarefas.js?v=3.15.0-t3'></script>
-<script src='js/metas.js?v=3.15.0-t3'></script>
-<script src='js/painel.js?v=3.15.0-t3'></script>
-<script src='js/dashboard.js?v=3.15.0-t3'></script>
-<script src='js/paginas.js?v=3.15.0-t3'></script>
-<script src='js/arrastar.js?v=3.15.0-t3'></script>
-<script src='js/planejar.js?v=3.15.0-t3'></script>
-<script src='js/fechar.js?v=3.15.0-t3'></script>
-<script src='js/agora.js?v=3.15.0-t3'></script>
-<script src='js/ditado.js?v=3.15.0-t3'></script>
-<script src='js/google.js?v=3.15.0-t3'></script>
-<script src='js/microsoft.js?v=3.15.0-t3'></script>
-<script src='js/main.js?v=3.15.0-t3'></script>
-<script src='js/acessivel.js?v=3.15.0-t3'></script>
+<script src='js/leo-local.js?v=3.15.0-t4'></script>
+<script src='js/dados.js?v=3.15.0-t4'></script>
+<script src='js/nativo.js?v=3.15.0-t4'></script>
+<script src='js/core.js?v=3.15.0-t4'></script>
+<script src='js/agenda.js?v=3.15.0-t4'></script>
+<script src='js/navegacao.js?v=3.15.0-t4'></script>
+<script src='js/compromisso.js?v=3.15.0-t4'></script>
+<script src='js/sono.js?v=3.15.0-t4'></script>
+<script src='js/rotina.js?v=3.15.0-t4'></script>
+<script src='js/avisos.js?v=3.15.0-t4'></script>
+<script src='js/perfil.js?v=3.15.0-t4'></script>
+<script src='js/importar.js?v=3.15.0-t4'></script>
+<script src='js/tarefas.js?v=3.15.0-t4'></script>
+<script src='js/metas.js?v=3.15.0-t4'></script>
+<script src='js/painel.js?v=3.15.0-t4'></script>
+<script src='js/dashboard.js?v=3.15.0-t4'></script>
+<script src='js/paginas.js?v=3.15.0-t4'></script>
+<script src='js/arrastar.js?v=3.15.0-t4'></script>
+<script src='js/planejar.js?v=3.15.0-t4'></script>
+<script src='js/fechar.js?v=3.15.0-t4'></script>
+<script src='js/agora.js?v=3.15.0-t4'></script>
+<script src='js/ditado.js?v=3.15.0-t4'></script>
+<script src='js/google.js?v=3.15.0-t4'></script>
+<script src='js/microsoft.js?v=3.15.0-t4'></script>
+<script src='js/main.js?v=3.15.0-t4'></script>
+<script src='js/acessivel.js?v=3.15.0-t4'></script>
+<script src='js/marca.js?v=3.15.0-t4'></script>
 </body></html>
