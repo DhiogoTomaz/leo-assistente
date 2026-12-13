@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Léo (teste)</title>
+<!DOCTYPE html><html lang="pt-BR" class="solo"><head><meta charset="utf-8"><title>Léo (teste)</title>
 <meta name="claude:search" content="Léo é uma agenda pessoal em formato de aplicativo para iPhone, com tela de entrada, linha do tempo do dia e rotina fixa. Tem Metas: a pessoa escreve o que quer conquistar e o Léo monta um plano e encaixa as sessões nos horários livres da semana, remarcando as perdidas. Permite adicionar e editar compromissos por voz ou texto e organiza frases soltas com IA. Mostra a agenda por dia, semana, mês e ano, com compromissos que se repetem e lembretes. Permite foto de perfil e importar compromissos do Google Agenda ou de arquivo .ics. Tem uma lista de tarefas com prazo que aparecem na agenda, uma página de sono com registro das noites e calculadora de ciclos, e uma análise que otimiza a rotina ponto a ponto. Tem menu lateral, configurações com tema claro ou escuro e cor de destaque, além de termos de uso e política de privacidade. Visual de vidro fosco no estilo iPhone, com topo que se recolhe ao rolar a agenda, luz que segue o cursor, animações suaves e brilho laranja, parecido com um app de calendário ou assistente.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.16.0-t1">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.16.0-t1">
-<link rel='stylesheet' href='css/app.css?v=3.16.0-t1'>
+<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.16.0-t2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.16.0-t2">
+<link rel='stylesheet' href='css/app.css?v=3.16.0-t2'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg' role='main'>
@@ -30,7 +30,8 @@
 <h2 class='lg-h'>Comece agora</h2>
 <p class='lg-sub'>Entre com a conta que você já usa. Sua agenda fica guardada nela.</p>
 <p class='lg-mig' id='lg-mig' hidden><i data-i='shield'></i><span><b>Sua agenda deste aparelho está guardada.</b> Agora o Léo funciona com uma conta. Entre e ela vai junto, sem perder nada.</span></p>
-<button class='btn pri' id='go'>Entrar com a conta Claude</button>
+<div class='lg-blk' id='lg-blk' role='alert' hidden><p><b>Parte do Léo não carregou.</b> Se você usa um bloqueador de anúncios (como o do Opera GX) ou alguma extensão, libere este site nela e recarregue.</p><button class='btn sec' id='lg-blk-r' type='button'>Recarregar</button></div>
+<button class='btn pri' id='go' hidden>Entrar com a conta Claude</button>
 <div class='lg-in solo-only'>
 <div class='lg-op'><button class='lgp lgp-g' id='g-login' aria-describedby='lgn-g'><svg viewBox='0 0 48 48' aria-hidden='true'><path fill='#EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/><path fill='#4285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/><path fill='#FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/><path fill='#34A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/></svg><span>Continuar com Google</span></button><p class='lg-nota' id='lgn-g'>Sua agenda fica no seu Google Drive</p></div>
 <div class='lg-op'><button class='lgp lgp-m' id='ms-login' aria-describedby='lgn-m' hidden><svg viewBox='0 0 21 21' aria-hidden='true'><path fill='#F25022' d='M1 1h9v9H1z'/><path fill='#7FBA00' d='M11 1h9v9h-9z'/><path fill='#00A4EF' d='M1 11h9v9H1z'/><path fill='#FFB900' d='M11 11h9v9h-9z'/></svg><span>Continuar com Microsoft</span></button><p class='lg-nota' id='lgn-m'>Sua agenda fica no seu OneDrive</p></div>
@@ -229,31 +230,32 @@
 <div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div></div>
 <button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/leo-local.js?v=3.16.0-t1'></script>
-<script src='js/dados.js?v=3.16.0-t1'></script>
-<script src='js/nativo.js?v=3.16.0-t1'></script>
-<script src='js/core.js?v=3.16.0-t1'></script>
-<script src='js/agenda.js?v=3.16.0-t1'></script>
-<script src='js/navegacao.js?v=3.16.0-t1'></script>
-<script src='js/compromisso.js?v=3.16.0-t1'></script>
-<script src='js/sono.js?v=3.16.0-t1'></script>
-<script src='js/rotina.js?v=3.16.0-t1'></script>
-<script src='js/avisos.js?v=3.16.0-t1'></script>
-<script src='js/perfil.js?v=3.16.0-t1'></script>
-<script src='js/importar.js?v=3.16.0-t1'></script>
-<script src='js/tarefas.js?v=3.16.0-t1'></script>
-<script src='js/metas.js?v=3.16.0-t1'></script>
-<script src='js/painel.js?v=3.16.0-t1'></script>
-<script src='js/dashboard.js?v=3.16.0-t1'></script>
-<script src='js/paginas.js?v=3.16.0-t1'></script>
-<script src='js/arrastar.js?v=3.16.0-t1'></script>
-<script src='js/planejar.js?v=3.16.0-t1'></script>
-<script src='js/fechar.js?v=3.16.0-t1'></script>
-<script src='js/agora.js?v=3.16.0-t1'></script>
-<script src='js/ditado.js?v=3.16.0-t1'></script>
-<script src='js/google.js?v=3.16.0-t1'></script>
-<script src='js/microsoft.js?v=3.16.0-t1'></script>
-<script src='js/main.js?v=3.16.0-t1'></script>
-<script src='js/acessivel.js?v=3.16.0-t1'></script>
-<script src='js/marca.js?v=3.16.0-t1'></script>
+<script src='js/inicio.js?v=3.16.0-t2'></script>
+<script src='js/leo-local.js?v=3.16.0-t2'></script>
+<script src='js/dados.js?v=3.16.0-t2'></script>
+<script src='js/nativo.js?v=3.16.0-t2'></script>
+<script src='js/core.js?v=3.16.0-t2'></script>
+<script src='js/agenda.js?v=3.16.0-t2'></script>
+<script src='js/navegacao.js?v=3.16.0-t2'></script>
+<script src='js/compromisso.js?v=3.16.0-t2'></script>
+<script src='js/sono.js?v=3.16.0-t2'></script>
+<script src='js/rotina.js?v=3.16.0-t2'></script>
+<script src='js/lembretes.js?v=3.16.0-t2'></script>
+<script src='js/perfil.js?v=3.16.0-t2'></script>
+<script src='js/importar.js?v=3.16.0-t2'></script>
+<script src='js/tarefas.js?v=3.16.0-t2'></script>
+<script src='js/metas.js?v=3.16.0-t2'></script>
+<script src='js/painel.js?v=3.16.0-t2'></script>
+<script src='js/dashboard.js?v=3.16.0-t2'></script>
+<script src='js/paginas.js?v=3.16.0-t2'></script>
+<script src='js/arrastar.js?v=3.16.0-t2'></script>
+<script src='js/planejar.js?v=3.16.0-t2'></script>
+<script src='js/fechar.js?v=3.16.0-t2'></script>
+<script src='js/agora.js?v=3.16.0-t2'></script>
+<script src='js/ditado.js?v=3.16.0-t2'></script>
+<script src='js/conta-nuvem.js?v=3.16.0-t2'></script>
+<script src='js/microsoft.js?v=3.16.0-t2'></script>
+<script src='js/main.js?v=3.16.0-t2'></script>
+<script src='js/acessivel.js?v=3.16.0-t2'></script>
+<script src='js/marca.js?v=3.16.0-t2'></script>
 </body></html>
