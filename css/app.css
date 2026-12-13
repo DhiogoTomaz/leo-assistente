@@ -1603,3 +1603,26 @@ html.arrastando #list{scroll-behavior:auto}
 @media (min-width:1360px) and (min-height:860px){#login .lg{zoom:1.1}}
 @media (min-width:1800px) and (min-height:1000px){#login .lg{zoom:1.3}}
 @media (min-width:2300px) and (min-height:1300px){#login .lg{zoom:1.7}}
+/* Marca do Léo animada no login: o L se desenha, depois o check sobe */
+.lmk{overflow:visible}
+.lmk path{fill:none;stroke:url(#lmk-g);stroke-width:132;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+.lmk-in{transform-box:view-box;transform-origin:50% 50%;animation:lmk-pop .5s 1.28s cubic-bezier(.3,1.6,.5,1) both}
+.lmk-l{animation:lmk-l .62s .25s cubic-bezier(.65,0,.35,1) both}
+.lmk-c{animation:lmk-c .38s .92s cubic-bezier(.3,0,.1,1) both}
+@keyframes lmk-l{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes lmk-c{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes lmk-pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.lg-hero .logo,.ab img.logo{filter:drop-shadow(0 8px 22px rgba(255,115,48,.35))}
+@media (prefers-reduced-motion:reduce){.lmk-in,.lmk-l,.lmk-c{animation:none}.lmk path{stroke-dasharray:none}}
+.lg-hero .lmk{animation:lmk-flut 5s 1.8s ease-in-out infinite}
+@keyframes lmk-flut{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px)}75%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.lg-hero .lmk{animation:none}}
+#login .lg-hero .lmk{width:58%;height:auto;aspect-ratio:1}
+.av:not(.ph){padding:8px}
+:root.dentro #home .hd .av:not(.ph){padding:10px}
+/* Login: logo animada (L + check que vira "Léo") no lugar do anel e do título */
+#login h1.lg-marca{background:none;color:inherit;animation:up .9s .1s both;margin:0 0 6px;line-height:0}
+#lgm{display:block;height:112px;width:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 10px 26px rgba(255,115,48,.28))}
+@media (min-width:1024px),(min-width:700px) and (orientation:landscape){#lgm{height:128px;margin:0}}
+@media (orientation:landscape) and (max-height:560px){#lgm{height:84px}}
+@media (max-width:359px){#lgm{height:96px}}
