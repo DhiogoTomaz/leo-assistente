@@ -1,6 +1,6 @@
 // Léo — service worker: abre o app mesmo sem internet.
 // Rede primeiro (para pegar versões novas) e, se falhar, usa a cópia guardada.
-const CACHE = 'leo-v3.15.0';
+const CACHE = 'leo-v3.16.0';
 const FILES = [
   './',
   './index.html',
@@ -32,6 +32,7 @@ const FILES = [
   './js/app-nativo.js',
   './js/main.js',
   './js/acessivel.js',
+  './js/marca.js',
   './leo-logo.webp',
   './novidade-metas.webp',
   './manifest.webmanifest',
@@ -39,7 +40,9 @@ const FILES = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-64.png'
+  './icons/favicon-64.png',
+  './icons/leo-marca.svg',
+  './icons/leo-marca-branca.svg'
 ];
 
 self.addEventListener('install', e => {
