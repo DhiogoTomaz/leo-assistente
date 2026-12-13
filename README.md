@@ -80,12 +80,12 @@ O app é HTML, CSS e JavaScript puro, sem etapa de build: o GitHub Pages publica
 | `js/navegacao.js` | Menu, páginas, entrar e sair |
 | `js/compromisso.js` | Criar e editar compromissos |
 | `js/sono.js`, `js/rotina.js`, `js/tarefas.js`, `js/metas.js` | Cada página do app |
-| `js/avisos.js` | Lembretes e avisos na tela (no app, notificações do sistema) |
+| `js/lembretes.js` | Lembretes e avisos na tela (no app, notificações do sistema) |
 | `js/planejar.js`, `js/agora.js`, `js/fechar.js` | Planejar meu dia, Modo foco / Hoje está difícil, Fechar o dia |
 | `js/app-nativo.js` | Só no app: atalhos do ícone, links `leo://`, toque nas notificações, botão Voltar do Android |
 | `js/acessivel.js` | Acessibilidade: foco e teclado nas janelas (carrega depois do `main.js`) |
 | `js/perfil.js`, `js/importar.js`, `js/ditado.js` | Foto de perfil, importar .ics, ditado por voz |
-| `js/google.js` | Login com Google e sincronização pelo Drive |
+| `js/conta-nuvem.js` | Login com Google e sincronização pelo Drive |
 | `js/main.js` | Liga o app (carrega por último) |
 | `sw.js` | Faz o app abrir sem internet |
 | `manifest.webmanifest` | Nome, cores e ícones do app instalado |
@@ -158,7 +158,7 @@ não deixa fazer login por popup dentro dele. Ele usa plugins nativos:
 
 - **Ditado:** `@capacitor-community/speech-recognition` (Speech no iPhone, SpeechRecognizer no Android), em pt-BR.
 - **Login do Google:** `@capgo/capacitor-social-login` (Google Sign-In no iPhone, Credential Manager no Android),
-  com o mesmo escopo `drive.appdata` do site. O código fica em `js/google.js` e `js/nativo.js`.
+  com o mesmo escopo `drive.appdata` do site. O código fica em `js/conta-nuvem.js` e `js/nativo.js`.
 
 A sincronização é automática: no app o acesso ao Google é renovado em silêncio; no site, o Google só permite
 renovar depois de um toque, então o próximo toque em qualquer lugar do Léo renova (a janelinha abre e fecha sozinha).
@@ -169,7 +169,7 @@ no mesmo projeto do cliente web que o site já usa:
 
 1. **iPhone:** criar um ID do cliente OAuth do tipo **iOS**, com o ID do pacote `com.dhiogotomaz.leo`.
    Depois rodar `npm run google:ios -- <id>.apps.googleusercontent.com` e fazer commit (grava o ID em
-   `js/google.js` e o esquema de retorno no `Info.plist`). Sem isso, o app avisa que o login ainda não está ativado.
+   `js/conta-nuvem.js` e o esquema de retorno no `Info.plist`). Sem isso, o app avisa que o login ainda não está ativado.
 2. **Android:** criar uma chave de assinatura fixa
    (`keytool -genkeypair -v -keystore leo.jks -alias leo -keyalg RSA -keysize 2048 -validity 10000`),
    guardar nos segredos do repositório `LEO_KEYSTORE_BASE64` (o arquivo em base64) e `LEO_KEYSTORE_SENHA`,
@@ -177,4 +177,4 @@ no mesmo projeto do cliente web que o site já usa:
    aparece no log do workflow. O Android usa o cliente web que já existe (`GG_ID`).
 3. Se a tela de consentimento estiver em modo **Teste**, adicionar as contas Google que vão testar em Público-alvo → Usuários de teste.
 
-Versão 3.16
+Versão 3.17

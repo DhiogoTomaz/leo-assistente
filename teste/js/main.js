@@ -4,6 +4,8 @@
   var so=document.querySelectorAll('.solo-only'),ic=document.querySelectorAll('.in-claude'),i;
   for(i=0;i<so.length;i++)so[i].hidden=!solo;for(i=0;i<ic.length;i++)ic[i].hidden=solo;
   var g=$('#go');if(g)g.hidden=solo;
+  /* No app de iPhone/Android o Léo já está instalado: sem links para a página de instalação */
+  if(typeof LEO_NATIVO!=='undefined'&&LEO_NATIVO){var ln=document.querySelectorAll('[data-inst],a[href="instalar.html"]');for(i=0;i<ln.length;i++)ln[i].remove()}
   if(solo){
     if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))
       void 0; /* versão de teste: sem service worker */
