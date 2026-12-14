@@ -33,6 +33,9 @@ jobs:
       - name: Testes no navegador (telas, offline e dados corrompidos)
         run: npm run test:navegador
 
+      - name: Plano Particular no /teste/ (servidor de verdade com Stripe de mentira)
+        run: node tests/teste-particular.mjs
+
       - name: Guardar as capturas de tela
         if: always()
         uses: actions/upload-artifact@v4

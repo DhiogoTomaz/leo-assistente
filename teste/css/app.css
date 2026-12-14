@@ -1631,3 +1631,22 @@ html.arrastando #list{scroll-behavior:auto}
 .lg-blk{margin:0 0 14px;padding:12px 14px;border-radius:16px;text-align:left;font-size:14px;line-height:1.45;color:var(--ink);background:rgba(255,170,60,.14);box-shadow:inset 0 0 0 1px rgba(255,170,60,.45)}
 .lg-blk[hidden]{display:none}.lg-blk p{margin:0 0 10px}.lg-blk .btn{width:100%}
 .lg-blk .lg-blk-d{font-size:12px;opacity:.8;word-break:break-word;font-family:ui-monospace,Consolas,monospace}
+/* Particular (plano pago): detalhe dourado, como o check da logo */
+:root{--ouro:light-dark(#9a6a00,#f2c25b);--ouro1:#f7d77c;--ouro2:#c8901c}
+.pt-ouro{color:var(--ouro);font-weight:750}
+.it .pt-ouro{font-size:inherit}
+.pt-tag{color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2))}
+#pg-part .nv-st li::before{color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2))}
+.pt-pl{margin-top:6px}
+.pt-pl button b{font-size:16px}
+.pt-pl button[aria-pressed=true]{background:color-mix(in srgb,var(--ouro2) 14%,var(--g));box-shadow:inset 0 0 0 2px var(--ouro2),0 8px 20px -10px color-mix(in srgb,var(--ouro2) 60%,transparent)}
+#pt-venda{display:flex;flex-direction:column;gap:12px}
+#pt-venda[hidden]{display:none}
+.pt-mi{margin:-2px 0 0;text-align:center;color:var(--mut);font-size:14px;line-height:1.45}
+.pt-st .it b{font-size:16px}
+.pt-bv .gi-ic{background:linear-gradient(135deg,var(--ouro1),var(--ouro2));color:#2b1a00;box-shadow:0 10px 26px color-mix(in srgb,var(--ouro2) 40%,transparent)}
+.pt-carta{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px;font-size:16px;line-height:1.55;color:var(--ink);text-align:left}
+.pt-carta p{margin:0}
+.pt-ass{align-self:flex-end;font-weight:750;color:var(--ouro);font-style:italic}
+#pt-ok,#bv-ok{color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2));box-shadow:0 10px 26px color-mix(in srgb,var(--ouro2) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
+:root.dentro #pg-part .nv{max-width:760px;margin-inline:auto}

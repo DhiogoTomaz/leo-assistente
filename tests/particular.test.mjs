@@ -1,0 +1,128 @@
+// Servidor do Particular: Google e Stripe de mentira, para testar sem rede e sem chave.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import app, { resumo, form } from '../servidor/particular.mjs';
+import { garantirPrecos } from '../servidor/precos.mjs';
+import { mundo } from './stripe-falsa.mjs';
+
+const ENV = {
+  STRIPE_SECRET_KEY: 'sk_test_x',
+  GOOGLE_CLIENT_IDS: 'web-id.apps.googleusercontent.com,ios-id',
+  ORIGENS: 'https://dhiogotomaz.github.io'
+};
+const APP = 'https://dhiogotomaz.github.io/leo-assistente/teste/';
+
+const pede = (M, metodo, rota, tok, corpo, origem) => app.fetch(new Request('https://leo-particular.x.workers.dev' + rota, {
+  method: metodo,
+  headers: { ...(tok ? { Authorization: 'Bearer ' + tok } : {}), Origin: origem || 'https://dhiogotomaz.github.io', ...(corpo ? { 'Content-Type': 'application/json' } : {}) },
+  body: corpo ? JSON.stringify(corpo) : undefined
+}), ENV, {}, M.fetch);
+
+test('Particular: cria produto e preços uma vez só (R$ 9,90 e R$ 69,90)', async () => {
+  const M = mundo();
+  await garantirPrecos(ENV, M.fetch, () => {});
+  await garantirPrecos(ENV, M.fetch, () => {});
+  assert.equal(M.precos.length, 2);
+  assert.deepEqual(M.precos.map(p => [p.lookup_key, p.unit_amount, p.currency, p.recurring.interval]),
+    [['particular_mensal', 990, 'brl', 'month'], ['particular_anual', 6990, 'brl', 'year']]);
+});
+
+test('Particular: sem login, login de outro app ou e-mail não verificado = 401', async () => {
+  const M = mundo();
+  for (const t of [null, 'falso', 'outro', 'naover']) {
+    const r = await pede(M, 'GET', '/status', t);
+    assert.equal(r.status, 401, String(t));
+  }
+  assert.equal(M.chamadas.length, 0, 'não fala com a Stripe sem login válido');
+});
+
+test('Particular: conta nova não é assinante; token do app do iPhone também vale', async () => {
+  const M = mundo();
+  for (const t of ['bom', 'ios']) {
+    const r = await pede(M, 'GET', '/status', t);
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { particular: false, status: 'nenhuma', jaTestou: false });
+  }
+});
+
+test('Particular: assinar cria cliente ligado à conta Google e Checkout com 7 dias de experiência', async () => {
+  const M = mundo();
+  await garantirPrecos(ENV, M.fetch, () => {});
+  const r = await pede(M, 'POST', '/assinar', 'bom', { plano: 'anual', volta: APP + '?x=1#h' });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://dhiogotomaz.github.io');
+  assert.match((await r.json()).url, /^https:\/\/checkout\.stripe\.com\//);
+  assert.equal(M.clientes.length, 1);
+  assert.equal(M.clientes[0].metadata.google_sub, '111');
+  const cs = M.chamadas.find(c => c.c === 'checkout/sessions').q;
+  assert.equal(cs.mode, 'subscription');
+  assert.equal(cs.customer, 'cus_1');
+  assert.equal(cs.client_reference_id, '111');
+  assert.equal(cs['line_items[0][price]'], 'price_particular_anual');
+  assert.equal(cs['subscription_data[trial_period_days]'], '7');
+  assert.equal(cs.locale, 'pt-BR');
+  assert.equal(cs.success_url, APP + '?particular=ok&sid={CHECKOUT_SESSION_ID}');
+  assert.equal(cs.cancel_url, APP + '?particular=voltou');
+  assert.ok(!('payment_method_types' in cs), 'usa as formas de pagamento do painel');
+  // tocar duas vezes não cria outro cliente (a busca da Stripe ainda não indexou)
+  await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP });
+  assert.equal(M.clientes.length, 1);
+});
+
+test('Particular: logo depois de pagar, ?sid= já libera; depois a busca acha sozinha', async () => {
+  const M = mundo();
+  await garantirPrecos(ENV, M.fetch, () => {});
+  await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP });
+  const fim = 1800000000;
+  M.subs.push({ id: 'sub_1', customer: 'cus_1', status: 'trialing', created: 1, trial_start: 1, trial_end: fim, items: { data: [{ current_period_end: fim, price: { lookup_key: 'particular_mensal', recurring: { interval: 'month' } } }] } });
+  M.sessoes.cs_test_1.customer = 'cus_1';
+  let j = await (await pede(M, 'GET', '/status?sid=cs_test_1', 'bom')).json();
+  assert.deepEqual(j, { particular: true, status: 'trialing', plano: 'mensal', fim: fim * 1000, cancela: false, testeAte: fim * 1000, jaTestou: true });
+  // outra conta não consegue usar o sid de alguém
+  j = await (await pede(M, 'GET', '/status?sid=cs_test_1', 'ios')).json();
+  assert.equal(j.particular, false);
+  M.clientes[0].indexado = true;
+  j = await (await pede(M, 'GET', '/status', 'bom')).json();
+  assert.equal(j.particular, true);
+});
+
+test('Particular: quem já assina vai para o portal; quem já testou não ganha outro teste', async () => {
+  const M = mundo();
+  await garantirPrecos(ENV, M.fetch, () => {});
+  M.clientes.push({ id: 'cus_9', metadata: { google_sub: '111' }, indexado: true });
+  M.subs.push({ id: 'sub_9', customer: 'cus_9', status: 'active', created: 5, trial_start: 1, trial_end: 2, items: { data: [{ current_period_end: 9, price: { lookup_key: 'particular_mensal' } }] } });
+  let j = await (await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP })).json();
+  assert.equal(j.jaAssina, true);
+  assert.match(j.url, /billing\.stripe\.com/);
+  M.subs[0].status = 'canceled';
+  await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP });
+  const cs = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
+  assert.ok(!('subscription_data[trial_period_days]' in cs));
+  assert.equal(cs.customer, 'cus_9');
+});
+
+test('Particular: endereço de volta e origem de fora são recusados', async () => {
+  const M = mundo();
+  let r = await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: 'https://golpe.com/' });
+  assert.equal(r.status, 400);
+  r = await pede(M, 'POST', '/gerenciar', 'bom', { volta: 'http://dhiogotomaz.github.io/' });
+  assert.equal(r.status, 400);
+  r = await pede(M, 'GET', '/status', 'bom', null, 'https://golpe.com');
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), null);
+  r = await pede(M, 'POST', '/gerenciar', 'bom', { volta: APP });
+  assert.equal(r.status, 404, 'sem assinatura não há portal');
+});
+
+test('Particular: sem a chave da Stripe o servidor avisa e não quebra', async () => {
+  const M = mundo();
+  const r = await app.fetch(new Request('https://x.dev/status', { headers: { Authorization: 'Bearer bom' } }), { ...ENV, STRIPE_SECRET_KEY: '' }, {}, M.fetch);
+  assert.equal(r.status, 503);
+  assert.deepEqual(await r.json(), { erro: 'servidor_sem_chave' });
+});
+
+test('Particular: resumo e formulário', () => {
+  assert.equal(resumo([{ status: 'past_due', items: { data: [] } }]).particular, true, 'cobrança atrasada ainda tem uns dias de tolerância');
+  assert.equal(resumo([{ status: 'unpaid', items: { data: [] } }]).particular, false);
+  assert.equal(resumo([{ status: 'canceled', created: 9, items: { data: [] } }, { status: 'active', created: 1, items: { data: [] } }]).status, 'active');
+  assert.equal(form({ a: { 0: { b: 1 } }, c: 'x y', d: undefined }), 'a%5B0%5D%5Bb%5D=1&c=x%20y');
+});
