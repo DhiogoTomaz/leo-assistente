@@ -12,6 +12,11 @@ on:
     branches: [main]
     paths: ['servidor/**', '.github/workflows/servidor.yml']
   workflow_dispatch:
+    inputs:
+      apenas_conferir:
+        description: 'Só conferir na Stripe, sem publicar'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -54,8 +59,12 @@ jobs:
         if: steps.seg.outputs.ok == '1'
         run: node --test tests/particular.test.mjs
 
-      - name: Publicar no Cloudflare Workers
+      - name: Conferir a sessão de pagamento na Stripe (só em modo teste)
         if: steps.seg.outputs.ok == '1'
+        run: node servidor/conferir.mjs
+
+      - name: Publicar no Cloudflare Workers
+        if: steps.seg.outputs.ok == '1' && inputs.apenas_conferir != true
         working-directory: servidor
         run: |
           npx --yes wrangler@4.173.1 deploy | tee ../deploy.log
@@ -64,5 +73,6 @@ jobs:
           grep -Eo 'https://[a-z0-9.-]+\.workers\.dev' ../deploy.log | head -1 >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Criar o produto e os preços na Stripe (só se faltarem)
-        if: steps.seg.outputs.ok == '1'
+        if: steps.seg.outputs.ok == '1' && inputs.apenas_conferir != true
         run: node servidor/precos.mjs
+

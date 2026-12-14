@@ -60,7 +60,12 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com 7 d
   assert.equal(cs.client_reference_id, '111');
   assert.equal(cs['line_items[0][price]'], 'price_particular_anual');
   assert.equal(cs['subscription_data[trial_period_days]'], '7');
-  assert.equal(cs.locale, 'pt-BR');
+  assert.equal(cs.ui_mode, 'hosted_page');
+  assert.equal(cs.allow_promotion_codes, 'false');
+  assert.equal(cs['phone_number_collection[enabled]'], 'true');
+  assert.equal(cs['name_collection[individual][enabled]'], 'true');
+  assert.equal(cs.integration_identifier, 'hosted_web_0001');
+  assert.ok(!('locale' in cs), 'idioma fica com o Checkout Studio');
   assert.equal(cs.success_url, APP + '?particular=ok&sid={CHECKOUT_SESSION_ID}');
   assert.equal(cs.cancel_url, APP + '?particular=voltou');
   assert.ok(!('payment_method_types' in cs), 'usa as formas de pagamento do painel');

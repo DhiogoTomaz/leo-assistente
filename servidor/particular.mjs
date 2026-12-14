@@ -12,7 +12,7 @@
      GOOGLE_CLIENT_IDS   ids de cliente OAuth aceitos, separados por vírgula
      ORIGENS             origens do app aceitas (CORS e endereço de volta), separadas por vírgula */
 
-export const STRIPE_VERSAO = '2026-09-30.endive';
+// Sem Stripe-Version fixa: vale a versão padrão da conta (a do Checkout Studio).
 export const PRECOS = { mensal: 'particular_mensal', anual: 'particular_anual' };
 export const DIAS_TESTE = 7;
 const ATIVOS = new Set(['trialing', 'active', 'past_due']);
@@ -57,14 +57,14 @@ export async function quemE(req, env, f) {
 /* Chamada à API da Stripe (formulário x-www-form-urlencoded, como a API espera). */
 export function stripe(env, f) {
   return async (metodo, caminho, dados, idem) => {
-    const h = { 'Authorization': 'Bearer ' + env.STRIPE_SECRET_KEY, 'Stripe-Version': STRIPE_VERSAO };
+    const h = { 'Authorization': 'Bearer ' + env.STRIPE_SECRET_KEY };
     let url = 'https://api.stripe.com/v1/' + caminho, body;
     const q = form(dados || {});
     if (metodo === 'GET') { if (q) url += (url.includes('?') ? '&' : '?') + q; }
     else { body = q; h['Content-Type'] = 'application/x-www-form-urlencoded'; if (idem) h['Idempotency-Key'] = idem; }
     const r = await f(url, { method: metodo, headers: h, body });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Erro(502, 'stripe'); e.detalhe = j.error && (j.error.code || j.error.type); throw e; }
+    if (!r.ok) { const e = new Erro(502, 'stripe'); e.detalhe = j.error && (j.error.code || j.error.type); e.msg = j.error && j.error.message; throw e; }
     return j;
   };
 }
@@ -147,21 +147,37 @@ async function assinar(req, env, f, corpo) {
   const precos = await S('GET', 'prices', { 'lookup_keys[]': PRECOS[plano], active: 'true', limit: 1 });
   const preco = precos.data && precos.data[0];
   if (!preco) throw new Erro(503, 'preco_nao_configurado');
-  const cs = await S('POST', 'checkout/sessions', {
+  const cs = await S('POST', 'checkout/sessions', paramsCheckout({ cus: c.id, sub: quem.sub, preco: preco.id, jaTestou, base }));
+  return { url: cs.url };
+}
+
+/* Parâmetros da sessão de pagamento. Os "fixos" vêm do Checkout Studio da Stripe (configurado no painel). */
+export function paramsCheckout({ cus, sub, preco, jaTestou, base }) {
+  return {
+    // do Léo
     mode: 'subscription',
-    customer: c.id,
-    client_reference_id: quem.sub,
-    line_items: { 0: { price: preco.id, quantity: 1 } },
+    customer: cus,
+    client_reference_id: sub,
+    line_items: { 0: { price: preco, quantity: 1 } },
     subscription_data: {
       ...(jaTestou ? {} : { trial_period_days: DIAS_TESTE }),
-      metadata: { google_sub: quem.sub, app: 'leo' }
+      metadata: { google_sub: sub, app: 'leo' }
     },
-    locale: 'pt-BR',
-    allow_promotion_codes: 'true',
     success_url: base + '?particular=ok&sid={CHECKOUT_SESSION_ID}',
-    cancel_url: base + '?particular=voltou'
-  });
-  return { url: cs.url };
+    cancel_url: base + '?particular=voltou',
+    // do Checkout Studio
+    ui_mode: 'hosted_page',
+    billing_address_collection: 'auto',
+    phone_number_collection: { enabled: 'true' },
+    automatic_tax: { enabled: 'false' },
+    allow_promotion_codes: 'false',
+    payment_method_collection: 'always',
+    submit_type: 'auto',
+    name_collection: { individual: { enabled: 'true' } },
+    saved_payment_method_options: { payment_method_save: 'enabled' },
+    integration_identifier: 'hosted_web_0001',
+    origin_context: 'web'
+  };
 }
 
 function portal(S, cus, base) {
