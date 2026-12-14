@@ -78,15 +78,17 @@ srv.listen(0, async () => {
     let A = await abrir({ api: false });
     await A.p.evaluate(() => go('conta')); await A.p.waitForTimeout(300);
     espera('sem PART_API: plano escondido na Conta', await vis(A.p, '.grp.pt-c'), false);
+    espera('sem PART_API: menu sem Particular', await A.p.evaluate(() => document.querySelector('#dw .pt-menu').hidden), true);
     await A.fim();
 
     // 2) conta grátis: Conta mostra o plano, página de venda com 7 dias
     A = await abrir();
     await A.p.evaluate(() => go('conta')); await A.p.waitForTimeout(300);
+    espera('menu mostra o Particular', await A.p.evaluate(() => { const b = document.querySelector("#dw .pt-menu"); return !!b && !b.hidden; }), true);
     espera('Conta mostra "Seu plano"', await vis(A.p, '.grp.pt-c'), true);
     espera('texto da Conta', await A.p.textContent('#pt-cs'), 'Conheça o seu secretário particular');
     await foto(A.p, 'conta-celular');
-    await A.p.click("[data-go='part']"); await A.p.waitForTimeout(500);
+    await A.p.click(".grp.pt-c [data-go='part']"); await A.p.waitForTimeout(500);
     espera('botão de contratar', await A.p.textContent('#pt-ok'), 'Começar 7 dias de experiência');
     espera('letra miúda anual', await A.p.textContent('#pt-mi'), '7 dias de experiência grátis. Depois, R$ 69,90 por ano. Cancele quando quiser.');
     await foto(A.p, 'venda-celular');
