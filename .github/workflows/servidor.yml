@@ -1,0 +1,68 @@
+name: Servidor do Particular (Stripe)
+
+# Publica o servidor do plano Particular no Cloudflare Workers e garante os preços na Stripe.
+# Precisa destes segredos do repositório (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   token com o modelo "Edit Cloudflare Workers"
+#   CLOUDFLARE_ACCOUNT_ID  id da conta Cloudflare
+#   STRIPE_SECRET_KEY      chave secreta da Stripe (comece com sk_test_ do modo teste)
+# Sem os segredos, o workflow só avisa e termina sem erro.
+
+on:
+  push:
+    branches: [main]
+    paths: ['servidor/**', '.github/workflows/servidor.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: servidor-particular
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Conferir segredos
+        id: seg
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$STRIPE_SECRET_KEY" ]; then
+            echo "::notice::Faltam segredos (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID ou STRIPE_SECRET_KEY). Nada foi publicado."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            case "$STRIPE_SECRET_KEY" in
+              sk_test_*|rk_test_*) echo "::notice::Stripe em MODO TESTE (nenhum dinheiro real)." ;;
+              sk_live_*|rk_live_*) echo "::warning::Stripe em MODO REAL: cobranças de verdade." ;;
+              *) echo "::error::STRIPE_SECRET_KEY não parece uma chave da Stripe."; exit 1 ;;
+            esac
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Testes do servidor
+        if: steps.seg.outputs.ok == '1'
+        run: node --test tests/particular.test.mjs
+
+      - name: Publicar no Cloudflare Workers
+        if: steps.seg.outputs.ok == '1'
+        working-directory: servidor
+        run: |
+          npx --yes wrangler@4.173.1 deploy | tee ../deploy.log
+          printf '%s' "$STRIPE_SECRET_KEY" | npx --yes wrangler@4.173.1 secret put STRIPE_SECRET_KEY
+          echo "### Endereço do servidor" >> "$GITHUB_STEP_SUMMARY"
+          grep -Eo 'https://[a-z0-9.-]+\.workers\.dev' ../deploy.log | head -1 >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Criar o produto e os preços na Stripe (só se faltarem)
+        if: steps.seg.outputs.ok == '1'
+        run: node servidor/precos.mjs
