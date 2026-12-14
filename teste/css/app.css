@@ -1650,3 +1650,5 @@ html.arrastando #list{scroll-behavior:auto}
 .pt-ass{align-self:flex-end;font-weight:750;color:var(--ouro);font-style:italic}
 #pt-ok,#bv-ok{color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2));box-shadow:0 10px 26px color-mix(in srgb,var(--ouro2) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
 :root.dentro #pg-part .nv{max-width:760px;margin-inline:auto}
+#dw .pt-menu[hidden]{display:none}
+#dw .pt-menu .ico{color:var(--ouro)}
