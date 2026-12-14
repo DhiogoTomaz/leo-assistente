@@ -21,7 +21,7 @@ let browser, base;
 import app from '../servidor/particular.mjs';
 import { garantirPrecos } from '../servidor/precos.mjs';
 import { mundo } from './stripe-falsa.mjs';
-const API = 'https://leo-particular.teste.workers.dev';
+const API = 'https://leo-particular.dhiogotomaz.workers.dev';
 const ENV = { STRIPE_SECRET_KEY: 'sk_test_x', GOOGLE_CLIENT_IDS: 'web-id.apps.googleusercontent.com', ORIGENS: 'https://dhiogotomaz.github.io' };
 const M = mundo(); M.foi = [];
 const SHOTS = process.env.SHOTS || '';
@@ -30,8 +30,8 @@ const vis = (p, s) => p.evaluate(s => { const e = document.querySelector(s); if 
 /* Abre /teste/ já logado (conta Google falsa, Drive em memória). */
 async function abrir({ w = 390, hgt = 844, now = '2026-12-09T21:30:00', ls = {}, prefs = {}, nuvem = null, motion, api = true, escuro = false, url = '' } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference', colorScheme: escuro ? 'dark' : 'light' });
+  await ctx.route(/js\/particular\.js/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/const PART_API='[^']*';/, "const PART_API='" + (api ? API : '') + "';") }); });
   if (api) {
-    await ctx.route(/js\/particular\.js/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const PART_API='';", "const PART_API='" + API + "';") }); });
     await ctx.route(u => u.href.startsWith(API), async r => {
       const q = r.request(), H = { 'content-type': q.headers()['content-type'] || '', authorization: q.headers().authorization || '', origin: 'https://dhiogotomaz.github.io' };
       const res = await app.fetch(new Request(q.url(), { method: q.method(), headers: H, body: q.method() === 'POST' ? q.postData() : undefined }), ENV, {}, M.fetch);

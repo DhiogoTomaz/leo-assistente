@@ -2,7 +2,7 @@
    O app não guarda nada de cartão: ele só pede ao servidor do Léo (servidor/particular.mjs, Cloudflare Workers)
    uma página de pagamento da Stripe e, depois, o status da assinatura da conta Google que está entrando.
    PART_API vazio = tudo do Particular fica escondido (o servidor ainda não foi publicado). */
-const PART_API='';
+const PART_API='https://leo-particular.dhiogotomaz.workers.dev';
 const PT_K='leo-part',PT_PRECO={mensal:'R$ 9,90 por mês',anual:'R$ 69,90 por ano'};
 let PT=ptLer(),ptPlano='anual',ptOcup=0;
 
