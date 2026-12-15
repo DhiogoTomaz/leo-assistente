@@ -45,10 +45,10 @@ test('Particular: conta nova não é assinante; token do app do iPhone também v
   }
 });
 
-test('Particular: assinar cria cliente ligado à conta Google e Checkout com 7 dias de experiência', async () => {
+test('Particular: assinar cria cliente ligado à conta Google e Checkout com a cara do Léo, sem teste grátis', async () => {
   const M = mundo();
   await garantirPrecos(ENV, M.fetch, () => {});
-  const r = await pede(M, 'POST', '/assinar', 'bom', { plano: 'anual', volta: APP + '?x=1#h' });
+  const r = await pede(M, 'POST', '/assinar', 'bom', { plano: 'anual', volta: APP + '?x=1#h', cor: 'azul' });
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://dhiogotomaz.github.io');
   assert.match((await r.json()).url, /^https:\/\/checkout\.stripe\.com\//);
@@ -59,7 +59,15 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com 7 d
   assert.equal(cs.customer, 'cus_1');
   assert.equal(cs.client_reference_id, '111');
   assert.equal(cs['line_items[0][price]'], 'price_particular_anual');
-  assert.equal(cs['subscription_data[trial_period_days]'], '7');
+  assert.ok(!('subscription_data[trial_period_days]' in cs), 'sem teste grátis no pagamento');
+  assert.equal(cs['branding_settings[display_name]'], 'Léo · Particular');
+  assert.equal(cs['branding_settings[button_color]'], '#4F5DFF', 'cor do app da pessoa');
+  assert.equal(cs['branding_settings[icon][type]'], 'url');
+  assert.match(cs['branding_settings[icon][url]'], /^https:\/\/dhiogotomaz\.github\.io\/leo-assistente\/icons\/icon-512\.png$/);
+  assert.equal(cs['branding_settings[border_style]'], 'rounded');
+  assert.match(cs['custom_text[submit][message]'], /Gerenciar assinatura/);
+  assert.equal(cs['subscription_data[metadata][cor]'], 'azul');
+  assert.equal(cs['metadata[plano]'], 'anual');
   assert.equal(cs.ui_mode, 'hosted_page');
   assert.equal(cs.allow_promotion_codes, 'false');
   assert.equal(cs['phone_number_collection[enabled]'], 'true');
@@ -69,9 +77,14 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com 7 d
   assert.equal(cs.success_url, APP + '?particular=ok&sid={CHECKOUT_SESSION_ID}');
   assert.equal(cs.cancel_url, APP + '?particular=voltou');
   assert.ok(!('payment_method_types' in cs), 'usa as formas de pagamento do painel');
-  // tocar duas vezes não cria outro cliente (a busca da Stripe ainda não indexou)
-  await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP });
+  // tocar duas vezes não cria outro cliente (a busca da Stripe ainda não indexou); cor fora da lista vira laranja
+  await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP, cor: '#000\' onclick' });
   assert.equal(M.clientes.length, 1);
+  const cs2 = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
+  assert.equal(cs2['branding_settings[button_color]'], '#E8492B');
+  assert.equal(cs2['metadata[cor]'], 'laranja');
+  await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP, cor: 'constructor' });
+  assert.equal(M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q['metadata[cor]'], 'laranja');
 });
 
 test('Particular: logo depois de pagar, ?sid= já libera; depois a busca acha sozinha', async () => {
@@ -99,6 +112,12 @@ test('Particular: quem já assina vai para o portal; quem já testou não ganha 
   let j = await (await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP })).json();
   assert.equal(j.jaAssina, true);
   assert.match(j.url, /billing\.stripe\.com/);
+  // pausada ou com pagamento em aberto também vai para o portal (nunca uma segunda assinatura)
+  for (const st of ['paused', 'unpaid', 'incomplete']) {
+    M.subs[0].status = st;
+    j = await (await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP })).json();
+    assert.match(j.url, /billing\.stripe\.com/, st);
+  }
   M.subs[0].status = 'canceled';
   await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP });
   const cs = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
@@ -130,4 +149,22 @@ test('Particular: resumo e formulário', () => {
   assert.equal(resumo([{ status: 'unpaid', items: { data: [] } }]).particular, false);
   assert.equal(resumo([{ status: 'canceled', created: 9, items: { data: [] } }, { status: 'active', created: 1, items: { data: [] } }]).status, 'active');
   assert.equal(form({ a: { 0: { b: 1 } }, c: 'x y', d: undefined }), 'a%5B0%5D%5Bb%5D=1&c=x%20y');
+});
+
+test('Particular: vitrine deixa produto e portal com a cara do Léo (sem pausa, troca de plano liberada)', async () => {
+  const { vitrine } = await import('../servidor/vitrine.mjs');
+  const M = mundo();
+  assert.equal(await vitrine(ENV, M.fetch, () => {}), false, 'sem preços não faz nada');
+  await garantirPrecos(ENV, M.fetch, () => {});
+  assert.equal(await vitrine(ENV, M.fetch, () => {}), true);
+  const prod = M.chamadas.find(c => c.c === 'products/prod_1').q;
+  assert.match(prod['images[0]'], /icon-512\.png$/);
+  assert.equal(M.portal['features[subscription_pause][enabled]'], 'false');
+  assert.equal(M.portal['features[subscription_update][products][0][prices][0]'], 'price_particular_mensal');
+  assert.equal(M.portal['features[subscription_update][products][0][prices][1]'], 'price_particular_anual');
+  assert.equal(M.portal['features[subscription_cancel][mode]'], 'at_period_end');
+  assert.ok(M.portal['business_profile[headline]'].length <= 60);
+  // de novo: atualiza o mesmo portal, não cria outro
+  await vitrine(ENV, M.fetch, () => {});
+  assert.equal(M.chamadas.filter(c => c.c === 'billing_portal/configurations/bpc_1').length, 1);
 });

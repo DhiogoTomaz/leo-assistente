@@ -76,3 +76,7 @@ jobs:
         if: steps.seg.outputs.ok == '1' && inputs.apenas_conferir != true
         run: node servidor/precos.mjs
 
+      - name: Produto e portal com a cara do Léo
+        if: steps.seg.outputs.ok == '1' && inputs.apenas_conferir != true
+        run: node servidor/vitrine.mjs
+

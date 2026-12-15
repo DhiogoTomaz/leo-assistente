@@ -33,8 +33,11 @@ export function mundo() {
       M.clientes.push(r);
     } else if (c === 'subscriptions') r = { data: M.subs.filter(s => s.customer === q.get('customer')) };
     else if (c === 'prices' && o.method === 'GET') r = { data: M.precos.filter(p => p.lookup_key === q.get('lookup_keys[]')) };
-    else if (c === 'prices') { r = { id: 'price_' + q.get('lookup_key'), lookup_key: q.get('lookup_key'), unit_amount: +q.get('unit_amount'), currency: q.get('currency'), recurring: { interval: q.get('recurring[interval]') } }; M.precos.push(r); }
+    else if (c === 'prices') { r = { id: 'price_' + q.get('lookup_key'), lookup_key: q.get('lookup_key'), unit_amount: +q.get('unit_amount'), currency: q.get('currency'), product: q.get('product'), recurring: { interval: q.get('recurring[interval]') } }; M.precos.push(r); }
     else if (c === 'products') r = { id: 'prod_1' };
+    else if (c.startsWith('products/') && o.method === 'POST') r = { id: c.split('/')[1], ...Object.fromEntries(q) };
+    else if (c === 'billing_portal/configurations' && o.method === 'GET') r = { data: M.portal ? [M.portal] : [] };
+    else if (c.startsWith('billing_portal/configurations')) { r = M.portal = { id: M.portal ? M.portal.id : 'bpc_1', ...Object.fromEntries(q) }; }
     else if (c === 'checkout/sessions' && o.method === 'POST') { r = { id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1', ...Object.fromEntries(q) }; M.sessoes[r.id] = r; }
     else if (c.startsWith('checkout/sessions/')) r = M.sessoes[c.split('/')[2]] || {};
     else if (c === 'billing_portal/sessions') r = { url: 'https://billing.stripe.com/p/session/x', return_url: q.get('return_url') };

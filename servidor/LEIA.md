@@ -13,7 +13,8 @@ App (GitHub Pages) ── token do Google ──▶ Worker (Cloudflare, grátis)
   O status vem sempre da assinatura na Stripe, então não existe nada para sincronizar ou perder.
 - **Pagamento:** Stripe Checkout (página da Stripe), cartão e boleto conforme o painel. Pix na Stripe Brasil ainda é só por convite.
 - **Gerenciar/cancelar:** portal do cliente da Stripe.
-- **7 dias de experiência** só na primeira assinatura de cada conta.
+- **Sem teste grátis no pagamento** (o preço é baixo). No app, cada recurso do Particular (Planejar, Modo foco, Fechar o dia) pode ser usado uma vez de graça.
+- A página de pagamento sai com a cara do Léo, na cor que a pessoa usa no app (`CORES` em particular.mjs). `vitrine.mjs` deixa o produto e o portal prontos (troca mensal↔anual, sem pausa, cancelamento no fim do período). Cores e ícone do portal e dos recibos: painel da Stripe › Configurações › Marca.
 - **Preços:** produto "Léo · Particular", `particular_mensal` (R$ 9,90/mês) e `particular_anual` (R$ 69,90/ano).
   `precos.mjs` cria tudo sozinho se ainda não existir.
 

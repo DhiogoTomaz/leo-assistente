@@ -94,7 +94,7 @@ function fcAtalho(){const q=$('#qk .qf');if(!q)return;const n=new Date(),hr=n.ge
  const r=fcReg(k);q.classList.toggle('ok',!!r);$('#qf').textContent=r?'Dia fechado':'Fechar o dia';$('#qfs').textContent=r?'Rever':'2 minutos';q.setAttribute('aria-label',r?'Dia fechado. Rever':'Fechar o dia, 2 minutos')}
 {const _r=render;render=function(){_r();try{fcAtalho()}catch{}}}
 /* Convite dentro do app, no estilo dos avisos */
-function fcConvite(){if(P.fech===false||!$('#home').classList.contains('on'))return;const n=new Date(),k=ymd(n);if(n.getHours()<(+P.fh||21))return;
+function fcConvite(){if(typeof ptConvite==='function'&&!ptConvite('fech'))return;if(P.fech===false||!$('#home').classList.contains('on'))return;const n=new Date(),k=ymd(n);if(n.getHours()<(+P.fh||21))return;
  let vi='';try{vi=localStorage.getItem('leo-fech-av')||''}catch{}if(vi===k||fcReg(k))return;if($('.sh.on')||$('#dw.on')||$('#al.on')||stack.length)return;
  try{localStorage.setItem('leo-fech-av',k)}catch{}
  const T='Vamos fechar o dia?',B='Dois minutinhos para ver o que você fez e deixar amanhã pronto.',al=$('#al');
