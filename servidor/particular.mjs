@@ -203,7 +203,7 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base, cor, plano }) 
       font_family: 'inter'
     },
     custom_text: {
-      submit: { message: 'A assinatura renova sozinha. Para cancelar, é só abrir Conta › Léo · Particular › Gerenciar assinatura no app. Você continua com o Particular até o fim do período pago.' },
+      submit: { message: 'Cancele quando quiser no app, em Conta › Léo · Particular › Gerenciar assinatura.' },
       after_submit: { message: 'Pronto! Assim que a Stripe confirmar, o Léo já começa a trabalhar como o seu secretário particular.' }
     }
   };
