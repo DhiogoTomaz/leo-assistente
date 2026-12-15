@@ -11,7 +11,7 @@ export const PRODUTO = {
 
 export function paramsPortal(produto, precos, volta) {
   return {
-    business_profile: { headline: 'Léo · Particular, o seu secretário' }, // a Stripe aceita até 60 letras
+    business_profile: { headline: 'Léo · Particular, o seu secretário', privacy_policy_url: 'https://leoassistente.com/privacidade/', terms_of_service_url: 'https://leoassistente.com/termos/' }, // a Stripe aceita até 60 letras
     default_return_url: volta,
     features: {
       subscription_pause: { enabled: 'false' }, // pausada, a pessoa ficaria sem o Particular e sem saber por quê
