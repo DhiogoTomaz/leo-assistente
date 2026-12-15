@@ -4,7 +4,7 @@
    PART_API vazio = tudo do Particular fica escondido (o servidor ainda não foi publicado). */
 const PART_API='https://leo-particular.dhiogotomaz.workers.dev';
 const PT_K='leo-part',PT_PRECO={mensal:'R$ 9,90 por mês',anual:'R$ 69,90 por ano'};
-let PT=ptLer(),ptPlano='anual',ptOcup=0;
+let PT=ptLer(),ptPlano='mensal',ptOcup=0;
 
 function ptLer(){try{const x=JSON.parse(localStorage.getItem(PT_K)||'null');if(x&&typeof x==='object'&&typeof x.email==='string')return{particular:x.particular===true,status:leoTexto(x.status,20),plano:x.plano==='anual'?'anual':'mensal',fim:+x.fim||0,cancela:x.cancela===true,testeAte:+x.testeAte||0,jaTestou:x.jaTestou===true,email:x.email,t:+x.t||0}}catch{}return null}
 function ptGrava(r){PT={particular:r.particular===true,status:String(r.status||''),plano:r.plano==='anual'?'anual':'mensal',fim:+r.fim||0,cancela:r.cancela===true,testeAte:+r.testeAte||0,jaTestou:r.jaTestou===true,email:G.email||'',t:Date.now()};try{localStorage.setItem(PT_K,JSON.stringify(PT))}catch{}ptUI()}
@@ -79,7 +79,7 @@ function ptUI(){
  $('#pt-p').textContent=tem?'Obrigado por contratar o Léo. É isto que ele faz por você todos os dias:':'No grátis, o Léo é seu assistente: anota e lembra. No Particular, ele vira seu secretário e cuida do seu dia junto com você.';
  if(tem){$('#pt-sp').textContent=p.plano==='anual'?'Anual':'Mensal';$('#pt-sd').textContent=$('#pt-cs').textContent}
  $$('#pt-pl button,#pw-pl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===ptPlano));
- const mi=cap(PT_PRECO[ptPlano])+(ptPlano==='anual'?', o mesmo que R$ 5,83 por mês':'')+'. Cancele quando quiser.';
+ const mi='R$ 9,90 por mês ou R$ 69,90 por ano (sai R$ 5,83 por mês). Você escolhe na hora de pagar e cancela quando quiser.';
  $('#pt-mi').textContent=mi;$('#pw-mi').textContent=mi;
  if(!ptOcup){$('#pt-ok').textContent='Contratar o Particular';$('#pw-ok').textContent='Contratar o Particular'}
 }

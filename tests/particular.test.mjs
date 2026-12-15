@@ -58,7 +58,7 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com a c
   assert.equal(cs.mode, 'subscription');
   assert.equal(cs.customer, 'cus_1');
   assert.equal(cs.client_reference_id, '111');
-  assert.equal(cs['line_items[0][price]'], 'price_particular_anual');
+  assert.equal(cs['line_items[0][price]'], 'price_particular_mensal', 'sempre no mensal: a chave do anual aparece no Checkout');
   assert.ok(!('subscription_data[trial_period_days]' in cs), 'sem teste grátis no pagamento');
   assert.equal(cs['branding_settings[display_name]'], 'Léo · Particular');
   assert.equal(cs['branding_settings[button_color]'], '#5B6CFF', 'cor do app da pessoa');
@@ -67,7 +67,7 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com a c
   assert.equal(cs['branding_settings[border_style]'], 'pill');
   assert.match(cs['custom_text[submit][message]'], /Gerenciar assinatura/);
   assert.equal(cs['subscription_data[metadata][cor]'], 'azul');
-  assert.equal(cs['metadata[plano]'], 'anual');
+  assert.equal(cs['metadata[plano]'], 'mensal');
   assert.equal(cs.ui_mode, 'hosted_page');
   assert.equal(cs.allow_promotion_codes, 'false');
   assert.equal(cs['phone_number_collection[enabled]'], 'true');
