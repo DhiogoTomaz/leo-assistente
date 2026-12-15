@@ -18,7 +18,7 @@
 
  /* cor de destaque (instalar-cor.js): QR code com a cor e ícone do iPhone na cor. No Android o ícone vem do manifesto (laranja). */
  const cor=window.LEO_COR||'laranja';
- const qi=$('qr-img');if(qi)qi.src='icons/qr-instalar-'+cor+'.svg?v=3.18.1';
+ const qi=$('qr-img');if(qi)qi.src='icons/qr-instalar-'+cor+'.svg?v=3.18.2';
  if(cor!=='laranja'){const ic='icons/apple-touch-icon-'+cor+'.png';document.querySelectorAll('.ic-ios').forEach(i=>i.src=ic);if(!android)document.querySelectorAll('#ic-app,.tela .app img').forEach(i=>i.src=ic)}
 
  /* avisos */
