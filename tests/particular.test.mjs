@@ -164,6 +164,7 @@ test('Particular: vitrine deixa produto e portal com a cara do Léo (sem pausa, 
   assert.equal(M.portal['features[subscription_update][products][0][prices][1]'], 'price_particular_anual');
   assert.equal(M.portal['features[subscription_cancel][mode]'], 'at_period_end');
   assert.ok(M.portal['business_profile[headline]'].length <= 60);
+  assert.equal(M.portal['business_profile[privacy_policy_url]'], 'https://leoassistente.com/privacidade/');
   // de novo: atualiza o mesmo portal, não cria outro
   await vitrine(ENV, M.fetch, () => {});
   assert.equal(M.chamadas.filter(c => c.c === 'billing_portal/configurations/bpc_1').length, 1);
