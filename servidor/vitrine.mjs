@@ -1,11 +1,11 @@
-/* Deixa a Stripe com a cara do Léo: produto (foto e descrição) e o portal de "Gerenciar assinatura".
+/* Deixa a Stripe com a cara do Léo: produto (descrição, sem foto) e o portal de "Gerenciar assinatura".
    Pode rodar quantas vezes quiser (sempre grava o mesmo). O workflow do servidor roda sozinho depois dos preços.
    Uso: STRIPE_SECRET_KEY=sk_... node servidor/vitrine.mjs
    As cores e o ícone do portal e dos recibos ficam em Configurações › Marca, no painel da Stripe. */
-import { stripe, PRECOS, ICONE } from './particular.mjs';
+import { stripe, PRECOS } from './particular.mjs';
 
 export const PRODUTO = {
-  images: [ICONE],
+  images: '', // sem foto grande no Checkout (o DhiogoTomaz não gostou); o ícone pequeno da marca continua no topo
   description: 'Seu secretário particular: planeja o dia, protege o foco, acolhe quando o dia está difícil e fecha o expediente com você. Metas sem limite e a cor dourada.'
 };
 

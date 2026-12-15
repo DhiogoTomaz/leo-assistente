@@ -158,7 +158,7 @@ test('Particular: vitrine deixa produto e portal com a cara do Léo (sem pausa, 
   await garantirPrecos(ENV, M.fetch, () => {});
   assert.equal(await vitrine(ENV, M.fetch, () => {}), true);
   const prod = M.chamadas.find(c => c.c === 'products/prod_1').q;
-  assert.match(prod['images[0]'], /icon-512\.png$/);
+  assert.equal(prod.images, '');
   assert.equal(M.portal['features[subscription_pause][enabled]'], 'false');
   assert.equal(M.portal['features[subscription_update][products][0][prices][0]'], 'price_particular_mensal');
   assert.equal(M.portal['features[subscription_update][products][0][prices][1]'], 'price_particular_anual');
