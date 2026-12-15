@@ -1,0 +1,123 @@
+{
+  "sobre": "Agenda do Instagram do Léo. O workflow instagram.yml publica cada item quando chega a hora (horário de Brasília). Para mudar: edite aqui. As mídias ficam em marketing/instagram/ e vão para https://leoassistente.com/ig/.",
+  "publicados_antes": [
+    "post-09"
+  ],
+  "itens": [
+    {
+      "id": "post-02",
+      "quando": "2026-12-15T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/02-leo-organiza/02-1.jpg",
+        "posts/02-leo-organiza/02-2.jpg"
+      ],
+      "legenda": "Escreva do jeito que você fala. O Léo entende.\n\n\"dentista amanhã às 15h, sexta pagar o boleto e sábado 10h futebol com a galera\"\n\nUma frase, três compromissos no lugar certo. Também dá para falar pelo microfone.\n\nChega de anotar em cinco lugares diferentes.\n\nTeste grátis: link na bio.\n\n#organização #agenda #produtividade #dicasdeorganização #vidaorganizada"
+    },
+    {
+      "id": "post-01",
+      "quando": "2026-12-15T12:10:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/01-apresentacao/01-1.jpg",
+        "posts/01-apresentacao/01-2.jpg",
+        "posts/01-apresentacao/01-3.jpg",
+        "posts/01-apresentacao/01-4.jpg",
+        "posts/01-apresentacao/01-5.jpg",
+        "posts/01-apresentacao/01-6.jpg"
+      ],
+      "legenda": "Todo mundo merece um secretário particular. O seu mora no celular e é grátis.\n\nO Léo é uma agenda que trabalha por você:\n• Você escreve ou fala \"dentista amanhã às 15h\" e ele marca.\n• Ele monta o seu dia nos horários livres, com pausas e refeições.\n• No Modo foco, mostra uma coisa por vez.\n• À noite, fecha o dia com você e deixa amanhã pronto.\n\nFunciona no iPhone, no Android e no computador, direto pelo site. Sua agenda fica guardada na sua própria conta Google.\n\nLink na bio. Abra no Safari ou no Chrome para entrar com o Google.\n\n#organização #produtividade #agenda #rotina #planejamento"
+    },
+    {
+      "id": "reel-1",
+      "quando": "2026-12-17T19:00:00-03:00",
+      "tipo": "reel",
+      "video": "reels/reel-1-leo-organiza.mp4",
+      "capa": "reels/reel-1-leo-organiza-capa.jpg",
+      "legenda": "Você fala. O Léo organiza.\nUma frase vira três compromissos no lugar certo.\n\nGrátis, link na bio.\n\n#organização #agenda #produtividade #dicasdeorganização #vidaorganizada"
+    },
+    {
+      "id": "post-03",
+      "quando": "2026-12-19T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/03-hoje-esta-dificil/03-1.jpg",
+        "posts/03-hoje-esta-dificil/03-2.jpg",
+        "posts/03-hoje-esta-dificil/03-3.jpg",
+        "posts/03-hoje-esta-dificil/03-4.jpg"
+      ],
+      "legenda": "Tem dia que não dá. E tudo bem.\n\nNo Léo existe um botão para isso: \"Hoje está difícil\".\nOs compromissos fixos ficam. O resto vai para os próximos dias livres. Nada se perde, você só respira.\n\nSalva este post para o dia em que precisar. E manda para aquela pessoa que está carregando o mundo nas costas.\n\n#saúdemental #ansiedade #tdah #rotina #autocuidado"
+    },
+    {
+      "id": "reel-2",
+      "quando": "2026-12-21T19:00:00-03:00",
+      "tipo": "reel",
+      "video": "reels/reel-2-hoje-esta-dificil.mp4",
+      "capa": "reels/reel-2-hoje-esta-dificil-capa.jpg",
+      "legenda": "Tem dia que não dá. E tudo bem.\nUm toque e o Léo deixa o seu dia mais leve, sem perder nada.\n\nManda para quem precisa ver isso hoje.\n\n#saúdemental #ansiedade #tdah #rotina #autocuidado"
+    },
+    {
+      "id": "post-05",
+      "quando": "2026-12-23T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/05-planejar-o-dia/05-1.jpg",
+        "posts/05-planejar-o-dia/05-2.jpg",
+        "posts/05-planejar-o-dia/05-3.jpg"
+      ],
+      "legenda": "3 perguntas. Seu dia pronto.\n\n1. Qual dia? Hoje ou amanhã.\n2. Como está a sua energia? Baixa, normal ou alta.\n3. O que é mais importante? Até 3 coisas.\n\nO Léo encaixa as tarefas nos horários livres, coloca pausas, lembra da refeição e respeita o seu sono. Você ajusta tudo antes de confirmar.\n\nPlanejar meu dia é do Léo Particular, e dá para testar uma vez de graça.\n\n#planejamento #rotina #produtividade #organização #gestãodotempo"
+    },
+    {
+      "id": "post-07",
+      "quando": "2026-12-27T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/07-fechar-o-dia/07-1.jpg",
+        "posts/07-fechar-o-dia/07-2.jpg",
+        "posts/07-fechar-o-dia/07-3.jpg"
+      ],
+      "legenda": "Vá dormir sem levar nada na cabeça.\n\nFechar o dia leva 2 minutos:\n• você vê o que conquistou (cada coisa feita conta);\n• passa o que ficou aberto para outro dia;\n• e acorda sabendo por onde começar.\n\nFechar o dia é do Léo Particular, e dá para testar uma vez de graça.\n\n#rotinanoturna #sono #ansiedade #organização #autocuidado"
+    },
+    {
+      "id": "reel-3",
+      "quando": "2026-12-28T19:00:00-03:00",
+      "tipo": "reel",
+      "video": "reels/reel-3-dia-pronto-em-1-minuto.mp4",
+      "capa": "reels/reel-3-dia-pronto-em-1-minuto-capa.jpg",
+      "legenda": "Três perguntas. Seu dia pronto.\nO Léo encaixa as tarefas nos horários livres, com pausa e hora de dormir.\n\nLink na bio.\n\n#planejamento #rotina #produtividade #organização #gestãodotempo"
+    },
+    {
+      "id": "post-06",
+      "quando": "2026-12-29T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/06-metas/06-1.jpg",
+        "posts/06-metas/06-2.jpg",
+        "posts/06-metas/06-3.jpg"
+      ],
+      "legenda": "A meta de 2027 não pode morar só no papel.\n\nNo Léo você escreve a meta (\"ler 12 livros\", \"correr 5 km\") e ele marca as sessões nos horários livres da sua semana. Perdeu uma? Ele remarca, sem culpa.\n\nE o Dashboard mostra a semana: sono, metas e tarefas num lugar só.\n\nNo grátis, 1 meta. No Particular, quantas você quiser.\n\n#metas #anonovo #metas2027 #hábitos #organização"
+    },
+    {
+      "id": "post-04",
+      "quando": "2027-01-01T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/04-modo-foco/04-1.jpg",
+        "posts/04-modo-foco/04-2.jpg",
+        "posts/04-modo-foco/04-3.jpg"
+      ],
+      "legenda": "Uma coisa por vez.\n\nO Modo foco esconde o resto da agenda e mostra só o que importa agora. O anel conta o tempo livre até o próximo compromisso, e você pode começar com só 5 minutos.\n\nÓtimo para quem trava com uma lista enorme na frente.\n\nModo foco é do Léo Particular, e dá para testar uma vez de graça.\n\n#foco #produtividade #tdah #concurseiros #estudos"
+    },
+    {
+      "id": "post-08",
+      "quando": "2027-01-04T12:00:00-03:00",
+      "tipo": "carrossel",
+      "midia": [
+        "posts/08-particular/08-1.jpg",
+        "posts/08-particular/08-2.jpg",
+        "posts/08-particular/08-3.jpg"
+      ],
+      "legenda": "Todo mundo merece um secretário particular. O seu custa R$ 9,90 por mês.\n\nNo grátis, o Léo é seu assistente: anota e lembra.\nNo Particular, ele vira seu secretário: planeja o dia, protege o seu foco, segura a barra quando o dia está difícil e fecha o expediente com você.\n\nMensal: R$ 9,90.\nAnual: R$ 69,90 (sai a R$ 5,83 por mês, menos de 20 centavos por dia).\n\nCada recurso do Particular pode ser testado uma vez, de graça. Cancele quando quiser.\n\n#produtividade #organização #agenda #tdah #rotina"
+    }
+  ]
+}

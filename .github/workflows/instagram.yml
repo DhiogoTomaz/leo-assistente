@@ -1,0 +1,58 @@
+name: Instagram (posts agendados)
+
+# Publica no Instagram do Léo o que está em marketing/instagram/agenda.json quando chega a hora.
+# Segredo necessário: IG_TOKEN (token de longa duração do app da Meta, "Instagram API with Instagram Login").
+# Sem ele, o workflow só avisa. As mídias são lidas de https://leoassistente.com/ig/.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # a cada 30 minutos (o GitHub pode atrasar alguns minutos)
+    - cron: '17 9 * * 1'     # segunda 06:17 em Brasília: renova o token
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: 'O que fazer'
+        type: choice
+        options: [publicar-o-que-venceu, simular, conferir-token, renovar-token, publicar-um-agora]
+        default: publicar-o-que-venceu
+      item:
+        description: 'Para "publicar-um-agora": id do item (ex.: post-02, reel-1)'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-leo
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/instagram.mjs
+            marketing/instagram/agenda.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Publicar
+        env:
+          ACAO: ${{ github.event_name == 'schedule' && (github.event.schedule == '17 9 * * 1' && 'renovar-token' || 'publicar-o-que-venceu') || inputs.acao }}
+          ITEM: ${{ inputs.item }}
+        run: |
+          case "$ACAO" in
+            simular) node scripts/instagram.mjs --simular ;;
+            conferir-token) node scripts/instagram.mjs --conferir ;;
+            renovar-token) node scripts/instagram.mjs --renovar --conferir ;;
+            publicar-um-agora) node scripts/instagram.mjs "--so=$ITEM" ;;
+            *) node scripts/instagram.mjs ;;
+          esac
