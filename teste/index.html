@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.16.0-t10">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.16.0-t10">
-<link rel='stylesheet' href='css/app.css?v=3.16.0-t10'>
+<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.16.0-t11">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.16.0-t11">
+<link rel='stylesheet' href='css/app.css?v=3.16.0-t11'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg' role='main'>
@@ -53,7 +53,7 @@
 <div class='vseg' id='vw' role='group' aria-label='Visão da agenda'><i class='th'></i><button data-v='dia'>Dia</button><button data-v='semana'>Semana</button><button data-v='mes'>Mês</button><button data-v='ano'>Ano</button></div>
 <div class='pb'><div class='pt'><b id='ptl'></b><small id='pts'></small></div><div class='pn'><button class='cap' id='hj'>Hoje</button><button class='ib sm' id='pv' aria-label='Anterior'><i data-i='back'></i></button><button class='ib sm' id='nxp' aria-label='Próximo'><i data-i='chev'></i></button></div></div>
 <span id='nx'></span>
-<div class='qk' id='qk'><button class='qa' data-agora><i data-i='agora'></i><span><b>Foco</b><small>Uma coisa por vez</small></span></button><button data-go='sono'><i data-i='moon'></i><span><b id='qs'></b><small>Sono esta noite</small></span></button><button data-fech class='qf' hidden><i data-i='fc'></i><span><b id='qf'>Fechar o dia</b><small id='qfs'>2 minutos</small></span></button><button data-plan class='qp'><i data-i='spark'></i><span><b>Planejar dia</b><small>Encaixar tarefas</small></span></button><button data-go='metas' class='qm'><i data-i='target'></i><span><b id='qm'>Metas</b><small>Suas metas</small></span></button><button data-go='otim'><i data-i='trend'></i><span><b>Otimizar</b><small>Pontos da rotina</small></span></button><button data-go='tar'><i data-i='tasks'></i><span><b id='qt'></b><small>Tarefas</small></span></button></div>
+<div class='qk' id='qk'><button data-go='sono'><i data-i='moon'></i><span><b id='qs'></b><small>Sono esta noite</small></span></button><button data-go='tar'><i data-i='tasks'></i><span><b id='qt'></b><small>Tarefas</small></span></button><button data-go='metas' class='qm'><i data-i='target'></i><span><b id='qm'>Metas</b><small>Suas metas</small></span></button><button data-go='otim'><i data-i='wand'></i><span><b>Otimizar</b><small>Pontos da rotina</small></span></button><button data-plan class='qp'><i data-i='spark'></i><span><b>Planejar dia</b><small>Encaixar tarefas</small></span></button><button class='qa' data-agora><i data-i='agora'></i><span><b>Foco</b><small>Uma coisa por vez</small></span></button><button data-fech class='qf' hidden><i data-i='fc'></i><span><b id='qf'>Fechar o dia</b><small id='qfs'>2 minutos</small></span></button></div>
 <div class='days' id='days'></div>
 </div>
 <div id='list'></div>
@@ -70,32 +70,29 @@
 <div class='ov' id='dw'><aside class='drawer' aria-label='Menu'>
 <div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><span class='pt-selo' hidden><i class='pt-chk' aria-hidden='true'></i>Particular</span><small id='dwm'></small></div></div>
 <button class='btn pri dw-add' id='dw-add'><i data-i='plus'></i>Novo compromisso</button>
-<button class='pt-promo' data-go='part' hidden><i class='pt-chk' aria-hidden='true'></i><span><b>Contrate o seu Particular</b><small>Por R$ 5,83 por mês</small></span><i data-i='chev'></i></button>
 <nav class='nav nav-t' aria-label='Seções'>
 <button data-go='hoje'><i data-i='cal'></i>Agenda de hoje</button>
-<button data-agora><i data-i='agora'></i>Modo foco</button>
-<button data-go='dash'><i data-i='trend'></i>Dashboard</button>
 <button data-go='tar'><i data-i='tasks'></i>Tarefas</button>
-<button data-plan><i data-i='spark'></i>Planejar meu dia</button>
-<button data-fech><i data-i='fc'></i>Fechar o dia</button>
 <button data-go='metas'><i data-i='target'></i>Metas</button>
 <button data-go='sono'><i data-i='moon'></i>Sono</button>
-<button data-go='otim'><i data-i='trend'></i>Otimizar rotina</button>
+<button data-go='dash'><i data-i='bars'></i>Dashboard</button>
+<button data-go='otim'><i data-i='wand'></i>Otimizar rotina</button>
+<button class='nav-h nav-pt pt-c pt-menu' data-go='part' hidden><i class='pt-chk' aria-hidden='true'></i><span>Particular</span><small class='nav-ptc'>Conhecer</small></button>
+<button data-plan><i data-i='spark'></i>Planejar meu dia</button>
+<button data-agora><i data-i='agora'></i>Modo foco</button>
+<button data-fech><i data-i='fc'></i>Fechar o dia</button>
 <p class='nav-h'>Saber mais</p>
+<button data-go='novo'><i data-i='gift'></i>Novidades</button>
 <button data-inst><i data-i='cel'></i>Instalar no celular</button>
-<button data-go='part' class='pt-c pt-menu' hidden><i data-i='spark'></i>Léo · Particular</button>
-<button data-go='novo'><i data-i='spark'></i>Novidades</button>
 <button data-go='sobre'><i data-i='info'></i>Sobre o Léo</button>
-<button data-go='termos'><i data-i='doc'></i>Termos de uso</button>
-<button data-go='priv'><i data-i='shield'></i>Privacidade</button>
-<button data-go='nuvem'><i data-i='lock'></i>Onde ficam seus dados</button>
 </nav>
+<button class='pt-promo' data-go='part' hidden><i class='pt-chk' aria-hidden='true'></i><span><b>Contrate o seu Particular</b><small>Por R$ 5,83 por mês</small></span><i data-i='chev'></i></button>
 <nav class='nav nav-b' aria-label='Conta e ajustes'>
 <button data-go='conta'><i data-i='user'></i>Conta</button>
 <button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
 </nav>
-<p class='dw-v'>Léo 3.16 (teste)</p>
+<p class='dw-v'>Léo 3.18 (teste)</p>
 </aside></div>
 <section class='pg' id='pg-cfg'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Configurações</h3></div><div class='pg-b'>
 <div class='grp cf-ac'><button class='it' data-go='conta'><span>Conta<small>Perfil, sua agenda e sincronização</small></span><i data-i='chev'></i></button></div>
@@ -122,7 +119,7 @@
 <button class='it' data-go='priv'><span>Política de privacidade</span><i data-i='chev'></i></button>
 <button class='it' data-go='sobre'><span>Sobre o Léo</span><i data-i='chev'></i></button>
 </div>
-<p class='foot'>Léo 3.16 (teste)</p>
+<p class='foot'>Léo 3.18 (teste)</p>
 </div></div></section>
 <section class='pg' id='pg-conta'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Conta</h3></div><div class='pg-b'>
 <h4>Perfil</h4><div class='grp'><div class='it'><span>Foto de perfil<small>Aparece no topo e no menu</small></span><span class='pf'><img class='pfi' id='s-foto' alt=''><button class='cap' id='s-fotob'>Escolher</button><button class='cap' id='s-fotox' hidden>Remover</button></span><input type='file' id='s-fotof' accept='image/*' hidden></div><label class='it'><span>Nome exibido</span><input type='text' id='s-nome' maxlength='40' autocomplete='name'></label></div>
@@ -254,8 +251,9 @@
 <p>Mais detalhes na <a href='#' data-go='priv'>Política de privacidade</a>.</p>
 </div></div></section>
 <section class='pg' id='pg-sobre'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sobre o Léo</h3></div><div class='pg-b'>
-<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.16 (teste)</p></div>
-<div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><div class='it'><span>Novidades da 3.8</span><button class='v nv-lk' data-go='conta'>Léo organiza, ditado e plano de metas também no site, e login com Google</button></div></div>
+<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.18 (teste)</p></div>
+<div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><button class='it' data-go='novo'><span>Novidades</span><i data-i='chev'></i></button></div>
+<div class='grp'><button class='it' data-go='termos'><span>Termos de uso</span><i data-i='chev'></i></button><button class='it' data-go='priv'><span>Privacidade</span><i data-i='chev'></i></button><button class='it' data-go='nuvem'><span>Onde ficam seus dados</span><i data-i='chev'></i></button></div>
 </div></div></section>
 <div class='sh' id='sh'><div class='pan np' role='dialog' aria-labelledby='sht'>
 <div class='np-glow'></div><div class='pan-sc'><div class='grab'></div>
@@ -286,35 +284,35 @@
 <button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
 <div class='pt-dica' id='pt-dica' role='status' hidden><i class='pt-chk' aria-hidden='true'></i><span><b id='pd-t'></b><small id='pd-s'></small></span><button class='cap pd-go' id='pd-go'>Ver</button><button class='pd-x' id='pd-x' aria-label='Não mostrar mais este aviso'><i data-i='x'></i></button></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/inicio.js?v=3.16.0-t10'></script>
-<script src='js/leo-local.js?v=3.16.0-t10'></script>
-<script src='js/dados.js?v=3.16.0-t10'></script>
-<script src='js/nativo.js?v=3.16.0-t10'></script>
-<script src='js/core.js?v=3.16.0-t10'></script>
-<script src='js/agenda.js?v=3.16.0-t10'></script>
-<script src='js/navegacao.js?v=3.16.0-t10'></script>
-<script src='js/compromisso.js?v=3.16.0-t10'></script>
-<script src='js/sono.js?v=3.16.0-t10'></script>
-<script src='js/rotina.js?v=3.16.0-t10'></script>
-<script src='js/lembretes.js?v=3.16.0-t10'></script>
-<script src='js/perfil.js?v=3.16.0-t10'></script>
-<script src='js/importar.js?v=3.16.0-t10'></script>
-<script src='js/tarefas.js?v=3.16.0-t10'></script>
-<script src='js/metas.js?v=3.16.0-t10'></script>
-<script src='js/painel.js?v=3.16.0-t10'></script>
-<script src='js/dashboard.js?v=3.16.0-t10'></script>
-<script src='js/paginas.js?v=3.16.0-t10'></script>
-<script src='js/arrastar.js?v=3.16.0-t10'></script>
-<script src='js/planejar.js?v=3.16.0-t10'></script>
-<script src='js/fechar.js?v=3.16.0-t10'></script>
-<script src='js/agora.js?v=3.16.0-t10'></script>
-<script src='js/ditado.js?v=3.16.0-t10'></script>
-<script src='js/conta-nuvem.js?v=3.16.0-t10'></script>
-<script src='js/microsoft.js?v=3.16.0-t10'></script>
-<script src='js/cores.js?v=3.16.0-t10'></script>
-<script src='js/particular.js?v=3.16.0-t10'></script>
-<script src='js/gatilhos.js?v=3.16.0-t10'></script>
-<script src='js/main.js?v=3.16.0-t10'></script>
-<script src='js/acessivel.js?v=3.16.0-t10'></script>
-<script src='js/marca.js?v=3.16.0-t10'></script>
+<script src='js/inicio.js?v=3.16.0-t11'></script>
+<script src='js/leo-local.js?v=3.16.0-t11'></script>
+<script src='js/dados.js?v=3.16.0-t11'></script>
+<script src='js/nativo.js?v=3.16.0-t11'></script>
+<script src='js/core.js?v=3.16.0-t11'></script>
+<script src='js/agenda.js?v=3.16.0-t11'></script>
+<script src='js/navegacao.js?v=3.16.0-t11'></script>
+<script src='js/compromisso.js?v=3.16.0-t11'></script>
+<script src='js/sono.js?v=3.16.0-t11'></script>
+<script src='js/rotina.js?v=3.16.0-t11'></script>
+<script src='js/lembretes.js?v=3.16.0-t11'></script>
+<script src='js/perfil.js?v=3.16.0-t11'></script>
+<script src='js/importar.js?v=3.16.0-t11'></script>
+<script src='js/tarefas.js?v=3.16.0-t11'></script>
+<script src='js/metas.js?v=3.16.0-t11'></script>
+<script src='js/painel.js?v=3.16.0-t11'></script>
+<script src='js/dashboard.js?v=3.16.0-t11'></script>
+<script src='js/paginas.js?v=3.16.0-t11'></script>
+<script src='js/arrastar.js?v=3.16.0-t11'></script>
+<script src='js/planejar.js?v=3.16.0-t11'></script>
+<script src='js/fechar.js?v=3.16.0-t11'></script>
+<script src='js/agora.js?v=3.16.0-t11'></script>
+<script src='js/ditado.js?v=3.16.0-t11'></script>
+<script src='js/conta-nuvem.js?v=3.16.0-t11'></script>
+<script src='js/microsoft.js?v=3.16.0-t11'></script>
+<script src='js/cores.js?v=3.16.0-t11'></script>
+<script src='js/particular.js?v=3.16.0-t11'></script>
+<script src='js/gatilhos.js?v=3.16.0-t11'></script>
+<script src='js/main.js?v=3.16.0-t11'></script>
+<script src='js/acessivel.js?v=3.16.0-t11'></script>
+<script src='js/marca.js?v=3.16.0-t11'></script>
 </body></html>
