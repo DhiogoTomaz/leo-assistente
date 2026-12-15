@@ -182,7 +182,7 @@ srv.listen(0, async () => {
     espera('cor continua azul', await A.p.evaluate(() => document.documentElement.dataset.acc), 'azul');
     await Promise.all([A.p.waitForURL(/checkout\.stripe\.com/, { timeout: 8000 }), A.p.click('#pw-ok')]);
     const cs5 = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
-    espera('Checkout na cor azul do app', cs5['branding_settings[button_color]'], '#4F5DFF');
+    espera('Checkout na cor azul do app', cs5['branding_settings[button_color]'], '#5B6CFF');
     espera('Checkout anual (padrão da janela)', cs5['line_items[0][price]'], 'price_particular_anual');
     espera('Checkout sem teste grátis', 'subscription_data[trial_period_days]' in cs5, false);
     // voltar da Stripe pelo Voltar do navegador não deixa o botão travado em "Abrindo o pagamento…"

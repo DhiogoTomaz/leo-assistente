@@ -61,10 +61,10 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com a c
   assert.equal(cs['line_items[0][price]'], 'price_particular_anual');
   assert.ok(!('subscription_data[trial_period_days]' in cs), 'sem teste grátis no pagamento');
   assert.equal(cs['branding_settings[display_name]'], 'Léo · Particular');
-  assert.equal(cs['branding_settings[button_color]'], '#4F5DFF', 'cor do app da pessoa');
+  assert.equal(cs['branding_settings[button_color]'], '#5B6CFF', 'cor do app da pessoa');
   assert.equal(cs['branding_settings[icon][type]'], 'url');
   assert.match(cs['branding_settings[icon][url]'], /^https:\/\/leoassistente\.com\/icons\/icon-512\.png$/);
-  assert.equal(cs['branding_settings[border_style]'], 'rounded');
+  assert.equal(cs['branding_settings[border_style]'], 'pill');
   assert.match(cs['custom_text[submit][message]'], /Gerenciar assinatura/);
   assert.equal(cs['subscription_data[metadata][cor]'], 'azul');
   assert.equal(cs['metadata[plano]'], 'anual');
@@ -81,7 +81,7 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com a c
   await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP, cor: '#000\' onclick' });
   assert.equal(M.clientes.length, 1);
   const cs2 = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
-  assert.equal(cs2['branding_settings[button_color]'], '#E8492B');
+  assert.equal(cs2['branding_settings[button_color]'], '#FF5A3C');
   assert.equal(cs2['metadata[cor]'], 'laranja');
   await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP, cor: 'constructor' });
   assert.equal(M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q['metadata[cor]'], 'laranja');

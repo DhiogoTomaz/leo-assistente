@@ -19,11 +19,12 @@ export const DIAS_TESTE = 0;
 /* A página de pagamento com a cara do Léo, na cor que a pessoa usa no app. Só cores desta lista (nada vem solto do app). */
 export const ICONE = 'https://leoassistente.com/icons/icon-512.png';
 export const CORES = {
-  laranja: { botao: '#E8492B', fundo: '#FFF7F0' },
-  azul: { botao: '#4F5DFF', fundo: '#F4F6FF' },
-  verde: { botao: '#0F8F6C', fundo: '#F1FAF6' },
-  rosa: { botao: '#D93A73', fundo: '#FFF4F8' },
-  ouro: { botao: '#A87410', fundo: '#FFFAEE' }
+  // Checkout escuro como o Léo à noite (#0b0f1a, o mesmo fundo de Termos e Privacidade), botão na cor que a pessoa escolheu
+  laranja: { botao: '#FF5A3C', fundo: '#0B0F1A' },
+  azul: { botao: '#5B6CFF', fundo: '#0B0F1A' },
+  verde: { botao: '#14A37C', fundo: '#0B0F1A' },
+  rosa: { botao: '#E5487F', fundo: '#0B0F1A' },
+  ouro: { botao: '#C8901C', fundo: '#0B0F1A' }
 };
 const ATIVOS = new Set(['trialing', 'active', 'past_due']);
 // Assinatura pausada ou com pagamento em aberto: quem tem uma dessas vai para o portal, nunca para uma segunda assinatura.
@@ -198,7 +199,7 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base, cor, plano }) 
       icon: { type: 'url', url: ICONE },
       button_color: C.botao,
       background_color: C.fundo,
-      border_style: 'rounded',
+      border_style: 'pill',
       font_family: 'inter'
     },
     custom_text: {
