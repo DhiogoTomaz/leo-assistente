@@ -102,7 +102,9 @@ const driveFalso = (ctx, nuvem) => ctx.route(/www\.googleapis\.com/, async r => 
   // Foto de perfil
   await page.setInputFiles('#s-fotof', path.join(root, 'icons/icon-192.png')); await page.waitForTimeout(700);
   espera('foto de perfil', await page.locator('#toast').textContent(), 'Foto atualizada'); await back();
-  for (const p of ['novo', 'sobre', 'termos', 'priv']) { await go(p); await back(); }
+  for (const p of ['novo', 'sobre']) { await go(p); await back(); }
+  // Termos, Privacidade e Nuvem ficam dentro de Sobre desde a 3.19
+  for (const p of ['termos', 'priv', 'nuvem']) { await go('sobre'); await click(`.pg.on [data-go="${p}"]`); await page.waitForTimeout(400); await back(); await back(); }
   // Apagar um compromisso
   await click('#bt'); await click('#nxp');  await page.evaluate(() => { const s = [...document.querySelectorAll('#list .blk')].find(b => /Treino/.test(b.textContent)); s && s.click(); }); await page.waitForTimeout(400);
   await page.evaluate(() => document.querySelector('#dl').click()); await page.waitForTimeout(300); await click('#q1'); espera('apagar', String(await page.evaluate(() => JSON.parse(localStorage.getItem('leo-eventos')).some(e => /Treino/.test(e.t)))), 'false');
