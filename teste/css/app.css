@@ -1759,3 +1759,23 @@ html.arrastando #list{scroll-behavior:auto}
 .pd-x .ico svg{width:16px;height:16px}
 @media (min-width:1024px){:root.dentro .pt-dica{bottom:28px}}
 :root.pt-livre .pl-go::after{content:'Particular';margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:750;color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2));text-shadow:none}
+/* Barra lateral (3.18 teste): grupo "Particular" com cabeçalho dourado; no grátis, cadeado discreto em vez de etiqueta */
+.nav .nav-pt{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);min-height:0;padding:6px 10px;margin:14px 6px 2px;border-radius:12px;background:none;font:inherit;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--ouro2) 80%,var(--ink));cursor:pointer}
+.nav .nav-pt[hidden]{display:none}
+.nav .nav-pt .pt-chk{width:16px;height:16px;flex:0 0 16px}
+.nav .nav-pt .nav-ptc{display:none;margin-left:auto;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:.01em;text-transform:none;color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2))}
+:root.pt-livre .nav .nav-pt .nav-ptc{display:inline-block}
+.nav .nav-pt:hover,.nav .nav-pt:focus-visible{background:color-mix(in srgb,var(--ouro1) 14%,transparent)}
+:root.pt-livre .nav [data-plan]::after,:root.pt-livre .nav [data-agora]::after,:root.pt-livre .nav [data-fech]::after{content:'';padding:0;width:16px;height:16px;flex:0 0 16px;border-radius:0;background:color-mix(in srgb,var(--ouro2) 85%,var(--ink));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+:root.pt-livre #qk [data-plan]::after,:root.pt-livre #qk [data-agora]::after,:root.pt-livre #qk [data-fech]::after{background:center/9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1a00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--ouro1),var(--ouro2))}
+/* contorno de foco dentro da lista que rola: para dentro, senão a borda de cima e dos lados fica cortada */
+.nav-t button:focus-visible,.nav-b button:focus-visible{outline-offset:-2px}
+.nav-t{padding-top:2px}
+/* selo dourado: o tamanho do check não pode valer para o degradê (ficava uma faixa de luz no meio) */
+.pt-chk{background-size:14px,100% 100%}
+.pt-selo .pt-chk,.nav .nav-pt .pt-chk{background-size:11px,100% 100%}
+/* logo no círculo do menu: espaço para o L com check não encostar na borda redonda (as pontas eram cortadas) */
+/* logo no círculo do menu: o círculo vem do fundo, não do border-radius (que recortava as pontas do L e do check) */
+.dw-top img.logo:not(.ph){padding:10px;border-radius:0;background:radial-gradient(closest-side,var(--g) calc(100% - 1px),transparent 100%);box-shadow:none;filter:drop-shadow(0 6px 10px var(--gl))}
+@media (max-height:520px) and (max-width:1023px){.dw-top img.logo:not(.ph){padding:7px}}
+.pt-promo .pt-chk,.pt-dica .pt-chk{background-size:19px,100% 100%}
