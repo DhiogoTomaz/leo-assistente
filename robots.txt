@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /teste/
+Disallow: /claude/
+Disallow: /ms.html
+
+Sitemap: https://leoassistente.com/sitemap.xml

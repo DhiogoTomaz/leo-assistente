@@ -29,7 +29,7 @@ function gtMomentos(){const n=new Date(),hr=n.getHours(),k=ymd(n),T=(meta.tasks|
   {f:'fech',ok:()=>hr>=(+P.fh||21)&&hr<24&&!ptConvite('fech'),t:'Quer fechar o dia comigo?',s:'2 minutos e amanhã já fica pronto.',c:'Ver',a:()=>ptJanela('fech')},
   {f:'metas',ok:()=>(meta.goals||[]).length===1&&typeof gStats==='function'&&gStats(meta.goals[0]).wk>=2,t:'Você está mandando bem na sua meta!',s:'No Particular, quantas metas quiser.',c:'Ver',a:()=>ptJanela('metas')}
  ]}
-function gtChecar(){try{if(!gtLivre()||!gtCalmo()||!$('#pt-dica').hidden)return;
+function gtChecar(){try{if(!gtLivre()||!gtCalmo()||!$('#pt-dica').hidden||($('#app-dica')&&!$('#app-dica').hidden))return;
  for(const x of gtMomentos()){if(!gtPode(x.f,x.cd,x.max)||!x.ok())continue;if(x.vai)x.vai();else gtMostra(x.f,x.t,x.s,x.c,x.a);return}}catch{}}
 
 (function(){

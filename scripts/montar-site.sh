@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf _site && mkdir _site
-for f in index.html instalar.html ms.html sw.js manifest.webmanifest leo-logo.webp novidade-metas.webp; do
+for f in index.html instalar.html ms.html 404.html robots.txt sitemap.xml sw.js manifest.webmanifest leo-logo.webp novidade-metas.webp; do
   cp "$f" _site/
 done
 for d in css js icons privacidade termos teste claude; do
