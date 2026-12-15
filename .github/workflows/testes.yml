@@ -34,7 +34,7 @@ jobs:
         run: npm run test:navegador
 
       - name: Plano Particular no /teste/ (servidor de verdade com Stripe de mentira)
-        run: node tests/teste-particular.mjs
+        run: node tests/teste-particular.mjs && BASE=/ node tests/teste-particular.mjs
 
       - name: Guardar as capturas de tela
         if: always()

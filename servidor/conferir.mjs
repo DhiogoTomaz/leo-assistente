@@ -14,7 +14,7 @@ try {
   cus = await S('POST', 'customers', { email: 'conferencia@exemplo.com', metadata: { app: 'leo-conferencia' } });
   // uma sessão em cada cor do app: a Stripe recusa cor com pouco contraste, então todas precisam passar
   for (const cor of Object.keys(CORES)) {
-    const cs = await S('POST', 'checkout/sessions', paramsCheckout({ cus: cus.id, sub: 'conferencia', preco: p.data[0].id, jaTestou: false, base: 'https://dhiogotomaz.github.io/leo-assistente/teste/', cor, plano: 'mensal' }));
+    const cs = await S('POST', 'checkout/sessions', paramsCheckout({ cus: cus.id, sub: 'conferencia', preco: p.data[0].id, jaTestou: false, base: 'https://leoassistente.com/', cor, plano: 'mensal' }));
     console.log('Sessão de pagamento (' + cor + ') aceita: ' + new URL(cs.url).host + ' (ui_mode ' + cs.ui_mode + ', status ' + cs.status + ')');
     await S('POST', 'checkout/sessions/' + cs.id + '/expire', {});
   }

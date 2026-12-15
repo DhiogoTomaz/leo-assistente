@@ -1,10 +1,10 @@
 /* Página "Instalar o Léo" (instalar.html) */
-:root{--bg:#120C13;--card:rgba(255,255,255,.055);--ln:rgba(255,255,255,.10);--tx:#FFF4EC;--mut:rgba(255,236,224,.66);--a1:#FFC23A;--a2:#FF7330;--a3:#EE2F5C;--azul:#0A84FF;--r:22px}
+:root{--bg:#120C13;--card:rgba(255,255,255,.055);--ln:rgba(255,255,255,.10);--tx:#FFF4EC;--mut:rgba(255,236,224,.66);--a1:#FFC23A;--a2:#FF7330;--a3:#EE2F5C;--on:#fff;--azul:#0A84FF;--r:22px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;color-scheme:dark}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.fundo{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 45% at 18% 0%,rgba(255,115,48,.30),transparent 70%),radial-gradient(50% 40% at 100% 30%,rgba(238,47,92,.16),transparent 70%),radial-gradient(60% 50% at 50% 110%,rgba(80,70,200,.18),transparent 70%),var(--bg)}
+.fundo{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 45% at 18% 0%,color-mix(in srgb,var(--a2) 30%,transparent),transparent 70%),radial-gradient(50% 40% at 100% 30%,color-mix(in srgb,var(--a3) 16%,transparent),transparent 70%),radial-gradient(60% 50% at 50% 110%,rgba(80,70,200,.18),transparent 70%),var(--bg)}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 a{color:var(--a1)}
 :focus-visible{outline:3px solid var(--a1);outline-offset:3px;border-radius:12px}
@@ -16,15 +16,15 @@ a{color:var(--a1)}
 
 .pag{max-width:760px;margin:0 auto;padding:0 20px 40px}
 .hero{text-align:center;padding:34px 0 22px}
-.ic-app{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 44px rgba(255,115,48,.30),0 0 0 1px rgba(255,255,255,.08);animation:sobe .8s cubic-bezier(.2,.9,.3,1) both}
+.ic-app{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 44px color-mix(in srgb,var(--a2) 30%,transparent),0 0 0 1px rgba(255,255,255,.08);animation:sobe .8s cubic-bezier(.2,.9,.3,1) both}
 h1{margin:22px 0 10px;font-size:clamp(30px,7.4vw,46px);line-height:1.08;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
 .sub{margin:0 auto;max-width:540px;color:var(--mut);font-size:17px;text-wrap:balance}
-.instalar{margin:24px auto 0;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(255,115,48,.38)}
+.instalar{margin:24px auto 0;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));color:var(--on);font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px color-mix(in srgb,var(--a2) 38%,transparent)}
 .instalar svg{width:22px;height:22px}
 .instalar:hover{filter:brightness(1.06)}
 .ja{margin:22px auto 0;display:inline-block;padding:12px 18px;border-radius:16px;background:rgba(52,199,89,.14);border:1px solid rgba(52,199,89,.35);color:#B8F5C8}
 
-.aviso{margin:0 0 18px;padding:14px 16px;border-radius:16px;background:rgba(255,194,58,.10);border:1px solid rgba(255,194,58,.35);color:#FFE3A6;font-size:15px}
+.aviso{margin:0 0 18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--a1) 10%,transparent);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);color:#FFE3A6;font-size:15px}
 .aviso b{color:#fff}
 
 .qr{display:flex;align-items:center;gap:18px;max-width:460px;margin:0 auto 22px;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--ln)}
@@ -33,14 +33,14 @@ h1{margin:22px 0 10px;font-size:clamp(30px,7.4vw,46px);line-height:1.08;letter-s
 .abas{position:sticky;top:10px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:420px;margin:6px auto 22px;padding:5px;border-radius:999px;background:rgba(30,20,28,.78);border:1px solid var(--ln);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .abas button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mut);font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:background .25s,color .25s}
 .abas button svg{width:20px;height:20px}
-.abas button[aria-selected="true"]{background:linear-gradient(100deg,var(--a1),var(--a2) 60%,var(--a3));color:#fff;box-shadow:0 6px 18px rgba(255,115,48,.32)}
+.abas button[aria-selected="true"]{background:linear-gradient(100deg,var(--a1),var(--a2) 60%,var(--a3));color:var(--on);box-shadow:0 6px 18px color-mix(in srgb,var(--a2) 32%,transparent)}
 
 .pre{margin:0 0 16px;text-align:center;color:var(--mut)}
 .pre b{color:var(--tx)}
 .passos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .passo{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"n tx" "n ui";column-gap:16px;row-gap:14px;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--ln);animation:sobe .6s cubic-bezier(.2,.9,.3,1) both}
 .passo:nth-child(2){animation-delay:.06s}.passo:nth-child(3){animation-delay:.12s}.passo:nth-child(4){animation-delay:.18s}
-.n{grid-area:n;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(140deg,var(--a1),var(--a2) 55%,var(--a3));color:#fff;font-weight:800;font-size:19px;box-shadow:0 8px 20px rgba(255,115,48,.3)}
+.n{grid-area:n;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(140deg,var(--a1),var(--a2) 55%,var(--a3));color:var(--on);font-weight:800;font-size:19px;box-shadow:0 8px 20px color-mix(in srgb,var(--a2) 30%,transparent)}
 .tx{grid-area:tx;min-width:0}
 .tx h2{margin:6px 0 4px;font-size:18.5px;line-height:1.3;letter-spacing:-.01em}
 .tx p{margin:0;color:var(--mut);font-size:15.5px}
@@ -64,14 +64,14 @@ h1{margin:22px 0 10px;font-size:clamp(30px,7.4vw,46px);line-height:1.08;letter-s
 .sec{padding:6px 12px;color:#A1A1A8;font-weight:600}
 .sw{margin-left:auto;width:46px;height:28px;border-radius:999px;background:#34C759;position:relative}
 .sw::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3)}
-.alvo{position:relative;color:#fff;background:rgba(255,115,48,.22);box-shadow:0 0 0 2px var(--a2) inset;animation:pulsa 2.2s ease-in-out infinite}
+.alvo{position:relative;color:#fff;background:color-mix(in srgb,var(--a2) 22%,transparent);box-shadow:0 0 0 2px var(--a2) inset;animation:pulsa 2.2s ease-in-out infinite}
 .add.alvo{color:#fff;background:#0060D6;box-shadow:0 0 0 3px rgba(10,132,255,.35)}
 .ui-tela{flex-direction:row;flex-wrap:wrap;gap:12px;padding:16px;justify-content:flex-start}
 .ui-tela i,.tela i{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08)}
 .app{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#fff}
-.app img{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 2px var(--a2),0 8px 20px rgba(255,115,48,.45);animation:pulsa 2.2s ease-in-out infinite}
+.app img{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 2px var(--a2),0 8px 20px color-mix(in srgb,var(--a2) 45%,transparent);animation:pulsa 2.2s ease-in-out infinite}
 
-.pronto{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:26px 0;padding:24px;border-radius:var(--r);background:linear-gradient(140deg,rgba(255,194,58,.12),rgba(238,47,92,.10));border:1px solid rgba(255,140,80,.28)}
+.pronto{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:26px 0;padding:24px;border-radius:var(--r);background:linear-gradient(140deg,color-mix(in srgb,var(--a1) 12%,transparent),color-mix(in srgb,var(--a3) 10%,transparent));border:1px solid color-mix(in srgb,var(--a2) 28%,transparent)}
 .pronto h2{margin:0 0 6px;font-size:21px;letter-spacing:-.015em}
 .pronto p{margin:0 0 14px;color:var(--mut)}
 .tela{display:grid;grid-template-columns:repeat(4,46px);gap:12px;padding:16px;border-radius:26px;background:#0D0A10;border:1px solid var(--ln)}
@@ -90,9 +90,9 @@ details b{color:var(--tx)}
 .rod a{color:var(--tx);font-weight:600}
 
 @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes pulsa{0%,100%{box-shadow:0 0 0 2px var(--a2) inset}50%{box-shadow:0 0 0 2px var(--a1) inset,0 0 18px rgba(255,140,60,.45)}}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 2px var(--a2) inset}50%{box-shadow:0 0 0 2px var(--a1) inset,0 0 18px color-mix(in srgb,var(--a1) 45%,transparent)}}
 .app img{animation-name:pulsaapp}
-@keyframes pulsaapp{0%,100%{box-shadow:0 0 0 2px var(--a2),0 8px 20px rgba(255,115,48,.35)}50%{box-shadow:0 0 0 2px var(--a1),0 8px 26px rgba(255,140,60,.6)}}
+@keyframes pulsaapp{0%,100%{box-shadow:0 0 0 2px var(--a2),0 8px 20px color-mix(in srgb,var(--a2) 35%,transparent)}50%{box-shadow:0 0 0 2px var(--a1),0 8px 26px color-mix(in srgb,var(--a1) 60%,transparent)}}
 
 @media (min-width:700px){
  .passo{grid-template-columns:auto minmax(0,1fr) minmax(240px,300px);grid-template-areas:"n tx ui";align-items:center;padding:22px 24px}
@@ -106,3 +106,10 @@ details b{color:var(--tx)}
 @media (max-width:359px){.pag{padding:0 14px 30px}.passo{padding:16px;column-gap:12px}.n{width:34px;height:34px;font-size:17px}.abas button{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .nw{white-space:nowrap}
+/* A cor de destaque que a pessoa usa no Léo (vem do app ou do QR code: ?cor=) */
+html[data-acc=azul]{--a1:#8FD3FF;--a2:#5B7BFF;--a3:#6A3DF0}
+html[data-acc=verde]{--a1:#B6EE6A;--a2:#2FCB86;--a3:#0F8F6C}
+html[data-acc=rosa]{--a1:#FFB0CC;--a2:#FF5C95;--a3:#C2185B}
+html[data-acc=ouro]{--a1:#FBE7A1;--a2:#E6B547;--a3:#B07A12;--on:#2B1A00}
+#mg stop:nth-child(1){stop-color:var(--a1)}#mg stop:nth-child(2){stop-color:var(--a2)}#mg stop:nth-child(3){stop-color:var(--a3)}
+

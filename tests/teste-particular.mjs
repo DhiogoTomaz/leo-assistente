@@ -97,7 +97,7 @@ srv.listen(0, async () => {
     await Promise.all([A.p.waitForURL(/checkout\.stripe\.com/, { timeout: 8000 }), A.p.click('#pt-ok')]);
     const cs = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
     espera('Checkout com preço mensal', cs['line_items[0][price]'], 'price_particular_mensal');
-    espera('volta para o /teste/', cs.success_url, /\/teste\/\?particular=ok&sid=\{CHECKOUT_SESSION_ID\}$/);
+    espera('volta para a mesma versão (' + BASE + ')', cs.success_url, new RegExp(':\\d+' + BASE.replace(/\//g, '\\/') + '\\?particular=ok&sid=\\{CHECKOUT_SESSION_ID\\}$'));
     await A.fim();
 
     // 3) volta da Stripe já pago: carta de boas-vindas
