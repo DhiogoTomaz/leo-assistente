@@ -31,6 +31,8 @@ const NUVEM = `{"app":"leo","v":1,"t":1,
 let browser, base;
 async function abrir({ nuvem = null, ls = {}, w = 1440, hgt = 900 } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt } }), errs = [], fora = [];
+  // Particular: estes testes usam os recursos como assinante (o servidor de verdade fica fora dos testes)
+  await ctx.route(/leo-particular\.[a-z0-9-]+\.workers\.dev/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify({ particular: true, status: 'active', plano: 'anual', fim: 0, cancela: false }) }));
   await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   await ctx.route(/www\.googleapis\.com/, r => {
     const u = r.request().url(), m = r.request().method(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
@@ -40,7 +42,7 @@ async function abrir({ nuvem = null, ls = {}, w = 1440, hgt = 900 } = {}) {
     r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: b });
   });
   /* qualquer outro endereço de fora (ex.: foto apontando para um site estranho) fica registrado */
-  await ctx.route(u => !u.href.startsWith(base) && !/googleapis|accounts\.google/.test(u.href), r => { fora.push(r.request().url()); r.abort(); });
+  await ctx.route(u => !u.href.startsWith(base) && !/googleapis|accounts\.google|leo-particular\.[a-z0-9-]+\.workers\.dev/.test(u.href), r => { fora.push(r.request().url()); r.abort(); });
   const p = await ctx.newPage();
   await p.clock.setFixedTime(new Date('2026-12-09T10:00:00'));
   await p.addInitScript(() => { window.google = { accounts: { oauth2: { initTokenClient: c => ({ requestAccessToken: () => setTimeout(() => c.callback({ access_token: 't', expires_in: 3600 }), 20) }), hasGrantedAllScopes: () => true, revoke: () => {} } } }; });

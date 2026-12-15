@@ -14,8 +14,20 @@
 
 // Sem Stripe-Version fixa: vale a versão padrão da conta (a do Checkout Studio).
 export const PRECOS = { mensal: 'particular_mensal', anual: 'particular_anual' };
-export const DIAS_TESTE = 7;
+// Sem teste grátis no pagamento (o preço é baixo): no app cada recurso do Particular pode ser experimentado uma vez.
+export const DIAS_TESTE = 0;
+/* A página de pagamento com a cara do Léo, na cor que a pessoa usa no app. Só cores desta lista (nada vem solto do app). */
+export const ICONE = 'https://dhiogotomaz.github.io/leo-assistente/icons/icon-512.png';
+export const CORES = {
+  laranja: { botao: '#E8492B', fundo: '#FFF7F0' },
+  azul: { botao: '#4F5DFF', fundo: '#F4F6FF' },
+  verde: { botao: '#0F8F6C', fundo: '#F1FAF6' },
+  rosa: { botao: '#D93A73', fundo: '#FFF4F8' },
+  ouro: { botao: '#A87410', fundo: '#FFFAEE' }
+};
 const ATIVOS = new Set(['trialing', 'active', 'past_due']);
+// Assinatura pausada ou com pagamento em aberto: quem tem uma dessas vai para o portal, nunca para uma segunda assinatura.
+const NO_PORTAL = new Set(['paused', 'incomplete', 'unpaid']);
 
 const lista = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
@@ -141,18 +153,20 @@ async function assinar(req, env, f, corpo) {
   if (c) {
     const r = resumo(await assinaturas(S, c.id));
     // Quem já assina não paga duas vezes: vai para o portal.
-    if (r.particular) return { url: (await portal(S, c.id, base)).url, jaAssina: true };
+    if (r.particular || NO_PORTAL.has(r.status)) return { url: (await portal(S, c.id, base)).url, jaAssina: true };
     jaTestou = r.jaTestou; // os 7 dias de experiência valem uma vez por conta
   } else c = await criarCliente(S, quem);
   const precos = await S('GET', 'prices', { 'lookup_keys[]': PRECOS[plano], active: 'true', limit: 1 });
   const preco = precos.data && precos.data[0];
   if (!preco) throw new Erro(503, 'preco_nao_configurado');
-  const cs = await S('POST', 'checkout/sessions', paramsCheckout({ cus: c.id, sub: quem.sub, preco: preco.id, jaTestou, base }));
+  const cor = Object.hasOwn(CORES, corpo.cor) ? corpo.cor : 'laranja';
+  const cs = await S('POST', 'checkout/sessions', paramsCheckout({ cus: c.id, sub: quem.sub, preco: preco.id, jaTestou, base, cor, plano }));
   return { url: cs.url };
 }
 
 /* Parâmetros da sessão de pagamento. Os "fixos" vêm do Checkout Studio da Stripe (configurado no painel). */
-export function paramsCheckout({ cus, sub, preco, jaTestou, base }) {
+export function paramsCheckout({ cus, sub, preco, jaTestou, base, cor, plano }) {
+  const C = CORES[cor] || CORES.laranja;
   return {
     // do Léo
     mode: 'subscription',
@@ -160,9 +174,10 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base }) {
     client_reference_id: sub,
     line_items: { 0: { price: preco, quantity: 1 } },
     subscription_data: {
-      ...(jaTestou ? {} : { trial_period_days: DIAS_TESTE }),
-      metadata: { google_sub: sub, app: 'leo' }
+      ...(jaTestou || !DIAS_TESTE ? {} : { trial_period_days: DIAS_TESTE }),
+      metadata: { google_sub: sub, app: 'leo', cor: cor || 'laranja' }
     },
+    metadata: { app: 'leo', plano: plano || '', cor: cor || 'laranja' },
     success_url: base + '?particular=ok&sid={CHECKOUT_SESSION_ID}',
     cancel_url: base + '?particular=voltou',
     // do Checkout Studio
@@ -176,7 +191,20 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base }) {
     name_collection: { individual: { enabled: 'true' } },
     saved_payment_method_options: { payment_method_save: 'enabled' },
     integration_identifier: 'hosted_web_0001',
-    origin_context: 'web'
+    origin_context: 'web',
+    // a cara do Léo
+    branding_settings: {
+      display_name: 'Léo · Particular',
+      icon: { type: 'url', url: ICONE },
+      button_color: C.botao,
+      background_color: C.fundo,
+      border_style: 'rounded',
+      font_family: 'inter'
+    },
+    custom_text: {
+      submit: { message: 'A assinatura renova sozinha. Para cancelar, é só abrir Conta › Léo · Particular › Gerenciar assinatura no app. Você continua com o Particular até o fim do período pago.' },
+      after_submit: { message: 'Pronto! Assim que a Stripe confirmar, o Léo já começa a trabalhar como o seu secretário particular.' }
+    }
   };
 }
 

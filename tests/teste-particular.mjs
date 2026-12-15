@@ -81,7 +81,7 @@ srv.listen(0, async () => {
     espera('sem PART_API: menu sem Particular', await A.p.evaluate(() => document.querySelector('#dw .pt-menu').hidden), true);
     await A.fim();
 
-    // 2) conta grátis: Conta mostra o plano, página de venda com 7 dias
+    // 2) conta grátis: Conta mostra o plano, página de venda sem teste grátis (cada recurso tem uma experiência no app)
     A = await abrir();
     await A.p.evaluate(() => go('conta')); await A.p.waitForTimeout(300);
     espera('menu mostra o Particular', await A.p.evaluate(() => { const b = document.querySelector("#dw .pt-menu"); return !!b && !b.hidden; }), true);
@@ -89,8 +89,8 @@ srv.listen(0, async () => {
     espera('texto da Conta', await A.p.textContent('#pt-cs'), 'Conheça o seu secretário particular');
     await foto(A.p, 'conta-celular');
     await A.p.click(".grp.pt-c [data-go='part']"); await A.p.waitForTimeout(500);
-    espera('botão de contratar', await A.p.textContent('#pt-ok'), 'Começar 7 dias de experiência');
-    espera('letra miúda anual', await A.p.textContent('#pt-mi'), '7 dias de experiência grátis. Depois, R$ 69,90 por ano. Cancele quando quiser.');
+    espera('botão de contratar', await A.p.textContent('#pt-ok'), 'Contratar o Particular');
+    espera('letra miúda anual', await A.p.textContent('#pt-mi'), 'R$ 69,90 por ano, o mesmo que R$ 5,83 por mês. Cancele quando quiser.');
     await foto(A.p, 'venda-celular');
     await A.p.click("#pt-pl button[data-p='mensal']");
     espera('letra miúda mensal', await A.p.textContent('#pt-mi'), /R\$ 9,90 por mês/);
@@ -138,6 +138,114 @@ srv.listen(0, async () => {
     espera('320px: botões de plano cabem', await A.p.evaluate(() => [...document.querySelectorAll('#pt-pl button')].every(b => b.scrollWidth <= b.clientWidth + 1)), true);
     await foto(A.p, 'venda-320-escuro');
     await A.fim();
+
+    // 5) vender sem atrapalhar: quem usa o grátis vê selos discretos, a janela do Particular e uma experiência por recurso
+    M.subs.length = 0;
+    const meta1 = { gone: [], skip: {}, done: {}, ov: {}, goals: [{ id: 'g1', t: 'Correr 5 km', em: '🏃', n: 3, min: 30, per: 'manha' }] };
+    A = await abrir({ prefs: { cor: 'azul' }, ls: { 'leo-meta': meta1 } });
+    await A.p.waitForFunction(() => document.documentElement.classList.contains('pt-livre'), null, { timeout: 8000 }).catch(() => {});
+    espera('grátis: html.pt-livre', await A.p.evaluate(() => document.documentElement.classList.contains('pt-livre')), true);
+    espera('grátis: selo no atalho Planejar', await A.p.evaluate(() => getComputedStyle(document.querySelector('#qk [data-plan]'), '::after').content !== 'none'), true);
+    espera('grátis: convite no menu', await A.p.evaluate(() => !document.querySelector('#dw .pt-promo').hidden), true);
+    await foto(A.p, 'livre-inicio-celular');
+    await A.p.click('#qk [data-plan]'); await A.p.waitForTimeout(450);
+    espera('Planejar abre a janela do Particular', await A.p.evaluate(() => document.querySelector('#sh8').classList.contains('on')), true);
+    espera('título da janela', await A.p.textContent('#pw-t'), 'Deixe o Léo montar o seu dia');
+    espera('planejador não abriu', await A.p.evaluate(() => document.querySelector('#sh5').classList.contains('on')), false);
+    espera('experiência disponível', await vis(A.p, '#pw-pr'), true);
+    await foto(A.p, 'janela-particular-celular');
+    await A.p.click('#pw-pr'); await A.p.waitForTimeout(600);
+    espera('experiência abre o planejador', await A.p.evaluate(() => document.querySelector('#sh5').classList.contains('on')), true);
+    espera('experiência anotada', await A.p.evaluate(() => JSON.parse(localStorage.getItem('leo-prova'))['ana@exemplo.com'].plan > 0), true);
+    await A.p.evaluate(() => plFechar()); await A.p.waitForTimeout(300);
+    await A.p.click('#qk [data-plan]'); await A.p.waitForTimeout(450);
+    espera('2ª vez: janela sem experiência', await vis(A.p, '#pw-pr'), false);
+    await A.p.keyboard.press('Escape'); await A.p.waitForTimeout(300);
+    espera('Esc fecha a janela', await A.p.evaluate(() => document.querySelector('#sh8').classList.contains('on')), false);
+    espera('convite de fechar o dia continua (experiência livre)', await A.p.evaluate(() => ptConvite('fech')), true);
+    await A.p.evaluate(() => ptMarcaProva('fech'));
+    espera('sem experiência, sem convite automático', await A.p.evaluate(() => ptConvite('fech')), false);
+    await A.p.evaluate(() => agAbrir('foco')); await A.p.waitForTimeout(400);
+    espera('Modo foco passa pela janela', await A.p.textContent('#pw-t'), 'Uma coisa de cada vez');
+    await A.p.click('#pw-no'); await A.p.waitForTimeout(300);
+    // metas: a primeira continua, criar outra pede o Particular
+    await A.p.evaluate(() => go('metas')); await A.p.waitForTimeout(400);
+    espera('meta existente continua', await A.p.evaluate(() => document.querySelectorAll('#metas-b .gm').length), 1);
+    await A.p.click('#metas-b .gm-add'); await A.p.waitForTimeout(400);
+    espera('nova meta pede o Particular', await A.p.textContent('#pw-t'), 'Mais metas ao mesmo tempo');
+    espera('metas sem experiência', await vis(A.p, '#pw-pr'), false);
+    await A.p.click('#pw-no'); await A.p.waitForTimeout(300);
+    // dourado travado; a cor dele segue para a Stripe
+    await A.p.evaluate(() => go('cfg')); await A.p.waitForTimeout(300);
+    await A.p.click('#s-cor .sw-ouro'); await A.p.waitForTimeout(400);
+    espera('dourado pede o Particular', await A.p.textContent('#pw-t'), 'O dourado é do Particular');
+    espera('cor continua azul', await A.p.evaluate(() => document.documentElement.dataset.acc), 'azul');
+    await Promise.all([A.p.waitForURL(/checkout\.stripe\.com/, { timeout: 8000 }), A.p.click('#pw-ok')]);
+    const cs5 = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
+    espera('Checkout na cor azul do app', cs5['branding_settings[button_color]'], '#4F5DFF');
+    espera('Checkout anual (padrão da janela)', cs5['line_items[0][price]'], 'price_particular_anual');
+    espera('Checkout sem teste grátis', 'subscription_data[trial_period_days]' in cs5, false);
+    await A.fim();
+
+    // 6) quem assina não vê cadeado nenhum e pode usar o dourado
+    M.subs.push({ id: 'sub_2', customer: 'cus_1', status: 'active', created: 2, items: { data: [{ current_period_end: fim, price: { lookup_key: 'particular_anual', recurring: { interval: 'year' } } }] } });
+    A = await abrir({ prefs: { cor: 'ouro' }, ls: { 'leo-meta': meta1 } });
+    await A.p.waitForFunction(() => document.documentElement.classList.contains('particular'), null, { timeout: 8000 }).catch(() => {});
+    espera('assinante: sem pt-livre', await A.p.evaluate(() => document.documentElement.classList.contains('pt-livre')), false);
+    espera('assinante: dourado ligado', await A.p.evaluate(() => document.documentElement.dataset.acc), 'ouro');
+    espera('assinante: ícone do iPhone dourado', await A.p.evaluate(() => document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')), 'icons/apple-touch-icon-ouro.png');
+    espera('assinante: selo no menu', await A.p.evaluate(() => !document.querySelector('#dw .pt-selo').hidden), true);
+    await foto(A.p, 'assinante-dourado-celular');
+    await A.p.click('#qk [data-plan]'); await A.p.waitForTimeout(500);
+    espera('assinante: Planejar abre direto', await A.p.evaluate(() => document.querySelector('#sh5').classList.contains('on') && !document.querySelector('#sh8').classList.contains('on')), true);
+    await A.fim();
+    M.subs.length = 0;
+
+    // 7) sem servidor (app das lojas, Claude): nada fica travado e o dourado não aparece
+    A = await abrir({ api: false, prefs: { cor: 'ouro' } });
+    espera('sem servidor: dourado vira laranja', await A.p.evaluate(() => document.documentElement.dataset.acc), 'laranja');
+    await A.p.click('#qk [data-plan]'); await A.p.waitForTimeout(500);
+    espera('sem servidor: Planejar abre direto', await A.p.evaluate(() => document.querySelector('#sh5').classList.contains('on')), true);
+    await A.fim();
+
+    // 8) tela de entrada: escolher a cor antes de entrar; a escolha vale depois do login
+    {
+      const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+      await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+      const p = await ctx.newPage(); p.on('pageerror', e => errs.push('pageerror: ' + e.message));
+      await p.goto(base); await p.waitForTimeout(700);
+      espera('login: escolha de cor visível', await vis(p, '#lg-cor'), true);
+      await p.click("#lg-cor [data-v='verde']"); await p.waitForTimeout(900);
+      espera('login: cor aplicada na hora', await p.evaluate(() => document.documentElement.dataset.acc), 'verde');
+      espera('login: cor guardada', await p.evaluate(() => JSON.parse(localStorage.getItem('leo-prefs')).cor), 'verde');
+      espera('login: logo na cor', await p.evaluate(() => getComputedStyle(document.querySelector('#lgm-g stop')).stopColor), 'rgb(182, 238, 106)');
+      await foto(p, 'login-verde-celular');
+      // depois do login a conta tinha outra cor: vale a escolhida agora
+      await p.evaluate(() => { ggApply(ggData({ ev: [], meta: {}, prefs: { cor: 'rosa' } })); });
+      espera('login: escolha vence a cor da conta', await p.evaluate(() => P.cor), 'verde');
+      // instalar no celular leva a cor
+      await p.goto(base + 'instalar.html'); await p.waitForTimeout(500);
+      espera('instalar: mesma cor do app', await p.evaluate(() => document.documentElement.dataset.acc), 'verde');
+      await ctx.close();
+      const c2 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 }, colorScheme: 'dark', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
+      const q = await c2.newPage(); q.on('pageerror', e => errs.push('pageerror: ' + e.message));
+      await q.addInitScript(() => { if (!sessionStorage.getItem('__i')) { sessionStorage.setItem('__i', '1'); localStorage.setItem('leo-prefs', JSON.stringify({ cor: 'rosa' })); } });
+      await q.goto(base + 'instalar.html'); await q.waitForTimeout(600);
+      espera('instalar no computador: cor do app', await q.evaluate(() => document.documentElement.dataset.acc), 'rosa');
+      espera('instalar: QR code leva a cor', await q.evaluate(() => document.getElementById('qr-img').getAttribute('src')), /qr-instalar-rosa\.svg/);
+      await foto(q, 'instalar-rosa-computador');
+      await c2.close();
+      const c3 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1' });
+      const r = await c3.newPage(); r.on('pageerror', e => errs.push('pageerror: ' + e.message));
+      await r.goto(base + 'instalar.html?cor=azul'); await r.waitForTimeout(600);
+      espera('celular pelo QR: cor azul', await r.evaluate(() => document.documentElement.dataset.acc), 'azul');
+      espera('celular pelo QR: cor guardada para o app', await r.evaluate(() => JSON.parse(localStorage.getItem('leo-prefs')).cor), 'azul');
+      espera('celular pelo QR: ícone do iPhone azul', await r.evaluate(() => document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')), 'icons/apple-touch-icon-azul.png');
+      await foto(r, 'instalar-azul-iphone');
+      await r.goto(base + 'instalar.html?cor=%3Cx%3E'); await r.waitForTimeout(300);
+      espera('cor estranha no endereço é ignorada', await r.evaluate(() => document.documentElement.dataset.acc), 'azul');
+      await c3.close();
+    }
   } catch (e) { console.log('ERRO', e); falhas++; }
   espera('sem erros no console', errs, e => e.length === 0);
   await browser.close(); srv.close();
