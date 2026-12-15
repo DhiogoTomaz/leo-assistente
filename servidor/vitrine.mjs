@@ -37,7 +37,7 @@ export async function vitrine(env, f, log) {
   const produto = P.mensal.product;
   await S('POST', 'products/' + produto, PRODUTO);
   log('Produto com foto e descrição: ' + produto);
-  const volta = env.PORTAL_VOLTA || 'https://dhiogotomaz.github.io/leo-assistente/teste/?particular=portal';
+  const volta = env.PORTAL_VOLTA || 'https://leoassistente.com/?particular=portal';
   const cf = await S('GET', 'billing_portal/configurations', { is_default: 'true', limit: 1 });
   const atual = cf.data && cf.data[0];
   const dados = paramsPortal(produto, [P.mensal.id, P.anual.id], volta);

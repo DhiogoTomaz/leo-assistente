@@ -17,7 +17,7 @@ export const PRECOS = { mensal: 'particular_mensal', anual: 'particular_anual' }
 // Sem teste grátis no pagamento (o preço é baixo): no app cada recurso do Particular pode ser experimentado uma vez.
 export const DIAS_TESTE = 0;
 /* A página de pagamento com a cara do Léo, na cor que a pessoa usa no app. Só cores desta lista (nada vem solto do app). */
-export const ICONE = 'https://dhiogotomaz.github.io/leo-assistente/icons/icon-512.png';
+export const ICONE = 'https://leoassistente.com/icons/icon-512.png';
 export const CORES = {
   laranja: { botao: '#E8492B', fundo: '#FFF7F0' },
   azul: { botao: '#4F5DFF', fundo: '#F4F6FF' },

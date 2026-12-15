@@ -63,7 +63,7 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com a c
   assert.equal(cs['branding_settings[display_name]'], 'Léo · Particular');
   assert.equal(cs['branding_settings[button_color]'], '#4F5DFF', 'cor do app da pessoa');
   assert.equal(cs['branding_settings[icon][type]'], 'url');
-  assert.match(cs['branding_settings[icon][url]'], /^https:\/\/dhiogotomaz\.github\.io\/leo-assistente\/icons\/icon-512\.png$/);
+  assert.match(cs['branding_settings[icon][url]'], /^https:\/\/leoassistente\.com\/icons\/icon-512\.png$/);
   assert.equal(cs['branding_settings[border_style]'], 'rounded');
   assert.match(cs['custom_text[submit][message]'], /Gerenciar assinatura/);
   assert.equal(cs['subscription_data[metadata][cor]'], 'azul');

@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="pt-BR" class="solo"><head><meta charset="utf-8"><title>Léo</title>
 <meta name="claude:search" content="Léo é uma agenda pessoal em formato de aplicativo para iPhone, com tela de entrada, linha do tempo do dia e rotina fixa. Tem Metas: a pessoa escreve o que quer conquistar e o Léo monta um plano e encaixa as sessões nos horários livres da semana, remarcando as perdidas. Permite adicionar e editar compromissos por voz ou texto e organiza frases soltas com IA. Mostra a agenda por dia, semana, mês e ano, com compromissos que se repetem e lembretes. Permite foto de perfil e importar compromissos do Google Agenda ou de arquivo .ics. Tem uma lista de tarefas com prazo que aparecem na agenda, uma página de sono com registro das noites e calculadora de ciclos, e uma análise que otimiza a rotina ponto a ponto. Tem menu lateral, configurações com tema claro ou escuro e cor de destaque, além de termos de uso e política de privacidade. Visual de vidro fosco no estilo iPhone, com topo que se recolhe ao rolar a agenda, luz que segue o cursor, animações suaves e brilho laranja, parecido com um app de calendário ou assistente.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://leo-particular.dhiogotomaz.workers.dev https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Léo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.17.0">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.17.0">
-<link rel='stylesheet' href='css/app.css?v=3.17.0'>
+<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.18.0">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.18.0">
+<link rel='stylesheet' href='css/app.css?v=3.18.0'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='lg' role='main'>
@@ -30,7 +30,7 @@
 <h2 class='lg-h'>Comece agora</h2>
 <p class='lg-sub'>Entre com a conta que você já usa. Sua agenda fica guardada nela.</p>
 <p class='lg-mig' id='lg-mig' hidden><i data-i='shield'></i><span><b>Sua agenda deste aparelho está guardada.</b> Agora o Léo funciona com uma conta. Entre e ela vai junto, sem perder nada.</span></p>
-<div class='lg-blk' id='lg-blk' role='alert' hidden><p><b>Parte do Léo não carregou.</b> Se você usa um bloqueador de anúncios (como o do Opera GX) ou alguma extensão, libere este site nela e recarregue.</p><button class='btn sec' id='lg-blk-r' type='button'>Recarregar</button></div>
+<div class='lg-blk' id='lg-blk' role='alert' hidden><p><b>Parte do Léo não carregou.</b> Se você usa um bloqueador de anúncios (como o do Opera GX) ou alguma extensão, libere este site nela e recarregue.</p><p class='lg-blk-d' id='lg-blk-d' hidden></p><button class='btn sec' id='lg-blk-r' type='button'>Recarregar</button></div>
 <button class='btn pri' id='go' hidden>Entrar com a conta Claude</button>
 <div class='lg-in solo-only'>
 <div class='lg-op'><button class='lgp lgp-g' id='g-login' aria-describedby='lgn-g'><svg viewBox='0 0 48 48' aria-hidden='true'><path fill='#EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/><path fill='#4285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/><path fill='#FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/><path fill='#34A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/></svg><span>Continuar com Google</span></button><p class='lg-nota' id='lgn-g'>Sua agenda fica no seu Google Drive</p></div>
@@ -41,6 +41,7 @@
 <li><i data-i='lock'></i>Seus dados ficam na sua conta</li>
 <li><i class='ico'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.1-1.6M1.4 8.8a15 15 0 0 1 4.4-2.7M10.7 5.1A15 15 0 0 1 22.6 8.8M12 20h.01'/></svg></i>Funciona sem internet</li>
 </ul>
+<div class='lg-cor' role='group' aria-labelledby='lg-cor-t'><span id='lg-cor-t'>Escolha a cor do seu Léo</span><div class='sw' id='lg-cor'><button data-v='laranja' aria-label='Laranja' class='sw-laranja'></button><button data-v='azul' aria-label='Azul' class='sw-azul'></button><button data-v='verde' aria-label='Verde' class='sw-verde'></button><button data-v='rosa' aria-label='Rosa' class='sw-rosa'></button></div></div>
 <div class='lg-links'><button class='lg-como' data-go='nuvem'><i data-i='shield'></i>Onde ficam seus dados</button><a class='lg-como' href='instalar.html'><i data-i='cel'></i>Instalar no celular</a></div>
 <p class='legal'>Ao continuar, você concorda com os <a href='#' data-go='termos'>Termos de uso</a> e a <a href='#' data-go='priv'>Política de privacidade</a>.</p>
 </div>
@@ -67,8 +68,9 @@
 <nav class='dock' aria-label='Atalhos'><button id='bt'><i data-i='cal'></i>Hoje</button><button class='plus' id='add' aria-label='Novo compromisso'><i data-i='plus'></i></button><button id='bs'><i data-i='set'></i>Ajustes</button></nav>
 </section>
 <div class='ov' id='dw'><aside class='drawer' aria-label='Menu'>
-<div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><small id='dwm'></small></div></div>
+<div class='dw-top'><img class='logo' alt=''><div><b id='dwn'></b><span class='pt-selo' hidden><i class='pt-chk' aria-hidden='true'></i>Particular</span><small id='dwm'></small></div></div>
 <button class='btn pri dw-add' id='dw-add'><i data-i='plus'></i>Novo compromisso</button>
+<button class='pt-promo' data-go='part' hidden><i class='pt-chk' aria-hidden='true'></i><span><b>Contrate o seu Particular</b><small>Por R$ 5,83 por mês</small></span><i data-i='chev'></i></button>
 <nav class='nav nav-t' aria-label='Seções'>
 <button data-go='hoje'><i data-i='cal'></i>Agenda de hoje</button>
 <button data-agora><i data-i='agora'></i>Modo foco</button>
@@ -81,6 +83,7 @@
 <button data-go='otim'><i data-i='trend'></i>Otimizar rotina</button>
 <p class='nav-h'>Saber mais</p>
 <button data-inst><i data-i='cel'></i>Instalar no celular</button>
+<button data-go='part' class='pt-c pt-menu' hidden><i data-i='spark'></i>Léo · Particular</button>
 <button data-go='novo'><i data-i='spark'></i>Novidades</button>
 <button data-go='sobre'><i data-i='info'></i>Sobre o Léo</button>
 <button data-go='termos'><i data-i='doc'></i>Termos de uso</button>
@@ -92,13 +95,13 @@
 <button data-go='cfg'><i data-i='set'></i>Configurações</button>
 <button class='dw-out' data-sair><i data-i='out'></i>Sair</button>
 </nav>
-<p class='dw-v'>Léo 3.17</p>
+<p class='dw-v'>Léo 3.18</p>
 </aside></div>
 <section class='pg' id='pg-cfg'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Configurações</h3></div><div class='pg-b'>
 <div class='grp cf-ac'><button class='it' data-go='conta'><span>Conta<small>Perfil, sua agenda e sincronização</small></span><i data-i='chev'></i></button></div>
 <h4>Aparência</h4><div class='grp'>
 <div class='it st'><span>Tema</span><div class='seg' id='s-tema'><button data-v='auto'>Automático</button><button data-v='claro'>Claro</button><button data-v='escuro'>Escuro</button></div></div>
-<div class='it st'><span>Cor de destaque</span><div class='sw' id='s-cor'><button data-v='laranja' aria-label='Laranja' class='sw-laranja'></button><button data-v='azul' aria-label='Azul' class='sw-azul'></button><button data-v='verde' aria-label='Verde' class='sw-verde'></button><button data-v='rosa' aria-label='Rosa' class='sw-rosa'></button></div></div>
+<div class='it st'><span>Cor de destaque</span><div class='sw' id='s-cor'><button data-v='laranja' aria-label='Laranja' class='sw-laranja'></button><button data-v='azul' aria-label='Azul' class='sw-azul'></button><button data-v='verde' aria-label='Verde' class='sw-verde'></button><button data-v='rosa' aria-label='Rosa' class='sw-rosa'></button><button data-v='ouro' aria-label='Dourado, do Particular' class='sw-ouro pt-c' hidden></button></div></div>
 <label class='it'><span>Reduzir animações</span><input type='checkbox' class='tg' id='s-anim'></label>
 </div>
 <h4>Lembretes</h4><div class='grp'>
@@ -119,10 +122,11 @@
 <button class='it' data-go='priv'><span>Política de privacidade</span><i data-i='chev'></i></button>
 <button class='it' data-go='sobre'><span>Sobre o Léo</span><i data-i='chev'></i></button>
 </div>
-<p class='foot'>Léo 3.17</p>
+<p class='foot'>Léo 3.18</p>
 </div></div></section>
 <section class='pg' id='pg-conta'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Conta</h3></div><div class='pg-b'>
 <h4>Perfil</h4><div class='grp'><div class='it'><span>Foto de perfil<small>Aparece no topo e no menu</small></span><span class='pf'><img class='pfi' id='s-foto' alt=''><button class='cap' id='s-fotob'>Escolher</button><button class='cap' id='s-fotox' hidden>Remover</button></span><input type='file' id='s-fotof' accept='image/*' hidden></div><label class='it'><span>Nome exibido</span><input type='text' id='s-nome' maxlength='40' autocomplete='name'></label></div>
+<h4 class='pt-c' hidden>Seu plano</h4><div class='grp pt-c' hidden><button class='it' data-go='part'><span>Léo · <b class='pt-ouro'>Particular</b><small id='pt-cs'>Conheça o seu secretário particular</small></span><i data-i='chev'></i></button></div>
 <h4>Sua agenda</h4><div class='grp'>
 <div class='it'><span>Onde a agenda fica</span><span class='v' id='s-onde'></span></div>
 <button class='it danger' id='s-wipe'><span>Apagar meus compromissos</span></button>
@@ -136,22 +140,64 @@
 <p class='foot' id='g-foot'>Sua agenda fica numa pasta privada do Léo na sua conta, e você encontra tudo em qualquer aparelho. O Léo não mexe na sua Agenda do Google nem nos seus outros arquivos.</p>
 <div class='grp ac-out'><button class='it danger' data-sair><span>Sair</span></button></div>
 </div></div></section>
+<section class='pg' id='pg-part'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Particular</h3></div><div class='pg-b'>
+<div class='nv pt'>
+<span class='nv-tag pt-tag'>Léo · Particular</span>
+<h2 id='pt-h'>Todo mundo merece um secretário particular.</h2>
+<p class='nv-p' id='pt-p'>No grátis, o Léo é seu assistente: anota e lembra. No Particular, ele vira seu secretário e cuida do seu dia junto com você.</p>
+<div class='pt-preco' id='pt-preco'><p class='pt-pv'><small>R$</small><b>5,83</b><span>por mês</span></p><p class='pt-pd'>no plano anual. Menos de 20 centavos por dia para ter alguém cuidando do seu dia.</p></div>
+<ol class='nv-st'>
+<li><b>Planeja o seu dia</b><span>Encaixa as tarefas nos horários livres, com pausas e refeições, do jeito que a sua energia aguenta.</span></li>
+<li><b>Protege o seu foco</b><span>Uma coisa de cada vez, no Modo foco, sem a agenda inteira gritando com você.</span></li>
+<li><b>Acolhe quando o dia está difícil</b><span>Tira o peso do que pode esperar e deixa só o que importa hoje.</span></li>
+<li><b>Fecha o expediente com você</b><span>Mostra como foi o dia, guarda o que ficou para amanhã e deixa você descansar.</span></li>
+<li><b>Metas sem limite</b><span>Quantas metas quiser, todas com sessões encaixadas na sua semana.</span></li>
+<li><b>O dourado é seu</b><span>A cor do Particular no app inteiro, com o check dourado no ícone do iPhone.</span></li>
+</ol>
+<div id='pt-venda'>
+<div class='pl-ch pt-pl' id='pt-pl' role='group' aria-label='Escolha o plano'><button data-p='anual' aria-pressed='true'><span class='pt-eco'>Economize 41%</span><b>Anual</b><small>R$ 69,90 por ano<br>sai R$ 5,83 por mês</small></button><button data-p='mensal' aria-pressed='false'><b>Mensal</b><small>R$ 9,90 por mês<br>sem fidelidade</small></button></div>
+<button class='btn pri' id='pt-ok'>Contratar o Particular</button>
+<p class='pt-mi' id='pt-mi'></p>
+<ul class='pt-conf' aria-label='Garantias'><li><i data-i='lock'></i>Pagamento seguro pela Stripe</li><li><i data-i='x'></i>Cancele em 2 toques</li><li><i data-i='shield'></i>Sua agenda continua sua</li></ul>
+</div>
+<div class='grp pt-st' id='pt-st' hidden><div class='it'><span>Seu plano<small id='pt-sd'></small></span><b class='pt-ouro' id='pt-sp'></b></div><button class='it' id='pt-ger'><span>Gerenciar assinatura<small>Trocar cartão, mudar de plano ou cancelar</small></span><i data-i='chev'></i></button></div>
+<h4 class='pt-h4'>Grátis ou Particular</h4>
+<div class='pt-cmp' role='table' aria-label='O que cada plano tem'>
+<div class='pt-cr pt-ch' role='row'><span role='columnheader'>O que o Léo faz</span><span role='columnheader'>Grátis</span><span role='columnheader' class='pt-ouro'>Particular</span></div>
+<div class='pt-cr' role='row'><span role='cell'>Agenda, compromissos e lembretes</span><span role='cell' class='pt-s' aria-label='Sim'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+<div class='pt-cr' role='row'><span role='cell'>Léo, organiza (texto e voz)</span><span role='cell' class='pt-s' aria-label='Sim'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+<div class='pt-cr' role='row'><span role='cell'>Tarefas, sono e dashboard</span><span role='cell' class='pt-s' aria-label='Sim'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+<div class='pt-cr' role='row'><span role='cell'>Metas</span><span role='cell' class='pt-t'>1 meta</span><span role='cell' class='pt-t pt-ouro'>Sem limite</span></div>
+<div class='pt-cr' role='row'><span role='cell'>Planejar meu dia</span><span role='cell' class='pt-n' aria-label='Não'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+<div class='pt-cr' role='row'><span role='cell'>Modo foco e Hoje está difícil</span><span role='cell' class='pt-n' aria-label='Não'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+<div class='pt-cr' role='row'><span role='cell'>Fechar o dia</span><span role='cell' class='pt-n' aria-label='Não'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+<div class='pt-cr' role='row'><span role='cell'>Cor e ícone dourados</span><span role='cell' class='pt-n' aria-label='Não'></span><span role='cell' class='pt-s pt-so' aria-label='Sim'></span></div>
+</div>
+<h4 class='pt-h4'>Perguntas</h4>
+<div class='pt-faq'>
+<details><summary>Posso cancelar quando quiser?</summary><p>Pode. Em Conta, Léo · Particular, Gerenciar assinatura. São 2 toques, sem ligar para ninguém. Você continua com o Particular até o fim do período que já pagou.</p></details>
+<details><summary>O que acontece com a minha agenda se eu cancelar?</summary><p>Nada. Compromissos, tarefas, metas e registros continuam seus e no mesmo lugar. Você só volta a usar o Léo grátis.</p></details>
+<details><summary>Como eu pago?</summary><p>Com cartão, numa página segura da Stripe, a mesma empresa que cuida dos pagamentos de grandes apps. O Léo nunca vê o número do seu cartão.</p></details>
+<details><summary>Vale no celular e no computador?</summary><p>Vale. O Particular fica ligado à sua conta Google, então funciona em todo lugar em que você entrar com ela.</p></details>
+<details><summary>Posso experimentar antes?</summary><p>Pode. Cada recurso do Particular pode ser usado uma vez por conta da casa. Toque em Planejar meu dia, Modo foco ou Fechar o dia e escolha Experimentar.</p></details>
+</div>
+<p class='foot'>O Léo nunca vê o número do seu cartão. A assinatura renova sozinha no fim de cada período, e você cancela quando quiser.</p>
+</div>
+</div></div></section>
 <section class='pg' id='pg-dash'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Dashboard</h3></div><div class='pg-b' id='dash-b'></div></div></section>
 <section class='pg' id='pg-sono'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sono</h3></div><div class='pg-b' id='sono-b'></div></div></section>
 <section class='pg' id='pg-tar'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Tarefas</h3></div><div class='pg-b' id='tar-b'></div></div></section>
 <section class='pg' id='pg-novo'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Novidades</h3></div><div class='pg-b'>
-<div class='nv'><span class='nv-tag'>Novo no Léo 3.15</span>
-<h2>Seu dia mais leve: o Léo ajuda a planejar, a focar e a fechar o dia.</h2>
-<p class='nv-p'>A agenda agora não só guarda o que você marcou. Ela ajuda a fazer caber o que importa, uma coisa por vez, e sem cobrança.</p>
+<div class='nv'><span class='nv-tag'>Novo no Léo 3.18</span>
+<h2>O Léo agora tem o Particular: o seu secretário de verdade.</h2>
+<p class='nv-p'>O Léo grátis continua anotando e lembrando tudo. Quem quiser mais pode contratar o Particular, que cuida do dia junto com você.</p>
 <ol class='nv-st'>
-<li><b>Planejar meu dia</b><span>Diga como está sua energia e o que é prioridade. O Léo encaixa suas tarefas nos horários livres, com pausas e refeições, mostra a prévia e explica cada escolha.</span></li>
-<li><b>Modo foco</b><span>Uma tela calma só com o que é para agora, um anel que mostra quanto falta e o que vem em seguida. “Começar 5 minutos” e “Dividir em passos” ajudam a destravar.</span></li>
-<li><b>Hoje está difícil</b><span>Ficam os compromissos fixos e no máximo uma prioridade. O resto vai para os próximos dias livres, com prévia e desfazer.</span></li>
-<li><b>Fechar o dia</b><span>Dois minutos à noite para ver o que você fez, como se sentiu e deixar amanhã pronto. O convite tem horário ajustável e pode ser desligado.</span></li>
-<li><b>Sono de cara nova</b><span>Resumo da noite, registro rápido, semana, ciclos e dicas, tudo numa página mais organizada.</span></li>
-<li><b>Lembretes e atalhos no app</b><span>No app de iPhone e Android, os lembretes chegam como notificação mesmo com o Léo fechado. Toque e segure o ícone para criar um compromisso, falar ou abrir o dia de hoje.</span></li>
+<li><b>Léo · Particular</b><span>Planejar meu dia, Modo foco, Hoje está difícil, Fechar o dia, metas sem limite e o dourado. A partir de R$ 5,83 por mês no plano anual.</span></li>
+<li><b>Experimente antes</b><span>Cada recurso do Particular pode ser usado uma vez de graça. Toque nele e escolha Experimentar.</span></li>
+<li><b>Escolha a sua cor já na entrada</b><span>Laranja, azul, verde ou rosa desde a tela de login. A página de instalar no celular vem na mesma cor.</span></li>
+<li><b>Endereço novo</b><span>O Léo agora mora em leoassistente.com.</span></li>
 </ol>
-<button class='btn pri' data-plan>Planejar meu dia</button><button class='btn ghost' data-back>Agora não</button></div>
+<button class='btn pri' data-go='part'>Conhecer o Particular</button><button class='btn ghost' data-back>Agora não</button></div>
 </div></div></section>
 <section class='pg' id='pg-metas'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Metas</h3></div><div class='pg-b' id='metas-b'></div></div></section>
 <section class='pg' id='pg-otim'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Otimizar rotina</h3></div><div class='pg-b' id='otim-b'></div></div></section>
@@ -203,8 +249,8 @@
 <p>Mais detalhes na <a href='#' data-go='priv'>Política de privacidade</a>.</p>
 </div></div></section>
 <section class='pg' id='pg-sobre'><div class='wrap pgw'><div class='pg-h'><button class='ib' data-back aria-label='Voltar'><i data-i='back'></i></button><h3>Sobre o Léo</h3></div><div class='pg-b'>
-<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.17</p></div>
-<div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><div class='it'><span>Novidades da 3.15</span><button class='v nv-lk' data-go='novo'>Planejar meu dia, Modo foco, Fechar o dia e lembretes no app</button></div></div>
+<div class='ab'><img class='logo' alt='Léo'><h2>Léo</h2><p>Versão 3.18</p></div>
+<div class='grp'><div class='it'><span>Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda.</span></div><div class='it'><span>Feito com</span><span class='v'>Claude</span></div><div class='it'><span>Novidades da 3.18</span><button class='v nv-lk' data-go='novo'>Planejar meu dia, Modo foco, Fechar o dia e lembretes no app</button></div></div>
 </div></div></section>
 <div class='sh' id='sh'><div class='pan np' role='dialog' aria-labelledby='sht'>
 <div class='np-glow'></div><div class='pan-sc'><div class='grab'></div>
@@ -230,35 +276,41 @@
 <p class='gi-p' id='pc-p'></p>
 <ul class='pc-l' id='pc-l'></ul>
 <div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div></div>
+<div class='sh' id='sh7'><div class='pan gi pt-bv' role='dialog' aria-labelledby='bv-t' aria-describedby='bv-p'><div class='pan-sc'><div class='grab'></div><div class='gi-ic pt-ic' aria-hidden='true'><i data-i='spark'></i></div><h2 id='bv-t'>Contratado.</h2><div class='pt-carta' id='bv-p'></div><div class='qb'><button class='btn pri' id='bv-ok'>Vamos começar</button></div></div></div></div>
+<div class='sh' id='sh8'><div class='pan gi pt-pw' role='dialog' aria-labelledby='pw-t' aria-describedby='pw-p'><div class='pan-sc'><div class='grab'></div><div class='gi-ic pt-ic' aria-hidden='true'><i data-i='spark' id='pw-ic'></i></div><span class='nv-tag pt-tag'>Léo · Particular</span><h2 id='pw-t'></h2><p class='gi-p' id='pw-p'></p><ul class='pw-l' id='pw-l'></ul><div class='pl-ch pt-pl' id='pw-pl' role='group' aria-label='Escolha o plano'><button data-p='anual' aria-pressed='true'><span class='pt-eco'>Economize 41%</span><b>Anual</b><small>R$ 5,83 por mês</small></button><button data-p='mensal' aria-pressed='false'><b>Mensal</b><small>R$ 9,90 por mês</small></button></div><div class='qb'><button class='btn pri' id='pw-ok'>Contratar o Particular</button><button class='btn sec' id='pw-pr' hidden>Experimentar uma vez, grátis</button><button class='btn ghost' id='pw-no'>Agora não</button></div><p class='pt-mi' id='pw-mi'></p></div></div></div>
 <button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
+<div class='pt-dica' id='pt-dica' role='status' hidden><i class='pt-chk' aria-hidden='true'></i><span><b id='pd-t'></b><small id='pd-s'></small></span><button class='cap pd-go' id='pd-go'>Ver</button><button class='pd-x' id='pd-x' aria-label='Não mostrar mais este aviso'><i data-i='x'></i></button></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/inicio.js?v=3.17.0'></script>
-<script src='js/leo-local.js?v=3.17.0'></script>
-<script src='js/dados.js?v=3.17.0'></script>
-<script src='js/nativo.js?v=3.17.0'></script>
-<script src='js/core.js?v=3.17.0'></script>
-<script src='js/agenda.js?v=3.17.0'></script>
-<script src='js/navegacao.js?v=3.17.0'></script>
-<script src='js/compromisso.js?v=3.17.0'></script>
-<script src='js/sono.js?v=3.17.0'></script>
-<script src='js/rotina.js?v=3.17.0'></script>
-<script src='js/lembretes.js?v=3.17.0'></script>
-<script src='js/perfil.js?v=3.17.0'></script>
-<script src='js/importar.js?v=3.17.0'></script>
-<script src='js/tarefas.js?v=3.17.0'></script>
-<script src='js/metas.js?v=3.17.0'></script>
-<script src='js/painel.js?v=3.17.0'></script>
-<script src='js/dashboard.js?v=3.17.0'></script>
-<script src='js/paginas.js?v=3.17.0'></script>
-<script src='js/arrastar.js?v=3.17.0'></script>
-<script src='js/planejar.js?v=3.17.0'></script>
-<script src='js/fechar.js?v=3.17.0'></script>
-<script src='js/agora.js?v=3.17.0'></script>
-<script src='js/ditado.js?v=3.17.0'></script>
-<script src='js/conta-nuvem.js?v=3.17.0'></script>
-<script src='js/microsoft.js?v=3.17.0'></script>
-<script src='js/app-nativo.js?v=3.17.0'></script>
-<script src='js/main.js?v=3.17.0'></script>
-<script src='js/acessivel.js?v=3.17.0'></script>
-<script src='js/marca.js?v=3.17.0'></script>
+<script src='js/inicio.js?v=3.18.0'></script>
+<script src='js/leo-local.js?v=3.18.0'></script>
+<script src='js/dados.js?v=3.18.0'></script>
+<script src='js/nativo.js?v=3.18.0'></script>
+<script src='js/core.js?v=3.18.0'></script>
+<script src='js/agenda.js?v=3.18.0'></script>
+<script src='js/navegacao.js?v=3.18.0'></script>
+<script src='js/compromisso.js?v=3.18.0'></script>
+<script src='js/sono.js?v=3.18.0'></script>
+<script src='js/rotina.js?v=3.18.0'></script>
+<script src='js/lembretes.js?v=3.18.0'></script>
+<script src='js/perfil.js?v=3.18.0'></script>
+<script src='js/importar.js?v=3.18.0'></script>
+<script src='js/tarefas.js?v=3.18.0'></script>
+<script src='js/metas.js?v=3.18.0'></script>
+<script src='js/painel.js?v=3.18.0'></script>
+<script src='js/dashboard.js?v=3.18.0'></script>
+<script src='js/paginas.js?v=3.18.0'></script>
+<script src='js/arrastar.js?v=3.18.0'></script>
+<script src='js/planejar.js?v=3.18.0'></script>
+<script src='js/fechar.js?v=3.18.0'></script>
+<script src='js/agora.js?v=3.18.0'></script>
+<script src='js/ditado.js?v=3.18.0'></script>
+<script src='js/conta-nuvem.js?v=3.18.0'></script>
+<script src='js/microsoft.js?v=3.18.0'></script>
+<script src='js/cores.js?v=3.18.0'></script>
+<script src='js/particular.js?v=3.18.0'></script>
+<script src='js/gatilhos.js?v=3.18.0'></script>
+<script src='js/app-nativo.js?v=3.18.0'></script>
+<script src='js/main.js?v=3.18.0'></script>
+<script src='js/acessivel.js?v=3.18.0'></script>
+<script src='js/marca.js?v=3.18.0'></script>
 </body></html>
