@@ -205,7 +205,7 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base, cor, plano }) 
       font_family: 'inter'
     },
     custom_text: {
-      submit: { message: 'Cancele quando quiser no app, em Conta › Léo · Particular › Gerenciar assinatura.' },
+      submit: { message: 'Dica: ligue a cobrança anual ali em cima e pague só R$ 5,83 por mês, 41% a menos. Cancele quando quiser no app, em Conta › Léo · Particular › Gerenciar assinatura.' },
       after_submit: { message: 'Pronto! Assim que a Stripe confirmar, o Léo já começa a trabalhar como o seu secretário particular.' }
     }
   };

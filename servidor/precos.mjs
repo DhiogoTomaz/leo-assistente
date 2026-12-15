@@ -19,7 +19,7 @@ export async function garantirPrecos(env, f, log) {
   if (achados.mensal && achados.anual) { log('Preços já existem: ' + achados.mensal.id + ', ' + achados.anual.id); return achados; }
   const prod = await S('POST', 'products', {
     name: 'Léo · Particular',
-    description: 'Seu secretário particular: planeja o dia, protege o foco, acolhe quando o dia está difícil e fecha o expediente com você. Metas sem limite e a cor dourada.',
+    description: 'Planeja o seu dia, protege o seu foco e fecha o expediente com você.',
     metadata: { app: 'leo' }
   }, 'leo-produto-particular-v1');
   for (const k of Object.keys(PLANOS)) {
