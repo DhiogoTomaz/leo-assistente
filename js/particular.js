@@ -85,8 +85,13 @@ function ptUI(){
 }
 
 async function ptVai(rota,corpo,btn,txt){corpo={...corpo,cor:corEf()};if(ptOcup)return;ptOcup=1;const t0=btn.textContent;btn.disabled=true;if(txt)btn.textContent=txt;
- try{const r=await ptApi(rota,{...corpo,volta:location.origin+location.pathname});if(r&&typeof r.url==='string'&&/^https:\/\/(checkout|billing)\.stripe\.com\//.test(r.url)){location.href=r.url;return}throw new Error('resposta')}
+ try{const r=await ptApi(rota,{...corpo,volta:location.origin+location.pathname});if(r&&typeof r.url==='string'&&/^https:\/\/(checkout|billing)\.stripe\.com\//.test(r.url)){location.href=r.url;setTimeout(ptSolta,8000);return}throw new Error('resposta')}
  catch(e){ptErro(e)}ptOcup=0;btn.disabled=false;btn.textContent=t0;ptUI()}
+
+/* Ao voltar da Stripe pelo botão Voltar, o navegador pode restaurar a página como estava (botão em "Abrindo o pagamento…" e travado).
+   ptSolta destrava os botões; roda nessa volta e, por garantia, alguns segundos depois de mandar para a Stripe. */
+function ptSolta(){ptOcup=0;['#pw-ok','#pt-ok','#pt-ger'].forEach(s=>{const b=$(s);if(b)b.disabled=false});ptUI()}
+addEventListener('pageshow',e=>{if(e.persisted)ptSolta()});
 
 function ptCarta(){const n=(P.nome||G.name||'').trim().split(/\s+/)[0]||'';const c=$('#bv-p');c.textContent='';
  ['Oi'+(n?', '+n:'')+'. A partir de hoje eu sou o seu secretário particular.','Toda manhã eu monto o seu dia com você. Quando precisar, eu guardo o seu foco. E no fim do expediente a gente fecha o dia junto, para você descansar sem levar nada na cabeça.','Quando o dia estiver pesado, é só me dizer. Eu cuido do resto.'].forEach(t=>{const e=document.createElement('p');e.textContent=t;c.append(e)});

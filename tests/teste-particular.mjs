@@ -185,6 +185,11 @@ srv.listen(0, async () => {
     espera('Checkout na cor azul do app', cs5['branding_settings[button_color]'], '#4F5DFF');
     espera('Checkout anual (padrão da janela)', cs5['line_items[0][price]'], 'price_particular_anual');
     espera('Checkout sem teste grátis', 'subscription_data[trial_period_days]' in cs5, false);
+    // voltar da Stripe pelo Voltar do navegador não deixa o botão travado em "Abrindo o pagamento…"
+    await A.p.goBack(); await A.p.waitForTimeout(900);
+    const solto = await A.p.evaluate(() => { ptOcup = 1; const b = $('#pw-ok'); b.disabled = true; b.textContent = 'Abrindo o pagamento…';
+      dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); return { ocup: ptOcup, dis: b.disabled, t: b.textContent }; });
+    espera('volta da Stripe destrava o botão', JSON.stringify(solto), JSON.stringify({ ocup: 0, dis: false, t: 'Contratar o Particular' }));
     await A.fim();
 
     // 5b) gatilhos: aviso dourado no momento certo, com limite de frequência; apresentação depois de 5 dias de uso
