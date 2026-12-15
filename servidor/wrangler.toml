@@ -6,6 +6,6 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-ORIGENS = "https://dhiogotomaz.github.io"
+ORIGENS = "https://leoassistente.com,https://dhiogotomaz.github.io"
 # Cliente "Aplicativo da Web" do Google (site e Android). Acrescente o cliente iOS quando existir, separado por vírgula.
 GOOGLE_CLIENT_IDS = "714160559349-2oqbpit10ku8cllpl2akn3tvgd3kdc3q.apps.googleusercontent.com"
