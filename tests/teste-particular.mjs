@@ -187,6 +187,49 @@ srv.listen(0, async () => {
     espera('Checkout sem teste grátis', 'subscription_data[trial_period_days]' in cs5, false);
     await A.fim();
 
+    // 5b) gatilhos: aviso dourado no momento certo, com limite de frequência; apresentação depois de 5 dias de uso
+    {
+      const dias = n => [...Array(n)].map((_, i) => '2026-12-0' + (i + 1));
+      const tarefas = { gone: [], skip: {}, done: {}, ov: {}, tasks: [{ id: 't1', t: 'Relatório', d: '', ok: false, at: 1 }, { id: 't2', t: 'Mercado', d: '', ok: false, at: 1 }] };
+      A = await abrir({ now: '2026-12-09T09:30:00', ls: { 'leo-meta': tarefas, 'leo-gatilho': { 'ana@exemplo.com': { u: dias(3), v: {}, ult: 0 } } } });
+      await A.p.waitForFunction(() => document.documentElement.classList.contains('pt-livre'), null, { timeout: 8000 }).catch(() => {});
+      await A.p.evaluate(() => gtChecar()); await A.p.waitForTimeout(600);
+      espera('manhã com tarefas: aviso aparece', await vis(A.p, '#pt-dica'), true);
+      espera('texto do aviso', await A.p.textContent('#pd-t'), 'Bom dia! Você tem 2 tarefas soltas.');
+      await foto(A.p, 'aviso-manha-celular');
+      await A.p.click('#pd-go'); await A.p.waitForTimeout(500);
+      espera('aviso leva à janela do Planejar', await A.p.textContent('#pw-t'), 'Deixe o Léo montar o seu dia');
+      espera('com a experiência grátis', await vis(A.p, '#pw-pr'), true);
+      await A.p.click('#pw-no'); await A.p.waitForTimeout(400);
+      await A.p.evaluate(() => gtChecar()); await A.p.waitForTimeout(400);
+      espera('no máximo 1 aviso a cada 2 dias', await vis(A.p, '#pt-dica'), false);
+      await A.p.evaluate(() => { const m = gtMeu(); m.ult = 0; gtGrava(m); gtChecar(); }); await A.p.waitForTimeout(400);
+      espera('mesmo aviso só depois de 7 dias', await vis(A.p, '#pt-dica'), false);
+      await A.fim();
+      // X: aquele aviso não volta
+      A = await abrir({ now: '2026-12-09T09:30:00', ls: { 'leo-meta': tarefas, 'leo-gatilho': { 'ana@exemplo.com': { u: dias(3), v: {}, ult: 0 } } } });
+      await A.p.waitForFunction(() => document.documentElement.classList.contains('pt-livre'), null, { timeout: 8000 }).catch(() => {});
+      await A.p.evaluate(() => gtChecar()); await A.p.waitForTimeout(500);
+      await A.p.click('#pd-x'); await A.p.waitForTimeout(500);
+      espera('X esconde', await vis(A.p, '#pt-dica'), false);
+      espera('X: nunca mais este aviso', await A.p.evaluate(() => { const m = gtMeu(); m.ult = 0; m.v.plan.t = 0; gtGrava(m); return gtPode('plan'); }), false);
+      await A.fim();
+      // poucos dias de uso: nada
+      A = await abrir({ now: '2026-12-09T09:30:00', ls: { 'leo-meta': tarefas, 'leo-gatilho': { 'ana@exemplo.com': { u: dias(1), v: {}, ult: 0 } } } });
+      await A.p.waitForFunction(() => document.documentElement.classList.contains('pt-livre'), null, { timeout: 8000 }).catch(() => {});
+      await A.p.evaluate(() => gtChecar()); await A.p.waitForTimeout(400);
+      espera('primeiros dias: sem aviso', await vis(A.p, '#pt-dica'), false);
+      await A.fim();
+      // 5 dias de uso: apresentação do Particular (uma vez)
+      A = await abrir({ w: 1440, hgt: 900, ls: { 'leo-gatilho': { 'ana@exemplo.com': { u: dias(5), v: {}, ult: 0 } } } });
+      await A.p.waitForFunction(() => document.documentElement.classList.contains('pt-livre'), null, { timeout: 8000 }).catch(() => {});
+      await A.p.evaluate(() => gtChecar()); await A.p.waitForTimeout(600);
+      espera('5 dias: apresentação aberta', await A.p.textContent('#pw-t'), 'Você já tem um assistente. Que tal um secretário?');
+      espera('apresentação sem experiência', await vis(A.p, '#pw-pr'), false);
+      await foto(A.p, 'apresentacao-computador');
+      await A.fim();
+    }
+
     // 6) quem assina não vê cadeado nenhum e pode usar o dourado
     M.subs.push({ id: 'sub_2', customer: 'cus_1', status: 'active', created: 2, items: { data: [{ current_period_end: fim, price: { lookup_key: 'particular_anual', recurring: { interval: 'year' } } }] } });
     A = await abrir({ prefs: { cor: 'ouro' }, ls: { 'leo-meta': meta1 } });
@@ -194,6 +237,7 @@ srv.listen(0, async () => {
     espera('assinante: sem pt-livre', await A.p.evaluate(() => document.documentElement.classList.contains('pt-livre')), false);
     espera('assinante: dourado ligado', await A.p.evaluate(() => document.documentElement.dataset.acc), 'ouro');
     espera('assinante: ícone do iPhone dourado', await A.p.evaluate(() => document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')), 'icons/apple-touch-icon-ouro.png');
+    espera('assinante: nunca vê aviso', await A.p.evaluate(() => { const m = gtMeu(); m.u = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05']; gtGrava(m); gtChecar(); return !document.querySelector('#pt-dica').hidden || document.querySelector('#sh8').classList.contains('on'); }), false);
     espera('assinante: selo no menu', await A.p.evaluate(() => !document.querySelector('#dw .pt-selo').hidden), true);
     await foto(A.p, 'assinante-dourado-celular');
     await A.p.click('#qk [data-plan]'); await A.p.waitForTimeout(500);

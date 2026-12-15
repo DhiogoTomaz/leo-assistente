@@ -38,6 +38,7 @@ const PT_REC={
  foco:{ic:'agora',t:'Uma coisa de cada vez',p:'No Modo foco o Léo esconde o resto da agenda, mostra só o que importa agora e cuida do tempo para você.',l:['Começa com só 5 minutos','Hoje está difícil: fica só o essencial','O resto espera sem você se preocupar'],prova:1},
  fech:{ic:'fc',t:'Feche o dia em 2 minutos',p:'O Léo mostra o que você fez, ajeita o que ficou aberto e deixa amanhã pronto. Você vai dormir sem levar nada na cabeça.',l:['Vê o que você conquistou hoje','Passa o que ficou para outro dia','Deixa a agenda de amanhã pronta'],prova:1},
  metas:{ic:'target',t:'Mais metas ao mesmo tempo',p:'No grátis o Léo acompanha uma meta. No Particular, quantas você quiser, todas encaixadas na sua semana.',l:['Sessões marcadas nos horários livres','Remarca sozinho o que ficou para trás','A meta que você já tem continua igual']},
+ tour:{ic:'spark',t:'Você já tem um assistente. Que tal um secretário?',p:'Nestes dias o Léo anotou e lembrou para você. No Particular, ele cuida do seu dia junto com você.',l:['Planeja o seu dia nos horários livres','Protege o seu foco quando o dia aperta','Fecha o expediente com você à noite','Metas sem limite e a cor dourada']},
  ouro:{ic:'spark',t:'O dourado é do Particular',p:'A cor dourada no app inteiro e o check dourado no ícone do iPhone. Um detalhe para lembrar que você tem um secretário.',l:['Muda o app todo de cor','Ícone dourado ao instalar no iPhone','Troca de volta quando quiser']}
 };
 const PV_K='leo-prova';

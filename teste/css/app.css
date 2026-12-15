@@ -1745,3 +1745,17 @@ html.arrastando #list{scroll-behavior:auto}
 @media (max-width:560px){.pt-preco{flex-direction:column;gap:4px;text-align:center;padding:16px 18px 14px}.pt-pd{max-width:300px}}
 .dw-top .pt-selo{display:flex;width:fit-content}.dw-top .pt-selo+small{display:block}
 .pt-pw .pan-sc>*{flex-shrink:0}
+/* Aviso dourado do Particular (gatilhos.js): pequeno, embaixo, some sozinho */
+.pt-dica{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:45;display:flex;align-items:center;gap:11px;width:min(440px,calc(100% - 24px));padding:10px 8px 10px 12px;border-radius:22px;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--ouro1) 26%,var(--g2)),color-mix(in srgb,var(--ouro2) 14%,var(--g2)));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 14px 34px -10px color-mix(in srgb,var(--ouro2) 55%,transparent),0 8px 28px var(--shc),inset 0 0 0 1px color-mix(in srgb,var(--ouro2) 32%,transparent),inset 0 1px 0 var(--hl);opacity:0;transform:translate(-50%,24px) scale(.96);transition:opacity .35s,transform .5s cubic-bezier(.3,1.3,.5,1);touch-action:pan-y}
+.pt-dica[hidden]{display:none}
+.pt-dica.on{opacity:1;transform:translate(-50%,0)}
+:root:has(#toast.on) .pt-dica{opacity:0;pointer-events:none}
+.pt-dica .pt-chk{width:30px;height:30px;background-size:19px}
+.pt-dica>span{flex:1;min-width:0;line-height:1.3}
+.pt-dica b{display:block;font-size:14.5px}
+.pt-dica small{display:block;color:var(--mut);font-size:13px}
+.pt-dica .pd-go{flex:0 0 auto;min-height:38px;padding:0 14px;border:0;border-radius:999px;font-weight:750;color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.pd-x{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--mut)}
+.pd-x .ico svg{width:16px;height:16px}
+@media (min-width:1024px){:root.dentro .pt-dica{bottom:28px}}
+:root.pt-livre .pl-go::after{content:'Particular';margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:750;color:#2b1a00;background:linear-gradient(135deg,var(--ouro1),var(--ouro2));text-shadow:none}
