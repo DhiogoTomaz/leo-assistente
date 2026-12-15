@@ -90,10 +90,9 @@ srv.listen(0, async () => {
     await foto(A.p, 'conta-celular');
     await A.p.click(".grp.pt-c [data-go='part']"); await A.p.waitForTimeout(500);
     espera('botão de contratar', await A.p.textContent('#pt-ok'), 'Contratar o Particular');
-    espera('letra miúda anual', await A.p.textContent('#pt-mi'), 'R$ 69,90 por ano, o mesmo que R$ 5,83 por mês. Cancele quando quiser.');
+    espera('letra miúda com os dois planos', await A.p.textContent('#pt-mi'), 'R$ 9,90 por mês ou R$ 69,90 por ano (sai R$ 5,83 por mês). Você escolhe na hora de pagar e cancela quando quiser.');
     await foto(A.p, 'venda-celular');
-    await A.p.click("#pt-pl button[data-p='mensal']");
-    espera('letra miúda mensal', await A.p.textContent('#pt-mi'), /R\$ 9,90 por mês/);
+    espera('sem escolher plano no app (a troca fica no Checkout)', await A.p.isVisible('#pt-pl'), false);
     await Promise.all([A.p.waitForURL(/checkout\.stripe\.com/, { timeout: 8000 }), A.p.click('#pt-ok')]);
     const cs = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
     espera('Checkout com preço mensal', cs['line_items[0][price]'], 'price_particular_mensal');
@@ -135,7 +134,7 @@ srv.listen(0, async () => {
     }
     A = await abrir({ w: 320, hgt: 640, escuro: true });
     await A.p.evaluate(() => go('part')); await A.p.waitForTimeout(500);
-    espera('320px: botões de plano cabem', await A.p.evaluate(() => [...document.querySelectorAll('#pt-pl button')].every(b => b.scrollWidth <= b.clientWidth + 1)), true);
+    espera('320px: letra miúda cabe', await A.p.evaluate(() => { const e = document.querySelector('#pt-mi'); return e.scrollWidth <= e.clientWidth + 1; }), true);
     await foto(A.p, 'venda-320-escuro');
     await A.fim();
 
@@ -183,7 +182,7 @@ srv.listen(0, async () => {
     await Promise.all([A.p.waitForURL(/checkout\.stripe\.com/, { timeout: 8000 }), A.p.click('#pw-ok')]);
     const cs5 = M.chamadas.filter(c => c.c === 'checkout/sessions').pop().q;
     espera('Checkout na cor azul do app', cs5['branding_settings[button_color]'], '#5B6CFF');
-    espera('Checkout anual (padrão da janela)', cs5['line_items[0][price]'], 'price_particular_anual');
+    espera('Checkout abre no mensal (a chave do anual fica no próprio Checkout)', cs5['line_items[0][price]'], 'price_particular_mensal');
     espera('Checkout sem teste grátis', 'subscription_data[trial_period_days]' in cs5, false);
     // voltar da Stripe pelo Voltar do navegador não deixa o botão travado em "Abrindo o pagamento…"
     await A.p.goBack(); await A.p.waitForTimeout(900);

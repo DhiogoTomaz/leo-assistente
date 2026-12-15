@@ -148,7 +148,9 @@ async function status(req, env, f) {
 
 async function assinar(req, env, f, corpo) {
   const quem = await quemE(req, env, f), S = stripe(env, f);
-  const plano = corpo.plano === 'anual' ? 'anual' : 'mensal';
+  // Sempre abre no mensal: com o upsell configurado no painel, a Stripe mostra a chave "anual" e a pessoa troca nos dois sentidos.
+  // Aberto direto no anual, a Stripe não oferece volta para o mensal.
+  const plano = 'mensal';
   const base = volta(env, corpo.volta);
   let c = await acharCliente(S, quem), jaTestou = false;
   if (c) {
