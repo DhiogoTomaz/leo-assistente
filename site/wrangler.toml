@@ -1,0 +1,19 @@
+# Site do Léo em https://leoassistente.com (Cloudflare Workers, plano gratuito).
+# O workflow .github/workflows/site.yml monta a pasta ../_site só com os arquivos do app
+# (sem servidor/, tests/, ios/, android/, scripts/...) e publica com este arquivo.
+name = "leo-site"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "leoassistente.com", custom_domain = true },
+  { pattern = "www.leoassistente.com", custom_domain = true },
+]
+
+[assets]
+directory = "../_site"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
