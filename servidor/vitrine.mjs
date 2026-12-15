@@ -6,7 +6,7 @@ import { stripe, PRECOS } from './particular.mjs';
 
 export const PRODUTO = {
   images: '', // sem foto grande no Checkout (o DhiogoTomaz não gostou); o ícone pequeno da marca continua no topo
-  description: 'Seu secretário particular: planeja o dia, protege o foco, acolhe quando o dia está difícil e fecha o expediente com você. Metas sem limite e a cor dourada.'
+  description: 'Planeja o seu dia, protege o seu foco e fecha o expediente com você.'
 };
 
 export function paramsPortal(produto, precos, volta) {
