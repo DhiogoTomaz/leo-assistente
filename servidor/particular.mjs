@@ -17,7 +17,7 @@ export const PRECOS = { mensal: 'particular_mensal', anual: 'particular_anual' }
 // Sem teste grátis no pagamento (o preço é baixo): no app cada recurso do Particular pode ser experimentado uma vez.
 export const DIAS_TESTE = 0;
 /* A página de pagamento com a cara do Léo, na cor que a pessoa usa no app. Só cores desta lista (nada vem solto do app). */
-export const ICONE = 'https://leoassistente.com/icons/icon-512.png';
+export const LOGO = 'file_1Un46BA4O04ZzTsXdJ0M76Ed'; // arquivo da conta real (Checkout Studio)
 export const CORES = {
   // Checkout escuro como o Léo à noite (#0b0f1a, o mesmo fundo de Termos e Privacidade), botão na cor que a pessoa escolheu
   laranja: { botao: '#FF5A3C', fundo: '#0B0F1A' },
@@ -192,13 +192,11 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base, cor, plano }) 
     payment_method_collection: 'always',
     submit_type: 'auto',
     name_collection: { individual: { enabled: 'true' } },
-    saved_payment_method_options: { payment_method_save: 'enabled' },
     integration_identifier: 'hosted_web_0001',
     origin_context: 'web',
     // a cara do Léo
     branding_settings: {
-      display_name: 'Léo · Particular',
-      icon: { type: 'url', url: ICONE },
+      logo: { type: 'file', file: LOGO }, // logo enviada no Checkout Studio da conta real
       button_color: C.botao,
       background_color: C.fundo,
       border_style: 'pill',
