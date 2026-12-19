@@ -3,7 +3,7 @@
    Roda apenas no site leoassistente.com: nunca no app das lojas, no github.io nem em testes locais. */
 (function () {
   'use strict';
-  var TOKEN = '';
+  var TOKEN = '6ac6e4b191e5470e8c118424c8c19f55';
   if (!TOKEN || location.hostname !== 'leoassistente.com' || window.LEO_NATIVO) return;
   var s = document.createElement('script');
   s.defer = true;
