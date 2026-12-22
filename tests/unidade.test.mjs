@@ -43,6 +43,29 @@ test('Léo organiza (teste): hora por extenso', () => {
   assert.deepEqual(T.leoParse('amanhã às nove dentista e às três reunião com o João', agora).map(e => [e.t, e.h]), [['Dentista', '09:00'], ['Reunião com o João', '15:00']]);
 });
 
+test('Léo organiza (teste): período dito longe da hora', () => {
+  const casos = {
+    'hoje à noite às 8 jantar': [['Jantar', '20:00', '']],
+    'hoje à noite, às 8, jantar': [['Jantar', '20:00', '']],
+    'jantar às 8 hoje à noite': [['Jantar', '20:00', '']],
+    'sexta à noite às 7:30 cinema': [['Cinema', '19:30', '']],
+    'hoje à tarde às 6 mercado': [['Mercado', '18:00', '']],
+    'amanhã de manhã às 5 correr': [['Correr', '05:00', '']],
+    'de madrugada às 3 voo': [['Voo', '03:00', '']],
+    'aula das 7 às 9 da noite': [['Aula', '19:00', '21:00']],
+    'hoje à noite das 7 às 9 aula': [['Aula', '19:00', '21:00']],
+    'aula das 8 às 12 da manhã': [['Aula', '08:00', '12:00']],
+    'aula das oito às doze da manhã': [['Aula', '08:00', '12:00']],
+    'trabalho das 8 às 5 da tarde': [['Trabalho', '08:00', '17:00']],
+    'hoje à noite às 8 jantar e às 10 filme': [['Jantar', '20:00', ''], ['Filme', '22:00', '']],
+    'hoje à noite às 8 jantar e amanhã às 9 dentista': [['Jantar', '20:00', ''], ['Dentista', '09:00', '']],
+    'café da manhã às 8': [['Café da manhã', '08:00', '']],
+    'remédio às sete da manhã e à noite': [['Remédio', '07:00', '']],
+    'hoje à noite às 20h jantar': [['Jantar', '20:00', '']]
+  };
+  for (const [frase, r] of Object.entries(casos)) assert.deepEqual(T.leoParse(frase, agora, '2026-12-09').map(e => [e.t, e.h, e.f]), r, frase);
+});
+
 test('Léo organiza (teste): número que não é hora fica no título', () => {
   for (const frase of ['Ligar para as duas irmãs', 'Pagar as três contas', 'Ir a uma festa', 'Estudar três horas', 'Curso de quinze horas', 'Ler vinte e três páginas', 'Tomar remédio de oito em oito horas'])
     assert.deepEqual(T.leoParse(frase, agora, '2026-12-09'), [{ t: frase, d: '2026-12-09', h: '', f: '' }], frase);
