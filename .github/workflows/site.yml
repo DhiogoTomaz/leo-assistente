@@ -9,7 +9,7 @@ name: Site (leoassistente.com)
 on:
   push:
     branches: [main]
-    paths-ignore: ['servidor/**', 'tests/**', 'ios/**', 'android/**', '**.md', '.github/workflows/servidor.yml', '.github/workflows/ios.yml', '.github/workflows/android.yml']
+    paths-ignore: ['servidor/**', 'tests/**', 'ios/**', 'android/**', '**.md', '.github/workflows/servidor.yml', '.github/workflows/ios.yml', '.github/workflows/android.yml', '.github/workflows/instagram.yml', 'scripts/instagram.mjs', 'marketing/instagram/agenda.json']
   workflow_dispatch:
 
 permissions:
