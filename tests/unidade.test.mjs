@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const L = require('../js/leo-local.js');
+const T = require('../teste/js/leo-local.js'); // hora por extenso: por enquanto só na versão de teste
 const D = require('../js/dados.js');
 const agora = new Date('2026-12-09T10:00:00');
 
@@ -17,6 +18,34 @@ test('Léo organiza: separa vários compromissos numa frase', () => {
 test('Léo organiza: repetição e horário por extenso', () => {
   assert.deepEqual(L.leoParse('toda segunda e quarta 19h academia', agora, '2026-12-09'), [{ t: 'Academia', d: '2026-12-14', h: '19:00', f: '', w: [1, 3] }]);
   assert.deepEqual(L.leoParse('dia 15 às 3 da tarde reunião', agora, '2026-12-09'), [{ t: 'Reunião', d: '2026-12-15', h: '15:00', f: '' }]);
+});
+
+test('Léo organiza (teste): hora por extenso', () => {
+  const casos = {
+    'dentista quinta às três': ['Dentista', '2026-12-10', '15:00', ''],
+    'dentista quinta as tres': ['Dentista', '2026-12-10', '15:00', ''],
+    'amanhã às oito e meia café': ['Café', '2026-12-10', '08:30', ''],
+    'às oito da noite jantar com Ana': ['Jantar com Ana', '2026-12-09', '20:00', ''],
+    'jantar amanhã à noite às oito': ['Jantar', '2026-12-10', '20:00', ''],
+    'médico amanhã à uma da tarde com a Bia': ['Médico com a Bia', '2026-12-10', '13:00', ''],
+    'quinze para as três dentista': ['Dentista', '2026-12-09', '14:45', ''],
+    'consulta às vinte e três e quinze': ['Consulta', '2026-12-09', '23:15', ''],
+    'almoço ao meio-dia e quinze': ['Almoço', '2026-12-09', '12:15', ''],
+    'às 3 e quinze dentista': ['Dentista', '2026-12-09', '15:15', ''],
+    'aula das sete às nove da noite': ['Aula', '2026-12-09', '19:00', '21:00'],
+    'trabalho das nove às cinco': ['Trabalho', '2026-12-09', '09:00', '17:00'],
+    'trabalho das nove ao meio-dia': ['Trabalho', '2026-12-09', '09:00', '12:00'],
+    'almoço das onze à uma': ['Almoço', '2026-12-09', '11:00', '13:00'],
+    'reunião às duas por três horas': ['Reunião', '2026-12-09', '14:00', '17:00'],
+    'consulta às 15h com Ana': ['Consulta com Ana', '2026-12-09', '15:00', '']
+  };
+  for (const [frase, [t, d, h, f]] of Object.entries(casos)) assert.deepEqual(T.leoParse(frase, agora, '2026-12-09'), [{ t, d, h, f }], frase);
+  assert.deepEqual(T.leoParse('amanhã às nove dentista e às três reunião com o João', agora).map(e => [e.t, e.h]), [['Dentista', '09:00'], ['Reunião com o João', '15:00']]);
+});
+
+test('Léo organiza (teste): número que não é hora fica no título', () => {
+  for (const frase of ['Ligar para as duas irmãs', 'Pagar as três contas', 'Ir a uma festa', 'Estudar três horas', 'Curso de quinze horas', 'Ler vinte e três páginas', 'Tomar remédio de oito em oito horas'])
+    assert.deepEqual(T.leoParse(frase, agora, '2026-12-09'), [{ t: frase, d: '2026-12-09', h: '', f: '' }], frase);
 });
 
 test('Plano de metas local', () => {

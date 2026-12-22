@@ -148,6 +148,22 @@ const toast = p => p.locator('#toast').textContent();
     }
   }
 
+  if (BASE === '/teste/') { // ainda não está na versão oficial
+    console.log('• Hora por extenso, digitada e ditada');
+    const { p, fim } = await abrir();
+    const guardou = () => p.evaluate(() => JSON.parse(localStorage.getItem('leo-eventos') || '[]').map(e => [e.t, e.d, e.h].join('|')).join(';'));
+    await p.evaluate(() => { openSheet(true); setMode('ia'); }); await p.waitForTimeout(400);
+    await p.fill('#txt', 'dentista quinta às três'); await p.click('#ai'); await p.waitForTimeout(400);
+    espera('digitada', await guardou(), 'Dentista|2026-12-10|15:00');
+    await p.evaluate(() => {
+      window.SpeechRecognition = class { start() { setTimeout(() => { this.onstart(); const r = [{ transcript: 'jantar com Ana sexta às oito e meia da noite' }]; r.isFinal = true; this.onresult({ resultIndex: 0, results: [r] }); this.onend(); }, 50); } stop() {} abort() {} };
+      dict = leoWebDict(); openSheet(true); setMode('ia');
+    }); await p.waitForTimeout(400);
+    await p.click('#mic'); await p.waitForTimeout(500); await p.click('#ai'); await p.waitForTimeout(400);
+    espera('ditada', await guardou(), /Jantar com Ana\|2026-12-11\|20:30/);
+    await fim();
+  }
+
   console.log('• Planejar meu dia');
   {
     const now = '2026-12-09T07:00:00', E = [];
