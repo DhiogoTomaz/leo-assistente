@@ -148,7 +148,7 @@ const toast = p => p.locator('#toast').textContent();
     }
   }
 
-  if (BASE === '/teste/') { // ainda não está na versão oficial
+  {
     console.log('• Hora por extenso, digitada e ditada');
     const { p, fim } = await abrir();
     const guardou = () => p.evaluate(() => JSON.parse(localStorage.getItem('leo-eventos') || '[]').map(e => [e.t, e.d, e.h].join('|')).join(';'));
