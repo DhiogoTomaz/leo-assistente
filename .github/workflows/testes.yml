@@ -36,8 +36,8 @@ jobs:
       - name: Plano Particular no /teste/ (servidor de verdade com Stripe de mentira)
         run: node tests/teste-particular.mjs && BASE=/ node tests/teste-particular.mjs
 
-      - name: Página de entrada nova no /teste/
-        run: node tests/teste-entrada.mjs
+      - name: Página de entrada (oficial e /teste/)
+        run: BASE=/ node tests/teste-entrada.mjs && node tests/teste-entrada.mjs
 
       - name: Avisos com o Léo fechado no /teste/
         run: node tests/teste-avisos.mjs

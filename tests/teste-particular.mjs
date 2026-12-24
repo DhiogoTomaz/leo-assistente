@@ -266,9 +266,7 @@ srv.listen(0, async () => {
       await p.click("#lg-cor [data-v='verde']"); await p.waitForTimeout(900);
       espera('login: cor aplicada na hora', await p.evaluate(() => document.documentElement.dataset.acc), 'verde');
       espera('login: cor guardada', await p.evaluate(() => JSON.parse(localStorage.getItem('leo-prefs')).cor), 'verde');
-      // página nova (só no /teste/ por enquanto): o líquido segue a cor. Na oficial, a logo.
-      if (DIR) espera('login: líquido na cor', await p.evaluate(() => getComputedStyle(document.querySelector('#login')).getPropertyValue('--l2').trim()), '#0c9a63');
-      else espera('login: logo na cor', await p.evaluate(() => getComputedStyle(document.querySelector('#lgm-g stop')).stopColor), 'rgb(182, 238, 106)');
+      espera('login: líquido na cor', await p.evaluate(() => getComputedStyle(document.querySelector('#login')).getPropertyValue('--l2').trim()), '#0c9a63');
       await foto(p, 'login-verde-celular');
       // depois do login a conta tinha outra cor: vale a escolhida agora
       await p.evaluate(() => { ggApply(ggData({ ev: [], meta: {}, prefs: { cor: 'rosa' } })); });

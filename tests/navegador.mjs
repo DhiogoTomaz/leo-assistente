@@ -120,7 +120,7 @@ const driveFalso = (ctx, nuvem) => ctx.route(/www\.googleapis\.com/, async r => 
   await page.reload(); await page.waitForTimeout(1200);
   await ctx.setOffline(true); await page.reload(); await page.waitForTimeout(1500);
   espera('offline abre a agenda', await page.locator('#home.on').count(), 1);
-  espera('offline carrega CSS e JS', await page.evaluate(() => document.styleSheets.length + '/' + typeof render), '1/function'); await shot('12-offline');
+  espera('offline carrega CSS e JS', await page.evaluate(() => document.styleSheets.length + '/' + typeof render), '2/function'); await shot('12-offline');
   await ctx.setOffline(false);
   fs.writeFileSync(path.join(SAIDA, `${out}-dados.json`), JSON.stringify(state, null, 1));
   espera('erros no console', errs.length, 0); errs.forEach(e => console.log('     ' + e));
