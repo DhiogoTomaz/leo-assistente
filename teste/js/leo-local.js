@@ -209,10 +209,32 @@ function leoSplit(text,now){var hard=text.replace(/([.!?])\s+(?=\S)/g,'$1\n').sp
   var last=0;cuts.forEach(function(c){res.push(p.slice(last,c));last=c});res.push(p.slice(last))});
  return res.map(function(x){return x.trim()}).filter(Boolean)}
 
+/* Tempo contado a partir de agora ("daqui a 2 horas", "em meia hora"), "terça da semana que vem" e "dia doze"
+   viram data e hora escritas, antes do resto da análise. */
+function leoRelativo(orig,now){
+ var n=leoNorm(orig),F=[],m,re,today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+ var N='(\\d{1,3}|(?:vinte|trinta|quarenta|cinquenta)(?:\\s+e\\s+(?:um|dois|tres|quatro|cinco|seis|sete|oito|nove))?|'+Object.keys(LEO_HP).sort(function(a,b){return b.length-a.length}).join('|')+')';
+ function num(x){return /^\d+$/.test(x)?+x:leoNX(x)}
+ function dm(d){return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+ function poe(s,e,t){if(!F.some(function(x){return s<x.e&&e>x.s}))F.push({s:s,e:e,t:t})}
+ re=new RegExp('\\b(?:daqui\\s+a|daqui|dentro\\s+de|em)\\s+(?:(meia\\s+hora)|'+N+'\\s*(horas?|h|minutos?|min)\\b(?:\\s+e\\s+(?:(meia)|'+N+'(?:\\s*(?:minutos?|min))?)\\b)?)','g');
+ while((m=re.exec(n))){
+  // "correr 5 km em 30 minutos" é duração: "em" só vale no começo ou no fim da frase
+  if(/^em\b/.test(m[0])&&/\bde\s+(?:\d+|[a-z]+)\s*$/.test(n.slice(0,m.index)))continue;
+  if(/^em\b/.test(m[0])&&n.slice(0,m.index).trim()&&(n.slice(m.index+m[0].length).trim()||/\b(?:km|quilometros?|paginas?|metros?)\s*$/.test(n.slice(0,m.index))))continue;
+  var min=m[1]?30:/^h/.test(m[3])?num(m[2])*60+(m[4]?30:m[5]?num(m[5]):0):num(m[2]);if(!min||min>4320)continue;
+  var q=new Date(now.getTime()+min*6e4);poe(m.index,m.index+m[0].length,'dia '+dm(q)+' às '+q.getHours()+'h'+String(q.getMinutes()).padStart(2,'0'))}
+ var W='(segunda|terca|quarta|quinta|sexta|sabado|domingo)(?:[- ]feira)?',S='(?:semana que vem|proxima semana|semana seguinte)';
+ re=new RegExp('\\b(?:(?:na|no)\\s+)?'+W+'\\s+(?:da|na)?\\s*'+S+'\\b|\\b(?:na\\s+)?'+S+'\\s*,?\\s*(?:(?:na|no)\\s+)?'+W+'\\b','g');
+ while((m=re.exec(n))){var wd=LEO_WD[m[1]||m[2]],seg=leoAdd(today,(8-today.getDay())%7||7);poe(m.index,m.index+m[0].length,'dia '+dm(leoAdd(seg,(wd+6)%7)))}
+ re=new RegExp('\\bdia\\s+((?:vinte|trinta)\\s+e\\s+(?:um|dois|tres|quatro|cinco|seis|sete|oito|nove)|trinta|primeiro|'+Object.keys(LEO_HP).sort(function(a,b){return b.length-a.length}).join('|')+')\\b','g');
+ while((m=re.exec(n))){var D=m[1]==='primeiro'?1:leoNX(m[1]);if(D>=1&&D<=31)poe(m.index,m.index+m[0].length,'dia '+D)}
+ F.sort(function(a,b){return b.s-a.s}).forEach(function(x){orig=orig.slice(0,x.s)+x.t+orig.slice(x.e)});return orig}
+
 /* Entrada principal: texto → [{t,d,h,f,w}] */
 function leoParse(text,now,defDay){now=now||new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),base=defDay?new Date(defDay+'T12:00'):today;
  text=String(text||'').replace(/\b(manh[aã]|tarde|noite|madrugada)\s*,\s*(?=(?:[àa]s|das)\s)/gi,'$1 ');
- var P=leoSplit(leoExtenso(text),now).map(function(s){return leoPiece(s,now)}),out=[],ctxD=null;
+ var P=leoSplit(leoExtenso(leoRelativo(text,now)),now).map(function(s){return leoPiece(s,now)}),out=[],ctxD=null;
  var gid=0,cPer='';
  function fillT(g,h,f){out.forEach(function(e){if(e.g===g&&!e.h){e.h=h;e.f=f}})}
  for(var i=0;i<P.length;i++){var p=P[i];

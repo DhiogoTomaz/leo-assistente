@@ -42,6 +42,9 @@ jobs:
       - name: Avisos com o Léo fechado no /teste/
         run: node tests/teste-avisos.mjs
 
+      - name: Cartão da meta no /teste/
+        run: node tests/teste-promessa.mjs
+
       - name: Guardar as capturas de tela
         if: always()
         uses: actions/upload-artifact@v4
