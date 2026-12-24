@@ -75,10 +75,17 @@ html:has(#login.on) .al:not(.on){visibility:hidden} /* a sombra do aviso escondi
 .en-apar::after{content:'';position:absolute;top:calc(var(--cel)*.066);left:36%;width:28%;height:calc(var(--cel)*.078);border-radius:99px;background:#17100d;transform:translateZ(.5px)}
 .en-esp,.en-esp i,.en-brilho{position:absolute;inset:0;border-radius:var(--raio)}
 .en-esp{transform-style:preserve-3d}
-.en-esp i{inset:-1.5px;background:linear-gradient(100deg,#fff,#a99d97 22%,#f3eeea 46%,#8c807a 72%,#efe9e5)}
-.en-esp i:nth-child(1){transform:translateZ(-26px);box-shadow:0 34px 60px 4px color-mix(in srgb,var(--somb) 60%,transparent)}
-.en-esp i:nth-child(2){transform:translateZ(-23px)}.en-esp i:nth-child(3){transform:translateZ(-20px)}.en-esp i:nth-child(4){transform:translateZ(-17px)}.en-esp i:nth-child(5){transform:translateZ(-14px);filter:brightness(.86)}
-.en-esp i:nth-child(6){transform:translateZ(-11px)}.en-esp i:nth-child(7){transform:translateZ(-8px)}.en-esp i:nth-child(8){transform:translateZ(-5px)}.en-esp i:nth-child(9){transform:translateZ(-2px)}
+.en-esp>i{inset:-1.5px;background:linear-gradient(100deg,#fff,#a99d97 22%,#f3eeea 46%,#8c807a 72%,#efe9e5)}
+.en-esp>i:nth-child(1){transform:translateZ(-26px);box-shadow:0 34px 60px 4px color-mix(in srgb,var(--somb) 60%,transparent)}
+.en-esp>i:nth-child(2){transform:translateZ(-23px)}.en-esp>i:nth-child(3){transform:translateZ(-20px)}.en-esp>i:nth-child(4){transform:translateZ(-17px)}.en-esp>i:nth-child(5){transform:translateZ(-14px);filter:brightness(.86)}
+.en-esp>i:nth-child(6){transform:translateZ(-11px)}.en-esp>i:nth-child(7){transform:translateZ(-8px)}.en-esp>i:nth-child(8){transform:translateZ(-5px)}.en-esp>i:nth-child(9){transform:translateZ(-2px)}
+.en-lado{position:absolute;width:29px;transform:translateZ(-13px) rotateY(90deg);background:linear-gradient(90deg,#8c807a,#f7f2ef 30%,#d9cfca 62%,#8c807a)}
+.perfil>.en-esp>i:nth-child(1){box-shadow:none}
+.en-miolo{visibility:hidden}.perfil .en-miolo{visibility:visible}
+.en-costas{position:absolute;inset:-1.5px;border-radius:var(--raio);transform:translateZ(-28px) rotateY(180deg);backface-visibility:hidden;background:linear-gradient(118deg,transparent 30%,#ffffff4d 44%,transparent 58%),linear-gradient(160deg,var(--l1),var(--l2) 55%,var(--l3));display:grid;place-items:center}
+.en-costas svg{width:42%;fill:none;stroke:#fff;stroke-width:132;stroke-linecap:round;stroke-linejoin:round}
+.en-costas span{position:absolute;left:7%;top:3.6%;width:25%;padding:3.2% 0;border-radius:calc(var(--cel)*.1);background:#ffffff38;display:grid;gap:calc(var(--cel)*.03);justify-items:center}
+.en-esp .en-costas i{position:static;transform:none;filter:none;box-shadow:0 0 0 calc(var(--cel)*.012) #fff9;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#7d8bb0 0 9%,#1b1715 32%,#000 70%)}
 .en-brilho{inset:calc(var(--cel)*.03);border-radius:calc(var(--raio) - var(--cel)*.03);transform:translateZ(1px);pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffffff3d 47%,#ffffff14 53%,transparent 60%) calc(50% + var(--br,0%)) 0/260% 100% no-repeat}
 /* no celular em pé o aparelho aparece atrás da demonstração, à direita */
 .en-topo #en-heroi{--cel:174px;display:none}
@@ -86,13 +93,13 @@ html:has(#login.on) .al:not(.on){visibility:hidden} /* a sombra do aviso escondi
 #login p,#login li{text-wrap:pretty}
 
 /* o celular gira enquanto a pessoa rola e troca de tela; os cartões saltam dele */
-.en-cena{height:360svh}
+.en-cena{height:460svh}
 .en-fixo{--cel:min(62vw,calc((100svh - 300px)*.462));position:sticky;top:0;height:100svh;box-sizing:border-box;padding:max(34px,env(safe-area-inset-top,0px)) var(--m) max(26px,env(safe-area-inset-bottom,0px));display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center}
 #login .en-fixo h2{font-size:clamp(34px,10.4vw,60px)}
 #en-giro{align-self:center}
-#en-giro .en-apar>img{position:absolute;inset:calc(var(--cel)*.03);width:auto;height:auto;width:calc(100% - var(--cel)*.06);height:calc(100% - var(--cel)*.06);opacity:0;transition:opacity .35s}#en-giro .en-apar>img.ve{opacity:1}
+#en-giro .en-apar>img{position:absolute;inset:calc(var(--cel)*.03);width:auto;height:auto;width:calc(100% - var(--cel)*.06);height:calc(100% - var(--cel)*.06);opacity:0}#en-giro .en-apar>img.ve{opacity:1}
 .en-soltos{position:absolute;inset:0;transform-style:preserve-3d}
-.en-solto{position:absolute;width:max-content;display:flex;align-items:center;gap:.72em;padding:.66em 1.1em .66em .66em;border-radius:1.45em;background:#fff;color:var(--fosco);text-align:left;font-size:max(8.5px,calc(var(--cel)*.057));line-height:1.25;white-space:nowrap;box-shadow:0 18px 34px -8px color-mix(in srgb,var(--somb) 46%,transparent);opacity:0;transform:translateZ(0) scale(.5);transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.en-solto{position:absolute;backface-visibility:hidden;width:max-content;display:flex;align-items:center;gap:.72em;padding:.66em 1.1em .66em .66em;border-radius:1.45em;background:#fff;color:var(--fosco);text-align:left;font-size:max(8.5px,calc(var(--cel)*.057));line-height:1.25;white-space:nowrap;box-shadow:0 18px 34px -8px color-mix(in srgb,var(--somb) 46%,transparent);opacity:0;transform:translateZ(0) scale(.5);transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .3s}
 .en-solto.ve{opacity:1;transform:translateZ(74px)}
 .en-solto.en-d.ve{transition-delay:.12s}
 .en-solto.en-e{left:-21%;top:27%}.en-solto.en-d{right:-21%;top:63%}

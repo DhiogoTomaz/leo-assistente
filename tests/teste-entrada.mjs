@@ -20,6 +20,9 @@ await Promise.all([
     // a cena do celular que gira troca de tela com a rolagem
     const telas = await p.evaluate(async () => { const l = document.querySelector('#login'), c = document.querySelector('#en-cena'), v = []; for (const f of [.15, .5, .9]) { l.scrollTop = c.offsetTop + (c.offsetHeight - l.clientHeight) * f; await new Promise(k => setTimeout(k, 600)); v.push(document.querySelector('.en-legs li.ve b').textContent); } l.scrollTop = 0; return v.join(); });
     espera('o celular troca de tela na rolagem', telas, 'Hoje,Tarefas,Semana');
+    // entre uma tela e outra o celular dá a volta inteira: de costas na troca, de frente na leitura
+    const giro = await p.evaluate(async () => { const l = document.querySelector('#login'), c = document.querySelector('#en-cena'), a = document.querySelector('#en-giro .en-apar'), v = []; for (const [f, costas] of [[1 / 6, 0], [1 / 3, 1], [.5, 0], [2 / 3, 1], [.85, 0]]) { l.scrollTop = c.offsetTop + (c.offsetHeight - l.clientHeight) * f; let ok = false; for (let n = 0; n < 60 && !ok; n++) { await new Promise(k => setTimeout(k, 60)); const x = new DOMMatrix(getComputedStyle(a).transform).m11; ok = costas ? x < -.8 : x > .8; } v.push(ok ? (costas ? 'costas' : 'frente') : 'errado'); } l.scrollTop = 0; return v.join(); });
+    espera('o celular dá a volta inteira', giro, 'frente,costas,frente,costas,frente');
     await p.fill('#en-frase', 'reunião de equipe amanhã às 15h'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     espera('a frase vira compromisso', await p.textContent('#en-t') + ' | ' + await p.textContent('#en-q'), 'Reunião de equipe | Amanhã, 15:00');
     espera('a demonstração não guarda nada', await p.evaluate(() => localStorage.getItem('leo-eventos')), null);
