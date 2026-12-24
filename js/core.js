@@ -12,7 +12,7 @@ let OLDLOGO='';try{OLDLOGO=document.getElementById('old').content.querySelector(
 const LOGO='icons/leo-marca.svg',LOGO_B='icons/leo-marca-branca.svg';
 $$('img.logo').forEach(i=>{i.onerror=()=>{i.onerror=null;if(OLDLOGO)i.src=OLDLOGO};i.src=i.classList.contains('av')?LOGO_B:LOGO});
 let ev=[],sel=ymd(new Date()),col=null,mdoc=null,dict=null,smp=null,cur=null,unsub=[],stack=[],meta={gone:[],skip:{},done:{},ov:{}};
-const LS='leo-eventos',LP='leo-prefs',DEF={nome:'',tema:'auto',cor:'laranja',calmo:false,rot:true,ini:7,modo:'',lem:true,ant:15,meta:8,fech:true,fh:21};
+const LS='leo-eventos',LP='leo-prefs',DEF={nome:'',tema:typeof LEO_NATIVO!=='undefined'&&LEO_NATIVO?'auto':'claro',cor:'laranja',calmo:false,rot:true,ini:7,modo:'',lem:true,ant:15,meta:8,fech:true,fh:21};
 let P={...DEF};try{P={...DEF,...leoLimpaPrefs(JSON.parse(localStorage.getItem(LP)||'{}'))}}catch{}
 /* Conta Google: e-mail, nome e foto ficam no aparelho; o token de acesso fica só na memória e na sessão (sessionStorage). */
 var G={};try{const g=JSON.parse(localStorage.getItem('leo-g')||'{}');G=g&&typeof g==='object'&&!Array.isArray(g)?g:{}}catch{}
@@ -24,8 +24,10 @@ let tt;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add(
 function acct(){return col?'Conta Claude, sincronizada':G.email?((typeof nv==='function'?nv().nuvem:'Google Drive')+', sincronizada'):'Só neste aparelho'}
 /* Cor em uso: o dourado é do plano Particular; sem ele, o app volta para o laranja (a escolha fica guardada). */
 function corEf(){const c=P.cor||'laranja';return c==='ouro'&&!(typeof ptTem==='function'&&ptTem())?'laranja':c}
-function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-claro',P.tema==='claro');r.classList.toggle('t-escuro',P.tema==='escuro');r.classList.toggle('calmo',!!P.calmo);r.dataset.acc=corEf();{const l=document.querySelector('link[rel=apple-touch-icon]'),c=corEf();if(l)l.setAttribute('href','icons/apple-touch-icon'+(c==='laranja'?'':'-'+c)+'.png')}
- const dark=P.tema==='escuro'||(P.tema==='auto'&&(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
+/* No site, quem ainda não entrou vê sempre a versão clara; o tema escolhido vale depois do login. */
+function temaEf(){return typeof claude==='undefined'&&!(typeof LEO_NATIVO!=='undefined'&&LEO_NATIVO)&&!G.email?'claro':P.tema}
+function applyPrefs(){const r=document.documentElement,tema=temaEf();r.classList.toggle('t-claro',tema==='claro');r.classList.toggle('t-escuro',tema==='escuro');r.classList.toggle('calmo',!!P.calmo);r.dataset.acc=corEf();{const l=document.querySelector('link[rel=apple-touch-icon]'),c=corEf();if(l)l.setAttribute('href','icons/apple-touch-icon'+(c==='laranja'?'':'-'+c)+'.png')}
+ const dark=tema==='escuro'||(tema==='auto'&&(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#05070d':'#eceff5');
  const nome=(P.nome||'').trim();$('#nm').textContent=nome?nome.split(/\s+/)[0]:'você';$('#dwn').textContent=nome||'Você';$('#dwm').textContent=acct();$('#s-onde').textContent=acct();ggUI();
  $$('#s-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.tema));$$('#s-cor button,#lg-cor button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===corEf()));
