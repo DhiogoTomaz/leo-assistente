@@ -166,7 +166,8 @@ function quadro(n){raf=0;if(!aberta()||calmo.matches)return;raf=requestAnimation
  const dt=Math.min(.033,ms/1000),t=(n-t0)/1000;cena3d(t);if(!liq||liq.morto||!liq.pronto)return;
  if(!tl)tl=n;
  // aparelho lento: baixa a resolução do líquido, que é macio e quase não mostra a diferença
- if(n-tl>900&&ms<1500&&!leve){vistos++;if(ms>(ocioso?48:30))lentos++;if(lentos>=10){if(qual>.45){qual*=.7;liq.mede()}else leve=true;vistos=lentos=0}else if(vistos>=40)vistos=lentos=0}
+ // quadro de quase 1 s é a janela coberta por outra, não lentidão
+ if(n-tl>900&&ms<800&&!leve){vistos++;if(ms>(ocioso?48:30))lentos++;if(lentos>=10){if(qual>.45){qual*=.7;liq.mede()}else leve=true;vistos=lentos=0}else if(vistos>=40)vistos=lentos=0}
  if(leve&&n-mexeu>400&&vistos)return;if(leve)vistos=1;
  if(alvo)for(let i=0;i<3;i++)for(let k=0;k<3;k++)cor[i][k]+=(alvo[i][k]-cor[i][k])*Math.min(1,dt*5);
  liq.passo(dt);liq.pinta((n-tl)/1000)}
