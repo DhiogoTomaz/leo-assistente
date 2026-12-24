@@ -39,6 +39,11 @@ test('aparelho que saiu é apagado; falha passageira tenta de novo sem perder o 
   const w = mundo(410); await w.pede('/agendar', { id: ID, endereco: END, horas: [daqui(300), daqui(9e5)] }); await w.ap().alarm(); assert.equal(w.ap().storage.m.size, 0);
   const v = mundo(503); await v.pede('/agendar', { id: ID, endereco: END, horas: [daqui(300)] }); await assert.rejects(v.ap().alarm()); assert.equal(v.ap().storage.m.get('dados').horas.length, 1);
 });
+test('trocar a lista não perde o aviso que está tocando', async () => {
+  const w = mundo(); await w.pede('/agendar', { id: ID, endereco: END, horas: [daqui(300)] });
+  const v = daqui(-100), n = daqui(9e5); w.ap().storage.m.set('dados', { endereco: END, horas: [v] }); await w.pede('/agendar', { id: ID, endereco: END, horas: [n] });
+  assert.equal(w.ap().storage.alarme, v); await w.ap().alarm(); assert.equal(w.envios.length, 1); assert.deepEqual(w.ap().storage.m.get('dados').horas, [n]);
+});
 test('aviso com mais de uma hora de atraso não toca', async () => {
   const w = mundo(); await w.pede('/agendar', { id: ID, endereco: END, horas: [daqui(300)] });
   w.ap().storage.m.set('dados', { endereco: END, horas: [daqui(-2 * 3600e3)] }); await w.ap().alarm(); assert.equal(w.envios.length, 0);

@@ -59,13 +59,14 @@ await p.evaluate(() => { ev = []; saveEv(); }); await p.waitForTimeout(1800); es
 console.log('Toque com o Léo fechado');
 await p.locator('#s-ptest').click(); await p.waitForTimeout(500);
 espera('teste marcado para 1 minuto', pedidos.at(-1).horas[0] - Date.now(), d => d > 5e4 && d <= 6e4);
-await p.evaluate(() => avBanco('readwrite', s => { const n = Date.now(); s.put({ key: 'x', t: 'Ligar para a mãe', at: n - 1000, c: n + 15 * 6e4 - 1000, vi: 0 }); s.put({ key: 'velho', t: 'Velho', at: n - 9e6, vi: 0 }); s.put({ key: 'depois', t: 'Depois', at: n + 6e6, vi: 0 }); }));
-const aux = await ctx.newPage(); await aux.goto(ori + '/404.html'); await p.close();
+const aux = await ctx.newPage(); await aux.goto(ori + '/teste/js/avisos-banco.js'); await p.close(); await aux.waitForTimeout(500);
+await aux.addScriptTag({ path: path.join(root, 'teste/js/avisos-banco.js') }); await aux.evaluate(() => avBanco('readwrite', s => { const n = Date.now(); s.put({ key: 'x', t: 'Ligar para a mãe', at: n - 1000, c: n + 15 * 6e4 - 1000, vi: 0 }); s.put({ key: 'velho', t: 'Velho', at: n - 9e6, vi: 0 }); s.put({ key: 'depois', t: 'Depois', at: n + 6e6, vi: 0 }); }));
 const cdp = await ctx.newCDPSession(aux); const regs = []; cdp.on('ServiceWorker.workerRegistrationUpdated', e => regs.push(...e.registrations)); await cdp.send('ServiceWorker.enable'); await aux.waitForTimeout(400);
 const reg = regs.find(r => r.scopeURL === base); espera('service worker só do /teste/', !!reg, true);
 const toca = async () => { await cdp.send('ServiceWorker.deliverPushMessage', { origin: ori, registrationId: reg.registrationId, data: '' }); await aux.waitForTimeout(700);
   return aux.evaluate(async b => (await (await navigator.serviceWorker.getRegistration(b)).getNotifications()).map(n => n.title + ' / ' + n.body), base); };
 const h1 = new Date(Date.now() + 15 * 6e4), a = await toca();
+await aux.evaluate(() => avBancoTroca([{ key: 'depois', t: 'Depois', at: Date.now() + 6e6 }]));
 espera('mostra só o que venceu, com o texto certo', a.join(' + '), /^Ligar para a mãe \/ Começa em 15 min, às \d\d:\d\d$/);
 espera('não repete o mesmo compromisso', (await toca()).filter(x => /Ligar/.test(x)).length, 1);
 

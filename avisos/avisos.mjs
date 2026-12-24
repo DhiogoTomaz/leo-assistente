@@ -61,13 +61,15 @@ export class Aparelho {
   async fetch(req) {
     const d = await req.json();
     if (!d.horas || !d.horas.length) { await this.apagar(); return Response.json({ ok: true, avisos: 0 }); }
-    await this.state.storage.put('dados', { endereco: d.endereco, horas: d.horas });
-    await this.state.storage.setAlarm(d.horas[0]);
-    return Response.json({ ok: true, avisos: d.horas.length, proximo: d.horas[0] });
+    /* Horário vencido que ainda não tocou (tocando agora ou em nova tentativa) não se perde quando a lista é trocada. */
+    const agora = Date.now(), a = await this.state.storage.get('dados'), horas = [...(a ? a.horas.filter(h => h <= agora && h > agora - 60 * MIN) : []), ...d.horas];
+    await this.state.storage.put('dados', { endereco: d.endereco, horas });
+    await this.state.storage.setAlarm(horas[0]);
+    return Response.json({ ok: true, avisos: horas.length, proximo: horas[0] });
   }
   async alarm() {
     const d = await this.state.storage.get('dados'); if (!d) return;
-    const agora = Date.now(), venceu = d.horas.filter(h => h <= agora + 1000), resto = d.horas.filter(h => h > agora + 1000);
+    const agora = Date.now(), venceu = d.horas.filter(h => h <= agora + 1000); let resto;
     /* Um toque só, mesmo que dois compromissos caiam na mesma hora: o aparelho mostra todos os que venceram. Atraso de mais de 1 h não toca. */
     if (venceu.some(h => h > agora - 60 * MIN)) {
       const f = this.env.BUSCAR || fetch;
@@ -76,8 +78,11 @@ export class Aparelho {
       if (r.status === 429 || r.status >= 500) throw new Error('servico_de_aviso_' + r.status); // o Cloudflare tenta de novo sozinho
       if (!r.ok) console.log('aviso recusado: ' + r.status);
     }
+    /* A lista pode ter sido trocada enquanto o toque saía: tira só o que tocou. */
+    const x = await this.state.storage.get('dados'); if (!x) return;
+    resto = x.horas.filter(h => !venceu.includes(h));
     if (!resto.length) return this.apagar();
-    await this.state.storage.put('dados', { ...d, horas: resto });
+    await this.state.storage.put('dados', { ...x, horas: resto });
     await this.state.storage.setAlarm(resto[0]);
   }
 }
