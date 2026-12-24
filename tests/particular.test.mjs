@@ -75,7 +75,11 @@ test('Particular: assinar cria cliente ligado à conta Google e Checkout com a c
   assert.ok(!('locale' in cs), 'idioma fica com o Checkout Studio');
   assert.equal(cs.success_url, APP + '?particular=ok&sid={CHECKOUT_SESSION_ID}');
   assert.equal(cs.cancel_url, APP + '?particular=voltou');
-  assert.ok(!('payment_method_types' in cs), 'usa as formas de pagamento do painel');
+  assert.ok(!('payment_method_types' in cs), 'a Stripe não aceita mais este parâmetro');
+  assert.equal(cs['allowed_payment_method_types[0]'], 'card');
+  assert.equal(cs['allowed_payment_method_types[1]'], 'pix');
+  assert.equal(cs['payment_method_options[pix][mandate_options][amount]'], '6990', 'o Pix autoriza no máximo o preço anual');
+  assert.equal(cs['payment_method_options[pix][mandate_options][payment_schedule]'], 'monthly');
   // tocar duas vezes não cria outro cliente (a busca da Stripe ainda não indexou); cor fora da lista vira laranja
   await pede(M, 'POST', '/assinar', 'bom', { plano: 'mensal', volta: APP, cor: '#000\' onclick' });
   assert.equal(M.clientes.length, 1);

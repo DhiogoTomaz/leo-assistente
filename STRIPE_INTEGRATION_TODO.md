@@ -26,6 +26,8 @@ Nenhum. `mode`, `line_items`, `success_url` e `cancel_url` já usam valores reai
 | automatic_tax.enabled | false |
 | allow_promotion_codes | false |
 | payment_method_collection | always |
+| allowed_payment_method_types | card, pix. **Diferença proposital:** sem isto a assinatura só oferece cartão. |
+| payment_method_options.pix.mandate_options | amount 6990 (máximo por mês), payment_schedule monthly |
 | submit_type | auto |
 | name_collection.individual.enabled | true |
 | integration_identifier | hosted_web_0001 |
