@@ -14,6 +14,9 @@ const abre = async (w, h, o = {}) => { const ctx = await browser.newContext({ vi
 await Promise.all([
   (async () => { const { p, ctx } = await abre(390, 844);
     espera('entrada clara com o aparelho no escuro', await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'light');
+    // o líquido é preparado sem travar a abertura, e celular longe da tela não ocupa a placa de vídeo
+    espera('líquido entra no lugar do degradê', await p.waitForFunction(() => document.querySelector('.en-cv') && !document.querySelector('.sem-gl'), null, { timeout: 15000 }).then(() => true, () => false), true);
+    espera('celular longe da tela não é desenhado', await p.evaluate(() => getComputedStyle(document.querySelector('.en-part .en-apar')).visibility), 'hidden');
     espera('um líquido só para a página toda', await p.locator('#login canvas').count(), 1);
     // em toda a rolagem o desenho cobre a tela inteira, então o líquido nunca acaba numa linha reta
     espera('líquido cobre a tela em toda a rolagem', await p.evaluate(async () => { const l = document.querySelector('#login'), c = document.querySelector('.en-cv'), ruins = []; for (let y = 0; y <= l.scrollHeight - l.clientHeight; y += 700) { l.scrollTop = y; let ok = false; for (let n = 0; n < 30 && !ok; n++) { await new Promise(k => setTimeout(k, 60)); const r = c.getBoundingClientRect(); ok = r.top <= 0 && r.bottom >= innerHeight - 1; } if (!ok) ruins.push(y); } return ruins.join(); }), '');

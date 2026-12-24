@@ -77,15 +77,16 @@ html:has(#login.on) .al:not(.on){visibility:hidden} /* a sombra do aviso escondi
 .en-esp{transform-style:preserve-3d}
 .en-esp>i{inset:-1.5px;background:linear-gradient(100deg,#fff,#a99d97 22%,#f3eeea 46%,#8c807a 72%,#efe9e5)}
 .en-esp>i:nth-child(1){transform:translateZ(-26px);box-shadow:0 34px 60px 4px color-mix(in srgb,var(--somb) 60%,transparent)}
-.en-esp>i:nth-child(2){transform:translateZ(-23px)}.en-esp>i:nth-child(3){transform:translateZ(-20px)}.en-esp>i:nth-child(4){transform:translateZ(-17px)}.en-esp>i:nth-child(5){transform:translateZ(-14px);filter:brightness(.86)}
+.en-esp>i:nth-child(2){transform:translateZ(-23px)}.en-esp>i:nth-child(3){transform:translateZ(-20px)}.en-esp>i:nth-child(4){transform:translateZ(-17px)}.en-esp>i:nth-child(5){transform:translateZ(-14px);background:linear-gradient(100deg,#dbdbdb,#918782 22%,#d1cdc9 46%,#786e69 72%,#cec9c6)}
 .en-esp>i:nth-child(6){transform:translateZ(-11px)}.en-esp>i:nth-child(7){transform:translateZ(-8px)}.en-esp>i:nth-child(8){transform:translateZ(-5px)}.en-esp>i:nth-child(9){transform:translateZ(-2px)}
 .en-lado{position:absolute;width:29px;transform:translateZ(-13px) rotateY(90deg);background:linear-gradient(90deg,#8c807a,#f7f2ef 30%,#d9cfca 62%,#8c807a)}
 .perfil>.en-esp>i:nth-child(1){box-shadow:none}
-.en-miolo{visibility:hidden}.perfil .en-miolo{visibility:visible}
+.en-miolo,.frente .en-lado{visibility:hidden}.perfil .en-miolo{visibility:visible}
 .en-costas{position:absolute;inset:-1.5px;border-radius:var(--raio);transform:translateZ(-28px) rotateY(180deg);backface-visibility:hidden;background:linear-gradient(118deg,transparent 30%,#ffffff4d 44%,transparent 58%),linear-gradient(160deg,var(--l1),var(--l2) 55%,var(--l3));display:grid;place-items:center}
 .en-costas svg{width:42%;fill:none;stroke:#fff;stroke-width:132;stroke-linecap:round;stroke-linejoin:round}
 .en-costas span{position:absolute;left:7%;top:3.6%;width:25%;padding:3.2% 0;border-radius:calc(var(--cel)*.1);background:#ffffff38;display:grid;gap:calc(var(--cel)*.03);justify-items:center}
 .en-esp .en-costas i{position:static;transform:none;filter:none;box-shadow:0 0 0 calc(var(--cel)*.012) #fff9;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#7d8bb0 0 9%,#1b1715 32%,#000 70%)}
+.en-p3.longe .en-apar,.en-p3.longe .en-apar *{visibility:hidden}
 .en-brilho{inset:calc(var(--cel)*.03);border-radius:calc(var(--raio) - var(--cel)*.03);transform:translateZ(1px);pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffffff3d 47%,#ffffff14 53%,transparent 60%) calc(50% + var(--br,0%)) 0/260% 100% no-repeat}
 /* no celular em pé o aparelho aparece atrás da demonstração, à direita */
 .en-topo #en-heroi{--cel:174px;display:none}
