@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR" class="solo"><head><meta charset="utf-8"><title>Léo: agenda e assistente pessoal grátis (teste)</title>
 <meta name="claude:search" content="Léo é uma agenda pessoal em formato de aplicativo para iPhone, com tela de entrada, linha do tempo do dia e rotina fixa. Tem Metas: a pessoa escreve o que quer conquistar e o Léo monta um plano e encaixa as sessões nos horários livres da semana, remarcando as perdidas. Permite adicionar e editar compromissos por voz ou texto e organiza frases soltas com IA. Mostra a agenda por dia, semana, mês e ano, com compromissos que se repetem e lembretes. Permite foto de perfil e importar compromissos do Google Agenda ou de arquivo .ics. Tem uma lista de tarefas com prazo que aparecem na agenda, uma página de sono com registro das noites e calculadora de ciclos, e uma análise que otimiza a rotina ponto a ponto. Tem menu lateral, configurações com tema claro ou escuro e cor de destaque, além de termos de uso e política de privacidade. Visual de vidro fosco no estilo iPhone, com topo que se recolhe ao rolar a agenda, luz que segue o cursor, animações suaves e brilho laranja, parecido com um app de calendário ou assistente.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://static.cloudflareinsights.com; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://cloudflareinsights.com https://leo-particular.dhiogotomaz.workers.dev https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://static.cloudflareinsights.com; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://cloudflareinsights.com https://leo-avisos.dhiogotomaz.workers.dev https://leo-particular.dhiogotomaz.workers.dev https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Agenda e assistente pessoal grátis: fale ou escreva do seu jeito e o Léo organiza compromissos, tarefas, metas e sono. No celular e no computador.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Léo"><meta property="og:locale" content="pt_BR">
@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.16.0-t21">
+<link rel="icon" type="image/png" href="icons/favicon-64.png?v=3.16.0-t28">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.16.0-t21">
-<link rel='stylesheet' href='css/app.css?v=3.16.0-t21'>
-<link rel='stylesheet' href='css/entrada.css?v=3.16.0-t21'>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3.16.0-t28">
+<link rel='stylesheet' href='css/app.css?v=3.16.0-t28'>
+<link rel='stylesheet' href='css/entrada.css?v=3.16.0-t28'>
 </head><body>
 <div class='amb' aria-hidden='true'><i class='o1'></i><i class='o2'></i><i class='o3'></i></div><div class='spot' id='spot' aria-hidden='true'></div>
 <section id='login' class='scr on'><div class='en' role='main'>
@@ -36,18 +36,20 @@
 </div>
 <p class='legal'>Ao continuar, você concorda com os <a href='#' data-go='termos'>Termos de uso</a> e a <a href='#' data-go='priv'>Política de privacidade</a>.</p>
 </div></div>
-<div class='en-palco'><div class='en-apar'><img src='telas/hoje.webp' width='780' height='1688' loading='lazy' alt='O dia no Léo, com o dentista marcado às 9:00'></div>
+<div class='en-palco'><div class='en-p3' id='en-heroi'><div class='en-apar'><img src='telas/hoje.webp' width='780' height='1688' alt='O dia no Léo, com o dentista marcado às 9:00'></div></div>
 <div class='en-prova'><form class='en-fala' id='en-exp' action='#' autocomplete='off'><label class='en-mic' for='en-frase'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z'/></svg><span class='en-so'>Escreva um compromisso do seu jeito</span></label><input id='en-frase' class='en-dita' type='text' maxlength='90' enterkeyhint='done' placeholder='reunião sexta às 15h' value='dentista amanhã às 9h'><button class='en-vai' aria-label='Léo, organiza'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 19V5M5.5 11.5L12 5l6.5 6.5'/></svg></button></form>
 <div class='en-cart' id='en-cart' role='status'><div class='en-data'><small id='en-ds'>sex</small><b id='en-dn'>15</b></div><div class='en-que'><strong id='en-t'>Dentista</strong><span id='en-q'>Amanhã, 9:00</span></div><svg class='en-ok' viewBox='0 0 38 38' aria-hidden='true'><circle cx='19' cy='19' r='19'/><path pathLength='1' d='M11 19.8l5.6 5.6L27.4 13.6'/></svg></div></div></div>
 </div>
-<div class='en-dia'><h2>Abriu o app, o dia tá lá.</h2><p>Compromissos, tarefas e sono no mesmo lugar, prontos para seguir.</p>
-<div class='en-telas' tabindex='0' role='group' aria-label='Telas do Léo'><figure><div class='en-apar'><img src='telas/hoje.webp' width='780' height='1688' loading='lazy' alt=''></div><figcaption><b>Hoje</b>O próximo compromisso aparece primeiro.</figcaption></figure>
-<figure><div class='en-apar'><img src='telas/tarefas.webp' width='780' height='1688' loading='lazy' alt=''></div><figcaption><b>Tarefas</b>O que falta fazer, separado do que tem hora marcada.</figcaption></figure>
-<figure><div class='en-apar'><img src='telas/semana.webp' width='780' height='1688' loading='lazy' alt=''></div><figcaption><b>Semana</b>Todos os dias em uma lista só.</figcaption></figure></div></div>
-<div class='en-part'><div class='en-apar'><img src='telas/foco.webp' width='780' height='1688' loading='lazy' alt='Modo foco: quanto tempo livre você tem e por qual tarefa começar'></div>
-<div><h2>Quer que ele cuide do seu dia?</h2><p>No grátis, você marca tudo falando ou escrevendo. No Particular, o Léo também planeja o seu dia, protege o seu foco e fecha a noite com você.</p><p class='en-preco'><b>R$ 9,90 por mês</b> Cancele quando quiser.</p><button class='en-g' data-go='part' type='button'>Conhecer o Particular</button></div></div>
+<div class='en-cena' id='en-cena'><div class='en-fixo'><div class='en-tits'><h2>Abriu o app, o dia tá lá.</h2><h2>O que falta fazer, tá na lista.</h2><h2>E a semana inteira também.</h2></div><div class='en-trilho' aria-hidden='true'><b><i></i></b><b><i></i></b><b><i></i></b></div>
+<div class='en-p3' id='en-giro'><div class='en-apar'><img src='telas/hoje.webp' width='780' height='1688' loading='lazy' alt='Tela Hoje do Léo'><img src='telas/tarefas.webp' width='780' height='1688' loading='lazy' alt='Tela Tarefas do Léo'><img src='telas/semana.webp' width='780' height='1688' loading='lazy' alt='Tela Semana do Léo'>
+<div class='en-soltos' aria-hidden='true'><div class='en-solto en-e'><i>9:00</i><span><b>Dentista</b>Hoje</span></div><div class='en-solto en-d'><i>12:00</i><span><b>Almoço com a Bia</b>Hoje</span></div><div class='en-solto en-e'><i><svg viewBox='0 0 24 24'><path d='M5 12.5l4.6 4.6L19 7.6'/></svg></i><span><b>Pagar a conta de luz</b>Feita</span></div><div class='en-solto en-d'><i><svg viewBox='0 0 24 24'><path d='M5 12.5l4.6 4.6L19 7.6'/></svg></i><span><b>Ligar para a mãe</b>Feita</span></div><div class='en-solto en-e'><i>18:30</i><span><b>Treino</b>Segunda</span></div><div class='en-solto en-d'><i>18:00</i><span><b>Estudar inglês</b>Domingo</span></div></div></div></div>
+<ol class='en-legs'><li><b>Hoje</b>O próximo compromisso aparece primeiro.</li><li><b>Tarefas</b>O que falta fazer, separado do que tem hora marcada.</li><li><b>Semana</b>Todos os dias em uma lista só.</li></ol></div></div>
+<div class='en-part' data-liq='meio'><div class='en-p3' data-gira><div class='en-apar'><img src='telas/foco.webp' width='780' height='1688' loading='lazy' alt='Modo foco: quanto tempo livre você tem e por qual tarefa começar'></div></div>
+<div class='en-part-t'><h2>Quer que ele cuide do seu dia?</h2><p>No grátis, você marca tudo falando ou escrevendo. No Particular, o Léo faz mais:</p>
+<ul class='en-faz'><li data-ap='e'><b>Planeja o seu dia</b>Encaixa as tarefas nos horários livres.</li><li data-ap='d'><b>Protege o seu foco</b>Mostra quanto tempo você tem e por onde começar.</li><li data-ap='e'><b>Fecha a noite com você</b>Revê o que foi feito e deixa amanhã pronto.</li></ul>
+<p class='en-preco'><b>R$ 9,90 por mês</b> Cancele quando quiser.</p><button class='en-g claro' data-go='part' type='button'>Conhecer o Particular</button></div></div>
 <div class='en-cores'><h2>Escolha a cor do seu Léo.</h2><div class='sw' id='lg-cor' role='group' aria-label='Cor do Léo'><button data-v='laranja' aria-label='Laranja' class='sw-laranja'></button><button data-v='azul' aria-label='Azul' class='sw-azul'></button><button data-v='verde' aria-label='Verde' class='sw-verde'></button><button data-v='rosa' aria-label='Rosa' class='sw-rosa'></button></div></div>
-<div class='en-conf'><ul><li><b>É grátis</b>Entre com a conta Google que você já usa.</li><li><b>Os dados são seus</b>Sua agenda fica no seu Google Drive. <a href='#' data-go='nuvem'>Ver como funciona</a></li><li><b>Funciona sem internet</b>Você consulta a agenda mesmo sem sinal.</li><li><b>Vai para a tela inicial</b>O Léo abre como um app. <a href='instalar.html'>Instalar no celular</a></li></ul></div>
+<div class='en-conf'><ul><li data-ap='e'><b>É grátis</b>Entre com a conta Google que você já usa.</li><li data-ap='d'><b>Os dados são seus</b>Sua agenda fica no seu Google Drive. <a href='#' data-go='nuvem'>Ver como funciona</a></li><li data-ap='e'><b>Funciona sem internet</b>Você consulta a agenda mesmo sem sinal.</li><li data-ap='d'><b>Vai para a tela inicial</b>O Léo abre como um app. <a href='instalar.html'>Instalar no celular</a></li></ul></div>
 <div class='en-liq en-fim' data-liq='pe'><h2>O que você não pode esquecer?</h2><button class='en-g claro' id='g-login2' type='button'><i><svg viewBox='0 0 48 48' aria-hidden='true'><path fill='#EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/><path fill='#4285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/><path fill='#FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/><path fill='#34A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/></svg></i><span>Continuar com Google</span></button><nav aria-label='Mais sobre o Léo'><a href='#' data-go='termos'>Termos de uso</a><a href='#' data-go='priv'>Privacidade</a><a href='instalar.html'>Instalar no celular</a></nav></div>
 </div></section>
 <section id='home' class='scr'><div class='wrap col' role='main'>
@@ -105,11 +107,12 @@
 <label class='it'><span>Reduzir animações</span><input type='checkbox' class='tg' id='s-anim'></label>
 </div>
 <h4>Lembretes</h4><div class='grp'>
-<label class='it'><span>Avisar antes dos compromissos<small>Com o Léo aberto, inclusive a hora de desacelerar para dormir</small></span><input type='checkbox' class='tg' id='s-lem'></label>
+<label class='it'><span>Avisar antes dos compromissos<small>Inclusive a hora de desacelerar para dormir</small></span><input type='checkbox' class='tg' id='s-lem'></label>
 <label class='it'><span>Quanto tempo antes</span><select id='s-ant'><option value='5'>5 min</option><option value='10'>10 min</option><option value='15'>15 min</option><option value='30'>30 min</option><option value='60'>1 hora</option></select></label>
 <label class='it'><span>Convite para fechar o dia<small>Dois minutos à noite para ver o que fez e deixar amanhã pronto</small></span><input type='checkbox' class='tg' id='s-fech'></label>
 <label class='it'><span>Horário do convite</span><select id='s-fh'><option value='18'>18h</option><option value='19'>19h</option><option value='20'>20h</option><option value='21'>21h</option><option value='22'>22h</option><option value='23'>23h</option></select></label>
-<button class='it' id='s-perm'><span>Notificações do navegador<small id='s-permt'></small></span><i data-i='chev'></i></button>
+<label class='it'><span>Avisar com o Léo fechado<small id='s-pusht' aria-live='polite'></small></span><input type='checkbox' class='tg' id='s-push'></label>
+<button class='it' id='s-ptest' hidden><span>Testar um aviso<small>Feche o Léo: ele chega em 1 minuto</small></span><i data-i='chev'></i></button>
 </div>
 <h4>Sono</h4><div class='grp'><label class='it'><span>Meta de sono por noite</span><select id='s-meta'><option value='7'>7h</option><option value='7.5'>7h30</option><option value='8'>8h</option><option value='8.5'>8h30</option><option value='9'>9h</option><option value='9.5'>9h30</option><option value='10'>10h</option></select></label></div>
 <h4>Agenda</h4><div class='grp'>
@@ -228,7 +231,7 @@
 <h5>Plano Particular e pagamento</h5><p>O Léo é gratuito. O plano pago, o Particular, é cobrado pela <a href="https://stripe.com/br/privacy" target="_blank" rel="noopener noreferrer">Stripe</a>, empresa de pagamentos. Quando você abre a tela do Particular ou contrata o plano:</p><ul><li>o app envia ao servidor do Léo (hospedado na Cloudflare) o acesso temporário da sua conta Google, só para confirmar com o Google quem é você. O servidor não guarda esse acesso nem nenhum dado seu;</li><li>o servidor cria ou encontra o seu cadastro na Stripe com o seu <strong>e-mail</strong> e o <strong>número da sua conta Google</strong>, para saber que a assinatura é sua;</li><li>na página de pagamento, a Stripe recebe o que você preencher: nome, telefone, dados do cartão e, se ela pedir, endereço de cobrança. <strong>O Léo nunca vê o número do seu cartão.</strong></li></ul>
 <p>A Stripe guarda esses dados para cobrar a assinatura, emitir recibos e cumprir obrigações legais, conforme a política de privacidade dela. Nada da sua agenda vai para a Stripe ou para o servidor do Léo. No aparelho, o Léo guarda só o estado do plano (se está ativo e até quando) e quais recursos você já experimentou.</p>
 <h5>Hospedagem e serviços de terceiros</h5><p>O site do Léo é entregue pela Cloudflare, que, como todo serviço de hospedagem, recebe o endereço IP e os dados técnicos que o navegador envia ao abrir a página. Para o botão “Continuar com Google” funcionar, o Léo carrega o script de login do Google (<code>accounts.google.com</code>) assim que a página abre, mesmo antes de você entrar. Por isso o Google recebe o endereço IP e os dados que o navegador envia (como cookies de uma conta Google já conectada), conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidade do Google</a>. A foto do perfil do Google também é carregada dos servidores do Google. Para saber quantas pessoas visitam o site, o Léo usa o <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>, que conta visitas sem cookies, sem guardar nada no seu aparelho e sem identificar você: só a página aberta, o país, o tipo de aparelho e o site de onde você veio. Seus compromissos e dados da conta nunca entram nessa contagem, e o app das lojas não usa o contador. O Léo não usa nada disso para publicidade.</p>
-<h5>Lembretes</h5><p>No app de iPhone e Android, os lembretes são agendados no próprio aparelho, como notificações do sistema. Nada é enviado para um servidor para isso.</p>
+<h5>Lembretes</h5><p>No app de iPhone e Android, os lembretes são agendados no próprio aparelho, como notificações do sistema. Nada é enviado para um servidor para isso.</p><p>No site, se você ligar “Avisar com o Léo fechado”, o servidor do Léo (hospedado na Cloudflare) guarda o endereço de aviso que o seu navegador cria para este aparelho e os horários dos próximos avisos. Ele não recebe o título dos compromissos, seu nome nem seu e-mail. O toque passa pelo serviço de avisos do seu navegador (Google, Apple, Mozilla ou Microsoft). Cada horário é apagado depois de usado, e tudo é apagado quando você desliga os avisos ou sai da conta.</p>
 <h5>Léo, organiza e Metas</h5><p>Quando você escreve frases como “amanhã 9h dentista” ou pede para o Léo montar o plano de uma meta, tudo é feito no seu próprio aparelho. O texto não é enviado para nenhum servidor.</p>
 <h5>Ditado por voz</h5><p>Se você tocar no microfone do Léo, sua voz é transformada em texto pelo reconhecimento de voz do seu navegador ou do seu sistema (por exemplo, da Apple ou do Google), que pode enviar o áudio para os servidores dessas empresas, conforme a política de privacidade delas. O Léo recebe só o texto e não guarda o áudio.</p>
 <h5>Importar arquivo .ics</h5><p>Se você importar um arquivo de calendário, o Léo lê o arquivo no próprio aparelho e guarda título, dia e horário de cada evento.</p>
@@ -284,42 +287,46 @@
 <div class='qb'><button class='btn pri' id='pc-ok'>Continuar</button><button class='btn ghost' id='pc-mais' data-go='nuvem'>Entender melhor</button><button class='btn ghost' id='pc-no'>Agora não</button></div></div></div></div>
 <div class='sh' id='sh7'><div class='pan gi pt-bv' role='dialog' aria-labelledby='bv-t' aria-describedby='bv-p'><div class='pan-sc'><div class='grab'></div><div class='gi-ic pt-ic' aria-hidden='true'><i data-i='spark'></i></div><h2 id='bv-t'>Contratado.</h2><div class='pt-carta' id='bv-p'></div><div class='qb'><button class='btn pri' id='bv-ok'>Vamos começar</button></div></div></div></div>
 <div class='sh' id='sh8'><div class='pan gi pt-pw' role='dialog' aria-labelledby='pw-t' aria-describedby='pw-p'><div class='pan-sc'><div class='grab'></div><div class='gi-ic pt-ic' aria-hidden='true'><i data-i='spark' id='pw-ic'></i></div><span class='nv-tag pt-tag'>Léo · Particular</span><h2 id='pw-t'></h2><p class='gi-p' id='pw-p'></p><ul class='pw-l' id='pw-l'></ul><div class='pl-ch pt-pl' id='pw-pl' role='group' hidden aria-label='Escolha o plano'><button data-p='anual' aria-pressed='true'><span class='pt-eco'>Economize 41%</span><b>Anual</b><small>R$ 5,83 por mês</small></button><button data-p='mensal' aria-pressed='false'><b>Mensal</b><small>R$ 9,90 por mês</small></button></div><div class='qb'><button class='btn pri' id='pw-ok'>Contratar o Particular</button><button class='btn sec' id='pw-pr' hidden>Experimentar uma vez, grátis</button><button class='btn ghost' id='pw-no'>Agora não</button></div><p class='pt-mi' id='pw-mi'></p></div></div></div>
+<div class='sh' id='sh9'><div class='pan gi' role='dialog' aria-labelledby='pm-t' aria-describedby='pm-p'><div class='pan-sc'><div class='grab'></div><h2 id='pm-t'></h2><p class='gi-p' id='pm-p'></p><img id='pm-im' alt='' width='1080' height='1920' hidden><div class='qb'><button class='btn pri' id='pm-ok'>Compartilhar cartão</button><button class='btn ghost' id='pm-no'>Agora não</button></div></div></div></div>
 <button id='gpill' hidden>Toque para sincronizar sua agenda</button><div id='toast' role='status'></div>
 <div class='pt-dica app-dica' id='app-dica' role='status' hidden><i class='ad-ic' aria-hidden='true'><i data-i='cel'></i></i><span><b id='ad-t'></b><small id='ad-s'></small></span><button class='cap pd-go' id='ad-go'>Instalar</button><button class='pd-x' id='ad-x' aria-label='Não mostrar mais este aviso'><i data-i='x'></i></button></div>
 <div class='pt-dica' id='pt-dica' role='status' hidden><i class='pt-chk' aria-hidden='true'></i><span><b id='pd-t'></b><small id='pd-s'></small></span><button class='cap pd-go' id='pd-go'>Ver</button><button class='pd-x' id='pd-x' aria-label='Não mostrar mais este aviso'><i data-i='x'></i></button></div>
 <div class='al' id='al' role='alert'><i data-i='bell'></i><span><b id='alt'></b><small id='als'></small></span><button class='cap' id='alv'>Ver</button></div>
-<script src='js/inicio.js?v=3.16.0-t21'></script>
-<script src='js/leo-local.js?v=3.16.0-t21'></script>
-<script src='js/dados.js?v=3.16.0-t21'></script>
-<script src='js/nativo.js?v=3.16.0-t21'></script>
-<script src='js/core.js?v=3.16.0-t21'></script>
-<script src='js/agenda.js?v=3.16.0-t21'></script>
-<script src='js/navegacao.js?v=3.16.0-t21'></script>
-<script src='js/compromisso.js?v=3.16.0-t21'></script>
-<script src='js/sono.js?v=3.16.0-t21'></script>
-<script src='js/rotina.js?v=3.16.0-t21'></script>
-<script src='js/lembretes.js?v=3.16.0-t21'></script>
-<script src='js/perfil.js?v=3.16.0-t21'></script>
-<script src='js/importar.js?v=3.16.0-t21'></script>
-<script src='js/tarefas.js?v=3.16.0-t21'></script>
-<script src='js/metas.js?v=3.16.0-t21'></script>
-<script src='js/painel.js?v=3.16.0-t21'></script>
-<script src='js/dashboard.js?v=3.16.0-t21'></script>
-<script src='js/paginas.js?v=3.16.0-t21'></script>
-<script src='js/arrastar.js?v=3.16.0-t21'></script>
-<script src='js/planejar.js?v=3.16.0-t21'></script>
-<script src='js/fechar.js?v=3.16.0-t21'></script>
-<script src='js/agora.js?v=3.16.0-t21'></script>
-<script src='js/ditado.js?v=3.16.0-t21'></script>
-<script src='js/conta-nuvem.js?v=3.16.0-t21'></script>
-<script src='js/microsoft.js?v=3.16.0-t21'></script>
-<script src='js/fora-app.js?v=3.16.0-t21'></script>
-<script src='js/cores.js?v=3.16.0-t21'></script>
-<script src='js/particular.js?v=3.16.0-t21'></script>
-<script src='js/aviso-app.js?v=3.16.0-t21'></script>
-<script src='js/gatilhos.js?v=3.16.0-t21'></script>
-<script src='js/main.js?v=3.16.0-t21'></script>
-<script src='js/acessivel.js?v=3.16.0-t21'></script>
-<script src='js/entrada.js?v=3.16.0-t21'></script>
-<script src='js/contador.js?v=3.16.0-t21'></script>
+<script src='js/inicio.js?v=3.16.0-t28'></script>
+<script src='js/leo-local.js?v=3.16.0-t28'></script>
+<script src='js/dados.js?v=3.16.0-t28'></script>
+<script src='js/nativo.js?v=3.16.0-t28'></script>
+<script src='js/core.js?v=3.16.0-t28'></script>
+<script src='js/agenda.js?v=3.16.0-t28'></script>
+<script src='js/navegacao.js?v=3.16.0-t28'></script>
+<script src='js/compromisso.js?v=3.16.0-t28'></script>
+<script src='js/sono.js?v=3.16.0-t28'></script>
+<script src='js/rotina.js?v=3.16.0-t28'></script>
+<script src='js/lembretes.js?v=3.16.0-t28'></script>
+<script src='js/perfil.js?v=3.16.0-t28'></script>
+<script src='js/importar.js?v=3.16.0-t28'></script>
+<script src='js/tarefas.js?v=3.16.0-t28'></script>
+<script src='js/metas.js?v=3.16.0-t28'></script>
+<script src='js/promessa.js?v=3.16.0-t28'></script>
+<script src='js/painel.js?v=3.16.0-t28'></script>
+<script src='js/dashboard.js?v=3.16.0-t28'></script>
+<script src='js/paginas.js?v=3.16.0-t28'></script>
+<script src='js/arrastar.js?v=3.16.0-t28'></script>
+<script src='js/planejar.js?v=3.16.0-t28'></script>
+<script src='js/fechar.js?v=3.16.0-t28'></script>
+<script src='js/agora.js?v=3.16.0-t28'></script>
+<script src='js/ditado.js?v=3.16.0-t28'></script>
+<script src='js/conta-nuvem.js?v=3.16.0-t28'></script>
+<script src='js/microsoft.js?v=3.16.0-t28'></script>
+<script src='js/fora-app.js?v=3.16.0-t28'></script>
+<script src='js/cores.js?v=3.16.0-t28'></script>
+<script src='js/particular.js?v=3.16.0-t28'></script>
+<script src='js/aviso-app.js?v=3.16.0-t28'></script>
+<script src='js/gatilhos.js?v=3.16.0-t28'></script>
+<script src='js/avisos-banco.js?v=3.16.0-t28'></script>
+<script src='js/avisos-push.js?v=3.16.0-t28'></script>
+<script src='js/main.js?v=3.16.0-t28'></script>
+<script src='js/acessivel.js?v=3.16.0-t28'></script>
+<script src='js/entrada.js?v=3.16.0-t28'></script>
+<script src='js/contador.js?v=3.16.0-t28'></script>
 </body></html>

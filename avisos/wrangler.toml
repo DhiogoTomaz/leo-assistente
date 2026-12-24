@@ -1,0 +1,21 @@
+# Servidor de avisos do Léo (Cloudflare Workers, plano gratuito). Sem segredos: a chave dos avisos nasce dentro dele.
+name = "leo-avisos"
+main = "avisos.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ORIGENS = "https://leoassistente.com"
+
+[[durable_objects.bindings]]
+name = "COFRE"
+class_name = "Cofre"
+
+[[durable_objects.bindings]]
+name = "APARELHO"
+class_name = "Aparelho"
+
+# Classes com SQLite são as que o plano gratuito aceita.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Cofre", "Aparelho"]
