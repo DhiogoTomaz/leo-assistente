@@ -23,11 +23,12 @@ await Promise.all([
     await p.click("#lg-cor [data-v='azul']"); await p.waitForTimeout(200);
     espera('a cor muda o líquido', await p.evaluate(() => getComputedStyle(document.querySelector('#login')).getPropertyValue('--l2').trim()), '#2f6bff');
     await p.click('.en-fim [data-go=termos]'); await p.waitForTimeout(500); espera('termos abrem sem login', await p.locator('#pg-termos.on').count(), 1);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(400); await p.click('.en-part [data-go=part]'); await p.waitForTimeout(500); espera('Particular abre sem login', await p.locator('#pg-part.on').count(), 1);
     await ctx.close(); })(),
   ...[[320, 568], [360, 640], [390, 664], [430, 932], [844, 390], [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1300]].map(async ([w, h]) => { const { p, ctx } = await abre(w, h, { reducedMotion: 'reduce' });
     const r = await p.evaluate(() => { const l = document.querySelector('#login'), b = s => document.querySelector(s).getBoundingClientRect(), g = b('#g-login'), c = b('.en-prova'), t = b('.en-topo h1');
       const cruza = (a, d) => a.left < d.right - 1 && d.left < a.right - 1 && a.top < d.bottom - 1 && d.top < a.bottom - 1;
-      return { sobra: l.scrollWidth - l.clientWidth, botao: Math.round(g.bottom), corta: c.right > innerWidth + 1 || t.right > innerWidth + 1, cruza: cruza(g, c) || cruza(t, c) || cruza(t, g) || cruza(b('.en-topo .legal'), c) }; });
+      return { sobra: l.scrollWidth - l.clientWidth, botao: Math.round(g.bottom), corta: c.right > innerWidth + 1 || t.right > innerWidth + 1, cruza: cruza(g, c) || cruza(t, c) || cruza(t, g) || cruza(b('.en-topo .legal'), c) || cruza(b('.en-sub'), c) }; });
     espera(`${w}x${h}: sem rolagem lateral, corte ou sobreposição`, JSON.stringify([r.sobra, r.corta, r.cruza]), '[0,false,false]');
     if (h >= 660 || w > h) espera(`${w}x${h}: botão do Google na primeira tela`, r.botao <= h, true); else console.log('info ', `${w}x${h}: botão termina em ${r.botao}`);
     if (process.env.FOTOS) await p.screenshot({ path: path.join(process.env.FOTOS, `entrada-${w}x${h}.png`) });
