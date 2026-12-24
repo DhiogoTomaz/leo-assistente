@@ -57,6 +57,16 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
     espera('saiu para o login', await page.locator('#login.on').count(), 1);
     espera('apagou a agenda deste aparelho', await page.evaluate(() => localStorage.getItem('leo-eventos')), null);
     espera('sem aviso de migração depois de sair', await page.locator('#lg-mig').isHidden(), true);
+    // no site, a tela de entrada é sempre clara, mesmo com o celular no escuro; depois do login vale o tema da pessoa
+    await page.emulateMedia({ colorScheme: 'dark' });
+    const esquema = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    await page.reload(); await page.waitForTimeout(800);
+    espera('entrada clara com o aparelho no escuro', await esquema(), 'light');
+    espera('conta nova começa no tema claro e laranja', await page.evaluate(() => P.tema + ' ' + P.cor), 'claro laranja');
+    await page.evaluate(() => { G.email = 'ana@exemplo.com'; P.tema = 'escuro'; savePrefs(); });
+    espera('com conta, vale o tema escolhido', await esquema(), 'dark');
+    await page.evaluate(() => { G = {}; applyPrefs(); });
+    espera('sem conta, volta a ser clara', await esquema(), 'light');
     espera('erros', errs.length ? errs.join(' | ') : '0', '0'); await ctx.close();
   }
 
