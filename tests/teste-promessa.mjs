@@ -1,4 +1,4 @@
-// Cartão da meta (/teste/): oferecido ao criar a meta, compartilhado ou baixado. Uso: node tests/teste-promessa.mjs   Sai com código 1 se algo falhar.
+// Cartão da meta (/teste/ e, com BASE=/, o oficial): oferecido ao criar a meta, compartilhado ou baixado. Uso: node tests/teste-promessa.mjs   Sai com código 1 se algo falhar.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 let falhas = 0; const espera = (nome, real, esperado) => { const ok = esperado instanceof RegExp ? esperado.test(String(real)) : real === esperado; console.log((ok ? '  ok ' : '  FALHOU ') + nome + (ok ? '' : ': ' + JSON.stringify(real))); if (!ok) falhas++; };
-await new Promise(ok => srv.listen(0, ok)); const base = 'http://127.0.0.1:' + srv.address().port + '/teste/', erros = [], browser = await chromium.launch();
+await new Promise(ok => srv.listen(0, ok)); const base = 'http://127.0.0.1:' + srv.address().port + (process.env.BASE || '/teste/'), erros = [], browser = await chromium.launch();
 async function abrir({ compartilha, agora = '2026-12-24T09:00:00', w = 390, h = 844, tema = 'claro' }) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', acceptDownloads: true }); await ctx.clock.setFixedTime(new Date(agora));
   await ctx.route(u => u.hostname !== '127.0.0.1', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));

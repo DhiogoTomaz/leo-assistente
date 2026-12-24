@@ -6,7 +6,7 @@ rm -rf _site && mkdir _site
 for f in index.html instalar.html ms.html 404.html robots.txt sitemap.xml sw.js manifest.webmanifest leo-logo.webp novidade-metas.webp; do
   cp "$f" _site/
 done
-for d in css js icons privacidade termos teste claude; do
+for d in css js fontes icons privacidade termos teste claude; do
   cp -R "$d" _site/
 done
 # Nada de arquivos de desenvolvimento dentro das pastas copiadas.
