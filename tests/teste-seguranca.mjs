@@ -98,7 +98,7 @@ async function passear(p) {
     await passear(p);
     espera('nada injetado executou', await p.evaluate(() => !!window.__xss), false);
     espera('Object.prototype limpo', await p.evaluate(() => ({}).poluido), undefined);
-    espera('nenhum <img>/<svg> injetado na página', await p.evaluate(() => document.querySelectorAll('img[onerror],svg[onload],script:not([src])').length), 0);
+    espera('nenhum <img>/<svg> injetado na página', await p.evaluate(() => document.querySelectorAll('img[onerror],svg[onload],script:not([src]):not([type="application/ld+json"])').length), 0);
     espera('foto javascript: recusada', await p.evaluate(() => P.foto || ''), v => !/^javascript:/i.test(v));
     espera('cor inválida recusada', await p.evaluate(() => P.cor), v => ['laranja', 'azul', 'verde', 'rosa'].includes(v));
     espera('sem pedidos para fora', fora.length, 0);

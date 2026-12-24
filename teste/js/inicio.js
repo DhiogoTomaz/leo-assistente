@@ -2,6 +2,8 @@
    ou der erro ao iniciar, a tela de entrada avisa em vez de ficar pela metade. main.js marca window.leoPronto no fim.
    O aviso mostra qual arquivo falhou, para a pessoa poder mandar um print. */
 (function(){
+  /* site sem login abre sempre claro: marca antes de pintar, para não piscar escuro */
+  try{if(!/"email":"/.test(localStorage.getItem("leo-g")||"")&&!window.Capacitor)document.documentElement.classList.add('t-claro')}catch(e){}
   var falhas=[];
   function nome(u){return String(u||'').split('/').pop().split('?')[0]}
   addEventListener('error',function(e){
