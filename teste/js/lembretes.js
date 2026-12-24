@@ -3,12 +3,12 @@ function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return
  const L=dayItems(k).filter(e=>e.h&&e.id!=='sono').map(e=>({t:clean(e.t),s:mm(e.h),e}));L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
  for(const o of L){const left=o.s-nm,key=k+'|'+o.t+'|'+o.s;if(left>=0&&left<=(o.sleep?0:ant)&&!fired.has(key)){fired.add(key);try{localStorage.setItem('leo-avisos',JSON.stringify([...fired].slice(-200)))}catch{}avisar(o,left);break}}}
 function avisar(o,left){const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+left+' min, às '+fm(o.s):'Começa agora';
- try{if(window.Notification&&Notification.permission==='granted')new Notification('Léo: '+o.t,{body:sub})}catch{}
+ /* com os avisos ligados (avisos-push.js) a notificação já vem por lá */
+ try{if(!avLigado()&&window.Notification&&Notification.permission==='granted')new Notification('Léo: '+o.t,{body:sub})}catch{}
  $('#alt').textContent=o.t;$('#als').textContent=sub;const al=$('#al');al.onclick=null;al.classList.remove('nv-al');al.classList.add('on');chime();try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch{}
  clearTimeout(avisar.t);avisar.t=setTimeout(()=>al.classList.remove('on'),15000);$('#alv').textContent='Ver';$('#alv').onclick=()=>{al.classList.remove('on');if(o.sleep)go('sono');else{sel=ymd(new Date());setView('dia')}}}
 function chime(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=chime.c||(chime.c=new C()),t=c.currentTime;[880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t0=t+i*.18;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.5);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+.55)})}catch{}}
-function permTxt(){const t=$('#s-permt');if(!t)return;const N=window.Notification;t.textContent=!N?'Indisponível aqui. Os avisos aparecem dentro do Léo.':N.permission==='granted'?'Permitidas':N.permission==='denied'?'Bloqueadas. Os avisos aparecem dentro do Léo.':'Toque para permitir'}
-$('#s-perm').onclick=async()=>{try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch{}permTxt();toast(window.Notification&&Notification.permission==='granted'?'Notificações permitidas':'Os avisos vão aparecer dentro do Léo')};
+function permTxt(){if(typeof avTxt==='function')avTxt()}
 $('#s-lem').onchange=e=>{P.lem=e.target.checked;savePrefs(true)};$('#s-ant').onchange=e=>{P.ant=+e.target.value;savePrefs(true)};$('#s-meta').onchange=e=>{P.meta=+e.target.value;savePrefs(true);render()};
 $('#al').addEventListener('click',e=>{if(e.target.id!=='alv')$('#al').classList.remove('on')});
 /* Aviso da atualização 3.6: aparece uma vez e abre a página Novidades */

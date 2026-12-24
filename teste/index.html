@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR" class="solo"><head><meta charset="utf-8"><title>Léo: agenda e assistente pessoal grátis (teste)</title>
 <meta name="claude:search" content="Léo é uma agenda pessoal em formato de aplicativo para iPhone, com tela de entrada, linha do tempo do dia e rotina fixa. Tem Metas: a pessoa escreve o que quer conquistar e o Léo monta um plano e encaixa as sessões nos horários livres da semana, remarcando as perdidas. Permite adicionar e editar compromissos por voz ou texto e organiza frases soltas com IA. Mostra a agenda por dia, semana, mês e ano, com compromissos que se repetem e lembretes. Permite foto de perfil e importar compromissos do Google Agenda ou de arquivo .ics. Tem uma lista de tarefas com prazo que aparecem na agenda, uma página de sono com registro das noites e calculadora de ciclos, e uma análise que otimiza a rotina ponto a ponto. Tem menu lateral, configurações com tema claro ou escuro e cor de destaque, além de termos de uso e política de privacidade. Visual de vidro fosco no estilo iPhone, com topo que se recolhe ao rolar a agenda, luz que segue o cursor, animações suaves e brilho laranja, parecido com um app de calendário ou assistente.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://static.cloudflareinsights.com; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://cloudflareinsights.com https://leo-particular.dhiogotomaz.workers.dev https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://static.cloudflareinsights.com; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://cloudflareinsights.com https://leo-avisos.dhiogotomaz.workers.dev https://leo-particular.dhiogotomaz.workers.dev https://www.googleapis.com https://accounts.google.com/gsi/ https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.sharepoint.com https://*.onedrive.com; frame-src https://accounts.google.com/gsi/; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Agenda e assistente pessoal grátis: fale ou escreva do seu jeito e o Léo organiza compromissos, tarefas, metas e sono. No celular e no computador.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Léo"><meta property="og:locale" content="pt_BR">
@@ -103,11 +103,12 @@
 <label class='it'><span>Reduzir animações</span><input type='checkbox' class='tg' id='s-anim'></label>
 </div>
 <h4>Lembretes</h4><div class='grp'>
-<label class='it'><span>Avisar antes dos compromissos<small>Com o Léo aberto, inclusive a hora de desacelerar para dormir</small></span><input type='checkbox' class='tg' id='s-lem'></label>
+<label class='it'><span>Avisar antes dos compromissos<small>Inclusive a hora de desacelerar para dormir</small></span><input type='checkbox' class='tg' id='s-lem'></label>
 <label class='it'><span>Quanto tempo antes</span><select id='s-ant'><option value='5'>5 min</option><option value='10'>10 min</option><option value='15'>15 min</option><option value='30'>30 min</option><option value='60'>1 hora</option></select></label>
 <label class='it'><span>Convite para fechar o dia<small>Dois minutos à noite para ver o que fez e deixar amanhã pronto</small></span><input type='checkbox' class='tg' id='s-fech'></label>
 <label class='it'><span>Horário do convite</span><select id='s-fh'><option value='18'>18h</option><option value='19'>19h</option><option value='20'>20h</option><option value='21'>21h</option><option value='22'>22h</option><option value='23'>23h</option></select></label>
-<button class='it' id='s-perm'><span>Notificações do navegador<small id='s-permt'></small></span><i data-i='chev'></i></button>
+<label class='it'><span>Avisar com o Léo fechado<small id='s-pusht' aria-live='polite'></small></span><input type='checkbox' class='tg' id='s-push'></label>
+<button class='it' id='s-ptest' hidden><span>Testar um aviso<small>Feche o Léo: ele chega em 1 minuto</small></span><i data-i='chev'></i></button>
 </div>
 <h4>Sono</h4><div class='grp'><label class='it'><span>Meta de sono por noite</span><select id='s-meta'><option value='7'>7h</option><option value='7.5'>7h30</option><option value='8'>8h</option><option value='8.5'>8h30</option><option value='9'>9h</option><option value='9.5'>9h30</option><option value='10'>10h</option></select></label></div>
 <h4>Agenda</h4><div class='grp'>
@@ -226,7 +227,7 @@
 <h5>Plano Particular e pagamento</h5><p>O Léo é gratuito. O plano pago, o Particular, é cobrado pela <a href="https://stripe.com/br/privacy" target="_blank" rel="noopener noreferrer">Stripe</a>, empresa de pagamentos. Quando você abre a tela do Particular ou contrata o plano:</p><ul><li>o app envia ao servidor do Léo (hospedado na Cloudflare) o acesso temporário da sua conta Google, só para confirmar com o Google quem é você. O servidor não guarda esse acesso nem nenhum dado seu;</li><li>o servidor cria ou encontra o seu cadastro na Stripe com o seu <strong>e-mail</strong> e o <strong>número da sua conta Google</strong>, para saber que a assinatura é sua;</li><li>na página de pagamento, a Stripe recebe o que você preencher: nome, telefone, dados do cartão e, se ela pedir, endereço de cobrança. <strong>O Léo nunca vê o número do seu cartão.</strong></li></ul>
 <p>A Stripe guarda esses dados para cobrar a assinatura, emitir recibos e cumprir obrigações legais, conforme a política de privacidade dela. Nada da sua agenda vai para a Stripe ou para o servidor do Léo. No aparelho, o Léo guarda só o estado do plano (se está ativo e até quando) e quais recursos você já experimentou.</p>
 <h5>Hospedagem e serviços de terceiros</h5><p>O site do Léo é entregue pela Cloudflare, que, como todo serviço de hospedagem, recebe o endereço IP e os dados técnicos que o navegador envia ao abrir a página. Para o botão “Continuar com Google” funcionar, o Léo carrega o script de login do Google (<code>accounts.google.com</code>) assim que a página abre, mesmo antes de você entrar. Por isso o Google recebe o endereço IP e os dados que o navegador envia (como cookies de uma conta Google já conectada), conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidade do Google</a>. A foto do perfil do Google também é carregada dos servidores do Google. Para saber quantas pessoas visitam o site, o Léo usa o <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>, que conta visitas sem cookies, sem guardar nada no seu aparelho e sem identificar você: só a página aberta, o país, o tipo de aparelho e o site de onde você veio. Seus compromissos e dados da conta nunca entram nessa contagem, e o app das lojas não usa o contador. O Léo não usa nada disso para publicidade.</p>
-<h5>Lembretes</h5><p>No app de iPhone e Android, os lembretes são agendados no próprio aparelho, como notificações do sistema. Nada é enviado para um servidor para isso.</p>
+<h5>Lembretes</h5><p>No app de iPhone e Android, os lembretes são agendados no próprio aparelho, como notificações do sistema. Nada é enviado para um servidor para isso.</p><p>No site, se você ligar “Avisar com o Léo fechado”, o servidor do Léo (hospedado na Cloudflare) guarda o endereço de aviso que o seu navegador cria para este aparelho e os horários dos próximos avisos. Ele não recebe o título dos compromissos, seu nome nem seu e-mail. O toque passa pelo serviço de avisos do seu navegador (Google, Apple, Mozilla ou Microsoft). Cada horário é apagado depois de usado, e tudo é apagado quando você desliga os avisos ou sai da conta.</p>
 <h5>Léo, organiza e Metas</h5><p>Quando você escreve frases como “amanhã 9h dentista” ou pede para o Léo montar o plano de uma meta, tudo é feito no seu próprio aparelho. O texto não é enviado para nenhum servidor.</p>
 <h5>Ditado por voz</h5><p>Se você tocar no microfone do Léo, sua voz é transformada em texto pelo reconhecimento de voz do seu navegador ou do seu sistema (por exemplo, da Apple ou do Google), que pode enviar o áudio para os servidores dessas empresas, conforme a política de privacidade delas. O Léo recebe só o texto e não guarda o áudio.</p>
 <h5>Importar arquivo .ics</h5><p>Se você importar um arquivo de calendário, o Léo lê o arquivo no próprio aparelho e guarda título, dia e horário de cada evento.</p>
@@ -290,13 +291,13 @@
 <script src='js/leo-local.js?v=3.16.0-t20'></script>
 <script src='js/dados.js?v=3.16.0-t20'></script>
 <script src='js/nativo.js?v=3.16.0-t20'></script>
-<script src='js/core.js?v=3.16.0-t20'></script>
-<script src='js/agenda.js?v=3.16.0-t20'></script>
+<script src='js/core.js?v=3.16.0-t21'></script>
+<script src='js/agenda.js?v=3.16.0-t21'></script>
 <script src='js/navegacao.js?v=3.16.0-t20'></script>
 <script src='js/compromisso.js?v=3.16.0-t20'></script>
 <script src='js/sono.js?v=3.16.0-t20'></script>
 <script src='js/rotina.js?v=3.16.0-t20'></script>
-<script src='js/lembretes.js?v=3.16.0-t20'></script>
+<script src='js/lembretes.js?v=3.16.0-t21'></script>
 <script src='js/perfil.js?v=3.16.0-t20'></script>
 <script src='js/importar.js?v=3.16.0-t20'></script>
 <script src='js/tarefas.js?v=3.16.0-t20'></script>
@@ -309,13 +310,15 @@
 <script src='js/fechar.js?v=3.16.0-t20'></script>
 <script src='js/agora.js?v=3.16.0-t20'></script>
 <script src='js/ditado.js?v=3.16.0-t20'></script>
-<script src='js/conta-nuvem.js?v=3.16.0-t20'></script>
+<script src='js/conta-nuvem.js?v=3.16.0-t21'></script>
 <script src='js/microsoft.js?v=3.16.0-t20'></script>
 <script src='js/fora-app.js?v=3.16.0-t20'></script>
 <script src='js/cores.js?v=3.16.0-t20'></script>
 <script src='js/particular.js?v=3.16.0-t20'></script>
 <script src='js/aviso-app.js?v=3.16.0-t20'></script>
 <script src='js/gatilhos.js?v=3.16.0-t20'></script>
+<script src='js/avisos-banco.js?v=3.16.0-t21'></script>
+<script src='js/avisos-push.js?v=3.16.0-t21'></script>
 <script src='js/main.js?v=3.16.0-t20'></script>
 <script src='js/acessivel.js?v=3.16.0-t20'></script>
 <script src='js/entrada.js?v=3.16.0-t20'></script>
