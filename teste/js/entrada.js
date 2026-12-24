@@ -110,18 +110,27 @@ function monta(){
  cv.addEventListener('webglcontextlost',()=>{l.morto=true;cv.remove();en.classList.add('sem-gl')});
  new ResizeObserver(()=>{l.mede();if(cor)l.pinta(calmo.matches?5:(performance.now()-t0)/1000,calmo.matches)}).observe(en);l.mede();return l}
 
-/* Celulares em 3D: a espessura são camadas empilhadas; o giro vem da rolagem e, no computador, também do mouse */
-for(const a of en.querySelectorAll('.en-p3>.en-apar')){const e=document.createElement('div');e.className='en-esp';for(let i=0;i<9;i++)e.append(document.createElement('i'));a.prepend(e);const b=document.createElement('div');b.className='en-brilho';a.append(b)}
-const rato={x:0,y:0,sx:0,sy:0},heroi=$i('en-heroi'),cena=$i('en-cena'),giro=$i('en-giro'),gira=[...en.querySelectorAll('[data-gira]')],legs=cena?[...cena.querySelectorAll('.en-legs li')]:[],solt=cena?[...cena.querySelectorAll('.en-solto')]:[],fotos=giro?[...giro.querySelectorAll('img')]:[];let passoA=-1;
-const vira=(p,x,y,z,dy=0)=>{const a=p.querySelector('.en-apar');a.style.transform=`translateY(${dy.toFixed(1)}px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg) rotateZ(${z.toFixed(2)}deg)`;a.style.setProperty('--br',(y*2.2).toFixed(1)+'%')};
+/* Celulares em 3D: a espessura são camadas empilhadas; o giro vem da rolagem e, no computador, também do mouse.
+   Os que dão a volta inteira ganham costas laranja com a logo e laterais (.en-lado), senão sumiriam quando vistos de lado */
+for(const p of en.querySelectorAll('.en-p3')){const a=p.querySelector('.en-apar'),volta=p.id==='en-giro'||p.hasAttribute('data-gira'),e=document.createElement('div');e.className='en-esp';for(let i=0;i<9;i++)e.append(document.createElement('i'));
+ if(volta){for(const[d,c]of[[0,1],[.1,.565],[.32,.267],[1,0]])for(const l of['left','right']){const f=document.createElement('b');f.className=d?'en-lado en-miolo':'en-lado';f.style[l]=`calc(var(--raio)*${d} - ${d?14.5:16.5}px)`;f.style.top=f.style.bottom=`calc(var(--raio)*${c} - 1.5px)`;e.append(f)}
+  const c=document.createElement('div');c.className='en-costas';c.innerHTML="<span><i></i><i></i></span><svg viewBox='281 210 532 564' aria-hidden='true'><path d='M347 276V708H503L747 412'/></svg>";e.append(c)}
+ a.prepend(e);const b=document.createElement('div');b.className='en-brilho';a.append(b)}
+const rato={x:0,y:0,sx:0,sy:0},heroi=$i('en-heroi'),cena=$i('en-cena'),giro=$i('en-giro'),gira=[...en.querySelectorAll('[data-gira]')],legs=cena?[...cena.querySelectorAll('.en-legs li')]:[],solt=cena?[...cena.querySelectorAll('.en-solto')]:[],fotos=giro?[...giro.querySelectorAll('img')]:[];let passoA=-1,frenteA=null,rola=-1,tA=0;
+const vira=(p,x,y,z,dy=0)=>{const a=p.querySelector('.en-apar');a.style.transform=`translateY(${dy.toFixed(1)}px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg) rotateZ(${z.toFixed(2)}deg)`;a.style.setProperty('--br',((((y+180)%360+360)%360-180)*2.2).toFixed(1)+'%');
+ // as lâminas de dentro só servem de perfil; fora disso cortariam a tela em faixas
+ a.classList.toggle('perfil',Math.abs(Math.cos(y*Math.PI/180))<.3)};
+// ângulo do celular da cena: fica quase de frente em cada tela e dá uma volta inteira entre uma e outra; a tela troca quando ele está de costas
+const LARG=.3,volta=p=>{const b=lim(1,2,Math.round(p)),d=(p-b)/LARG;if(Math.abs(d)<1)return 360*b-180+160*Math.sin(d*Math.PI/2);const k=Math.min(2,Math.floor(p)),i=k?k+LARG:0,f=k<2?k+1-LARG:3;return 360*k-20+40*(p-i)/(f-i)};
 function cena3d(t){const VH=lg.clientHeight,parado=calmo.matches;rato.sx+=(rato.x-rato.sx)*.08;rato.sy+=(rato.y-rato.sy)*.08;
  if(heroi&&lg.scrollTop<VH*1.3){const s=lg.scrollTop/VH,b=parado?0:Math.sin(t*.9);vira(heroi,13-rato.sy*9-s*16+b*1.2,-27+rato.sx*16+s*26+b*2,7,b*5-s*30)}
- if(cena){const r=cena.getBoundingClientRect();if(r.bottom>-50&&r.top<VH){const p=lim(0,2.999,-r.top/Math.max(1,r.height-VH)*3),k=Math.floor(p),f=p-k,chega=macio(1-r.top/VH);
-   if(k!==passoA){passoA=k;legs.forEach((e,i)=>e.classList.toggle('ve',i===k));fotos.forEach((e,i)=>e.classList.toggle('ve',i===k));solt.forEach((e,i)=>e.classList.toggle('ve',(i>>1)===k))}
-   // cada tela entra girada para um lado e sai para o outro, sempre com um respiro de frente
-   const lado=k%2?1:-1,sai=k<2?macio((f-.72)/.28):0,entra=k>0?1-macio(f/.28):0,y=parado?-16:lado*(20-34*f)+rato.sx*12+(entra+sai)*lado*0;
-   vira(giro,parado?6:lim(-4,46,7+(1-chega)*42)-rato.sy*6,y+(parado?0:(entra*-lado+sai*lado*-1)*34),parado?2:lado*-2.5*(1-2*f),parado?0:(1-chega)*60+Math.sin(t)*4)}}
- for(const e of gira){const r=e.getBoundingClientRect();if(r.bottom>-80&&r.top<VH+80){const p=lim(-1,1,(r.top+r.height/2-VH/2)/(VH*.75));vira(e,parado?6:8+p*20-rato.sy*6,parado?18:24+p*-34+rato.sx*12,-3,parado?0:Math.sin(t*.9)*4)}}}
+ if(cena){const r=cena.getBoundingClientRect();if(r.bottom>-50&&r.top<VH){const alvoP=lim(0,2.999,-r.top/Math.max(1,r.height-VH)*3),dt=lim(0,.1,t-tA);tA=t;
+   // o giro tem peso: segue a rolagem com um pequeno atraso
+   rola=parado||rola<0?alvoP:rola+(alvoP-rola)*(1-Math.exp(-dt*9));
+   const p=rola,k=Math.floor(p),chega=macio(1-r.top/VH),ang=volta(p)-(1-chega)*200,frente=chega>.8&&Math.cos(ang*Math.PI/180)>.8;
+   if(k!==passoA||frente!==frenteA){passoA=k;frenteA=frente;legs.forEach((e,i)=>e.classList.toggle('ve',i===k));fotos.forEach((e,i)=>e.classList.toggle('ve',i===k));solt.forEach((e,i)=>e.classList.toggle('ve',(frente||parado)&&(i>>1)===k))}
+   vira(giro,parado?6:7+(1-chega)*16-rato.sy*6,parado?-16:ang+rato.sx*12,parado?2:-2.5,parado?0:(1-chega)*60+Math.sin(t)*4)}else rola=-1}
+ for(const e of gira){const r=e.getBoundingClientRect();if(r.bottom>-80&&r.top<VH+80){const p=lim(-1,1,(r.top+r.height/2-VH/2)/(VH*.75));vira(e,parado?6:8+p*20-rato.sy*6,parado?18:24+p*-34-200*macio((p-.05)/.7)+rato.sx*12,-3,parado?0:Math.sin(t*.9)*4)}}}
 /* o que vai surgindo na rolagem */
 const apar=[...en.querySelectorAll('[data-ap]')];
 if(!calmo.matches&&'IntersectionObserver'in window){en.classList.add('surge');const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');ob.unobserve(e.target)}}),{root:lg,rootMargin:'0px 0px -12% 0px'});apar.forEach(e=>ob.observe(e))}
