@@ -85,7 +85,8 @@ const driveFalso = (ctx, nuvem) => ctx.route(/www\.googleapis\.com/, async r => 
   // Metas (plano local)
   await go('metas'); await page.fill('#metas-b textarea', 'Correr 5 km até março, 3 vezes por semana à noite'); await click('#metas-b .btn.pri');
   await page.waitForTimeout(400); await click('#metas-b .btn.pri'); await page.waitForTimeout(500);
-  espera('metas', await page.locator('#toast').textContent(), /^Pronto! 3 sessões/); await shot('06-metas'); await back();
+  espera('metas', await page.locator('#toast').textContent(), /^Pronto! 3 sessões/); await page.waitForSelector('#sh9.on'); await shot('06-metas'); await back(); // fecha o cartão da meta
+  await back();
   // Sono
   await go('sono'); await page.fill('#sh-a', '22:30'); await page.fill('#sh-b', '06:30'); await click('#sh-ok');
   espera('sono', await page.locator('#toast').textContent(), 'Horário de sono salvo: 8h por noite'); await page.fill('#sl-a', '23:00'); await page.fill('#sl-b', '07:00'); await click('#sl-q button[data-v="3"]'); await click('#sl-ok');
