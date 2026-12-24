@@ -16,6 +16,7 @@
 export const PRECOS = { mensal: 'particular_mensal', anual: 'particular_anual' };
 // Sem teste grátis no pagamento (o preço é baixo): no app cada recurso do Particular pode ser experimentado uma vez.
 export const DIAS_TESTE = 0;
+export const PIX_MAXIMO = 6990; // centavos: o preço do plano anual
 /* A página de pagamento com a cara do Léo, na cor que a pessoa usa no app. Só cores desta lista (nada vem solto do app). */
 export const LOGO = 'file_1Un46BA4O04ZzTsXdJ0M76Ed'; // arquivo da conta real (Checkout Studio)
 export const CORES = {
@@ -190,6 +191,10 @@ export function paramsCheckout({ cus, sub, preco, jaTestou, base, cor, plano }) 
     automatic_tax: { enabled: 'false' },
     allow_promotion_codes: 'false',
     payment_method_collection: 'always',
+    // Cartão e Pix. Em assinatura a Stripe só mostra o Pix (Pix Automático) se ele for pedido aqui; ligado só no painel, não aparece.
+    allowed_payment_method_types: { 0: 'card', 1: 'pix' },
+    // No Pix a pessoa autoriza no banco um valor máximo por mês. R$ 69,90 cobre o mensal e a troca para o anual (sem isto o padrão é R$ 400).
+    payment_method_options: { pix: { mandate_options: { amount: PIX_MAXIMO, payment_schedule: 'monthly' } } },
     submit_type: 'auto',
     name_collection: { individual: { enabled: 'true' } },
     integration_identifier: 'hosted_web_0001',
