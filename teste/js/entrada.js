@@ -3,7 +3,7 @@
    O líquido reage: a borda é puxada pelo dedo ou mouse, o toque faz ondas e solta gotas, a rolagem estica os pingos.
    Só desenha com a tela de entrada aberta; sem WebGL fica o degradê, e com "reduzir movimento" fica parado. */
 (function(){
-const NG=20,NO=4,NB=3,FS=`precision highp float;uniform float D,T,S,Q,W,E,H,N,K,V;uniform vec2 R,B[${NB}];uniform vec3 A,Bc,C;uniform vec4 G[${NG}],O[${NO}],M,Z;
+const NG=28,NO=4,NB=3,FS=`precision highp float;uniform float D,T,S,Q,W,E,H,N,K,V;uniform vec2 R,B[${NB}];uniform vec3 A,Bc,C;uniform vec4 G[${NG}],O[${NO}],M,Z;
 float smi(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*h*k/6.;}
 float cap(vec2 p,vec2 a,vec2 b,float r1,float r2){vec2 q=p-a,e=b-a;float h=clamp(dot(q,e)/max(dot(e,e),1.),0.,1.);return length(q-e*h)-mix(r1,r2,h);}
 float mar(float x,float f){float w=x/S;return S*(17.*sin(w*.0115+1.1+f+T*.5)+9.*sin(w*.026+f*2.-T*.7)+4.*sin(w*.047+T*.9));}
@@ -61,7 +61,7 @@ function monta(){
  const at=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0);
  const u={};for(const n of ['R','D','T','S','Q','W','E','H','N','K','V','B','A','Bc','C','G','O','M','Z'])u[n]=g.getUniformLocation(pr,n);
  en.prepend(cv);
- const topo=en.querySelector('[data-liq=topo]'),meio=en.querySelector('[data-liq=meio]'),pe=en.querySelector('[data-liq=pe]'),giro=$i('en-giro'),LONGE=1e5;
+ const topo=en.querySelector('[data-liq=topo]'),meio=en.querySelector('[data-liq=meio]'),pe=en.querySelector('[data-liq=pe]'),giro=$i('en-giro'),LONGE=1e5,cenaL=$i('en-cena'),H1=()=>lg.clientHeight,SOBE=[[.08,15],[.93,10],[.9,21],[.06,9],[.13,19],[.95,13],[.05,12],[.9,17],[.94,8],[.07,22],[.92,12],[.12,10],[.06,16],[.95,20],[.88,9],[.08,13]];
  let W=0,H=0,VH=0,CH=0,D=1,S=1,mx=[],pingos=[],TH=0;
  const ptr={x:0,y:0,tx:0,ty:0,vx:0,vy:0,r:0,on:0,a:0},ondas=[],gotas=[],est={y:0,v:0,x:0,vx:0};
  // borda do líquido mais perto de um ponto: [y, sentido em que o líquido termina (1 para baixo, -1 para cima)]
@@ -101,6 +101,8 @@ function monta(){
    mx.forEach((b,i)=>bs.set(i?b:[b[0],b[1]*q-60*(1-q)],i*2));
    for(const[i,[x,b,y,r,k,at]]of pingos.entries()){const m=fixo||at<0?1:io((t-.7-at*.12)/1.6),E=at<0?b:bs[1];if(!perto(E)||n>=NG)continue;
     const yy=E+y*m*(1+est.y*(k?1:1.25)*(y<0?-1:1))+(k?5:7)*Math.sin(t*.7+i*1.7);f.set([x*W+(k?0:4*Math.sin(t*.8+i)),k?E-30*S:yy,yy,r*S*(k?1:m)],n++*4)}
+   // gotas espalhadas na cena do celular: estão presas à página, então sobem junto com o dedo e mostram que ela está rolando
+   if(cenaL){const a=cenaL.offsetTop,h=cenaL.offsetHeight,de=W>H1()?.5:0;SOBE.forEach(([x,r],i)=>{const y=a+h*(.1+.86*i/(SOBE.length-1));if(n<NG&&y>y0-90*S&&y<y0+VH+90*S)f.set([(de+(1-de)*x)*W+5*Math.sin(t*.8+i*2),y,y,r*S],n++*4)})}
    for(const o of gotas)if(n<NG&&perto(o.y))f.set([o.x,o.y,o.y,o.r*Math.min(1,(2.2-o.t)*2)],n++*4);
    ondas.forEach((o,i)=>o4.set(o,i*4));
    // poça atrás do celular que gira: cresce quando ele chega
@@ -116,7 +118,7 @@ for(const p of en.querySelectorAll('.en-p3')){const a=p.querySelector('.en-apar'
  if(volta){for(const[d,c]of[[0,1],[.1,.565],[.32,.267],[1,0]])for(const l of['left','right']){const f=document.createElement('b');f.className=d?'en-lado en-miolo':'en-lado';f.style[l]=`calc(var(--raio)*${d} - ${d?14.5:16.5}px)`;f.style.top=f.style.bottom=`calc(var(--raio)*${c} - 1.5px)`;e.append(f)}
   const c=document.createElement('div');c.className='en-costas';c.innerHTML="<span><i></i><i></i></span><svg viewBox='281 210 532 564' aria-hidden='true'><path d='M347 276V708H503L747 412'/></svg>";e.append(c)}
  a.prepend(e);const b=document.createElement('div');b.className='en-brilho';a.append(b)}
-const rato={x:0,y:0,sx:0,sy:0},heroi=$i('en-heroi'),cena=$i('en-cena'),giro=$i('en-giro'),gira=[...en.querySelectorAll('[data-gira]')],legs=cena?[...cena.querySelectorAll('.en-legs li')]:[],solt=cena?[...cena.querySelectorAll('.en-solto')]:[],fotos=giro?[...giro.querySelectorAll('img')]:[];let passoA=-1,frenteA=null,rola=-1,tA=0;
+const rato={x:0,y:0,sx:0,sy:0},heroi=$i('en-heroi'),cena=$i('en-cena'),giro=$i('en-giro'),gira=[...en.querySelectorAll('[data-gira]')],legs=cena?[...cena.querySelectorAll('.en-legs li')]:[],solt=cena?[...cena.querySelectorAll('.en-solto')]:[],fotos=giro?[...giro.querySelectorAll('img')]:[];const tits=cena?[...cena.querySelectorAll('.en-tits h2')]:[],trilho=cena?[...cena.querySelectorAll('.en-trilho i')]:[];let passoA=-1,frenteA=null,rola=-1,tA=0;
 const vira=(p,x,y,z,dy=0)=>{const a=p.querySelector('.en-apar');a.style.transform=`translateY(${dy.toFixed(1)}px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg) rotateZ(${z.toFixed(2)}deg)`;a.style.setProperty('--br',((((y+180)%360+360)%360-180)*2.2).toFixed(1)+'%');
  // as lâminas de dentro só servem de perfil; fora disso cortariam a tela em faixas
  a.classList.toggle('perfil',Math.abs(Math.cos(y*Math.PI/180))<.3)};
@@ -124,11 +126,15 @@ const vira=(p,x,y,z,dy=0)=>{const a=p.querySelector('.en-apar');a.style.transfor
 const LARG=.3,volta=p=>{const b=lim(1,2,Math.round(p)),d=(p-b)/LARG;if(Math.abs(d)<1)return 360*b-180+160*Math.sin(d*Math.PI/2);const k=Math.min(2,Math.floor(p)),i=k?k+LARG:0,f=k<2?k+1-LARG:3;return 360*k-20+40*(p-i)/(f-i)};
 function cena3d(t){const VH=lg.clientHeight,parado=calmo.matches;rato.sx+=(rato.x-rato.sx)*.08;rato.sy+=(rato.y-rato.sy)*.08;
  if(heroi&&lg.scrollTop<VH*1.3){const s=lg.scrollTop/VH,b=parado?0:Math.sin(t*.9);vira(heroi,13-rato.sy*9-s*16+b*1.2,-27+rato.sx*16+s*26+b*2,7,b*5-s*30)}
- if(cena){const r=cena.getBoundingClientRect();if(r.bottom>-50&&r.top<VH){const alvoP=lim(0,2.999,-r.top/Math.max(1,r.height-VH)*3),dt=lim(0,.1,t-tA);tA=t;
+ if(cena){const r=cena.getBoundingClientRect();if(r.bottom>-50&&r.top<VH){const alvoP=.25+2.5*lim(0,1,-r.top/Math.max(1,r.height-VH)),dt=lim(0,.1,t-tA);tA=t;
    // o giro tem peso: segue a rolagem com um pequeno atraso
    rola=parado||rola<0?alvoP:rola+(alvoP-rola)*(1-Math.exp(-dt*9));
    const p=rola,k=Math.floor(p),chega=macio(1-r.top/VH),ang=volta(p)-(1-chega)*200,frente=chega>.8&&Math.cos(ang*Math.PI/180)>.8;
-   if(k!==passoA||frente!==frenteA){passoA=k;frenteA=frente;legs.forEach((e,i)=>e.classList.toggle('ve',i===k));fotos.forEach((e,i)=>e.classList.toggle('ve',i===k));solt.forEach((e,i)=>e.classList.toggle('ve',(frente||parado)&&(i>>1)===k))}
+   if(k!==passoA||frente!==frenteA){passoA=k;frenteA=frente;[...legs,...tits].forEach((e,i)=>e.classList.toggle('ve',i%3===k));fotos.forEach((e,i)=>e.classList.toggle('ve',i===k));solt.forEach((e,i)=>e.classList.toggle('ve',(frente||parado)&&(i>>1)===k))}
+   // título e legenda sobem com a rolagem o tempo todo: um sai por cima enquanto o próximo chega por baixo
+   const anda=(e,i,curto,longo)=>{const d=p-i-.5,m=Math.max(0,Math.abs(d)-.25)/.25;if(parado){e.style.transform=e.style.opacity='';return}e.style.opacity=lim(0,1,1.25-m*1.35).toFixed(3);e.style.transform=`translateY(${(-(d*curto+Math.sign(d)*m*longo)*VH).toFixed(1)}px)`};
+   tits.forEach((e,i)=>anda(e,i,.1,.14));legs.forEach((e,i)=>anda(e,i,.1,.12));
+   trilho.forEach((e,i)=>{e.style.transform=`scaleY(${lim(0,1,i===0?(p-.25)/.75:i===2?(p-2)/.75:p-i).toFixed(3)})`});
    vira(giro,parado?6:7+(1-chega)*16-rato.sy*6,parado?-16:ang+rato.sx*12,parado?2:-2.5,parado?0:(1-chega)*60+Math.sin(t)*4)}else rola=-1}
  for(const e of gira){const r=e.getBoundingClientRect();if(r.bottom>-80&&r.top<VH+80){const p=lim(-1,1,(r.top+r.height/2-VH/2)/(VH*.75));vira(e,parado?6:8+p*20-rato.sy*6,parado?18:24+p*-34-200*macio((p-.05)/.7)+rato.sx*12,-3,parado?0:Math.sin(t*.9)*4)}}}
 /* o que vai surgindo na rolagem */
