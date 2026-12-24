@@ -71,9 +71,8 @@ test(`Léo organiza (${onde}): número que não é hora fica no título`, () => 
   for (const frase of ['Ligar para as duas irmãs', 'Pagar as três contas', 'Ir a uma festa', 'Estudar três horas', 'Curso de quinze horas', 'Ler vinte e três páginas', 'Tomar remédio de oito em oito horas'])
     assert.deepEqual(M.leoParse(frase, agora, '2026-12-09'), [{ t: frase, d: '2026-12-09', h: '', f: '' }], frase);
 });
-}
 
-test('Léo organiza (teste): tempo a partir de agora, dia da semana que vem e dia por extenso', () => {
+test(`Léo organiza (${onde}): tempo a partir de agora, dia da semana que vem e dia por extenso`, () => {
   const qui = new Date('2026-12-24T08:40:00'), casos = {
     'ligar pro João daqui 2 horas': ['Ligar pro João', '2026-12-24', '10:40'], 'ligar pro João daqui a 2 horas': ['Ligar pro João', '2026-12-24', '10:40'],
     'tirar o bolo do forno daqui a 40 minutos': ['Tirar o bolo do forno', '2026-12-24', '09:20'], 'remédio daqui a meia hora': ['Remédio', '2026-12-24', '09:10'],
@@ -82,10 +81,11 @@ test('Léo organiza (teste): tempo a partir de agora, dia da semana que vem e di
     'aniversário da vó dia doze': ['Aniversário da vó', '2027-01-12', ''], 'pagar a luz dia vinte e cinco às 9h': ['Pagar a luz', '2026-12-25', '09:00'],
     'correr 5 km em 30 minutos': ['Correr 5 km em 30 minutos', '2026-12-24', ''], 'viagem daqui a 3 dias': ['Viagem', '2026-12-27', ''], 'tomar remédio de 8 em 8 horas': ['Tomar remédio de 8 em 8 horas', '2026-12-24', '']
   };
-  for (const [frase, r] of Object.entries(casos)) assert.deepEqual(T.leoParse(frase, qui, '2026-12-24').map(e => [e.t, e.d, e.h]), [r], frase);
+  for (const [frase, r] of Object.entries(casos)) assert.deepEqual(M.leoParse(frase, qui, '2026-12-24').map(e => [e.t, e.d, e.h]), [r], frase);
   // perto da meia-noite, vira o dia
-  assert.deepEqual(T.leoParse('ligar daqui a 2 horas', new Date('2026-12-27T23:10:00')).map(e => [e.d, e.h]), [['2026-12-28', '01:10']]);
+  assert.deepEqual(M.leoParse('ligar daqui a 2 horas', new Date('2026-12-27T23:10:00')).map(e => [e.d, e.h]), [['2026-12-28', '01:10']]);
 });
+}
 
 test('Plano de metas local', () => {
   const p = L.leoPlan('Correr 5 km até março, 3 vezes por semana à noite', agora);

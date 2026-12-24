@@ -78,7 +78,7 @@ function gCard(g,i){const s=gStats(g),t0=ymd(new Date()),n=+g.n||3,c=h('div','gm
  pl.onclick=async()=>{const n2=await gPlan(g);toast(n2?plural(n2,'sessão encaixada','sessões encaixadas'):g.pz?'A meta está pausada':'Sua semana já está completa para esta meta');metasView()};
  pz.onclick=async()=>{g.pz=!g.pz;if(g.pz)await delMany(gSess(g.id).filter(e=>!e.gd&&e.d>=t0).map(e=>e.id));saveMeta();if(!g.pz)await gPlan(g);toast(g.pz?'Meta pausada. As próximas sessões saíram da agenda.':'Meta retomada');metasView()};
  rm.onclick=()=>scope('Apagar a meta “'+g.t+'”?','Apagar meta',async()=>{await delMany(gSess(g.id).filter(e=>!e.gd).map(e=>e.id));meta.goals=(meta.goals||[]).filter(x=>x.id!==g.id);saveMeta();metasView()});
- if(!g.pz)a.append(pl);a.append(pz,rm);c.append(a);if(!g.pz){const pm=h('button','btn ghost gm-pm','Compartilhar em um cartão');pm.onclick=()=>pmAbre(g);c.append(pm)}return c}
+ if(!g.pz)a.append(pl);a.append(pz,rm);c.append(a);if(!g.pz&&pmTem()){const pm=h('button','btn ghost gm-pm','Compartilhar em um cartão');pm.onclick=()=>pmAbre(g);c.append(pm)}return c}
 function metasView(){const b=$('#metas-b');if(!b)return;b.replaceChildren();const G=meta.goals||[];
  if(!G.length&&!gd){const hr=h('div','gm-hero');hr.append(h('b',0,'Você diz o que quer conquistar. O Léo acha o tempo.'),h('p',0,'Conte sua meta, como passar numa prova ou começar a correr. O Léo monta o plano, encaixa as sessões nos seus horários livres, avisa na hora e remarca quando a vida acontece.'));b.append(hr)}
  if(gd||!G.length)gForm(b);else{const nb=h('button','btn pri gm-add','＋ Nova meta');nb.onclick=()=>{gphi++;gd={step:1};metasView();const t=$('#metas-b textarea');if(t)t.focus()};b.append(nb)}

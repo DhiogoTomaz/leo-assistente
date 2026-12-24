@@ -24,7 +24,9 @@ async function pmDesenha(g){
  c.textAlign='left';if(lg.naturalWidth)c.drawImage(lg,X,1706,92,92);c.fillStyle='#fff';c.font='600 42px '+F;c.fillText('leoassistente.com',X+118,1767);
  return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('imagem')),'image/png'))}
 function pmFecha(){$('#sh9').classList.remove('on')}
-async function pmAbre(g,nova){pmG=g;pmF=null;const im=$('#pm-im'),ok=$('#pm-ok');ok.disabled=true;im.hidden=true;
+/* no app instalado não há download: sem compartilhamento de arquivos, o cartão nem aparece */
+function pmTem(){if(typeof LEO_NATIVO==='undefined'||!LEO_NATIVO)return true;try{return!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))}catch{return false}}
+async function pmAbre(g,nova){if(!pmTem())return;pmG=g;pmF=null;const im=$('#pm-im'),ok=$('#pm-ok');ok.disabled=true;im.hidden=true;
  $('#pm-t').textContent=nova?(/promessa/.test(pmFrase())?'Promessa com dia e hora':'Meta com dia e hora'):'Cartão da meta';$('#pm-p').textContent=nova?'Pronto! '+plural(nova,'sessão encaixada','sessões encaixadas')+' nos próximos 7 dias. Quer contar para alguém?':'Uma imagem pronta para stories e WhatsApp.';
  try{const b=await pmDesenha(g);if(pmG!==g)return;pmF=new File([b],'minha-meta-leo.png',{type:'image/png'});if(pmU)URL.revokeObjectURL(pmU);pmU=URL.createObjectURL(b);im.src=pmU;im.alt=pmFrase()+': '+g.t+'. '+pmRitmo(g)+'.';im.hidden=false;ok.disabled=false;
   $('#pm-ok').textContent=pmPode()?'Compartilhar cartão':'Baixar cartão'}catch{if(!nova)toast('Não consegui montar o cartão agora');return}
