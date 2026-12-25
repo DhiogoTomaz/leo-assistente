@@ -2,7 +2,7 @@ function render(){if(typeof avPedir==='function')avPedir();if(!$('#home').classL
  $('#hi').textContent=(hr<5||hr>=18?'Boa noite':hr<12?'Bom dia':'Boa tarde')+',';
  const V=['dia','semana','mes','ano'];$('#vw').style.setProperty('--i',V.indexOf(view));$$('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
  let t='',s='',cur=false;const cnt=(a,b)=>Object.values(occ(a,b)).reduce((x,y)=>x+y,0);
- if(view==='dia'){const L=vis(dayItems(sel));t=sel===today?'Hoje':cap(sd.toLocaleDateString('pt-BR',{weekday:'long'}));s=sd.getDate()+' de '+MES[m]+', '+(L.length?plural(L.length,'compromisso','compromissos'):'dia livre');cur=sel===today}
+ if(view==='dia'){const L=vis(dayItems(sel));t=sel===today?'Hoje':cap(sd.toLocaleDateString('pt-BR',{weekday:'long'}));s=sd.getDate()+' de '+MES[m]+', '+(ferDia(sel).length?ferDia(sel)[0].t:L.length?plural(L.length,'compromisso','compromissos'):'dia livre');cur=sel===today}
  else if(view==='semana'){const a=wkStart(sel),A=new Date(a+'T12:00'),B=new Date(addD(a,6)+'T12:00');t=A.getMonth()===B.getMonth()?A.getDate()+' a '+B.getDate()+' de '+MES[B.getMonth()]:A.getDate()+' '+MES[A.getMonth()].slice(0,3)+' a '+B.getDate()+' '+MES[B.getMonth()].slice(0,3);const c=cnt(a,addD(a,6));s=B.getFullYear()+', '+(c?plural(c,'compromisso marcado','compromissos marcados'):'só a rotina');cur=wkStart(today)===a}
  else if(view==='mes'){const p=y+'-'+String(m+1).padStart(2,'0'),c=cnt(p+'-01',ymd(new Date(y,m+1,0)));t=cap(MES[m]);s=y+', '+(c?plural(c,'compromisso marcado','compromissos marcados'):'só a rotina');cur=today.startsWith(p)}
  else{const c=cnt(y+'-01-01',y+'-12-31');t=String(y);s=c?plural(c,'compromisso marcado','compromissos marcados'):'Nenhum compromisso marcado ainda';cur=today.startsWith(y+'-')}
@@ -13,34 +13,37 @@ function render(){if(typeof avPedir==='function')avPedir();if(!$('#home').classL
   b.append(h('small',0,d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')),h('b',0,d.getDate()));if(evOn(k).length)b.append(h('i'));b.onclick=()=>{if(k===sel)return;dir=k>sel?1:-1;sel=k;anim=1;grid.last=null;render()};ds.append(b)}}
  const l=$('#list'),st=l.scrollTop;l.replaceChildren();l.classList.toggle('still',!anim);
  if(anim){$('#home').classList.remove('mn');l.classList.remove('in','l','r');void l.offsetWidth;l.classList.add('in');if(dir)l.classList.add(dir>0?'r':'l')}
- if(view==='dia'){const L=dayItems(sel),t0=ymd(new Date()),PT=new Set(evOn(sel).filter(e=>e.tk).map(e=>e.tk)),TK=(meta.tasks||[]).filter(x=>!x.ok&&!PT.has(x.id)&&x.d&&(x.d===sel||(sel===t0&&x.d<t0)));TK.forEach(x=>{const c=h('button','chip tkc',(x.d<sel?'⏰ ':'📋 ')+x.t);c.onclick=()=>go('tar');l.append(c)});grid(L,l,st,!L.some(e=>!e.r)&&!TK.length)}
+ if(view==='dia'){const L=dayItems(sel),t0=ymd(new Date()),PT=new Set(evOn(sel).filter(e=>e.tk).map(e=>e.tk)),TK=(meta.tasks||[]).filter(x=>!x.ok&&!PT.has(x.id)&&x.d&&(x.d===sel||(sel===t0&&x.d<t0)));ferDia(sel).forEach(x=>l.append(ferTag(x)));TK.forEach(x=>{const c=h('button','chip tkc',(x.d<sel?'⏰ ':'📋 ')+x.t);c.onclick=()=>go('tar');l.append(c)});grid(L,l,st,!L.some(e=>!e.r)&&!TK.length)}
  else{if(view==='semana')weekView(l);else if(view==='mes')monthView(l);else yearView(l);l.scrollTop=anim?0:st}
  anim=0;dir=0;setTimeout(gKeep,0)}
 function rowOf(e,btn){const r=h(btn?'button':'div','row'),dt=h('i');dt.style.setProperty('--c',cc(e));r.append(h('time',0,e.h||'—'),dt,h('span',0,clean(e.t)));if(btn)r.onclick=()=>openSheet(true,e);return r}
 function weekView(l){const a=wkStart(sel),n=new Date(),today=ymd(n),nm=n.getHours()*60+n.getMinutes(),w=h('div','wk');
  for(let i=0;i<7;i++){const k=addD(a,i),d=new Date(k+'T12:00'),L=dayItems(k),c=h('button','wd'+(k===today?' t':''));c.style.animationDelay=i*.05+'s';
   const hd=h('div','wd-h');hd.append(h('b',0,k===today?'Hoje':cap(d.toLocaleDateString('pt-BR',{weekday:'long'}))),h('span',0,d.getDate()+' de '+MES[d.getMonth()].slice(0,3)));
+  const fr=h('div','fers');ferDia(k).forEach(x=>fr.append(ferTag(x)));if(fr.firstChild)c.classList.add('ferd');
   const bar=h('div','bar');L.filter(e=>e.h).forEach(e=>{const s=mm(e.h),f=Math.min(e.f?mm(e.f):s+60,1440),x=h('i');x.style.left=s/14.4+'%';x.style.width=Math.max((f-s)/14.4,.8)+'%';x.style.setProperty('--c',cc(e));bar.append(x)});
   if(k===today){const x=h('i','nw');x.style.left=nm/14.4+'%';bar.append(x)}
   const V=vis(L).sort(byH),ls=h('div','wd-l');V.slice(0,4).forEach(e=>ls.append(rowOf(e)));if(V.length>4)ls.append(h('span','more','+ '+(V.length-4)+' mais'));if(!V.length)ls.append(h('span','more','Dia livre'));
-  c.append(hd,bar,ls);c.onclick=()=>{sel=k;setView('dia')};w.append(c)}
+  c.append(hd);if(fr.firstChild)c.append(fr);c.append(bar,ls);c.onclick=()=>{sel=k;setView('dia')};w.append(c)}
  l.append(w)}
 function monthView(l){const sd=new Date(sel+'T12:00'),y=sd.getFullYear(),m=sd.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),cells=Math.ceil((f+dim)/7)*7,today=ymd(new Date());
  const box=h('div','mo'),wh=h('div','mo-w');['D','S','T','Q','Q','S','S'].forEach(x=>wh.append(h('span',0,x)));const g=h('div','mo-g');
- for(let i=0;i<cells;i++){const d=new Date(y,m,1-f+i),k=ymd(d),out=d.getMonth()!==m,b=h('button','mc'+(out?' o':'')+(k===today?' t':'')+(k===sel?' a':''));b.style.animationDelay=i*.008+'s';b.setAttribute('aria-label',d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'}));
+ for(let i=0;i<cells;i++){const d=new Date(y,m,1-f+i),k=ymd(d),out=d.getMonth()!==m,FR=out?[]:ferDia(k),b=h('button','mc'+(out?' o':'')+(FR.some(x=>x.k==='n')?' fn':FR.some(x=>x.k==='p')?' fp':'')+(k===today?' t':'')+(k===sel?' a':''));b.style.animationDelay=i*.008+'s';b.setAttribute('aria-label',[d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'}),...FR.map(x=>x.t)].join(', '));
   const dots=h('span','dots');[...new Set(evOn(k).map(cc))].slice(0,3).forEach(c=>{const x=h('i');x.style.setProperty('--c',c);dots.append(x)});b.append(h('b',0,d.getDate()),dots);
   b.onclick=()=>{if(k===sel){setView('dia');return}if(out){dir=k>sel?1:-1;anim=1}sel=k;render()};g.append(b)}
  box.append(wh,g);
  const L=vis(dayItems(sel)).sort(byH),ag=h('div','agl'),hd=h('div','agl-h'),ab=h('button','cap','Abrir dia');ab.onclick=()=>setView('dia');
  hd.append(h('b',0,cap(sd.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))),ab);ag.append(hd);
- if(!L.length)ag.append(h('p','more','Dia livre.'));L.forEach(e=>ag.append(rowOf(e,1)));l.append(box,ag)}
+ if(!L.length)ag.append(h('p','more','Dia livre.'));L.forEach(e=>ag.append(rowOf(e,1)));l.append(box,...ferMes(y,m),ag)}
+/* lista dos feriados do mês, para planejar os dias de folga */
+function ferMes(y,m){const p=y+'-'+String(m+1).padStart(2,'0'),F=leoFeriados(y),K=P.fer===false?[]:Object.keys(F).filter(k=>k.startsWith(p)).sort();if(!K.length)return[];const c=h('div','agl ferm');K.forEach(k=>F[k].forEach(x=>{const d=new Date(k+'T12:00'),r=h('button','row');r.append(h('time',0,d.getDate()+' '+DN[d.getDay()]),h('i','fi '+x.k),h('span',0,x.t),h('small',0,x.k==='n'?'feriado':x.k==='p'?'facultativo':''));r.onclick=()=>{sel=k;render()};c.append(r)}));return[c]}
 /* quantos compromissos (contando as repetições) caem em cada dia de a até b: {AAAA-MM-DD: n} */
 function occ(a,b){const E={},K=[];for(let k=a;k<=b;k=addD(k,1))K.push([k,new Date(k+'T12:00').getDay()]);
- for(const e of ev){if(!e.w){if(e.d>=a&&e.d<=b)E[e.d]=(E[e.d]||0)+1;continue}if(e.d>b)continue;const X=e.x&&e.x.length?new Set(e.x):null;for(const[k,wd]of K)if(k>=e.d&&e.w.includes(wd)&&!(X&&X.has(k)))E[k]=(E[k]||0)+1}return E}
+ for(const e of ev){if(e.dm){for(const[k]of K)if(k>=e.d&&noMes(e,k)&&!(e.x||[]).includes(k))E[k]=(E[k]||0)+1;continue}if(!e.w){if(e.d>=a&&e.d<=b)E[e.d]=(E[e.d]||0)+1;continue}if(e.d>b)continue;const X=e.x&&e.x.length?new Set(e.x):null;for(const[k,wd]of K)if(k>=e.d&&e.w.includes(wd)&&!(X&&X.has(k)))E[k]=(E[k]||0)+1}return E}
 function yearView(l){const y=new Date(sel+'T12:00').getFullYear(),n=new Date(),today=ymd(n),E=occ(y+'-01-01',y+'-12-31');const g=h('div','yr');
  for(let m=0;m<12;m++){const cur=y===n.getFullYear()&&m===n.getMonth(),c=h('button','ym'+(cur?' cur':''));c.style.animationDelay=m*.035+'s';
   const mg=h('div','ym-g'),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let k2=0;for(let i=0;i<f;i++)mg.append(h('span','x'));
-  for(let d=1;d<=dim;d++){const k=ymd(new Date(y,m,d));k2+=E[k]||0;mg.append(h('span',(E[k]?'e':'')+(k===today?' t':'')))}
+  for(let d=1;d<=dim;d++){const k=ymd(new Date(y,m,d));k2+=E[k]||0;mg.append(h('span',(E[k]?'e':'')+(ferDia(k).some(x=>x.k==='n')?' f':'')+(k===today?' t':'')))}
   c.append(h('b',0,cap(MES[m])),mg,h('small',0,k2?plural(k2,'compromisso','compromissos'):'Livre'));c.onclick=()=>{sel=cur?today:ymd(new Date(y,m,1));setView('mes')};g.append(c)}
  l.append(g)}
 function setView(v){view=v;anim=1;grid.last=null;render()}

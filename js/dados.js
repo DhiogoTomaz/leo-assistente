@@ -172,7 +172,7 @@ function leoLimpaPrefs(p) {
   var sn = function (k) { if (k in o && typeof o[k] !== 'boolean') o[k] = !!o[k]; };
   if ('nome' in o) o.nome = leoTexto(o.nome, 60);
   um('tema', ['auto', 'claro', 'escuro']); um('cor', ['laranja', 'azul', 'verde', 'rosa', 'ouro']); um('modo', ['', 'local', 'conta']);
-  sn('calmo'); sn('rot'); sn('lem'); sn('fech');
+  sn('calmo'); sn('rot'); sn('fer'); sn('lem'); sn('fech');
   num('ini', 0, 23); num('ant', 0, 240); num('meta', 3, 14); num('gimp', 0, 1); num('fh', 16, 23);
   if ('novo' in o) o.novo = leoTexto(o.novo, 20);
   if ('foto' in o && o.foto !== '' && !(typeof o.foto === 'string' && o.foto.length <= 600000 && LEO_FOTO.test(o.foto))) delete o.foto;
