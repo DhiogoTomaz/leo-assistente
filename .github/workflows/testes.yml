@@ -39,6 +39,9 @@ jobs:
       - name: Página de entrada (oficial e /teste/)
         run: BASE=/ node tests/teste-entrada.mjs && node tests/teste-entrada.mjs
 
+      - name: Página de entrada em inglês (só no /teste/)
+        run: node tests/teste-ingles.mjs
+
       - name: Avisos com o Léo fechado no /teste/
         run: node tests/teste-avisos.mjs
 
