@@ -197,11 +197,14 @@ liga();
 /* Experimente: a pessoa escreve (ou dita pelo teclado) uma frase e o Léo entende na hora, com as mesmas regras do app.
    Nada é guardado: o cartão é só demonstração. */
 const f=$i('en-exp'),x=$i('en-frase'),cart=$i('en-cart');
-if(f&&x&&cart&&typeof leoParse==='function'){
- const DIA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],ex=['dentista amanhã às 9h','ligar pra mãe hoje às 19h','academia segunda às 7h','almoço com a Bia sábado 12h30'];let i=0,mexeu=false,tm=0;
- const mostra=t=>{let e=null,mais=0;try{const L=leoParse(t,new Date());e=L[0];mais=L.length-1}catch{}if(!e||!e.t)return false;
-  const d=new Date(e.d+'T12:00'),hj=new Date();hj.setHours(12,0,0,0);const n=Math.round((d-hj)/864e5),q=n===0?'Hoje':n===1?'Amanhã':DIA[d.getDay()][0].toUpperCase()+DIA[d.getDay()].slice(1);
-  $i('en-ds').textContent=DIA[d.getDay()].slice(0,3);$i('en-dn').textContent=d.getDate();$i('en-t').textContent=e.t;$i('en-q').textContent=q+(e.h?', '+e.h.replace(/^0/,''):'')+(mais>0?' (e mais '+mais+')':'');return true};
+// em inglês (teste/en/) quem lê a frase é o leo-en.js e a hora sai com AM e PM
+const EN=document.documentElement.lang==='en',le=EN?window.leoParseEn:typeof leoParse==='function'&&leoParse;
+if(f&&x&&cart&&le){
+ const DIA=EN?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domingo','segunda','terça','quarta','quinta','sexta','sábado'],[HOJE,AMANHA,MAIS]=EN?['Today','Tomorrow','more']:['Hoje','Amanhã','mais'],
+  hora=h=>{if(!EN)return h.replace(/^0/,'');const[a,b]=h.split(':');return(a%12||12)+':'+b+(a%24<12?'\u00a0AM':'\u00a0PM')},ex=EN?['dentist tomorrow at 9am','call Mom today at 7pm','gym on Monday at 7am','lunch with Mia Saturday at 12:30']:['dentista amanhã às 9h','ligar pra mãe hoje às 19h','academia segunda às 7h','almoço com a Bia sábado 12h30'];let i=0,mexeu=false,tm=0;
+ const mostra=t=>{let e=null,mais=0;try{const L=le(t,new Date());e=L[0];mais=L.length-1}catch{}if(!e||!e.t)return false;
+  const d=new Date(e.d+'T12:00'),hj=new Date();hj.setHours(12,0,0,0);const n=Math.round((d-hj)/864e5),q=n===0?HOJE:n===1?AMANHA:DIA[d.getDay()][0].toUpperCase()+DIA[d.getDay()].slice(1);
+  $i('en-ds').textContent=DIA[d.getDay()].slice(0,3);$i('en-dn').textContent=d.getDate();$i('en-t').textContent=e.t;$i('en-q').textContent=q+(e.h?', '+hora(e.h):'')+(mais>0?(EN?' (and ':' (e ')+(EN?mais+' '+MAIS:MAIS+' '+mais)+')':'');return true};
  const cai=()=>{cart.classList.remove('cai');void cart.offsetWidth;cart.classList.add('cai');const r=cart.getBoundingClientRect();if(!calmo.matches&&liq)liq.toca(r.left+r.width*.7,r.top+10,.8)};
  const exemplo=()=>{x.value=ex[i%ex.length];mostra(x.value)};exemplo();
  // até a pessoa mexer, os exemplos se revezam sozinhos
