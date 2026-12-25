@@ -1644,3 +1644,19 @@ html.arrastando #list{scroll-behavior:auto}
 .app-dica .ad-ic{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
 .app-dica .ad-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .app-dica .pd-go{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* Feriados e datas do Brasil */
+.fers{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.fer{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--a2) 14%,transparent)}
+.fer::before,.ferm .fi{content:'';flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--a2)}
+.fer.p::before,.ferm .fi.p{background:none;box-shadow:inset 0 0 0 2px var(--a2)}
+.fer.c{color:var(--mut);background:var(--ln)}
+.fer.c::before,.ferm .fi.c{background:var(--mut)}
+#list>.fer{margin:0 6px 8px 0}
+.mc.fn:not(.a) b{color:var(--ac);font-weight:800}
+.mc.fn:not(.a){box-shadow:inset 0 0 0 1.5px var(--a2)}
+.mc.fp:not(.a){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--a2) 38%,transparent)}
+.ferm .row:first-child{border-top:0}
+.ferm .row time{min-width:52px}
+.ferm .row span{flex:1}
+.ferm .row small{color:var(--mut);font-size:13px}
+.ym-g span.f:not(.e){background:none;box-shadow:inset 0 0 0 1.5px var(--a2)}

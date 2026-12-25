@@ -35,7 +35,7 @@ $('#dl').onclick=()=>{const e=cur;openSheet(false);if(e)ask(e)};
 $$('#s-tema button').forEach(b=>b.onclick=()=>{P.tema=b.dataset.v;savePrefs(true)});
 $$('#s-cor button').forEach(b=>b.onclick=()=>{P.cor=b.dataset.v;savePrefs(true)});
 $('#s-anim').onchange=e=>{P.calmo=e.target.checked;savePrefs(true)};
-$('#s-rot').onchange=e=>{P.rot=e.target.checked;savePrefs(true);render()};
+$('#s-rot').onchange=e=>{P.rot=e.target.checked;savePrefs(true);render()};$('#s-fer').onchange=e=>{P.fer=e.target.checked;savePrefs(true);render()};
 $('#s-ini').onchange=e=>{P.ini=+e.target.value;grid.last=null;savePrefs(true);render()};
 $('#s-nome').oninput=e=>{P.nome=e.target.value;$('#nm').textContent=P.nome.trim()?P.nome.trim().split(/\s+/)[0]:'você'};
 $('#s-nome').onchange=()=>{P.nome=P.nome.trim();savePrefs(true)};

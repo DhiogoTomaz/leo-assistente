@@ -127,3 +127,26 @@ test('Dados corrompidos ou maliciosos são corrigidos ou descartados', () => {
   assert.equal('foto' in D.leoLimpaPrefs({ foto: 'https://evil.com/x.png' }), false);
   assert.equal('foto' in D.leoLimpaPrefs({ foto: 'https://x.googleusercontent.com.evil.com/a' }), false);
 });
+
+for (const pasta of ['../', '../teste/']) test('Feriados do Brasil e nomes de datas viram o dia certo em ' + pasta, () => {
+  const vm = require('node:vm'), fs = require('node:fs'), c = vm.createContext({});
+  for (const a of ['leo-local', 'feriados']) vm.runInContext(fs.readFileSync(new URL(pasta + 'js/' + a + '.js', import.meta.url), 'utf8'), c);
+  const le = s => JSON.parse(vm.runInContext(`JSON.stringify(leoParse(${JSON.stringify(s)}, new Date(2026, 11, 25, 10, 0)))`, c))[0];
+  const nac = JSON.parse(vm.runInContext(`JSON.stringify(Object.entries(leoFeriados(2027)).filter(x => x[1].some(y => y.k === 'n')).map(x => x[0]))`, c));
+  assert.deepEqual(nac.sort(), ['2027-01-01', '2027-03-26', '2027-04-21', '2027-05-01', '2027-09-07', '2027-10-12', '2027-11-02', '2027-11-15', '2027-11-20', '2027-12-25']);
+  assert.equal(vm.runInContext("[2026,2028,2030].map(y => leoYmd(leoPascoa(y))).join()", c), '2026-04-05,2028-04-16,2030-04-21');
+  assert.equal(le('viajar no carnaval').d, '2027-02-06');
+  assert.equal(le('almoço no dia das mães às 12h').d, '2027-05-09');
+  assert.equal(le('festa no réveillon às 22h').d, '2026-12-31');
+  assert.equal(le('comprar presente de natal').t, 'Comprar presente de natal');
+});
+
+test('Teste: "todo dia 5" repete todo mês; "todo dia 9h" continua diário', () => {
+  const N = new Date(2026, 11, 25, 10, 0), u = s => T.leoParse(s, N)[0];
+  assert.deepEqual([u('pagar aluguel todo dia 5').d, u('pagar aluguel todo dia 5').dm], ['2027-01-05', 5]);
+  assert.deepEqual([u('pagar o cartão todo mês dia 10 às 9h').dm, u('pagar o cartão todo mês dia 10 às 9h').h], [10, '09:00']);
+  assert.equal(u('fatura dia 31 de todo mês').dm, 31);
+  assert.equal(u('pagar luz dia 5').dm, undefined);
+  assert.equal(u('reunião todo dia 9h').w.length, 7);
+  assert.equal(u('correr todo dia 5 km').w.length, 7);
+});
