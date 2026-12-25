@@ -32,6 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
 
       - name: Conferir segredos
         id: seg
@@ -42,6 +43,9 @@ jobs:
           else
             echo "ok=1" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Instalar dependências (o app em inglês é montado aqui)
+        run: npm ci --ignore-scripts
 
       - name: Testes do site
         run: node --test tests/site.test.mjs
@@ -60,7 +64,11 @@ jobs:
           for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
             c=$(curl -s -o /tmp/p.html -w '%{http_code}' https://leoassistente.com/ || true)
             if [ "$c" = "200" ] && grep -q 'leoPronto\|inicio.js' /tmp/p.html; then
-              echo "### O site está no ar: https://leoassistente.com" >> "$GITHUB_STEP_SUMMARY"; exit 0
+              echo "### O site está no ar: https://leoassistente.com" >> "$GITHUB_STEP_SUMMARY"
+              e=$(curl -s -o /dev/null -w '%{http_code}' https://leoassistente.com/teste/en/js/ingles-app.js || true)
+              echo "Léo em inglês (/teste/en/): $e"
+              [ "$e" = "200" ] || echo "::warning::O app em inglês não respondeu ($e)."
+              exit 0
             fi
             echo "Ainda não ($c). Aguardando o certificado..."; sleep 20
           done

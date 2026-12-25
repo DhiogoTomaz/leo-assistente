@@ -69,7 +69,7 @@ function falsoCapacitor(arg) {
   const browser = await chromium.launch();
   for (const plataforma of ['android', 'ios']) {
     console.log('• ' + plataforma);
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage(), errs = [], drive = [];
     await page.addInitScript(falsoCapacitor, plataforma);
     await ctx.route(/accounts\.google\.com/, r => { errs.push('carregou o Google do navegador: ' + r.request().url()); r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); });
@@ -111,7 +111,7 @@ function falsoCapacitor(arg) {
   // Lembretes como notificações do sistema, atalhos do ícone (links leo://) e toque na notificação.
   for (const plataforma of ['ios', 'android']) {
     console.log('• ' + plataforma + ': lembretes e atalhos');
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage(), errs = [];
     await page.addInitScript(falsoCapacitor, { plataforma, link: plataforma === 'ios' ? 'leo://falar' : '' });
     await page.addInitScript(() => {
@@ -200,7 +200,7 @@ function falsoCapacitor(arg) {
   }
   { // site: o acesso vence e é renovado no próximo toque, sem o aviso "Toque para sincronizar"
     console.log('• site');
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage(), errs = [], drive = [];
     await page.addInitScript(() => {
       localStorage.setItem('leo-g', JSON.stringify({ email: 'ana@exemplo.com', name: 'Ana' })); localStorage.setItem('leo-prefs', JSON.stringify({ modo: 'local', gimp: 1, novo: '9' }));

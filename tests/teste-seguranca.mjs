@@ -30,7 +30,7 @@ const NUVEM = `{"app":"leo","v":1,"t":1,
 
 let browser, base;
 async function abrir({ nuvem = null, ls = {}, w = 1440, hgt = 900 } = {}) {
-  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt } }), errs = [], fora = [];
+  const ctx = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block', viewport: { width: w, height: hgt } }), errs = [], fora = [];
   // Particular: estes testes usam os recursos como assinante (o servidor de verdade fica fora dos testes)
   await ctx.route(/leo-particular\.[a-z0-9-]+\.workers\.dev/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify({ particular: true, status: 'active', plano: 'anual', fim: 0, cancela: false }) }));
   await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
@@ -146,7 +146,7 @@ async function passear(p) {
 
   console.log('• Moldura (clickjacking) no endereço público');
   {
-    const ctx = await browser.newContext({ serviceWorkers: 'block' }), PUB = 'https://dhiogotomaz.github.io/leo-assistente' + BASE;
+    const ctx = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block' }), PUB = 'https://dhiogotomaz.github.io/leo-assistente' + BASE;
     await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     await ctx.route(/^https:\/\/dhiogotomaz\.github\.io\/leo-assistente\//, r => {
       const f = arquivo(decodeURIComponent(new URL(r.request().url()).pathname.replace('/leo-assistente', '')));

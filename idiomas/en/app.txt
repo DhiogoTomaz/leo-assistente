@@ -1,0 +1,1015 @@
+# Textos do app (teste/js e teste/index.html). Uma linha por texto: português ⇒ inglês.
+# O espaço das pontas é recolocado sozinho. Para um texto que só vale em um arquivo, use [arquivo.js] antes; [] volta ao geral.
+Boa noite ⇒ Good evening
+Bom dia ⇒ Good morning
+Boa tarde ⇒ Good afternoon
+Hoje ⇒ Today
+Amanhã ⇒ Tomorrow
+Ontem ⇒ Yesterday
+compromisso ⇒ event
+compromissos ⇒ events
+dia livre ⇒ free day
+Dia livre ⇒ Free day
+Dia livre. ⇒ Free day.
+compromisso marcado ⇒ event booked
+compromissos marcados ⇒ events booked
+só a rotina ⇒ just your routine
+Nenhum compromisso marcado ainda ⇒ Nothing booked yet
+pendente ⇒ to do
+pendentes ⇒ to do
+Em dia ⇒ All done
+Metas ⇒ Goals
+Criar meta ⇒ Set a goal
+Próximo ⇒ Next
+Abrir dia ⇒ Open day
+Livre ⇒ Free
+Acordar às ⇒ Wake up at
+Hora de dormir · ⇒ Bedtime ·
+de sono ⇒ of sleep
+Toque para mudar o horário de sono ⇒ Tap to change your sleep schedule
+Seu dia está livre ⇒ Your day is free
+Toque para marcar um compromisso ⇒ Tap to add an event
+Configurações ⇒ Settings
+às ⇒ at
+de ⇒ of
+[agora.js]
+hoje ⇒ today
+em ⇒ in
+contagem ⇒ countdown
+faltam ⇒ time left
+[metas.js]
+hoje ⇒ today
+dia ⇒ day
+dias ⇒ days
+[planejar.js]
+hoje ⇒ today
+bloco ⇒ block
+blocos ⇒ blocks
+livres ⇒ free
+e ⇒ and
+[dashboard.js]
+noite ⇒ night
+noites ⇒ nights
+livre ⇒ free
+em ⇒ across
+[fechar.js]
+tarefa ⇒ task
+tarefas ⇒ tasks
+fechado ⇒ wrapped up
+[sono.js]
+Faltam ⇒ You’re
+para a sua meta de ⇒ short of your goal of
+[rotina.js]
+às ⇒ to
+[core.js]
+você ⇒ you
+[navegacao.js]
+você ⇒ you
+[]
+amanhã ⇒ tomorrow
+5 minutos de algo ⇒ 5 minutes of something
+Nada marcado agora ⇒ Nothing booked right now
+de 5 minutos ⇒ of 5 minutes
+Contagem de 5 minutos: faltam ⇒ 5-minute countdown, time left:
+para terminar ⇒ until it ends
+Faltam ⇒ Time left:
+para terminar, às ⇒ until it ends, at
+Sem pressa ⇒ No rush
+nada marcado depois ⇒ nothing booked after this
+Sem pressa, nada marcado depois ⇒ No rush, nothing booked after this
+começa em ⇒ starts in
+Começa em ⇒ Starts in
+, às ⇒ , at
+você tem ⇒ you have
+livres até ⇒ free until
+Você tem ⇒ You have
+livres, até ⇒ free, until
+Hora de ir: ⇒ Time to go:
+Faltam 5 min para ⇒ 5 min until
+. Hora de se preparar. ⇒ . Time to get ready.
+Daqui a 10 min: ⇒ In 10 min:
+. Vá fechando o que está fazendo. ⇒ . Start wrapping up what you’re doing.
+☕ Pausa ⇒ ☕ Break
+Pronto, voltei como estava. ⇒ Done, everything’s back the way it was.
+Desfeito. Voltei como estava. ⇒ Undone. Everything’s back the way it was.
+Pegar um saco e juntar o lixo ⇒ Grab a bag and pick up the trash
+Guardar o que está fora do lugar ⇒ Put away what’s out of place
+Lavar a louça ⇒ Do the dishes
+Passar um pano nas superfícies ⇒ Wipe down the surfaces
+Varrer o chão ⇒ Sweep the floor
+Juntar os informes de rendimento ⇒ Gather your income forms
+Separar recibos de saúde e de escola ⇒ Pull out medical and school receipts
+Abrir o programa da Receita ⇒ Open your tax software
+Preencher rendimentos e despesas ⇒ Fill in income and expenses
+Conferir e enviar ⇒ Double-check and file
+Abrir o e-mail ⇒ Open the message
+Escrever em uma frase o que precisa dizer ⇒ Write what you need to say in one sentence
+Completar a mensagem ⇒ Finish the message
+Reler uma vez ⇒ Read it over once
+Enviar ⇒ Send
+Ver o que falta na geladeira e no armário ⇒ Check the fridge and the pantry
+Escrever a lista ⇒ Write the list
+Pegar sacolas e carteira ⇒ Grab bags and your wallet
+Comprar só o que está na lista ⇒ Buy only what’s on the list
+Guardar as compras ⇒ Put the groceries away
+Separar caixas, fita e caneta ⇒ Get boxes, tape and a marker
+Escolher um cômodo só ⇒ Pick just one room
+Encher uma caixa ⇒ Fill one box
+Escrever o que tem nela ⇒ Label what’s in it
+Anotar o que falta ⇒ Note what’s left
+Separar o material e um copo de água ⇒ Get your materials and a glass of water
+Ler só os títulos e tópicos ⇒ Read just the headings
+Estudar um tópico por 20 min ⇒ Study one topic for 20 min
+Escrever 3 coisas que aprendeu ⇒ Write 3 things you learned
+Anotar onde parou ⇒ Note where you stopped
+Separar o que precisa ⇒ Get what you need
+Fazer a menor parte primeiro (5 min) ⇒ Do the smallest part first (5 min)
+Seguir por mais 15 min ⇒ Keep going for 15 more min
+Ver o que falta ⇒ See what’s left
+Terminar e marcar como feito ⇒ Finish and mark it done
+Ficou de outro dia ⇒ Left over from another day
+Sem prazo ⇒ No due date
+Seu foco agora: ⇒ Your focus now:
+Rotina ⇒ Routine
+Compromisso ⇒ Event
+Tarefa planejada ⇒ Planned task
+Sessão da meta ⇒ Goal session
+Tarefa ⇒ Task
+Próxima sessão da meta ⇒ Next goal session
+Tarefa · ⇒ Task ·
+Ficou de outro dia. Sem problema. ⇒ Left over from another day. No problem.
+· começa às ⇒ · starts at
+Faça qualquer coisa pequena até o anel esvaziar. ⇒ Do any small thing until the ring runs out.
+Escolha uma tarefa para focar. O anel mostra o tempo livre que você tem. ⇒ Pick a task to focus on. The ring shows how much free time you have.
+Escreva o que quer fazer agora, ou comece 5 minutos de algo. ⇒ Type what you want to do now, or start 5 minutes of something.
+Seu foco agora ⇒ Your focus now
+Passou do horário ⇒ Ran over time
+” passou do horário. ⇒ ” ran over time.
+Tudo bem, acontece. ⇒ That’s OK, it happens.
+Empurrar o resto do dia ⇒ Push back the rest of the day
+Passa os blocos flexíveis de hoje para mais tarde. Você vê antes de mudar. ⇒ Moves today’s flexible blocks to later. You’ll see it before anything changes.
+Já terminei ⇒ I’m done
+Boa! Uma a menos. ⇒ Nice! One down.
+Deixar como está ⇒ Leave it as is
+Desfazer ⇒ Undo
+5 minutos feitos. Começar era a parte difícil! ⇒ 5 minutes done. Starting was the hard part!
+Mais 5 minutos ⇒ 5 more minutes
+Pronto por agora ⇒ Done for now
+Tarefas para escolher ⇒ Tasks to choose from
+· sugestão do Léo ⇒ · Léo’s pick
+Focar ⇒ Focus
+Ver todas as ⇒ See all
+tarefas ⇒ tasks
+Ou escreva outra coisa… ⇒ Or type something else…
+O que você quer fazer agora? ⇒ What do you want to do now?
+Nova tarefa para focar ⇒ New task to focus on
+Parar a contagem ⇒ Stop the countdown
+Contagem parada. ⇒ Countdown stopped.
+O anel volta a mostrar o seu tempo. ⇒ The ring goes back to showing your time.
+Começar 5 minutos de algo ⇒ Start 5 minutes of something
+Começar 5 minutos ⇒ Start 5 minutes
+Sem escolher nada: um cronômetro curto para sair do lugar. ⇒ Nothing to choose: just a short timer to get you moving.
+Um cronômetro curto só para destravar. Depois você decide se continua. ⇒ A short timer just to get unstuck. Then you decide whether to keep going.
+Dividir em passos ⇒ Break into steps
+Dividi em ⇒ Broken into
+passos. Comece pelo primeiro. ⇒ steps. Start with the first one.
+O Léo sugere passos pequenos. Marque cada um ao terminar. ⇒ Léo suggests small steps. Check each one off as you go.
+Passos ⇒ Steps
+Concluir a tarefa ⇒ Finish the task
+Tarefa feita. Boa! ⇒ Task done. Nice!
+Tirar os passos ⇒ Remove the steps
+Marcar como feita ✓ ⇒ Mark as done ✓
+Boa! Uma a menos. Escolha a próxima quando quiser. ⇒ Nice! One down. Pick the next one whenever you like.
+Trocar de tarefa ⇒ Switch task
+Em seguida ⇒ Up next
+Hora de desacelerar às ⇒ Time to wind down at
+Nada mais marcado hoje ⇒ Nothing else booked today
+Hoje está difícil ⇒ Today is hard
+Fica só o essencial; o resto vai para outros dias, com desfazer. ⇒ Keeps only the essentials; the rest moves to other days, and you can undo it.
+Uma coisa por vez ⇒ One thing at a time
+O Modo foco esconde o resto da agenda e mostra só o que importa agora: o compromisso que está acontecendo ou uma tarefa que você escolhe. ⇒ Focus mode hides the rest of your calendar and shows only what matters now: the event that’s happening or a task you pick.
+O anel é o seu tempo ⇒ The ring is your time
+Ele esvazia conforme o tempo passa. No meio, quanto falta para terminar e até que horas. Antes do próximo compromisso, o Léo avisa aos 10 e aos 5 minutos. ⇒ It empties as time goes by. In the middle, you see how long is left and until when. Léo gives you a heads-up 10 and 5 minutes before your next event.
+Atrasou? Tudo bem ⇒ Running late? That’s OK
+Se passar do horário, dá para empurrar o resto do dia ou deixar o dia mais leve. Você vê antes de mudar, nada se perde e dá para desfazer. ⇒ If you run over, you can push back the rest of the day or lighten it. You see it before anything changes, nothing gets lost and you can undo it.
+Como funciona · ⇒ How it works ·
+de 3 ⇒ of 3
+Começar a focar ⇒ Start focusing
+Pular explicação ⇒ Skip intro
+Voltar ⇒ Back
+Foco ⇒ Focus
+Foco · ⇒ Focus ·
+Contagem de 5 minutos ⇒ 5-minute countdown
+Contando 5 minutos. Só comece. ⇒ 5 minutes on the clock. Just start.
+Vamos deixar hoje mais leve ⇒ Let’s make today lighter
+Os compromissos fixos ficam. Eu guardo o resto para os próximos dias livres. Nada se perde. ⇒ Fixed events stay. I’ll save the rest for your next free days. Nothing gets lost.
+Hoje já está leve: só os compromissos fixos ⇒ Today is already light: just your fixed events
+e uma prioridade ⇒ and one priority
+. Que tal uma pausa? ⇒ . How about a break?
+Do seu plano ⇒ From your plan
+Sua única prioridade ⇒ Your only priority
+, bloco curto pela energia baixa ⇒ , a short block for low energy
+e mais ⇒ and more:
+Fica hoje ⇒ Stays today
+Sem horário, fica na lista ⇒ No set time, stays on the list
+Bloco ⇒ Block
+Vai para depois ⇒ Moves to later
+Uma pausa ⇒ A break
+☕ Pausa de 15 min às ⇒ ☕ 15-min break at
+Água, ar fresco, sem tela. ⇒ Water, fresh air, no screens.
+Deixar o dia mais leve ⇒ Make the day lighter
+Fiz um dia mais leve. O resto eu guardei. ⇒ I made your day lighter and saved the rest for later.
+Agora não ⇒ Not now
+Hoje fica 1 compromisso ⇒ 1 event stays today
+Hoje ficam ⇒ Staying today:
+Hoje não fica nenhum compromisso ⇒ No events left today
+e uma prioridade: “ ⇒ and one priority: “
+☕ Comece com uma pausa às ⇒ ☕ Start with a break at
+. Levante, beba água e respire. ⇒ . Stand up, drink some water and breathe.
+☕ Que tal uma pausa de 15 min agora? Água, ar fresco, sem tela. ⇒ ☕ How about a 15-min break now? Water, fresh air, no screens.
+Voltar para o foco ⇒ Back to focus
+Abrir o Modo foco ⇒ Open Focus mode
+Fechar ⇒ Close
+Sem problema. Escolha quanto tempo a mais você precisa. Eu mostro antes de mudar, e os compromissos fixos ficam onde estão. ⇒ No problem. Choose how much more time you need. I’ll show you before anything changes, and fixed events stay where they are.
+Tempo a mais ⇒ Extra time
+1 hora ⇒ 1 hour
+Vai para ⇒ Moves to
+Fica onde está (não achei horário) ⇒ Stays put (I couldn’t find a time)
+O que muda ⇒ What changes
+Não tem nada flexível para mover hoje. Tudo bem: siga no seu ritmo. ⇒ There’s nothing flexible to move today. That’s fine: go at your own pace.
+Ajustar meu dia ⇒ Adjust my day
+Tudo bem, ajustei. ⇒ All set, I adjusted it.
+Daqui a ⇒ In
+Hoje está difícil? Fazer um dia mais leve ⇒ Today is hard? Make it a lighter day
+” agora ⇒ ” is now
+Mudar o horário de “ ⇒ Change the time of “
+Só neste dia ⇒ Just this day
+Toda a série ⇒ The whole series
+Sempre ⇒ Always
+Dica: arraste um compromisso para mudar o horário ⇒ Tip: drag an event to change its time
+Dica: segure um compromisso e arraste para mudar o horário ⇒ Tip: press and hold an event, then drag it to change its time
+Pronto! O Léo está na sua tela inicial. ⇒ Done! Léo is on your home screen.
+O Léo mudou de endereço ⇒ Léo has a new address
+Agora é leoassistente.com. Entre lá com a mesma conta: sua agenda vai junto. ⇒ It’s now leoassistente.com. Sign in there with the same account and your calendar comes along.
+Ir agora ⇒ Go now
+Instale o Léo no seu celular ⇒ Install Léo on your phone
+Abre como um app, direto da tela inicial. ⇒ Opens like an app, right from your home screen.
+Instalar ⇒ Install
+Instale o Léo no computador ⇒ Install Léo on your computer
+Ele abre numa janela própria, sem se perder entre as abas. ⇒ It opens in its own window, so it won’t get lost among your tabs.
+Leve o Léo no seu celular ⇒ Take Léo with you on your phone
+Aponte a câmera para o código e instale em 1 minuto. ⇒ Point your camera at the code and install it in 1 minute.
+Ver como ⇒ See how
+Funcionou! ⇒ It works!
+É assim que o Léo avisa você, mesmo fechado. ⇒ This is how Léo reminds you, even when it’s closed.
+Hora de desacelerar ⇒ Time to wind down
+Você deita às ⇒ Bedtime is at
+. Hora de largar o celular. ⇒ . Time to put the phone down.
+Vamos fechar o dia? ⇒ Ready to wrap up the day?
+Dois minutinhos para ver o que você fez e deixar amanhã pronto. ⇒ Two quick minutes to see what you did and get tomorrow ready.
+O navegador bloqueou os avisos. Libere as notificações deste site nas configurações dele. ⇒ Your browser blocked notifications. Allow them for this site in the browser settings.
+Sem a permissão, os avisos só aparecem com o Léo aberto. ⇒ Without permission, reminders only show up while Léo is open.
+Pronto! Agora o Léo avisa você mesmo fechado. ⇒ Done! Léo will now remind you even when it’s closed.
+Não consegui ligar os avisos agora. Confira a internet e tente de novo. ⇒ I couldn’t turn on notifications. Check your connection and try again.
+Agora feche o Léo e bloqueie a tela. O aviso chega em 1 minuto. ⇒ Now close Léo and lock your screen. The notification arrives in 1 minute.
+Sem conexão com o servidor de avisos. Tente de novo em instantes. ⇒ Can’t reach the notification server. Try again in a moment.
+Ligando… ⇒ Turning on…
+Ligados neste aparelho ⇒ On for this device
+No iPhone, coloque o Léo na tela de início e abra por lá ⇒ On iPhone, add Léo to your Home Screen and open it from there
+Este navegador não recebe avisos ⇒ This browser doesn’t support notifications
+Bloqueados. Libere as notificações nas configurações do navegador ⇒ Blocked. Allow notifications in your browser settings
+O lembrete chega na tela bloqueada ⇒ Reminders show up on your lock screen
+No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois abra o Léo por lá. ⇒ In Safari, tap Share, then Add to Home Screen. Then open Léo from there.
+Este navegador não recebe avisos. No celular, use o Chrome ou o Safari. ⇒ This browser doesn’t support notifications. On your phone, use Chrome or Safari.
+Avisos com o Léo fechado desligados ⇒ Notifications are off while Léo is closed
+Começou às ⇒ Started at
+Dê uma olhada na sua agenda. ⇒ Take a look at your calendar.
+horas ⇒ hours
+Geral ⇒ General
+Escola ⇒ School
+Trabalho ⇒ Work
+Refeição ⇒ Meal
+Igreja ⇒ Church
+Estudo ⇒ Study
+Pessoal ⇒ Personal
+Título ⇒ Title
+Dentista ⇒ Dentist
+Prova de matemática ⇒ Math test
+Treino ⇒ Workout
+Aniversário da vó ⇒ Grandma’s birthday
+Cortar o cabelo ⇒ Haircut
+amanhã 9h dentista e sexta pagar boleto ⇒ dentist tomorrow at 9am and pay rent on Friday
+sábado 15h futebol com a galera ⇒ soccer with friends Saturday at 3pm
+quinta 19h trabalho em grupo até 21h ⇒ group project Thursday from 7pm to 9pm
+Título do compromisso ⇒ Event title
+, sem horário ⇒ , no set time
+Repete todo dia ⇒ Repeats every day
+Repete de segunda a sexta ⇒ Repeats Monday to Friday
+Repete ⇒ Repeats
+Repete nos mesmos dias de antes ⇒ Repeats on the same days as before
+Cai no seu horário de sono ⇒ Falls during your sleep time
+Choca com ⇒ Overlaps with
+choca com ⇒ overlaps with
+Editar rotina ⇒ Edit routine
+Editar compromisso ⇒ Edit event
+Novo compromisso ⇒ New event
+Salvar ⇒ Save
+Adicionar ⇒ Add
+Adicionar já ⇒ Add now
+Personalizada ⇒ Custom
+Sem horário ⇒ No set time
+Não repete ⇒ Doesn’t repeat
+Todo dia ⇒ Every day
+Dias úteis ⇒ Weekdays
+Toda semana ⇒ Every week
+Mesmos dias de antes ⇒ Same days as before
+Dê um nome ao compromisso ⇒ Give the event a name
+O fim precisa ser depois do início ⇒ The end has to be after the start
+Compromisso repetido marcado ⇒ Repeating event booked
+Compromisso marcado ⇒ Event booked
+Alterar “ ⇒ Change “
+Alterado só neste dia ⇒ Changed just for this day
+Mudar toda a série ⇒ Change the whole series
+Série atualizada ⇒ Series updated
+Compromisso atualizado ⇒ Event updated
+Mudar sempre ⇒ Change always
+Rotina atualizada ⇒ Routine updated
+Escreva ou fale algo primeiro ⇒ Type or say something first
+Não entendi. Tente algo como “amanhã 9h dentista” ⇒ I didn’t get that. Try something like “dentist tomorrow at 9am”
+Marcado: ⇒ Booked:
+Pensando… ⇒ Thinking…
+compromisso(s) organizados ⇒ event(s) organized
+Não consegui organizar agora ⇒ I couldn’t sort that out right now
+Léo, organiza ⇒ Book it, Léo
+O login com Google ainda não está ativado nesta versão do app. ⇒ Google sign-in isn’t available in this version of the app yet.
+Carregando o Google… tente de novo em instantes ⇒ Loading Google… try again in a moment
+Sem conexão com o Google ⇒ Can’t reach Google
+Toque de novo para entrar na sua conta ⇒ Tap again to sign in
+Juntei a agenda deste aparelho com a da sua conta ⇒ I merged this device’s calendar with your account’s
+Tudo sincronizado ⇒ All synced
+A Google Drive API não está ativada no projeto do Google Cloud ⇒ The Google Drive API isn’t enabled in the Google Cloud project
+Seu armazenamento do Google está cheio. Libere espaço em one.google.com/storage ⇒ Your Google storage is full. Free up space at one.google.com/storage
+Falta a permissão do Drive: saia do Google e entre de novo ⇒ Drive permission is missing: sign out of Google and sign in again
+Seu OneDrive está cheio. Libere espaço para sincronizar ⇒ Your OneDrive is full. Free up space to sync
+Não consegui sincronizar ( ⇒ I couldn’t sync (
+Antes de abrir o Google ⇒ Before Google opens
+Antes de abrir a Microsoft ⇒ Before Microsoft opens
+O Google vai pedir para o Léo “ver, criar e excluir os próprios dados de configuração no seu Google Drive”. Na prática, é só isto: ⇒ Google will ask to let Léo “see, create, and delete its own configuration data in your Google Drive”. In practice, it’s just this:
+A Microsoft vai pedir para o Léo ter “acesso completo à pasta do aplicativo” no seu OneDrive. Na prática, é só isto: ⇒ Microsoft will ask to give Léo “full access to the application’s folder” in your OneDrive. In practice, it’s just this:
+O Google cria uma pasta escondida, só do Léo, no seu Drive. Sua agenda fica nela. ⇒ Google creates a hidden folder in your Drive, just for Léo. Your calendar lives there.
+O Léo não vê, não lê e não mexe nas suas fotos, documentos nem em nenhum outro arquivo. ⇒ Léo can’t see, read or touch your photos, documents or any other file.
+Assim sua agenda fica salva e aparece igual no celular e no computador. Só você tem acesso. ⇒ That keeps your calendar safe and the same on your phone and computer. Only you have access.
+A Microsoft cria a pasta Aplicativos › Léo no seu OneDrive. Sua agenda fica nela. ⇒ Microsoft creates the Apps › Léo folder in your OneDrive. Your calendar lives there.
+O Léo não vê, não lê e não mexe em nada fora dessa pasta. ⇒ Léo can’t see, read or touch anything outside that folder.
+“Manter o acesso” deixa o Léo sincronizar sozinho, sem pedir login toda hora. ⇒ “Maintain access” lets Léo sync on its own, without asking you to sign in every time.
+Continuar com Google ⇒ Continue with Google
+Continuar com Microsoft ⇒ Continue with Microsoft
+Não consegui entrar com a Microsoft ⇒ I couldn’t sign you in with Microsoft
+Não consegui entrar com o Google ⇒ I couldn’t sign you in with Google
+Para guardar sua agenda, deixe marcada a permissão do Drive ⇒ To save your calendar, keep the Drive permission checked
+Não consegui ler sua conta. Tente de novo. ⇒ I couldn’t read your account. Try again.
+Conectado como ⇒ Signed in as
+Conta desconectada ⇒ Account disconnected
+Seu ⇒ Your
+está cheio ⇒ is full
+Sua agenda continua salva neste aparelho, mas não vai para o Google. Libere espaço para voltar a sincronizar. ⇒ Your calendar is still saved on this device, but it isn’t syncing. Free up space to sync again.
+Liberar ⇒ Free up
+Conta Claude ⇒ Claude account
+Conta ⇒ Account
+Importação direta pelo Claude ⇒ Direct import through Claude
+Sua agenda fica numa pasta privada do Léo no seu ⇒ Your calendar lives in a private Léo folder in your
+, e você encontra tudo em qualquer aparelho. O Léo não vê nenhum outro arquivo seu. ⇒ , so you’ll find everything on any device. Léo can’t see any of your other files.
+Sincronizando… ⇒ Syncing…
+Toque para conectar de novo ⇒ Tap to reconnect
+cheio: libere espaço para sincronizar ⇒ is full: free up space to sync
+Erro: ⇒ Error:
+Alterações esperando envio ⇒ Changes waiting to sync
+Última vez às ⇒ Last synced at
+😴 Sono ⇒ 😴 Sleep
+Conta Claude, sincronizada ⇒ Claude account, synced
+, sincronizada ⇒ , synced
+Só neste aparelho ⇒ Only on this device
+Você ⇒ You
+Não consegui salvar ⇒ I couldn’t save that
+Sem espaço no aparelho: não consegui salvar ⇒ No space left on this device: I couldn’t save that
+janeiro ⇒ January
+fevereiro ⇒ February
+março ⇒ March
+abril ⇒ April
+maio ⇒ May
+junho ⇒ June
+julho ⇒ July
+agosto ⇒ August
+setembro ⇒ September
+outubro ⇒ October
+novembro ⇒ November
+dezembro ⇒ December
+dom ⇒ Sun
+seg ⇒ Mon
+ter ⇒ Tue
+qua ⇒ Wed
+qui ⇒ Thu
+sex ⇒ Fri
+sáb ⇒ Sat
+Dom ⇒ Sun
+Seg ⇒ Mon
+Ter ⇒ Tue
+Qua ⇒ Wed
+Qui ⇒ Thu
+Sex ⇒ Fri
+Sáb ⇒ Sat
+Trabalho e curso ⇒ Work and classes
+Refeições ⇒ Meals
+Organização ⇒ Planning
+Marcado, mas cai no seu horário de sono ⇒ Booked, but it falls during your sleep time
+Marcado, mas choca com ⇒ Booked, but it overlaps with
+Apagar “ ⇒ Delete “
+Apagar toda a série ⇒ Delete the whole series
+Apagar ⇒ Delete
+Apagar sempre ⇒ Always delete
+Outros ⇒ Other
+no total ⇒ in total
+Semana livre ⇒ Free week
+· dia mais cheio: ⇒ · busiest day:
+Nada marcado ainda. Que tal planejar a semana? ⇒ Nothing booked yet. Want to plan your week?
+Sono ⇒ Sleep
+média de ⇒ average of
+· meta ⇒ · goal
+sem registros ⇒ nothing logged
+sessões nesta semana ⇒ sessions this week
+nenhuma meta ⇒ no goals
+Tarefas ⇒ Tasks
+nenhuma tarefa ⇒ no tasks
+Horas marcadas por dia ⇒ Hours booked per day
+Esta semana, sem contar o sono ⇒ This week, not counting sleep
+Últimas 2 semanas · a linha tracejada é a sua meta ⇒ Last 2 weeks · the dashed line is your goal
+(abaixo da meta) ⇒ (below your goal)
+Sem registro ⇒ Nothing logged
+sem registro ⇒ nothing logged
+Ainda não há noites registradas. Anote quando deitou e acordou para ver seu sono aqui. ⇒ No nights logged yet. Note when you went to bed and woke up to see your sleep here.
+Registrar sono ⇒ Log sleep
+Onde vai o seu tempo ⇒ Where your time goes
+Dos últimos 30 dias até a próxima semana ⇒ From the last 30 days through next week
+Nenhum compromisso com horário nesse período. ⇒ No timed events in this period.
+Próxima: ⇒ Next:
+Ver minhas metas ⇒ See my goals
+Você ainda não tem metas. Diga o que quer conquistar e o Léo acha o tempo na sua semana. ⇒ You don’t have any goals yet. Say what you want to achieve and Léo finds time for it in your week.
+Metas nesta semana ⇒ Goals this week
+Sessões feitas de quantas planejadas ⇒ Sessions done out of planned
+Sua semana ⇒ Your week
+marcadas ⇒ booked
+Abrir dashboard ⇒ Open dashboard
+Este navegador ⇒ This browser
+aperte Windows + H para ditar pelo Windows (o texto cai aqui no campo) ⇒ press Windows + H to use Windows dictation (the text lands right here)
+aperte a tecla de microfone do Mac (ou Fn duas vezes) para ditar pelo sistema ⇒ press the Mac’s microphone key (or Fn twice) to use system dictation
+use o microfone do teclado do celular ⇒ use the microphone on your phone’s keyboard
+não tem ditado por voz. Para falar mesmo assim, ⇒ doesn’t support voice input. To talk anyway,
+. No Chrome e no Edge, o botão do Léo funciona. ⇒ . Léo’s own button works in Chrome and Edge.
+Permita o microfone para ditar: clique no cadeado ao lado do endereço e libere o Microfone. ⇒ Allow the microphone: click the icon next to the address and turn on Microphone.
+O ditado não está disponível neste navegador. Use o Chrome ou o Edge, ou o microfone do teclado. ⇒ Voice input isn’t available in this browser. Use Chrome or Edge, or your keyboard’s microphone.
+Não ouvi nada. Toque no microfone e fale perto dele. ⇒ I didn’t hear anything. Tap the microphone and speak close to it.
+O ditado deste navegador não respondeu. Ele funciona no Chrome e no Edge; no celular, use o microfone do teclado. ⇒ This browser’s voice input didn’t respond. It works in Chrome and Edge; on your phone, use the keyboard’s microphone.
+Não encontrei um microfone neste aparelho. ⇒ I couldn’t find a microphone on this device.
+Este navegador não entende português no ditado. Use o Chrome ou o Edge. ⇒ This browser’s voice input doesn’t support English. Use Chrome or Edge.
+Ouvindo… pode falar ⇒ Listening… go ahead
+Não consegui ouvir agora ( ⇒ I couldn’t hear you (
+). Tente de novo. ⇒ ). Try again.
+Não consegui ligar o microfone. Tente de novo. ⇒ I couldn’t turn on the microphone. Try again.
+Para ditar, permita o Microfone e o Reconhecimento de Fala do Léo nos Ajustes do iPhone. ⇒ To talk to Léo, allow Microphone and Speech Recognition for Léo in iPhone Settings.
+Para ditar, permita o microfone do Léo nas configurações do celular. ⇒ To talk to Léo, allow the microphone in your phone’s settings.
+O ditado não está disponível agora. Confira a internet ou use o microfone do teclado. ⇒ Voice input isn’t available right now. Check your connection or use the keyboard’s microphone.
+Permita o microfone para ditar. ⇒ Allow the microphone to talk to Léo.
+Não consegui ouvir agora. Tente de novo. ⇒ I couldn’t hear you. Try again.
+Ótimo ⇒ Great
+Bom ⇒ Good
+Mais ou menos ⇒ So-so
+Difícil ⇒ Hard
+Passo ⇒ Step
+de 4 ⇒ of 4
+Olha o que você fez hoje ⇒ Look what you did today
+Um dia mais calmo ⇒ A quieter day
+Que dia! ⇒ What a day!
+Cada coisa feita conta. Vale parar um segundo e reconhecer. ⇒ Every little thing counts. Take a second to appreciate it.
+Nem todo dia precisa ser cheio. Descansar e dar conta do básico também conta. ⇒ Not every day has to be full. Resting and covering the basics counts too.
+tarefa feita ⇒ task done
+tarefas feitas ⇒ tasks done
+sessão de meta ⇒ goal session
+sessões de metas ⇒ goal sessions
+Tarefa concluída ⇒ Task done
+Meta · ⇒ Goal ·
+Feitos hoje ⇒ Done today
+E mais ⇒ And more:
+coisa ⇒ thing
+coisas ⇒ things
+Se fez algo que não estava na agenda, conta também. Amanhã é outro dia, e o Léo está junto. ⇒ If you did something that wasn’t on the calendar, that counts too. Tomorrow is another day, and Léo is with you.
+Continuar ⇒ Continue
+O que ficou aberto ⇒ What’s still open
+Nada ficou aberto ⇒ Nothing left open
+Sem culpa: escolha para onde cada coisa vai. Um toque resolve, e outro desfaz. ⇒ No guilt: choose where each thing goes. One tap does it, another undoes it.
+Tudo em dia. Pode descansar a cabeça. ⇒ All caught up. You can relax.
+Tarefas abertas ⇒ Open tasks
+tarefa ainda sem destino ⇒ task still undecided
+tarefas ainda sem destino ⇒ tasks still undecided
+. O que você não escolher continua onde está. ⇒ . Anything you don’t choose stays where it is.
+. Tudo resolvido. ⇒ . All settled.
+Nenhuma tarefa atrasada ou para hoje ficou pendente. ⇒ No overdue tasks and nothing left for today.
+Sem prazo, sem pressa ⇒ No due date, no rush
+Vai para amanhã ⇒ Moves to tomorrow
+Concluída ⇒ Done
+Desfazer: ⇒ Undo:
+Para onde vai “ ⇒ Where to move “
+Outro dia ⇒ Another day
+Outro dia para “ ⇒ Another day for “
+Soltar ⇒ Let go
+Soltar: tirar o prazo de “ ⇒ Let go: remove the due date from “
+” ficou sem prazo. Tudo bem. ⇒ ” has no due date now. That’s OK.
+Desfeito ⇒ Undone
+Como foi o seu dia? ⇒ How was your day?
+Só para você acompanhar. Não existe resposta errada. ⇒ Just for your own record. There’s no wrong answer.
+Seu dia ⇒ Your day
+Como foi o seu dia ⇒ How your day was
+Energia prevista para amanhã ⇒ Expected energy for tomorrow
+O Planejar meu dia já abre amanhã com essa energia. ⇒ Plan my day will open tomorrow with this energy level.
+Salvar e ver amanhã ⇒ Save and see tomorrow
+Amanhã, ⇒ Tomorrow,
+Aqui vai um resumo para você dormir tranquilo. ⇒ Here’s a quick look so you can sleep easy.
+Amanhã está livre por enquanto. Que tal planejar com calma? ⇒ Tomorrow is free so far. Want to plan it calmly?
+primeiro horário ⇒ first thing
+sem horário marcado ⇒ nothing timed
+para deitar ⇒ bedtime
+Primeiro compromisso ⇒ First event
+· depois mais ⇒ · events after it:
+🌙 Hora de deitar ⇒ 🌙 Bedtime
+Já passou um pouquinho: deite assim que puder. ⇒ It’s a bit past that: go to bed as soon as you can.
+de sono, acordando às ⇒ of sleep, waking up at
+, a tempo do primeiro compromisso ⇒ , in time for your first event
+Hoje o último compromisso acaba tarde, então vale desacelerar logo depois. ⇒ Your last event ends late today, so try to wind down right after.
+Planejar amanhã agora ⇒ Plan tomorrow now
+Concluir ⇒ Finish
+Dia fechado. Bom descanso! 🌙 ⇒ Day wrapped up. Rest well! 🌙
+Dia fechado ⇒ Day wrapped up
+Fechar o dia ⇒ Wrap up the day
+Rever ⇒ Review
+2 minutos ⇒ 2 minutes
+Dia fechado. Rever ⇒ Day wrapped up. Review
+Fechar o dia, 2 minutos ⇒ Wrap up the day, 2 minutes
+Vamos ⇒ Let’s go
+Feche o dia à noite em 2 minutos: veja o que fez, ajeite o que ficou aberto e deixe amanhã pronto. Sua sequência aparece aqui. ⇒ Wrap up your day in 2 minutes each night: see what you did, sort out what’s open and get tomorrow ready. Your streak shows up here.
+Fechar o dia agora ⇒ Wrap up the day now
+dia seguido ⇒ day in a row
+dias seguidos ⇒ days in a row
+Hoje já está fechado. ⇒ Today is already wrapped up.
+Feche hoje para somar mais um. ⇒ Wrap up today to add one more.
+Recomeçar é fácil: é só fechar hoje. ⇒ Starting again is easy: just wrap up today.
+Humor da semana: ⇒ This week’s mood:
+dia fechado ⇒ day wrapped up
+dias fechados ⇒ days wrapped up
+em 30 ⇒ out of 30
+Melhor sequência: ⇒ Best streak:
+Rever o dia ⇒ Review the day
+Dias fechados ⇒ Days wrapped up
+Sua sequência, sem cobrança ⇒ Your streak, no pressure
+app do Google ⇒ Google app
+Você abriu pelo ⇒ You opened this from
+Você está dentro de outro app, ⇒ You’re inside another app,
+e o Google não deixa entrar por aqui. ⇒ and Google doesn’t allow sign-in from here.
+Ou toque nos três pontinhos no canto e escolha "Abrir no navegador". ⇒ Or tap the three dots in the corner and choose "Open in browser".
+Toque em ••• (ou no ícone de compartilhar) e escolha "Abrir no navegador" ou "Abrir no Safari". Se não aparecer, copie o link e cole no Safari. ⇒ Tap ••• (or the share icon) and choose "Open in browser" or "Open in Safari". If you don’t see it, copy the link and paste it into Safari.
+Toque no menu do app e escolha "Abrir no navegador", ou copie o link e cole no seu navegador. ⇒ Tap the app’s menu and choose "Open in browser", or copy the link and paste it into your browser.
+Link copiado ⇒ Link copied
+Copie: ⇒ Copy:
+Bom dia! Você tem ⇒ Good morning! You have
+tarefa solta ⇒ loose task
+tarefas soltas ⇒ loose tasks
+Quer que eu encaixe no seu dia, com pausas? ⇒ Want me to fit them into your day, with breaks?
+Planejar ⇒ Plan
+Dia cheio: ⇒ Full day:
+hoje. ⇒ today.
+No Modo foco eu mostro só o que importa agora. ⇒ In Focus mode I only show what matters now.
+Quer fechar o dia comigo? ⇒ Want to wrap up the day with me?
+2 minutos e amanhã já fica pronto. ⇒ 2 minutes and tomorrow is ready.
+Ver ⇒ View
+Você está mandando bem na sua meta! ⇒ You’re crushing your goal!
+No Particular, quantas metas quiser. ⇒ With Plus, you can have as many goals as you like.
+O Léo copia seus compromissos dos próximos 60 dias. Você também pode fazer isso depois em Configurações. ⇒ Léo copies your events for the next 60 days. You can also do this later in Settings.
+Importar do Google Agenda ⇒ Import from Google Calendar
+No computador, abra calendar.google.com → Configurações (engrenagem) → Importar e exportar → Exportar. Abra o .zip baixado e escolha aqui o arquivo .ics da sua agenda. ⇒ On a computer, open calendar.google.com → Settings (gear icon) → Import & export → Export. Open the .zip you downloaded and choose your calendar’s .ics file here.
+Tentar de novo ⇒ Try again
+Conectando ao Google… ⇒ Connecting to Google…
+A importação do Google só funciona com o Léo aberto no Claude. Aqui, use um arquivo .ics. ⇒ Google import only works with Léo open in Claude. Here, use an .ics file.
+Lendo sua agenda… ⇒ Reading your calendar…
+Não consegui pedir os eventos ao Google Agenda. Use um arquivo .ics por enquanto. ⇒ I couldn’t get your events from Google Calendar. Use an .ics file for now.
+Organizando… ⇒ Organizing…
+Salvando… ⇒ Saving…
+compromisso importado ⇒ event imported
+compromissos importados ⇒ events imported
+do Google ⇒ from Google
+Nenhum compromisso nos próximos 60 dias ⇒ No events in the next 60 days
+Conecte o Google Agenda no Claude primeiro: Configurações, Conectores, Google Calendar. Depois toque em Tentar de novo. ⇒ Connect Google Calendar in Claude first: Settings, Connectors, Google Calendar. Then tap Try again.
+Sua conexão com o Google expirou. Reconecte o Google Calendar em Configurações, Conectores do Claude. ⇒ Your Google connection expired. Reconnect Google Calendar in Claude’s Settings, Connectors.
+O Léo precisa da sua permissão para ler o Google Agenda. Toque em Tentar de novo e permita. ⇒ Léo needs your permission to read Google Calendar. Tap Try again and allow it.
+A importação do Google não está disponível aqui. Use um arquivo .ics. ⇒ Google import isn’t available here. Use an .ics file.
+O Google Agenda não está disponível para o Léo. Use um arquivo .ics. ⇒ Google Calendar isn’t available to Léo. Use an .ics file.
+Não consegui ler sua agenda do Google agora. Tente de novo em instantes ou use um arquivo .ics. ⇒ I couldn’t read your Google calendar right now. Try again in a moment or use an .ics file.
+Sem título ⇒ Untitled
+Esse arquivo é grande demais. Escolha um .ics de até 5 MB. ⇒ That file is too big. Choose an .ics up to 5 MB.
+Nenhum compromisso futuro nesse arquivo ⇒ No upcoming events in that file
+Não consegui ler esse arquivo. Escolha um arquivo .ics. ⇒ I couldn’t read that file. Choose an .ics file.
+: não carregou ⇒ : didn’t load
+Detalhe: ⇒ Details:
+a inicialização não terminou ⇒ startup didn’t finish
+min, às ⇒ min, at
+Começa agora ⇒ Starting now
+Novidade: entre com o Google ⇒ New: sign in with Google
+Seu perfil e sua agenda em todos os aparelhos, guardados no seu Google Drive. ⇒ Your profile and calendar on all your devices, stored in your Google Drive.
+De manhã ⇒ Morning
+À tarde ⇒ Afternoon
+À noite ⇒ Evening
+Qualquer hora ⇒ Any time
+Passar no ENEM em novembro ⇒ Ace the SAT in March
+Correr 5 km até março ⇒ Run a 5K by March
+Aprender violão ⇒ Learn guitar
+Ler 12 livros este ano ⇒ Read 12 books this year
+Ficar fluente em inglês ⇒ Become fluent in Spanish
+Tirar meu projeto do papel ⇒ Get my side project off the ground
+Essa meta não existe mais ⇒ That goal no longer exists
+Não achei um horário livre nos próximos dias ⇒ I couldn’t find a free slot in the next few days
+” já foi concluída ⇒ ” is already done
+Desfazer conclusão ⇒ Mark as not done
+Marcada como não feita ⇒ Marked as not done
+Concluí ✓ ⇒ Done ✓
+Remarcar ⇒ Reschedule
+Remarquei para ⇒ Moved to
+Mandou bem! 🦁 ⇒ Well done! 🦁
+Mais uma! Constância é tudo. ⇒ One more! Consistency is everything.
+Isso aí. Um passo mais perto. ⇒ That’s it. One step closer.
+Sessão feita. O Léo está orgulhoso. ⇒ Session done. Léo is proud of you.
+sessões de ⇒ sessions of
+O Léo encaixou ⇒ Léo booked
+sessão ⇒ session
+sessões ⇒ sessions
+das suas metas nesta semana ⇒ for your goals this week
+Montando seu plano… ⇒ Building your plan…
+Não consegui montar o plano agora. Ajuste você mesmo. ⇒ I couldn’t build the plan right now. Set it up yourself.
+Ex: ⇒ E.g.
+O que você quer conquistar? ⇒ What do you want to achieve?
+✨ Léo, monta o plano ⇒ ✨ Build the plan, Léo
+Conte para o Léo qual é a sua meta ⇒ Tell Léo what your goal is
+Prefiro montar eu mesmo ⇒ I’d rather set it up myself
+Escreva sua meta primeiro ⇒ Type your goal first
+Cancelar ⇒ Cancel
+Ícone ⇒ Icon
+Quanto tempo cada vez? ⇒ How long each time?
+2 horas ⇒ 2 hours
+Melhor horário ⇒ Best time
+Escolher ⇒ Choose
+Prazo ⇒ Due date
+por semana ⇒ a week
+. Até o prazo são ⇒ . You have
+de dedicação. ⇒ of effort.
+. Em um mês, cerca de ⇒ . In a month, about
+O Léo procura os horários livres na sua agenda, longe do seu sono. ⇒ Léo looks for free time in your calendar, away from your sleep.
+Roteiro das sessões ⇒ Session plan
+Encaixar na minha agenda ⇒ Fit into my calendar
+Pronto! ⇒ Done!
+sessão encaixada ⇒ session booked
+sessões encaixadas ⇒ sessions booked
+nos próximos 7 dias ⇒ in the next 7 days
+Meta criada, mas sua semana está cheia. Tente outro horário. ⇒ Goal created, but your week is full. Try another time of day.
+Pausada · ⇒ Paused ·
+nesta semana ⇒ this week
+· faltam ⇒ · time left:
+· prazo encerrado ⇒ · past due
+semana seguida ⇒ week in a row
+semanas seguidas ⇒ weeks in a row
+sessão feita ⇒ session done
+sessões feitas ⇒ sessions done
+investidas ⇒ invested
+sessão ficou ⇒ session fell
+sessões ficaram ⇒ sessions fell
+para trás. Sem culpa: o Léo remarca. ⇒ behind. No guilt: Léo will reschedule.
+sessão remarcada ⇒ session rescheduled
+sessões remarcadas ⇒ sessions rescheduled
+. As outras já estão cobertas na semana. ⇒ . The others are already covered this week.
+Sua semana já tem as sessões da meta. Tirei as atrasadas da agenda. ⇒ Your week already has this goal’s sessions. I cleared the missed ones.
+Sessão de ⇒ Session,
+Concluí ⇒ Done
+Nenhuma sessão marcada nos próximos dias. ⇒ No sessions booked in the next few days.
+Encaixar ⇒ Book sessions
+Retomar ⇒ Resume
+Pausar ⇒ Pause
+A meta está pausada ⇒ This goal is paused
+Sua semana já está completa para esta meta ⇒ Your week is already set for this goal
+Meta pausada. As próximas sessões saíram da agenda. ⇒ Goal paused. Its upcoming sessions are off your calendar.
+Meta retomada ⇒ Goal resumed
+Apagar a meta “ ⇒ Delete the goal “
+Apagar meta ⇒ Delete goal
+Compartilhar em um cartão ⇒ Share as a card
+Você diz o que quer conquistar. O Léo acha o tempo. ⇒ You say what you want to achieve. Léo finds the time.
+Conte sua meta, como passar numa prova ou começar a correr. O Léo monta o plano, encaixa as sessões nos seus horários livres, avisa na hora e remarca quando a vida acontece. ⇒ Share your goal, like passing an exam or taking up running. Léo builds the plan, fits sessions into your free time, reminds you and reschedules when life happens.
+＋ Nova meta ⇒ ＋ New goal
+Suas metas ⇒ Your goals
+Sessões da semana ⇒ Sessions this week
+Investidas ⇒ Time invested
+sem. ⇒ wk
+Sequência de semanas ⇒ Weekly streak
+As sessões aparecem na agenda com o ícone da meta. Toque nelas para concluir ou remarcar. ⇒ Sessions show up on your calendar with the goal’s icon. Tap one to finish or reschedule it.
+O login com Microsoft ainda não está ativado. ⇒ Microsoft sign-in isn’t available yet.
+Pronto! Pode fechar esta janela e voltar para o Léo. ⇒ Done! You can close this window and go back to Léo.
+O que vamos marcar? ⇒ What are we booking?
+Criar minha primeira meta ⇒ Create my first goal
+Sem conta aqui: salvando só neste aparelho ⇒ No account here: saving only on this device
+Salvando sua agenda… ⇒ Saving your calendar…
+Algumas mudanças ainda não foram salvas na sua conta. Se sair agora, elas se perdem. ⇒ Some changes haven’t been saved to your account yet. If you sign out now, you’ll lose them.
+Sair mesmo assim ⇒ Sign out anyway
+Tentar salvar de novo ⇒ Try saving again
+Você saiu ⇒ You’re signed out
+Compromissos apagados ⇒ Events deleted
+Sair do Léo? Sua agenda continua guardada na sua conta e volta quando você entrar de novo. ⇒ Sign out of Léo? Your calendar stays in your account and comes back when you sign in again.
+Sair do Léo? ⇒ Sign out of Léo?
+Sair ⇒ Sign out
+Restaurar a rotina original? ⇒ Restore the original routine?
+Restaurar ⇒ Restore
+Rotina restaurada ⇒ Routine restored
+Apagar todos os seus compromissos? Isso não pode ser desfeito. ⇒ Delete all your events? This can’t be undone.
+Apagar tudo ⇒ Delete everything
+Mês anterior ⇒ Previous month
+Próximo mês ⇒ Next month
+Nada marcado nas próximas semanas. ⇒ Nothing booked in the coming weeks.
+tarefa pendente ⇒ task to do
+tarefas pendentes ⇒ tasks to do
+Nenhuma tarefa pendente ⇒ No tasks to do
+Entre na sua conta Google para continuar ⇒ Sign in to your Google account to continue
+O Particular ainda está sendo preparado. Tente mais tarde. ⇒ Plus isn’t ready yet. Try again later.
+Sem conexão com o servidor do Léo. Tente de novo. ⇒ Can’t reach Léo’s server. Try again.
+Não consegui falar com o pagamento ( ⇒ I couldn’t reach the payment service (
+Deixe o Léo montar o seu dia ⇒ Let Léo plan your day
+Ele olha a sua agenda e encaixa as tarefas nos horários livres, com pausas e refeições, do jeito que a sua energia aguenta. ⇒ It looks at your calendar and fits your tasks into your free time, with breaks and meals, at a pace your energy can handle.
+Leva menos de um minuto ⇒ Takes less than a minute
+Respeita os seus compromissos e o seu sono ⇒ Respects your events and your sleep
+Você ajusta tudo antes de confirmar ⇒ You can adjust everything before confirming
+Uma coisa de cada vez ⇒ One thing at a time
+No Modo foco o Léo esconde o resto da agenda, mostra só o que importa agora e cuida do tempo para você. ⇒ In Focus mode, Léo hides the rest of your calendar, shows only what matters now and keeps track of time for you.
+Começa com só 5 minutos ⇒ Starts with just 5 minutes
+Hoje está difícil: fica só o essencial ⇒ Today is hard: keep only the essentials
+O resto espera sem você se preocupar ⇒ The rest waits, no need to worry
+Feche o dia em 2 minutos ⇒ Wrap up your day in 2 minutes
+O Léo mostra o que você fez, ajeita o que ficou aberto e deixa amanhã pronto. Você vai dormir sem levar nada na cabeça. ⇒ Léo shows what you did, sorts out what’s open and gets tomorrow ready. You go to bed with nothing on your mind.
+Vê o que você conquistou hoje ⇒ See what you achieved today
+Passa o que ficou para outro dia ⇒ Moves leftovers to another day
+Deixa a agenda de amanhã pronta ⇒ Gets tomorrow’s calendar ready
+Mais metas ao mesmo tempo ⇒ More goals at once
+No grátis o Léo acompanha uma meta. No Particular, quantas você quiser, todas encaixadas na sua semana. ⇒ On the free plan, Léo tracks one goal. With Plus, have as many as you like, all fitted into your week.
+Sessões marcadas nos horários livres ⇒ Sessions booked in your free time
+Remarca sozinho o que ficou para trás ⇒ Reschedules what you missed on its own
+A meta que você já tem continua igual ⇒ The goal you already have stays the same
+Você já tem um assistente. Que tal um secretário? ⇒ You already have an assistant. Ready for more help?
+Nestes dias o Léo anotou e lembrou para você. No Particular, ele cuida do seu dia junto com você. ⇒ So far, Léo has taken notes and reminded you. With Plus, it runs your day alongside you.
+Planeja o seu dia nos horários livres ⇒ Plans your day around your free time
+Protege o seu foco quando o dia aperta ⇒ Protects your focus when the day gets tight
+Fecha o expediente com você à noite ⇒ Wraps up the day with you at night
+Metas sem limite e a cor dourada ⇒ Unlimited goals and the gold color
+O dourado é do Particular ⇒ Gold is a Plus color
+A cor dourada no app inteiro e o check dourado no ícone do iPhone. Um detalhe para lembrar que você tem um secretário. ⇒ Gold across the whole app and a gold check on the iPhone icon. A little reminder that someone’s got your back.
+Muda o app todo de cor ⇒ Changes the color of the whole app
+Ícone dourado ao instalar no iPhone ⇒ Gold icon when you install it on iPhone
+Troca de volta quando quiser ⇒ Switch back anytime
+Conferindo o seu plano… ⇒ Checking your plan…
+Conheça o seu secretário particular ⇒ See what Plus can do for you
+Experiência até ⇒ Trial until
+Pagamento pendente: confira o cartão ⇒ Payment pending: check your card
+Ativo até ⇒ Active until
+Ativo · renova em ⇒ Active · renews on
+Ativo ⇒ Active
+Seu secretário particular está trabalhando. ⇒ Léo Plus is on the job.
+Todo mundo merece um secretário particular. ⇒ Everyone deserves a personal assistant.
+Obrigado por contratar o Léo. É isto que ele faz por você todos os dias: ⇒ Thanks for getting Léo Plus. Here’s what it does for you every day:
+No grátis, o Léo é seu assistente: anota e lembra. No Particular, ele vira seu secretário e cuida do seu dia junto com você. ⇒ On the free plan, Léo takes notes and reminds you. With Plus, it runs your day alongside you.
+Anual ⇒ Yearly
+Mensal ⇒ Monthly
+R$ 9,90 por mês ou R$ 69,90 por ano (sai R$ 5,83 por mês). Você escolhe na hora de pagar e cancela quando quiser. ⇒ Plus isn’t on sale in the US yet. We’ll show the price here when it is.
+Contratar o Particular ⇒ US price coming soon
+Oi ⇒ Hi
+. A partir de hoje eu sou o seu secretário particular. ⇒ . Starting today, I’m your personal assistant.
+Toda manhã eu monto o seu dia com você. Quando precisar, eu guardo o seu foco. E no fim do expediente a gente fecha o dia junto, para você descansar sem levar nada na cabeça. ⇒ Every morning I’ll plan your day with you. When you need it, I’ll protect your focus. And at the end of the day we’ll wrap up together, so you can rest with nothing on your mind.
+Quando o dia estiver pesado, é só me dizer. Eu cuido do resto. ⇒ When the day feels heavy, just tell me. I’ll handle the rest.
+Abrindo o pagamento… ⇒ Opening payment…
+Esta é por conta da casa. Aproveite! ⇒ This one’s on the house. Enjoy!
+Confirmando com a Stripe… ⇒ Confirming with Stripe…
+O pagamento ainda está sendo confirmado. Em instantes o Particular aparece aqui. ⇒ Your payment is still being confirmed. Plus will show up here in a moment.
+Tudo bem. O Particular fica aqui quando você quiser. ⇒ No problem. Plus is here whenever you want it.
+Trocar ⇒ Change
+Foto removida ⇒ Photo removed
+Escolha uma imagem ⇒ Choose an image
+Essa imagem é grande demais ⇒ That image is too big
+Foto atualizada ⇒ Photo updated
+Não consegui usar essa foto ⇒ I couldn’t use that photo
+Não consegui abrir essa imagem ⇒ I couldn’t open that image
+Baixa ⇒ Low
+Blocos curtos, começa pelo mais fácil ⇒ Short blocks, easiest first
+Normal ⇒ Normal
+Ritmo equilibrado ⇒ Balanced pace
+Alta ⇒ High
+Mais foco, tarefas grandes primeiro ⇒ More focus, big tasks first
+Antes, como foi? ⇒ First, how did it go?
+Do que você planejou, ⇒ From your plan,
+tarefa ainda está aberta ⇒ task is still open
+tarefas ainda estão abertas ⇒ tasks are still open
+. Marque o que fez; o resto o Léo leva para o novo plano. ⇒ . Check off what you did; Léo carries the rest into the new plan.
+Fiz ✓ ⇒ Did it ✓
+Feito 🎉 ⇒ Done 🎉
+Vamos planejar ⇒ Let’s plan
+Três perguntas rápidas e o Léo monta o seu dia em volta dos compromissos, das metas e do seu sono. ⇒ Three quick questions and Léo plans your day around your events, goals and sleep.
+Qual dia? ⇒ Which day?
+Como está sua energia? ⇒ How’s your energy?
+O que é mais importante? (até 3) ⇒ What matters most? (up to 3)
+Escolha no máximo 3. Foco é escolher. ⇒ Pick 3 at most. Focus means choosing.
+Você não tem tarefas pendentes. O Léo organiza o dia em volta dos compromissos e das metas; anote tarefas em Tarefas para ele encaixar também. ⇒ You have no tasks to do. Léo plans the day around your events and goals; add tasks in Tasks and it’ll fit those in too.
+Montar meu dia ⇒ Plan my day
+🍽️ Almoço ⇒ 🍽️ Lunch
+🍽️ Jantar ⇒ 🍽️ Dinner
+Energia baixa: começa por “ ⇒ Low energy: start with “
+”, a mais rápida, para pegar embalo. ⇒ ”, the quickest one, to get going.
+Se fizer só uma coisa ⇒ If you only do one thing
+, faça “ ⇒ , make it “
+Ela vem antes das outras, às ⇒ It comes before the others, at
+Ela vai às ⇒ It’s at
+Deixei 15 min livres antes de ⇒ I left 15 min free before
+) para você se preparar sem correria. ⇒ ) so you can get ready without rushing.
+de compromissos. O Léo colocou só o essencial para você não se sobrecarregar. ⇒ of events. Léo added only the essentials so you don’t get overloaded.
+Você não tinha refeição marcada, então o Léo reservou ⇒ You had no meals planned, so Léo saved time for
+Depois de 90 min de foco seguido entra uma pausa de 15 min. Levante e beba água. ⇒ After 90 min of straight focus there’s a 15-min break. Stand up and drink some water.
+Esta noite você dorme ⇒ Tonight you’ll sleep
+, abaixo da sua meta de ⇒ , below your goal of
+. Nada de tarefa depois das ⇒ . No tasks after
+A partir das ⇒ From
+é hora de desacelerar: sem tarefas, para dormir bem às ⇒ it’s time to wind down: no tasks, so you’re ready for bed at
+tarefa ficou ⇒ task moved
+tarefas ficaram ⇒ tasks moved
+para outro dia: ⇒ to another day:
+. Com energia ⇒ . With energy at
+, o limite é ⇒ , the limit is
+de foco. ⇒ of focus.
+. Não coube nos horários livres. ⇒ . There wasn’t enough free time.
+Suas metas já estão no dia: ⇒ Your goals are already in the day:
+Seu plano para ⇒ Your plan for
+Energia ⇒ Energy:
+prioridade ⇒ priority
+prioridades ⇒ priorities
+. Toque nos blocos novos para tirar ou mudar a duração. ⇒ . Tap the new blocks to remove them or change their length.
+de foco ⇒ of focus
+Linha do dia ⇒ Day timeline
+min para respirar ⇒ min to breathe
+Incluir no plano ⇒ Include in plan
+Sugestão do Léo ⇒ Léo’s suggestion
+· bloco curto pela energia ⇒ · short block for your energy
+Mudar duração ⇒ Change length
+Não cabe outra duração nesse horário ⇒ No other length fits at that time
+🌙 Desacelerar ⇒ 🌙 Wind down
+Sem telas e sem tarefas. Separe o que precisa para amanhã. ⇒ No screens and no tasks. Get what you need ready for tomorrow.
+Ajustar respostas ⇒ Change my answers
+Colocar ⇒ Add
+na agenda ⇒ to my calendar
+Nada novo para colocar ⇒ Nothing new to add
+Dia planejado. Arraste os blocos para ajustar. ⇒ Day planned. Drag the blocks to adjust.
+Minha promessa de ⇒ My resolution for
+Minha meta ⇒ My goal
+, até ⇒ , until
+Já está na minha agenda. ⇒ It’s already on my calendar.
+Vai entrar na minha agenda. ⇒ It’s going on my calendar.
+Promessa com dia e hora ⇒ A resolution with a day and time
+Meta com dia e hora ⇒ A goal with a day and time
+Cartão da meta ⇒ Goal card
+nos próximos 7 dias. Quer contar para alguém? ⇒ in the next 7 days. Want to tell someone?
+Uma imagem pronta para stories e WhatsApp. ⇒ An image ready for stories and messages.
+Compartilhar cartão ⇒ Share card
+Baixar cartão ⇒ Download card
+Não consegui montar o cartão agora ⇒ I couldn’t make the card right now
+Não consegui compartilhar agora ⇒ I couldn’t share right now
+Cartão baixado ⇒ Card downloaded
+minha-meta-leo.png ⇒ my-goal-leo.png
+Só ⇒ Only
+min depois de ⇒ min after
+. Pouco tempo para se deslocar. ⇒ . Not much time to get there.
+Começa ⇒ Starts
+min depois de acordar. Deixe roupa e mochila prontas na noite anterior. ⇒ min after you wake up. Get your clothes and bag ready the night before.
+Termina às ⇒ Ends at
+, só ⇒ , only
+min antes de dormir. Evite telas na volta para casa. ⇒ min before bed. Avoid screens on the way home.
+Bloco longo de ⇒ Long block of
+. Uma pausa curta a cada hora ajuda no foco. ⇒ . A short break every hour helps you focus.
+Vai de bike: isso já conta como atividade física. Leve água. ⇒ Going by bike: that already counts as exercise. Bring water.
+Você ainda não tem um horário fixo de estudo. Das 19:30 às 20:30 está livre em: ⇒ You don’t have a regular study time yet. 19:30 – 20:30 is free on:
+Criar bloco de estudo ⇒ Create a study block
+📚 Estudo ⇒ 📚 Study
+Bloco de estudo criado ⇒ Study block created
+Seu sábado está totalmente livre. Um bloco curto para revisar a semana e planejar a próxima evita esquecimentos. ⇒ Your Saturday is completely free. A short block to review the week and plan the next one keeps things from slipping.
+Criar revisão aos sábados ⇒ Create a Saturday review
+📝 Revisão da semana ⇒ 📝 Weekly review
+Revisão criada ⇒ Review created
+Seu sono planejado ( ⇒ Your planned sleep (
+) está abaixo da meta de ⇒ ) is below your goal of
+Ver sono ⇒ See sleep
+Análise desta semana, com a rotina fixa e os compromissos marcados. ⇒ A look at this week, with your regular routine and booked events.
+Ocupado na semana ⇒ Busy this week
+Livre acordado ⇒ Free while awake
+Ponto de atenção ⇒ Thing to watch
+Pontos de atenção ⇒ Things to watch
+Sugestões do Léo ⇒ Léo’s suggestions
+Mapa da semana ⇒ Week map
+Roxo claro é sono. As cores seguem as categorias acima. ⇒ Light purple is sleep. Colors match the categories above.
+Ponto a ponto ⇒ One by one
+na semana ⇒ this week
+, das ⇒ ,
+Sem pontos de atenção. ⇒ Nothing to watch.
+da meta ⇒ of goal
+Planejado para esta noite ⇒ Planned for tonight
+Deitar às ⇒ Bed at
+, acordar às ⇒ , up at
+Dentro da sua meta de ⇒ On track for your goal of
+por noite. ⇒ a night.
+. Para chegar lá acordando no mesmo horário, deite às ⇒ . To get there with the same wake-up time, go to bed at
+Deitei às ⇒ Went to bed at
+Acordei às ⇒ Woke up at
+Como acordei ⇒ How I woke up
+Cansado ⇒ Tired
+Regular ⇒ OK
+Bem ⇒ Good
+registro ⇒ entry
+Atualizar ⇒ Update
+Como foi a noite passada? ⇒ How was last night?
+Planejado ⇒ Planned
+Registrado ⇒ Logged
+Meta de ⇒ Goal:
+Sono na semana ⇒ Sleep this week
+Quero acordar às ⇒ I want to wake up at
+Bons horários para deitar ⇒ Good times to go to bed
+Ciclos de 90 min, contando 15 min para pegar no sono ⇒ 90-min cycles, plus 15 min to fall asleep
+Calculadora de ciclos ⇒ Sleep cycle calculator
+Vou dormir às ⇒ I go to bed at
+Acordo às ⇒ I wake up at
+Seu horário de sono ⇒ Your sleep schedule
+Vale para todos os dias. O Léo usa esse horário na agenda, nos avisos de hora de dormir e para não marcar nada no seu sono. ⇒ Applies every day. Léo uses it on your calendar, for bedtime reminders and to avoid booking anything while you sleep.
+Seus últimos registros ⇒ Your latest entries
+Média por noite ⇒ Nightly average
+Dívida de sono ⇒ Sleep debt
+Variação ao deitar ⇒ Bedtime variation
+Com base em ⇒ Based on
+noite registrada ⇒ logged night
+noites registradas ⇒ logged nights
+. A dívida soma o que faltou para a meta de ⇒ . Sleep debt adds up what you missed from your goal of
+Registrar a noite passada ⇒ Log last night
+Nenhuma noite registrada ainda ⇒ No nights logged yet
+Conte como foi a noite passada e o Léo mostra aqui sua média por noite, a dívida de sono e se você deita sempre no mesmo horário. ⇒ Log last night and Léo will show your nightly average, your sleep debt and how regular your bedtime is.
+: um compromisso termina às ⇒ : an event ends at
+, depois da hora de deitar ( ⇒ , after your bedtime (
+: o último compromisso acaba às ⇒ : your last event ends at
+e você deita às ⇒ and your bedtime is
+. São só ⇒ . That’s only
+min para desacelerar. ⇒ min to wind down.
+O plano desta noite tem ⇒ Tonight’s plan has
+Nenhum conflito com o seu sono nesta semana. ⇒ Nothing gets in the way of your sleep this week.
+Deite e acorde no mesmo horário, inclusive no fim de semana. O corpo regula melhor o sono assim. ⇒ Go to bed and wake up at the same time, weekends included. It helps your body regulate sleep.
+Deixe telas de lado 30 a 60 minutos antes de deitar, principalmente nas noites de igreja ou curso. ⇒ Put screens away 30 to 60 minutes before bed, especially on busy nights.
+Evite café, energético e refrigerante de cola depois das 16h. ⇒ Avoid coffee, energy drinks and cola after 4 PM.
+Pegue luz do sol logo cedo: ajuda a acordar e a sentir sono na hora certa à noite. ⇒ Get sunlight early in the day: it helps you wake up and feel sleepy at the right time.
+Para dormir melhor ⇒ To sleep better
+Para adolescentes de 13 a 18 anos, a recomendação é de 8 a 10 horas por noite (Academia Americana de Medicina do Sono). Este app não substitui orientação médica. ⇒ For teens aged 13 to 18, the recommendation is 8 to 10 hours a night (American Academy of Sleep Medicine). This app doesn’t replace medical advice.
+Preencha os dois horários ⇒ Fill in both times
+Noite registrada: ⇒ Night logged:
+ciclos, ⇒ cycles,
+por noite ⇒ a night
+, abaixo da meta de ⇒ , below your goal of
+Confira os horários: isso dá ⇒ Check the times: that’s
+Confira os horários de dormir e acordar ⇒ Check your bedtime and wake-up time
+Horário de sono salvo: ⇒ Sleep schedule saved:
+Para hoje ⇒ Due today
+Para amanhã ⇒ Due tomorrow
+Atrasada, era para ⇒ Overdue, was due
+Para ⇒ Due
+Tudo em dia ⇒ All caught up
+concluída ⇒ done
+concluídas ⇒ done
+Adicionar tarefa ⇒ Add task
+Ex: trabalho de história ⇒ E.g. history paper
+Nova tarefa ⇒ New task
+Escolher outra data ⇒ Choose another date
+Outra data ⇒ Other date
+Escreva a tarefa primeiro ⇒ Type the task first
+Tarefa adicionada ⇒ Task added
+Planejar meu dia ⇒ Plan my day
+Atrasadas ⇒ Overdue
+Próximas ⇒ Upcoming
+Anote trabalhos, matéria para estudar e coisas para resolver. As tarefas com prazo aparecem na agenda do dia. ⇒ Jot down errands, homework and anything you need to get done. Tasks with a due date show up on that day’s calendar.
+Concluídas ⇒ Done
+Limpar concluídas ⇒ Clear done
+tarefa concluída ⇒ finished task
+tarefas concluídas ⇒ finished tasks
+Marcar como pendente ⇒ Mark as not done
+Concluir tarefa ⇒ Finish task
+Apagar tarefa ⇒ Delete task
+Semana de ⇒ Week of
+sem token ⇒ no token
+sem renovação ⇒ no refresh token
+R$ 69,90 por ano ⇒ US price coming soon
+Meta de ⇒ Goal:

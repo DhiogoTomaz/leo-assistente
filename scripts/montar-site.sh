@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf _site && mkdir _site
+# teste/en/ (o app em inglês) é gerado a partir de teste/ e de idiomas/en/; precisa do acorn (npm ci).
+node scripts/ingles.mjs
 for f in index.html instalar.html ms.html 404.html robots.txt sitemap.xml sw.js manifest.webmanifest leo-logo.webp novidade-metas.webp; do
   cp "$f" _site/
 done

@@ -27,7 +27,7 @@ const META = { gone: [], skip: {}, done: {}, ov: {}, goals: [{ id: 'm1', t: 'Cor
 
 /* Abre /teste/ já logado (conta Google falsa, Drive em memória). */
 async function abrir({ w = 390, hgt = 844, now = '2026-12-09T21:30:00', ls = {}, prefs = {}, nuvem = null, motion } = {}) {
-  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference' });
+  const ctx = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block', viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference' });
   // Particular: estes testes usam os recursos como assinante (o servidor de verdade fica fora dos testes)
   await ctx.route(/leo-particular\.[a-z0-9-]+\.workers\.dev/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify({ particular: true, status: 'active', plano: 'anual', fim: 0, cancela: false }) }));
   await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));

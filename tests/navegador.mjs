@@ -39,7 +39,7 @@ const driveFalso = (ctx, nuvem) => ctx.route(/www\.googleapis\.com/, async r => 
   await new Promise(r => srv.listen(0, r));
   const url = `http://localhost:${srv.address().port}/`;
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: false });
+  const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: false });
   const page = await ctx.newPage();
   await page.addInitScript(() => document.addEventListener('securitypolicyviolation', e => console.error('CSP bloqueou: ' + e.violatedDirective + ' ' + e.blockedURI)));
   await page.clock.setFixedTime(new Date('2026-12-09T10:00:00'));

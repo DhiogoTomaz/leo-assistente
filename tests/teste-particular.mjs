@@ -29,7 +29,7 @@ const foto = async (p, nome) => { if (SHOTS) await p.screenshot({ path: path.joi
 const vis = (p, s) => p.evaluate(s => { const e = document.querySelector(s); if (!e) return 'nao-existe'; const r = e.getBoundingClientRect(); return !e.closest('[hidden]') && r.width > 0 && r.height > 0; }, s);
 /* Abre /teste/ já logado (conta Google falsa, Drive em memória). */
 async function abrir({ w = 390, hgt = 844, now = '2026-12-09T21:30:00', ls = {}, prefs = {}, nuvem = null, motion, api = true, escuro = false, url = '' } = {}) {
-  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference', colorScheme: escuro ? 'dark' : 'light' });
+  const ctx = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block', viewport: { width: w, height: hgt }, reducedMotion: motion || 'no-preference', colorScheme: escuro ? 'dark' : 'light' });
   await ctx.route(/js\/particular\.js/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/const PART_API='[^']*';/, "const PART_API='" + (api ? API : '') + "';") }); });
   if (api) {
     await ctx.route(u => u.href.startsWith(API), async r => {
@@ -258,7 +258,7 @@ srv.listen(0, async () => {
 
     // 8) tela de entrada: escolher a cor antes de entrar; a escolha vale depois do login
     {
-      const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+      const ctx = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
       await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
       const p = await ctx.newPage(); p.on('pageerror', e => errs.push('pageerror: ' + e.message));
       await p.goto(base); await p.waitForTimeout(700);
@@ -275,7 +275,7 @@ srv.listen(0, async () => {
       await p.goto(base + 'instalar.html'); await p.waitForTimeout(500);
       espera('instalar: mesma cor do app', await p.evaluate(() => document.documentElement.dataset.acc), 'verde');
       await ctx.close();
-      const c2 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 }, colorScheme: 'dark', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
+      const c2 = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block', viewport: { width: 1440, height: 900 }, colorScheme: 'dark', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
       const q = await c2.newPage(); q.on('pageerror', e => errs.push('pageerror: ' + e.message));
       await q.addInitScript(() => { if (!sessionStorage.getItem('__i')) { sessionStorage.setItem('__i', '1'); localStorage.setItem('leo-prefs', JSON.stringify({ cor: 'rosa' })); } });
       await q.goto(base + 'instalar.html'); await q.waitForTimeout(600);
@@ -283,7 +283,7 @@ srv.listen(0, async () => {
       espera('instalar: QR code leva a cor', await q.evaluate(() => document.getElementById('qr-img').getAttribute('src')), /qr-instalar-rosa\.svg/);
       await foto(q, 'instalar-rosa-computador');
       await c2.close();
-      const c3 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1' });
+      const c3 = await browser.newContext({ locale: 'pt-BR', serviceWorkers: 'block', viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1' });
       const r = await c3.newPage(); r.on('pageerror', e => errs.push('pageerror: ' + e.message));
       await r.goto(base + 'instalar.html?cor=azul'); await r.waitForTimeout(600);
       espera('celular pelo QR: cor azul', await r.evaluate(() => document.documentElement.dataset.acc), 'azul');
