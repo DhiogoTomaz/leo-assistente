@@ -229,6 +229,9 @@ function leoRelativo(orig,now){
  while((m=re.exec(n))){var wd=LEO_WD[m[1]||m[2]],seg=leoAdd(today,(8-today.getDay())%7||7);poe(m.index,m.index+m[0].length,'dia '+dm(leoAdd(seg,(wd+6)%7)))}
  re=new RegExp('\\bdia\\s+((?:vinte|trinta)\\s+e\\s+(?:um|dois|tres|quatro|cinco|seis|sete|oito|nove)|trinta|primeiro|'+Object.keys(LEO_HP).sort(function(a,b){return b.length-a.length}).join('|')+')\\b','g');
  while((m=re.exec(n))){var D=m[1]==='primeiro'?1:leoNX(m[1]);if(D>=1&&D<=31)poe(m.index,m.index+m[0].length,'dia '+D)}
+ /* "no carnaval", "na véspera de natal": só quando a frase não tem outra data */
+ if(typeof leoFerData==='function'&&!F.length&&!leoDates(n,now).length){re=new RegExp('\\b(?:no|na|neste|nesta)\\s+(?:feriado\\s+(?:de|do|da)\\s+)?('+LEO_FNOME.map(function(x){return x[0]}).join('|')+')\\b','g');
+  while((m=re.exec(n))){var fd=leoFerData(m[1],now);if(fd)poe(m.index,m.index+m[0].length,'dia '+dm(fd))}}
  F.sort(function(a,b){return b.s-a.s}).forEach(function(x){orig=orig.slice(0,x.s)+x.t+orig.slice(x.e)});return orig}
 
 /* Entrada principal: texto → [{t,d,h,f,w}] */

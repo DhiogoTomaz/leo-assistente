@@ -323,3 +323,5 @@ Léo, seu secretário pessoal ⇒ Léo, your personal assistant
 <b>Dica:</b> no iPhone, a instalação funciona melhor pelo <b>Safari</b>. Copie o endereço e abra no Safari. ⇒ <b>Tip:</b> on iPhone, installing works best in <b>Safari</b>. Copy the address and open it in Safari.
 <b>Você está no computador.</b> Abra esta página no celular pelo código abaixo ou pelo endereço <b>leoassistente.com/teste/instalar.html</b>. No Chrome ou no Edge do computador, o botão Instalar também coloca o Léo como app. ⇒ <b>You’re on a computer.</b> Open this page on your phone with the code below or at <b>leoassistente.com/teste/en/instalar.html</b>. In Chrome or Edge on a computer, the Install button also adds Léo as an app.
 <b>Instalado!</b> O Léo já está na sua tela inicial. ⇒ <b>Installed!</b> Léo is on your home screen.
+Mostrar feriados ⇒ Show holidays
+Feriados nacionais e datas do Brasil no calendário ⇒ US federal holidays and special dates on your calendar

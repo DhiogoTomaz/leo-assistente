@@ -78,8 +78,8 @@ export function montar() {
     for (const [a, b, r] of ord) s = s.slice(0, a) + r + s.slice(b);
     return s;
   };
-  for (const f of fs.readdirSync(path.join(PT, 'js'))) { const s = ler(PT, 'js', f); saida.set('js/' + f, /^(leo-local|leo-en|contador|idioma)\.js$/.test(f) ? s : f === 'entrada.js' ? s.replace(/telas\/(?=[a-z])/g, '../telas/en/') : js(f, s)); }
-  saida.set('js/ingles-app.js', ler(IDI, 'ingles-app.js'));
+  for (const f of fs.readdirSync(path.join(PT, 'js'))) { if (f === 'feriados.js') continue; const s = ler(PT, 'js', f); saida.set('js/' + f, /^(leo-local|leo-en|contador|idioma)\.js$/.test(f) ? s : f === 'entrada.js' ? s.replace(/telas\/(?=[a-z])/g, '../telas/en/') : js(f, s)); }
+  for (const f of ['ingles-app.js', 'feriados.js']) saida.set('js/' + f, ler(IDI, f)); // feriados: os dos Estados Unidos
   saida.set('avisos-sw.js', js('avisos-sw.js', ler(PT, 'avisos-sw.js')));
   for (const f in HTML) {
     let s = ler(PT, f); const v = /\?v=([\w.-]+)'?"?><\/script>/.exec(s.slice(s.indexOf('idioma.js')))[1], guardados = [];

@@ -1013,3 +1013,6 @@ sem token ⇒ no token
 sem renovação ⇒ no refresh token
 R$ 69,90 por ano ⇒ US price coming soon
 Meta de ⇒ Goal:
+Todo mês ⇒ Every month
+feriado ⇒ federal
+facultativo ⇒ optional
