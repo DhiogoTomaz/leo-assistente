@@ -22,6 +22,7 @@ html:has(#login.on) .al:not(.on){visibility:hidden} /* a sombra do aviso escondi
 #login h2{font-size:clamp(40px,11.4vw,68px)}
 #login :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 #login a{text-underline-offset:3px}
+#login a.en-g{text-decoration:none} /* em teste/en/ o botão do Google é um link */
 .en{position:relative;isolation:isolate}
 .en-cv{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;will-change:transform}
 #login [data-liq]{position:relative}
