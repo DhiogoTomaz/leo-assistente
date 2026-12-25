@@ -1,0 +1,327 @@
+# Textos fixos das páginas (teste/index.html e teste/instalar.html). Mesmo formato do app.txt.
+Fala pro Léo. ⇒ Just tell Léo.
+Tá marcado. ⇒ It’s booked.
+A agenda que você preenche falando. ⇒ The calendar you fill in by talking.
+Sua agenda deste aparelho está guardada. ⇒ The calendar on this device is safe.
+Agora o Léo funciona com uma conta. Entre e ela vai junto, sem perder nada. ⇒ Léo now works with an account. Sign in and it comes along, with nothing lost.
+Parte do Léo não carregou. ⇒ Part of Léo didn’t load.
+Se você usa um bloqueador de anúncios (como o do Opera GX) ou alguma extensão, libere este site nela e recarregue. ⇒ If you use an ad blocker (like Opera GX’s) or an extension, allow this site and reload.
+Recarregar ⇒ Reload
+Entrar com a conta Claude ⇒ Sign in with your Claude account
+Abra o Léo no navegador do celular. ⇒ Open Léo in your phone’s browser.
+Você está dentro de outro app, e o Google não deixa entrar por aqui. ⇒ You’re inside another app, and Google doesn’t allow sign-in from here.
+Abrir no Chrome ⇒ Open in Chrome
+Copiar o link ⇒ Copy link
+É grátis, e a agenda fica no seu Google Drive. ⇒ It’s free, and your calendar stays in your Google Drive.
+Sua agenda fica no seu OneDrive ⇒ Your calendar stays in your OneDrive
+Ao continuar, você concorda com os ⇒ By continuing, you agree to the
+Termos de uso ⇒ Terms of use
+e a ⇒ and the
+Política de privacidade ⇒ Privacy policy
+O dia no Léo, com o dentista marcado às 9:00 ⇒ A day in Léo, with the dentist booked at 9 AM
+Escreva um compromisso do seu jeito ⇒ Type a plan, any way you like
+reunião sexta às 15h ⇒ meeting Friday at 3pm
+dentista amanhã às 9h ⇒ dentist tomorrow at 9am
+Amanhã, 9:00 ⇒ Tomorrow, 9:00 AM
+Abriu o app, o dia tá lá. ⇒ Open it. There’s your day.
+O que falta fazer, tá na lista. ⇒ What’s left to do, on one list.
+E a semana inteira também. ⇒ And your whole week, too.
+Tela Hoje do Léo ⇒ Léo’s Today screen
+Tela Tarefas do Léo ⇒ Léo’s Tasks screen
+Tela Semana do Léo ⇒ Léo’s Week screen
+9:00 ⇒ 9 AM
+12:00 ⇒ 12 PM
+18:30 ⇒ 6:30 PM
+18:00 ⇒ 6 PM
+Almoço com a Bia ⇒ Lunch with Mia
+Pagar a conta de luz ⇒ Pay the electric bill
+Feita ⇒ Done
+Ligar para a mãe ⇒ Call Mom
+Segunda ⇒ Monday
+Estudar inglês ⇒ Spanish class
+Domingo ⇒ Sunday
+O próximo compromisso aparece primeiro. ⇒ What’s next always comes first.
+O que falta fazer, separado do que tem hora marcada. ⇒ Your to-dos, kept apart from anything with a set time.
+Semana ⇒ Week
+Todos os dias em uma lista só. ⇒ Every day in a single list.
+Modo foco: quanto tempo livre você tem e por qual tarefa começar ⇒ Focus mode: how much free time you have and which task to start with
+Quer que ele cuide do seu dia? ⇒ Want Léo to run your day?
+No grátis, você marca tudo falando ou escrevendo. No Particular, o Léo faz mais: ⇒ The free plan lets you add everything by talking or typing. With Plus, Léo does more:
+Planeja o seu dia ⇒ Plans your day
+Encaixa as tarefas nos horários livres. ⇒ Fits your tasks into the time you have free.
+Protege o seu foco ⇒ Protects your focus
+Mostra quanto tempo você tem e por onde começar. ⇒ Shows how much time you have and where to start.
+Fecha a noite com você ⇒ Wraps up the day with you
+Revê o que foi feito e deixa amanhã pronto. ⇒ Looks back at what got done and sets up tomorrow.
+R$ 9,90 por mês ⇒ US price coming soon
+Cancele quando quiser. ⇒ Cancel anytime.
+Conhecer o Particular ⇒ See what’s in Plus
+Escolha a cor do seu Léo. ⇒ Pick your Léo’s color.
+Cor do Léo ⇒ Léo’s color
+Laranja ⇒ Orange
+Azul ⇒ Blue
+Verde ⇒ Green
+Rosa ⇒ Pink
+É grátis ⇒ It’s free
+Entre com a conta Google que você já usa. ⇒ Sign in with the Google account you already use.
+Os dados são seus ⇒ Your data is yours
+Sua agenda fica no seu Google Drive. ⇒ Your calendar lives in your own Google Drive.
+Ver como funciona ⇒ See how it works
+Funciona sem internet ⇒ Works offline
+Você consulta a agenda mesmo sem sinal. ⇒ Check your calendar even with no signal.
+Vai para a tela inicial ⇒ Lives on your home screen
+O Léo abre como um app. ⇒ Léo opens just like an app.
+Instalar no celular ⇒ Install on your phone
+O que você não pode esquecer? ⇒ What can’t you afford to forget?
+Mais sobre o Léo ⇒ More about Léo
+Privacidade ⇒ Privacy
+Abrir menu ⇒ Open menu
+Olá, ⇒ Hello,
+Visão da agenda ⇒ Calendar view
+Dia ⇒ Day
+Mês ⇒ Month
+Ano ⇒ Year
+Anterior ⇒ Previous
+Sono esta noite ⇒ Sleep tonight
+Otimizar ⇒ Optimize
+Pontos da rotina ⇒ Your routine
+Planejar dia ⇒ Plan day
+Encaixar tarefas ⇒ Fit tasks in
+Resumo ⇒ Summary
+Próximos ⇒ Upcoming
+O Léo encaixa suas tarefas nos horários livres ⇒ Léo fits your tasks into your free time
+Atalhos ⇒ Shortcuts
+Ajustes ⇒ Settings
+Particular ⇒ Plus
+Seções ⇒ Sections
+Agenda de hoje ⇒ Today’s calendar
+Otimizar rotina ⇒ Optimize routine
+Conhecer ⇒ See more
+Modo foco ⇒ Focus mode
+Saber mais ⇒ Learn more
+Novidades ⇒ What’s new
+Sobre o Léo ⇒ About Léo
+Contrate o seu Particular ⇒ Get to know Plus
+Por R$ 5,83 por mês ⇒ US price coming soon
+Conta e ajustes ⇒ Account and settings
+Léo 3.18 (teste) ⇒ Léo 3.18 (test)
+Perfil, sua agenda e sincronização ⇒ Profile, your calendar and sync
+Aparência ⇒ Appearance
+Tema ⇒ Theme
+Automático ⇒ Automatic
+Claro ⇒ Light
+Escuro ⇒ Dark
+Cor de destaque ⇒ Accent color
+Dourado, do Particular ⇒ Gold, from Plus
+Reduzir animações ⇒ Reduce motion
+Lembretes ⇒ Reminders
+Avisar antes dos compromissos ⇒ Remind me before events
+Inclusive a hora de desacelerar para dormir ⇒ Including when to wind down for bed
+Quanto tempo antes ⇒ How long before
+Convite para fechar o dia ⇒ Invite to wrap up the day
+Dois minutos à noite para ver o que fez e deixar amanhã pronto ⇒ Two minutes at night to see what you did and get tomorrow ready
+Horário do convite ⇒ Invite time
+18h ⇒ 6 PM
+19h ⇒ 7 PM
+20h ⇒ 8 PM
+21h ⇒ 9 PM
+22h ⇒ 10 PM
+23h ⇒ 11 PM
+Avisar com o Léo fechado ⇒ Remind me when Léo is closed
+Testar um aviso ⇒ Test a notification
+Feche o Léo: ele chega em 1 minuto ⇒ Close Léo: it arrives in 1 minute
+Meta de sono por noite ⇒ Nightly sleep goal
+7h30 ⇒ 7h 30m
+8h30 ⇒ 8h 30m
+9h30 ⇒ 9h 30m
+Agenda ⇒ Calendar
+Mostrar horário de sono ⇒ Show sleep time
+Bloco de sono na agenda, que você pode editar ⇒ A sleep block on your calendar that you can edit
+Outros dias abrem às ⇒ Other days open at
+Restaurar horário de sono ⇒ Restore sleep schedule
+Desfaz mudanças no bloco de sono ⇒ Undoes changes to the sleep block
+Sobre ⇒ About
+Perfil ⇒ Profile
+Foto de perfil ⇒ Profile photo
+Aparece no topo e no menu ⇒ Shows at the top and in the menu
+Remover ⇒ Remove
+Nome exibido ⇒ Display name
+Seu plano ⇒ Your plan
+Sua agenda ⇒ Your calendar
+Onde a agenda fica ⇒ Where your calendar lives
+Apagar meus compromissos ⇒ Delete my events
+Sincronização ⇒ Sync
+Entrar ⇒ Sign in
+Sincronizar agora ⇒ Sync now
+Como sua agenda é guardada ⇒ How your calendar is stored
+O que o Léo pode ver e por que ele pede permissão ⇒ What Léo can see and why it asks for permission
+Importar compromissos ⇒ Import events
+De um arquivo .ics do Google Agenda ou de outro calendário ⇒ From an .ics file, exported from Google Calendar or another calendar
+Sua agenda fica numa pasta privada do Léo na sua conta, e você encontra tudo em qualquer aparelho. O Léo não mexe na sua Agenda do Google nem nos seus outros arquivos. ⇒ Your calendar lives in a private Léo folder in your account, so you’ll find everything on any device. Léo doesn’t touch your Google Calendar or your other files.
+Léo · Particular ⇒ Léo Plus
+Encaixa as tarefas nos horários livres, com pausas e refeições, do jeito que a sua energia aguenta. ⇒ Fits your tasks into your free time, with breaks and meals, at a pace your energy can handle.
+Uma coisa de cada vez, no Modo foco, sem a agenda inteira gritando com você. ⇒ One thing at a time, in Focus mode, without your whole calendar shouting at you.
+Acolhe quando o dia está difícil ⇒ Has your back on hard days
+Tira o peso do que pode esperar e deixa só o que importa hoje. ⇒ Takes off what can wait and leaves only what matters today.
+Fecha o expediente com você ⇒ Wraps up the day with you
+Mostra como foi o dia, guarda o que ficou para amanhã e deixa você descansar. ⇒ Shows how your day went, saves leftovers for tomorrow and lets you rest.
+Metas sem limite ⇒ Unlimited goals
+Quantas metas quiser, todas com sessões encaixadas na sua semana. ⇒ As many goals as you like, all with sessions fitted into your week.
+O dourado é seu ⇒ Gold is yours
+A cor do Particular no app inteiro, com o check dourado no ícone do iPhone. ⇒ The Plus color across the whole app, with a gold check on the iPhone icon.
+Garantias ⇒ Good to know
+Pagamento seguro pela Stripe ⇒ Secure payment by Stripe
+Cancele em 2 toques ⇒ Cancel in 2 taps
+Sua agenda continua sua ⇒ Your calendar stays yours
+Gerenciar assinatura ⇒ Manage subscription
+Trocar cartão, mudar de plano ou cancelar ⇒ Change your card, switch plans or cancel
+Grátis ou Particular ⇒ Free or Plus
+O que cada plano tem ⇒ What each plan includes
+O que o Léo faz ⇒ What Léo does
+Grátis ⇒ Free
+Agenda, compromissos e lembretes ⇒ Calendar, events and reminders
+Sim ⇒ Yes
+Não ⇒ No
+Léo, organiza (texto e voz) ⇒ Book it, Léo (text and voice)
+Tarefas, sono e dashboard ⇒ Tasks, sleep and dashboard
+1 meta ⇒ 1 goal
+Sem limite ⇒ Unlimited
+Modo foco e Hoje está difícil ⇒ Focus mode and Today is hard
+Cor e ícone dourados ⇒ Gold color and icon
+Perguntas ⇒ Questions
+Posso cancelar quando quiser? ⇒ Can I cancel anytime?
+Pode. Em Conta, Léo · Particular, Gerenciar assinatura. São 2 toques, sem ligar para ninguém. Você continua com o Particular até o fim do período que já pagou. ⇒ Yes. Go to Account, Léo Plus, Manage subscription. It takes 2 taps, no phone calls. You keep Plus until the end of the period you’ve paid for.
+O que acontece com a minha agenda se eu cancelar? ⇒ What happens to my calendar if I cancel?
+Nada. Compromissos, tarefas, metas e registros continuam seus e no mesmo lugar. Você só volta a usar o Léo grátis. ⇒ Nothing. Your events, tasks, goals and logs stay yours, right where they are. You just go back to the free Léo.
+Vale no celular e no computador? ⇒ Does it work on my phone and computer?
+Vale. O Particular fica ligado à sua conta Google, então funciona em todo lugar em que você entrar com ela. ⇒ Yes. Plus is tied to your Google account, so it works everywhere you sign in with it.
+Posso experimentar antes? ⇒ Can I try it first?
+Pode. Cada recurso do Particular pode ser usado uma vez por conta da casa. Toque em Planejar meu dia, Modo foco ou Fechar o dia e escolha Experimentar. ⇒ Yes. You can use each Plus feature once, on the house. Tap Plan my day, Focus mode or Wrap up the day and choose Try it.
+O Léo nunca vê o número do seu cartão. A assinatura renova sozinha no fim de cada período, e você cancela quando quiser. ⇒ Léo never sees your card number. The subscription renews on its own at the end of each period, and you can cancel anytime.
+Novo no Léo 3.8 ⇒ New in Léo 3.8
+Metas: você diz o que quer conquistar. O Léo acha o tempo. ⇒ Goals: you say what you want to achieve. Léo finds the time.
+Uma agenda comum só guarda o que você já marcou. Agora o Léo transforma o que você quer conquistar em horários reais na sua semana. ⇒ A regular calendar only holds what you’ve already booked. Now Léo turns what you want to achieve into real time in your week.
+Conte sua meta ⇒ Share your goal
+“Passar no ENEM”, “correr 5 km até março”, “aprender violão”. Dentro do Claude, o Léo monta o plano com um roteiro de sessões. ⇒ “Ace the SAT”, “run a 5K by March”, “learn guitar”. Léo builds a plan with a set of sessions.
+O Léo encaixa na sua agenda ⇒ Léo fits it into your calendar
+Ele procura seus horários livres, longe do sono e sem chocar com escola, trabalho ou outros compromissos. ⇒ It looks for your free time, away from sleep and without overlapping school, work or other events.
+Ele não deixa a meta morrer ⇒ It keeps your goal alive
+Avisa na hora, remarca o que ficou para trás e preenche a semana sozinho. Você acompanha o progresso e as semanas seguidas. ⇒ It reminds you, reschedules what you missed and fills the week on its own. You follow your progress and your weekly streak.
+Onde ficam seus dados ⇒ Where your data lives
+Versão 3.18 (teste) ⇒ Version 3.18 (test)
+Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na sua agenda. ⇒ Your personal assistant: you say what you want to achieve, Léo finds the time in your calendar.
+Feito com ⇒ Made with
+Léo organiza ⇒ Tell Léo
+Detalhado ⇒ Step by step
+Escreva ou fale frases soltas, como “amanhã 9h dentista e sexta pagar boleto”. O Léo separa tudo em compromissos. ⇒ Type or say it your way, like “dentist tomorrow at 9am and pay rent on Friday”. Léo turns it all into events.
+Ditar ⇒ Dictate
+Que tipo de compromisso? ⇒ What kind of event?
+Categoria ⇒ Category
+Em que dia? ⇒ Which day?
+Outra ⇒ Other
+Que horas? ⇒ What time?
+Horário ⇒ Time
+Início ⇒ Start
+Fim ⇒ End
+Vai se repetir? ⇒ Does it repeat?
+Repetir ⇒ Repeat
+Como funciona o Modo foco ⇒ How Focus mode works
+Fechar o Modo foco ⇒ Close Focus mode
+Colocar na agenda ⇒ Add to calendar
+Ir para Tarefas ⇒ Go to Tasks
+Trazer sua agenda do Google? ⇒ Bring in your Google calendar?
+Usar arquivo .ics ⇒ Use an .ics file
+Entender melhor ⇒ Tell me more
+Contratado. ⇒ You’re all set.
+Vamos começar ⇒ Let’s start
+Escolha o plano ⇒ Choose a plan
+Economize 41% ⇒ Save 41%
+R$ 5,83 por mês ⇒ US price coming soon
+Experimentar uma vez, grátis ⇒ Try it once, free
+Toque para sincronizar sua agenda ⇒ Tap to sync your calendar
+Não mostrar mais este aviso ⇒ Don’t show this again
+Menu ⇒ Menu
+Nada marcado nesta semana ⇒ Nothing booked this week
+Nada marcado ainda ⇒ Nothing booked yet
+Nada marcado nesta semana ainda. Quando você marcar compromissos, o Léo mostra aqui para onde vai o seu tempo. ⇒ Nothing booked this week yet. Once you add events, Léo shows where your time goes.
+Idioma ⇒ Language
+# --- instalar.html ---
+Voltar ao Léo ⇒ Back to Léo
+Em 1 minuto o Léo vira um app na sua tela inicial. Abre em tela cheia, funciona sem internet e quase não ocupa espaço. É grátis e não precisa de loja. ⇒ In 1 minute, Léo becomes an app on your home screen. It opens full screen, works offline and takes up almost no space. It’s free, no app store needed.
+Tudo certo! ⇒ All set!
+Você já está usando o Léo como app. ⇒ You’re already using Léo as an app.
+Instalar o Léo agora ⇒ Install Léo now
+QR code que abre esta página no celular ⇒ QR code that opens this page on your phone
+Aponte a câmera do celular ⇒ Point your phone’s camera
+para o código e siga os passos lá. ⇒ at the code and follow the steps there.
+Escolha seu celular ⇒ Choose your phone
+Use o ⇒ Use
+, o navegador que já vem no iPhone. ⇒ , the browser that comes with your iPhone.
+Abra o Léo no Safari ⇒ Open Léo in Safari
+Entre em ⇒ Go to
+. Se preferir, pode fazer os passos nesta página mesmo: o ícone sempre abre o Léo. ⇒ . Or just follow the steps on this page: the icon always opens Léo.
+Toque em ⇒ Tap
+e depois em ⇒ and then
+Compartilhar ⇒ Share
+Os três pontinhos ficam na barra do endereço. Se o seu Safari mostra direto o botão Compartilhar ⇒ The three dots are in the address bar. If your Safari shows the Share button right away
+, toque nele. ⇒ , tap that.
+Nova aba ⇒ New Tab
+Adicionar aos Favoritos ⇒ Add to Favorites
+Escolha ⇒ Choose
+Adicionar à Tela de Início ⇒ Add to Home Screen
+Role a lista um pouco para baixo. Se a opção não aparecer, toque em ⇒ Scroll down the list a little. If you don’t see the option, tap
+Editar Ações ⇒ Edit Actions
+no fim da lista e ative. ⇒ at the end of the list and turn it on.
+Copiar ⇒ Copy
+Adicionar à Lista de Leitura ⇒ Add to Reading List
+Deixe ⇒ Keep
+Abrir como App Web ⇒ Open as Web App
+ligado e toque em ⇒ on and tap
+Assim o Léo abre em tela cheia, como um aplicativo de verdade. ⇒ That way Léo opens full screen, like a real app.
+. Em outros navegadores os nomes mudam um pouco, mas o caminho é parecido. ⇒ . Names vary a little in other browsers, but the steps are similar.
+Abra o Léo no Chrome ⇒ Open Léo in Chrome
+, ou faça direto desta página: o ícone sempre abre o Léo. Se aparecer o aviso ⇒ , or do it right from this page: the icon always opens Léo. If you see
+Instalar app ⇒ Install app
+na parte de baixo, é só tocar nele e pronto. ⇒ at the bottom, just tap it and you’re done.
+no canto de cima ⇒ in the top corner
+São os três pontinhos em pé, ao lado do endereço. ⇒ It’s the three vertical dots next to the address.
+Nova guia ⇒ New tab
+Histórico ⇒ History
+Adicionar à tela inicial ⇒ Add to Home screen
+ou ⇒ or
+O nome muda conforme a versão do Chrome. As duas opções fazem a mesma coisa. ⇒ The name depends on your Chrome version. Both options do the same thing.
+Instalar app? ⇒ Install app?
+Confirme em ⇒ Confirm with
+Em alguns segundos o ícone do Léo aparece na tela inicial e na lista de apps. ⇒ In a few seconds, Léo’s icon shows up on your home screen and in your app list.
+Pronto! O Léo está na sua tela inicial ⇒ Done! Léo is on your home screen
+Toque no ícone para abrir. Entre com a sua conta Google e a sua agenda aparece igualzinha em todos os aparelhos. ⇒ Tap the icon to open it. Sign in with your Google account and your calendar looks the same on every device.
+Abrir o Léo ⇒ Open Léo
+Dúvidas comuns ⇒ Common questions
+Preciso baixar alguma coisa da App Store ou da Play Store? ⇒ Do I need to download anything from the App Store or Play Store?
+Não. O Léo é instalado direto pelo navegador e fica igual a um app: tem ícone próprio, abre em tela cheia e aparece na lista de apps. ⇒ No. Léo installs straight from your browser and works like an app: it has its own icon, opens full screen and shows up in your app list.
+É seguro? ⇒ Is it safe?
+Sim. O Léo só pede acesso a uma pasta própria no seu Google Drive, e mais nada. Ele não lê seus outros arquivos e não mostra anúncios. ⇒ Yes. Léo only asks for access to its own folder in your Google Drive, nothing else. It doesn’t read your other files and doesn’t show ads.
+Ocupa muito espaço? ⇒ Does it take up a lot of space?
+Quase nada: menos de 2 MB, bem menos que uma foto. ⇒ Almost none: less than 2 MB, smaller than most photos.
+Como recebo as atualizações? ⇒ How do I get updates?
+Elas chegam sozinhas. Quando sai uma versão nova, o Léo atualiza na próxima vez que você abrir. ⇒ They arrive on their own. When there’s a new version, Léo updates the next time you open it.
+Funciona sem internet? ⇒ Does it work offline?
+Sim. Você vê e edita a agenda mesmo offline. Quando a internet volta, tudo sincroniza com a sua conta. ⇒ Yes. You can view and edit your calendar offline. When you’re back online, everything syncs with your account.
+Não achei a opção no meu celular. E agora? ⇒ I can’t find the option on my phone. What now?
+No iPhone, use o Safari: dentro do Instagram, do WhatsApp ou de outros apps a opção não aparece. Toque em ••• e em ⇒ On iPhone, use Safari: the option doesn’t show up inside Instagram, WhatsApp or other apps. Tap ••• and then
+Abrir no Safari ⇒ Open in Safari
+. No Android, use o Chrome e atualize o navegador se a opção não aparecer. ⇒ . On Android, use Chrome and update the browser if you don’t see the option.
+Como tiro o Léo do celular? ⇒ How do I remove Léo from my phone?
+Do mesmo jeito que qualquer app: segure o ícone e escolha ⇒ Just like any app: press and hold the icon and choose
+Remover app ⇒ Remove App
+(iPhone) ou ⇒ (iPhone) or
+Desinstalar ⇒ Uninstall
+(Android). Se você entrou com a conta Google, sua agenda continua guardada nela. ⇒ (Android). If you signed in with Google, your calendar stays in your account.
+Léo, seu secretário pessoal ⇒ Léo, your personal assistant
+<b>Você está dentro de outro app.</b> Aqui não dá para instalar. Toque em ••• (ou no ícone de bússola) e escolha <b>Abrir no Safari</b>. Depois siga os passos abaixo. ⇒ <b>You’re inside another app.</b> You can’t install from here. Tap ••• (or the compass icon) and choose <b>Open in Safari</b>. Then follow the steps below.
+<b>Você está dentro de outro app.</b> Toque em ⋮ e escolha <b>Abrir no Chrome</b>. Depois siga os passos abaixo. ⇒ <b>You’re inside another app.</b> Tap ⋮ and choose <b>Open in Chrome</b>. Then follow the steps below.
+<b>Dica:</b> no iPhone, a instalação funciona melhor pelo <b>Safari</b>. Copie o endereço e abra no Safari. ⇒ <b>Tip:</b> on iPhone, installing works best in <b>Safari</b>. Copy the address and open it in Safari.
+<b>Você está no computador.</b> Abra esta página no celular pelo código abaixo ou pelo endereço <b>leoassistente.com/teste/instalar.html</b>. No Chrome ou no Edge do computador, o botão Instalar também coloca o Léo como app. ⇒ <b>You’re on a computer.</b> Open this page on your phone with the code below or at <b>leoassistente.com/teste/en/instalar.html</b>. In Chrome or Edge on a computer, the Install button also adds Léo as an app.
+<b>Instalado!</b> O Léo já está na sua tela inicial. ⇒ <b>Installed!</b> Léo is on your home screen.
+Mostrar feriados ⇒ Show holidays
+Feriados nacionais e datas do Brasil no calendário ⇒ US federal holidays and special dates on your calendar

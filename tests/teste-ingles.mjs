@@ -1,6 +1,8 @@
 /* Página de entrada em inglês (/teste/en/): frases, textos, botões e medidas em vários tamanhos de tela. Uso: node tests/teste-ingles.mjs (FOTOS=pasta guarda capturas) */
 import { chromium } from 'playwright';
+import { gravar } from '../scripts/ingles.mjs';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+gravar();
 const raiz = path.resolve(import.meta.dirname, '..');
 const TIPO = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const faltou = [];
@@ -9,7 +11,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.u
 await new Promise(ok => srv.listen(0, ok)); const url = 'http://127.0.0.1:' + srv.address().port + '/teste/en/';
 let falhas = 0; const espera = (n, a, b) => { const ok = a === b; if (!ok) falhas++; console.log(ok ? 'ok   ' : 'FALHA', n, ok ? '' : `(veio ${JSON.stringify(a)}, esperava ${JSON.stringify(b)})`); };
 const browser = await chromium.launch(), errs = [];
-const abre = async (w, h, o = {}) => { const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'en-US', colorScheme: 'dark', ...o }), p = await ctx.newPage();
+const abre = async (w, h, o = {}) => { const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'en-US', colorScheme: 'dark', ...o }), p = (await ctx.route(/accounts\.google\.com|cloudflareinsights/, r => r.fulfill({ contentType: 'text/javascript', body: '' })), await ctx.newPage());
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); await p.goto(url); await p.waitForTimeout(900); return { p, ctx }; };
 { const { p, ctx } = await abre(390, 844);
   espera('líquido entra no lugar do degradê', await p.waitForFunction(() => document.querySelector('.en-cv') && !document.querySelector('.sem-gl'), null, { timeout: 15000 }).then(() => true, () => false), true);
@@ -25,7 +27,7 @@ const abre = async (w, h, o = {}) => { const ctx = await browser.newContext({ vi
   // nada em português, fora o link que leva à versão em português
   const pt = await p.evaluate(() => { const t = [...document.querySelectorAll('#login *')].filter(e => !e.closest('[lang=pt-BR]')).flatMap(e => [...[...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data), e.getAttribute('alt') || '', e.getAttribute('aria-label') || '', e.getAttribute('placeholder') || '']); return t.filter(x => /[ãõçáíóúâêô]|\b(?:para|você|com|seu|sua|agenda|tarefas?|hoje|amanhã|semana)\b/i.test(x)).join(' | '); });
   espera('sem português na página', pt, '');
-  espera('login abre o Léo', await p.evaluate(() => new URL(document.querySelector('#g-login').href).pathname + new URL(document.querySelector('#g-login2').href).pathname), '/teste//teste/');
+  espera('os dois botões do Google estão na página', await p.evaluate(() => ['#g-login', '#g-login2'].filter(s => document.querySelector(s).tagName === 'BUTTON').length), 2);
   if (process.env.FOTOS) { await p.click("#lg-cor [data-v='laranja']"); for (const [n, s] of [['1', 0], ['2', '#en-cena'], ['3', '.en-part'], ['4', '.en-cores'], ['5', '.en-fim']]) { await p.evaluate(s => { const l = document.querySelector('#login'), e = s && document.querySelector(s); l.scrollTop = e ? (s === '#en-cena' ? e.offsetTop + 60 : e.offsetTop) : 0; }, s); await p.waitForTimeout(1500); await p.screenshot({ path: path.join(process.env.FOTOS, `en-parte${n}.png`) }); } }
   await ctx.close(); }
 for (const [w, h] of [[320, 568], [360, 640], [390, 664], [430, 932], [844, 390], [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1300]]) { const { p, ctx } = await abre(w, h, { reducedMotion: 'reduce' });

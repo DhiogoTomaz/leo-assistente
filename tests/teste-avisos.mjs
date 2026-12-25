@@ -14,7 +14,7 @@ const ori = 'http://127.0.0.1:' + srv.address().port, base = ori + '/teste/', er
 const browser = await chromium.launch({ channel: 'chromium' }), pedidos = []; let foraDoAr = false;
 const chave = Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 7)]).toString('base64url');
 async function contexto({ permissao = true, semPush = false, ua } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, ...(ua ? { userAgent: ua } : {}) }); if (permissao) await ctx.grantPermissions(['notifications'], { origin: ori });
+  const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 }, ...(ua ? { userAgent: ua } : {}) }); if (permissao) await ctx.grantPermissions(['notifications'], { origin: ori });
   const H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
   await ctx.route(/leo-particular\.|accounts\.google\.com|cloudflareinsights/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: '{}' }));
   await ctx.route(/www\.googleapis\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { ...H, 'access-control-allow-methods': '*' }, body: /files\?/.test(r.request().url()) ? '{"files":[]}' : '{"id":"f1"}' }));

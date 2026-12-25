@@ -9,7 +9,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.u
 let falhas = 0; const espera = (nome, real, esperado) => { const ok = esperado instanceof RegExp ? esperado.test(String(real)) : real === esperado; console.log((ok ? '  ok ' : '  FALHOU ') + nome + (ok ? '' : ': ' + JSON.stringify(real))); if (!ok) falhas++; };
 await new Promise(ok => srv.listen(0, ok)); const base = 'http://127.0.0.1:' + srv.address().port + (process.env.BASE || '/teste/'), erros = [], browser = await chromium.launch();
 async function abrir({ compartilha, agora = '2026-12-24T09:00:00', w = 390, h = 844, tema = 'claro' }) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', acceptDownloads: true }); await ctx.clock.setFixedTime(new Date(agora));
+  const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: w, height: h }, serviceWorkers: 'block', acceptDownloads: true }); await ctx.clock.setFixedTime(new Date(agora));
   await ctx.route(u => u.hostname !== '127.0.0.1', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await ctx.addInitScript(([compartilha, tema]) => { window.google = { accounts: { oauth2: { initTokenClient: () => ({ requestAccessToken: () => {} }), hasGrantedAllScopes: () => true, revoke: () => {} } } };
     localStorage.setItem('leo-g', JSON.stringify({ email: 'ana@exemplo.com', prov: 'google', name: 'Ana' })); sessionStorage.setItem('leo-g-tok', JSON.stringify({ tok: 't', exp: Date.now() + 864e5 }));

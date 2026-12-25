@@ -1,0 +1,14 @@
+<p class='tl'>Your calendar isn’t kept on a Léo server. It’s stored in your own account, in a folder only Léo uses. Not even we can see it.</p>
+<h5>Why do I need to sign in with an account?</h5><p>So you don’t lose your calendar. Without an account, clearing your browser or changing phones could wipe everything. With one, it’s saved and looks the same on your phone, your computer and in the app.</p>
+<h5>With Google: the app data folder in Google Drive</h5>
+<p>When you sign in, Google shows a screen asking to let Léo <strong>“see, create, and delete its own configuration data in your Google Drive”</strong>. It sounds like a lot, but it only means this:</p>
+<ul><li>Google creates a <strong>hidden folder, just for Léo</strong>, inside your Drive (the “application data folder”). It holds a single file, <code>leo.json</code>, with your calendar.</li>
+<li>Léo <strong>can only see that folder</strong>. It can’t see, read or change your photos, documents, spreadsheets or any other file. Google itself enforces this through the type of permission (<code>drive.appdata</code>).</li>
+<li>The folder doesn’t appear in your list of files. To see the space it uses or delete it, open Google Drive on a computer and go to <strong>Settings › Manage apps › Léo</strong>.</li>
+<li>Léo also receives your name, email and photo, only to show who is signed in.</li>
+<li>It <strong>doesn’t access your Google Calendar</strong>. If you want to bring in your events from there, use Import events with an .ics file.</li></ul>
+<h5>With Microsoft: the app folder in OneDrive</h5>
+<p>Microsoft asks to give Léo <strong>“full access to the application’s folder”</strong>. That’s a folder called <strong>Apps › Léo</strong> in your OneDrive. Léo can only open that folder, nothing outside it. It also asks to “maintain access”, which lets Léo sync on its own without asking you to sign in every time.</p>
+<h5>How syncing works</h5><ul><li>Every change is saved on your device first, so Léo works even offline.</li><li>A few seconds later, it goes to your account on its own. When you open Léo on another device, it picks up what changed.</li><li>If you changed different things on two devices, Léo merges both. If you changed the same thing on both, the device that syncs last wins.</li></ul>
+<h5>Remove access at any time</h5><ul><li>Google: <a href='https://myaccount.google.com/permissions' target='_blank' rel='noopener noreferrer'>myaccount.google.com/permissions</a></li><li>Microsoft: <a href='https://account.live.com/consent/Manage' target='_blank' rel='noopener noreferrer'>account.live.com/consent/Manage</a></li></ul>
+<p>More details in the <a href='#' data-go='priv'>Privacy policy</a>.</p>

@@ -1,0 +1,5 @@
+/* "12:30 PM" é mais largo que "12:30": abre espaço nas colunas de hora, e a coluna cresce se a fonte do aparelho for mais larga */
+.row time{flex:0 0 auto;min-width:68px;white-space:nowrap}
+.pl-h{flex:0 0 auto!important;min-width:70px;white-space:nowrap}
+.pl-h b{font-size:14.5px!important}
+@media (max-width:520px){.stt b{font-size:19px;letter-spacing:-.04em}}

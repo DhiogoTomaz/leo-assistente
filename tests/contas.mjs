@@ -29,7 +29,7 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
   const browser = await chromium.launch();
 
   { console.log('• quem usava sem conta entra com o Google e não perde nada');
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage(), errs = [];
+    const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 } }), page = await ctx.newPage(), errs = [];
     const nuvem = { arq: { app: 'leo', v: 1, ev: [evento('nuvem1', 'Reunião da conta')], meta: { tasks: [{ id: 't1', t: 'Tarefa da conta', ok: false }] }, prefs: {} } };
     await page.addInitScript(e => { if (sessionStorage.getItem('x')) return; sessionStorage.setItem('x', 1);
       localStorage.setItem('leo-eventos', JSON.stringify([e])); localStorage.setItem('leo-prefs', JSON.stringify({ modo: 'local', nome: 'Ana', gimp: 1, novo: '9' })); }, evento('local1', 'Dentista deste aparelho'));
@@ -71,7 +71,7 @@ const evento = (id, t) => ({ id, t, d: '2026-12-10', h: '09:00', f: '10:00' });
   }
 
   { console.log('• login com Microsoft (OneDrive, pasta do app)');
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await ctx.newPage(), errs = [], graph = [];
+    const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 1440, height: 900 } }), page = await ctx.newPage(), errs = [], graph = [];
     let arq = null, tokenPedido = '';
     await ctx.route(/accounts\.google\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     await ctx.route(/login\.microsoftonline\.com/, async r => { const u = new URL(r.request().url());

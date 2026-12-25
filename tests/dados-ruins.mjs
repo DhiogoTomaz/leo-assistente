@@ -12,7 +12,7 @@ const DATA={
  'leo-prefs':{tema:'<x>',cor:'red;}',foto:'javascript:window.__xss=1',ini:'abc',meta:null,ant:{},modo:'local',nome:X},
  'leo-g':{email:X,name:X,pic:'javascript:window.__xss=1',prov:'<b>'},'leo-avisos':'{"a":1}'
 };
-(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.route(/accounts\.google\.com/,r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));const p=await ctx.newPage();
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch();const ctx=await b.newContext({ locale: 'pt-BR', viewport:{width:390,height:844}});await ctx.route(/accounts\.google\.com/,r=>r.fulfill({status:200,contentType:'text/javascript',body:''}));const p=await ctx.newPage();
  await p.clock.setFixedTime(new Date('2026-12-09T10:00:00'));
  await p.addInitScript(D=>{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);for(const k in D)localStorage.setItem(k,typeof D[k]==='string'?D[k]:JSON.stringify(D[k]))}},DATA);
  const errs=[];p.on('pageerror',e=>errs.push('pageerror: '+e.message));p.on('dialog',d=>{errs.push('DIALOG');d.dismiss()});

@@ -1,5 +1,5 @@
 /* Leitor de frases em inglês: "Dentist tomorrow at 9am" vira compromisso, no mesmo formato do leoParse (leo-local.js):
-   [{t:'título', d:'AAAA-MM-DD', h:'HH:MM', f:'HH:MM' ou '', w:[dias] se repete}]
+   [{t:'título', d:'AAAA-MM-DD', h:'HH:MM', f:'HH:MM' ou '', w:[dias] se repete, dm: dia do mês se repete todo mês}]
    Cada data ou hora encontrada é apagada do texto; o que sobra é o título.
    Escolhas do inglês dos Estados Unidos: 5/12 é 12 de maio; "at 3" é 15:00 e "at 9" é 9:00 quando não há am/pm. */
 (function (raiz) {
@@ -59,8 +59,15 @@
       o.w = m[1].match(new RegExp(DIA + '\\b', 'g')).map(qualDia).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort();
     var semanal = pega('\\b(?:weekly|every\\s+week)\\b');
 
+    /* todo mês no mesmo dia: "on the 5th of every month", "every month on the 5th" (dm, como no leo-local.js) */
+    if (!o.w && ((m = pega('\\b(?:on\\s+)?(?:the\\s+)?(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:every|each)\\s+month\\b')) || (m = pega('\\b(?:every\\s+month|each\\s+month|monthly)\\s*,?\\s*(?:on\\s+)?(?:the\\s+)?(\\d{1,2})(?:st|nd|rd|th)\\b')) || (m = pega('\\b(?:on\\s+)?the\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s*,?\\s*(?:monthly|every\\s+month)\\b'))) && +m[1] >= 1 && +m[1] <= 31) {
+      for (var j = 0; !o.d || o.d < hoje; j++) { o.d = new Date(hoje.getFullYear(), hoje.getMonth() + j + 1, 0, 12); o.d.setDate(Math.min(+m[1], o.d.getDate())); }
+      o.dm = +m[1];
+    }
+    /* feriado pelo nome, quando a lista está carregada (idiomas/en/feriados.js) */
+    else if (raiz.LEO_FNOME && (m = pega('\\b(?:on|for|this)\\s+(' + raiz.LEO_FNOME.map(function (x) { return x[0]; }).join('|') + ')(?![\\w’\'])')) && (o.d = raiz.leoFerData(m[1], agora))) { /* data achada */ }
     /* data */
-    if (pega('\\b(?:the\\s+)?day\\s+after\\s+tomorrow\\b')) o.d = mais(hoje, 2);
+    else if (pega('\\b(?:the\\s+)?day\\s+after\\s+tomorrow\\b')) o.d = mais(hoje, 2);
     else if (pega('\\b(?:tomorrow|tmrw|tmr)\\b')) o.d = mais(hoje, 1);
     else if (pega('\\btonight\\b')) { o.d = hoje; per = 'noite'; }
     else if (pega('\\btoday\\b')) o.d = hoje;
@@ -147,7 +154,7 @@
       if (p.w && p.w.indexOf(d.getDay()) < 0) d = mais(d, Math.min.apply(null, p.w.map(function (w) { return (w - d.getDay() + 7) % 7; })));
       if (p.mesmo && !p.w && p.h >= 0 && p.h < minAgora) d = mais(d, 7); // "Friday at 9" dito na sexta às 10 é a próxima
       var o = { t: p.t.slice(0, 120), d: ymd(d), h: p.h >= 0 ? hm(p.h) : '', f: p.h >= 0 && p.f > 0 ? hm(p.f) : '' };
-      if (p.w) o.w = p.w; return o;
+      if (p.w) o.w = p.w; else if (p.dm) o.dm = p.dm; return o;
     });
   }
   raiz.leoParseEn = leoParseEn;
