@@ -66,7 +66,7 @@ function grid(L,l,st,vz){L.filter(e=>!e.h).forEach(e=>{const c=h('button','chip'
  l.append(g);l.scrollTop=grid.last===sel?st:(today?Math.max(0,(m/60-1)*HH):(+P.ini||7)*HH);grid.last=sel}
 {const L=$('#list'),H=$('#home'),T=$('#hud'),B=$('#hudbg'),V=$('#vw');let last=L.scrollTop,acc=0,uf=0,q=0,th=0;
  ['wheel','touchmove'].forEach(t=>L.addEventListener(t,()=>{uf=Date.now()},{passive:true}));
- const meas=()=>{const nt=T.offsetHeight;if(!nt)return;const ch=V.offsetTop+V.offsetHeight+10,bh=B.offsetHeight||nt;if(th&&nt!==th&&L.scrollTop>4){L.scrollTop+=nt-th;last=L.scrollTop}th=nt;H.style.setProperty('--th',nt+'px');H.style.setProperty('--k',Math.min(1,(ch+bh-nt)/bh).toFixed(4))};
+ const meas=()=>{const nt=T.offsetHeight;if(!nt)return;const ch=V.offsetTop+V.offsetHeight+10,bh=B.offsetHeight||nt;if(th&&nt!==th&&L.scrollTop>4){L.scrollTop+=nt-th;last=L.scrollTop}th=nt;H.style.setProperty('--th',nt+'px');H.style.setProperty('--ch',ch+'px');H.style.setProperty('--k',Math.min(1,(ch+bh-nt)/bh).toFixed(4))};
  try{new ResizeObserver(meas).observe(T)}catch{addEventListener('resize',meas)}meas();
  const tick=()=>{q=0;const y=L.scrollTop,dy=y-last;last=y;H.classList.toggle('sc',y>4);
   if(y<40){H.classList.remove('mn');acc=0;return}
