@@ -1662,3 +1662,16 @@ html.arrastando #list{scroll-behavior:auto}
 .ferm .row span{flex:1}
 .ferm .row small{color:var(--mut);font-size:13px}
 .ym-g span.f:not(.e){background:none;box-shadow:inset 0 0 0 1.5px var(--a2)}
+/* Topo da agenda sem fundo e sem linha: a lista desfoca e some antes de chegar nele.
+   --corte é a altura em que ela some; --th (topo aberto) e --ch (recolhido) vêm de agenda.js. */
+@property --corte{syntax:'<length>';inherits:false;initial-value:0px}
+:root:root #home #list{padding-top:calc(var(--th,280px) + 20px);--corte:var(--th,280px);transition:--corte .5s cubic-bezier(.22,1,.36,1);
+ --som:linear-gradient(transparent calc(var(--corte) - 10px),rgba(0,0,0,.14) calc(var(--corte) - 3px),rgba(0,0,0,.5) calc(var(--corte) + 6px),rgba(0,0,0,.86) calc(var(--corte) + 15px),#000 calc(var(--corte) + 24px));
+ -webkit-mask-image:var(--som);mask-image:var(--som)}
+:root:root #home.mn #list{--corte:var(--ch,120px)}
+:root:root #home .hud>.hud-bg{display:none}
+#home .hud::after{content:'';position:absolute;z-index:-1;left:0;right:0;top:-14px;height:44px;pointer-events:none;--corte:var(--th,280px);transform:translateY(var(--corte));transition:--corte .5s cubic-bezier(.22,1,.36,1);
+ -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+#home.mn .hud::after{--corte:var(--ch,120px)}
+/* tela baixa: a borda do topo chega perto do botão +, que não pode ficar desfocado */
+@media (max-height:640px){#home .hud::after{display:none}}

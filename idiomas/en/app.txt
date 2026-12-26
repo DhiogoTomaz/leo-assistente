@@ -1016,8 +1016,3 @@ Meta de ⇒ Goal:
 Todo mês ⇒ Every month
 feriado ⇒ federal
 facultativo ⇒ optional
-Névoa ⇒ Mist
-Vidro ⇒ Glass
-Ilha ⇒ Island
-Antes ⇒ Before
-Barra de cima ⇒ Top bar
