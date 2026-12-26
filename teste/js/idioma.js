@@ -10,6 +10,11 @@
  var fora=!/^https?:$/.test(location.protocol)||/\.github\.io$/.test(location.hostname)||!!window.Capacitor||typeof claude!=='undefined'||window.top!==window.self;
  function ir(v){location.replace((v==='en'?'en/':'../')+(pag||(v==='en'?'':'./'))+resto)}
  var esc=ler(K),conta=/"email":"/.test(ler('leo-g'));
+ /* quem já tem conta abre direto na agenda: a página de entrada nem aparece (main.js tira a marca depois de entrar) */
+ if(/"email":"[^"]/.test(ler('leo-g'))&&typeof claude==='undefined'){
+  var R=document.documentElement.classList,t='claro';try{t=JSON.parse(ler('leo-prefs')||'{}').tema||t}catch(e){}
+  R.add('abrindo');if(t==='claro'||t==='escuro')R.add('t-'+t);
+ }
  if(!fora){
   if(!EN){var robo=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent),usa=conta||ler('leo-eventos').length>2,l=(navigator.languages&&navigator.languages[0])||navigator.language||'pt';
    if(esc==='en'||(!esc&&!robo&&!usa&&!/^pt/i.test(l)))ir('en')}
