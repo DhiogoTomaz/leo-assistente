@@ -51,7 +51,7 @@ function leoPassos(L) {
   return o.length ? o : null;
 }
 
-var LEO_EV_CAMPOS = ['id', 't', 'd', 'h', 'f', 'ok', 'w', 'dm', 'x', 'n', 'g', 'gd', 'gs', 'src', 'ps'];
+var LEO_EV_CAMPOS = ['id', 't', 'd', 'h', 'f', 'ok', 'w', 'dm', 'ate', 'av', 'x', 'n', 'g', 'gd', 'gs', 'src', 'ps'];
 /* Um compromisso: {id, t, d, h, f, ok, w?, x?, n?, g?, gd?, gs?, src?} */
 function leoLimpaEvento(e) {
   if (!leoObj(e) || !leoSimples(e.id) || !leoSimples(e.t) || typeof e.d !== 'string' || !LEO_DATA.test(e.d)) return null;
@@ -62,6 +62,8 @@ function leoLimpaEvento(e) {
   if ('ok' in e) o.ok = !!e.ok;
   if ('w' in e) { var w = leoDias(e.w); if (w) o.w = w; }
   if (Number.isInteger(e.dm) && e.dm >= 1 && e.dm <= 31 && !o.w) o.dm = e.dm;
+  if (typeof e.ate === 'string' && LEO_DATA.test(e.ate) && (e.ate > e.d || (e.ate === e.d && (o.w || o.dm)))) o.ate = e.ate;
+  if (Number.isInteger(e.av) && e.av >= 0 && e.av <= 10080) o.av = e.av;
   if ('x' in e) o.x = leoDatas(e.x);
   if ('n' in e) o.n = leoTexto(e.n, 500);
   if ('g' in e) o.g = leoTexto(e.g, 64);

@@ -40,6 +40,8 @@ async function del(id){if(col){try{await col.doc(id).delete()}catch{}return}ev=e
 async function putMany(L){if(col){for(const e of L)await put(e);return}const ix=new Map(ev.map((x,i)=>[x.id,i]));for(const e of L){const i=ix.get(e.id);if(i==null){ix.set(e.id,ev.length);ev.push(e)}else ev[i]=e}saveEv()}
 async function delMany(ids){if(col){for(const id of ids)await del(id);return}const S=new Set(ids);ev=ev.filter(x=>!S.has(x.id));saveEv()}
 function saveMeta(){if(mdoc){mdoc.set(meta).catch(()=>toast('Não consegui salvar'))}else{try{localStorage.setItem('leo-meta',JSON.stringify(meta))}catch{}ggDirty()}render()}
+/* quanto antes avisar: o tempo do próprio compromisso (e.av, em minutos) ou o geral das Configurações */
+const avMin=e=>Number.isInteger(e.av)?e.av:+P.ant||15;
 function dayItems(k){const wd=new Date(k+'T12:00').getDay();const R=P.rot===false?[]:(meta.rot||BASE).filter(r=>r.w.includes(wd)&&!meta.gone.includes(r.id)&&!(meta.skip[r.id]||[]).includes(k)).map(r=>{const q=r.id+'@'+r.h;return{id:r.id,k:q,t:r.t,h:r.h,f:r.f,n:r.n,...(meta.ov||{})[q],d:k,r:1}});return evOn(k).concat(R)}
 let view='dia',dir=0,anim=0;
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -55,7 +57,10 @@ function dName(k){return cap(new Date(k+'T12:00').toLocaleDateString('pt-BR',{we
 function pat(w){return w.length===7?'d':w.length===5&&w.every(x=>x>=1&&x<=5)?'u':w.length===1?'s':'k'}
 /* e.dm: repete todo mês nesse dia; em mês mais curto, cai no último dia */
 const noMes=(e,k)=>+k.slice(8)===Math.min(e.dm,new Date(+k.slice(0,4),+k.slice(5,7),0).getDate());
-function evOn(k){const wd=new Date(k+'T12:00').getDay(),o=[];for(const e of ev){if(e.dm){if(k>=e.d&&noMes(e,k)&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.w){if(k>=e.d&&e.w.includes(wd)&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.d===k)o.push(e)}return o}
+/* e.ate: último dia. Sem repetição, o compromisso ocupa do dia e.d até e.ate (viagem); com repetição, ela para em e.ate */
+const varios=e=>!!e.ate&&!e.w&&!e.dm&&e.ate>e.d,noDia=(e,k)=>k>=e.d&&k<=(e.ate||e.d),nDias=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5)+1;
+const diaDe=(e,k)=>varios(e)?'dia '+nDias(e.d,k)+' de '+nDias(e.d,e.ate):'';
+function evOn(k){const wd=new Date(k+'T12:00').getDay(),o=[];for(const e of ev){if(varios(e)){if(noDia(e,k))o.push(e)}else if(e.ate&&k>e.ate)continue;else if(e.dm){if(k>=e.d&&noMes(e,k)&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.w){if(k>=e.d&&e.w.includes(wd)&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.d===k)o.push(e)}return o}
 function night(k){const A=dayItems(k).filter(e=>e.id==='sono'&&e.h&&mm(e.h)>=720),B=dayItems(addD(k,1)).filter(e=>e.id==='sono'&&e.h&&mm(e.h)<720);const s=A.length?mm(A[0].h):B.length?mm(B[0].h)+1440:1410,w=B.length&&B[0].f?mm(B[0].f):420;return{s,w,len:1440-s+w}}
 function lastEnd(k){let m=null;dayItems(k).forEach(e=>{if(e.id==='sono'||!e.h||mm(e.h)<720)return;const f=e.f?mm(e.f):mm(e.h)+60;if(m==null||f>m)m=f});return m}
 function clash(n,e){if(!n.h)return'';const s=mm(n.h),f=n.f?mm(n.f):s+60;for(const x of dayItems(n.d)){if(!x.h||(e&&x.id===e.id&&(x.k||'')===(e.k||'')))continue;const xs=mm(x.h),xf=x.f?mm(x.f):xs+60;if(s<xf&&xs<f)return x.id==='sono'?'Marcado, mas cai no seu horário de sono':'Marcado, mas choca com '+clean(x.t)}return''}

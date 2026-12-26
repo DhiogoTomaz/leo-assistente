@@ -10,8 +10,8 @@ function avGrava(x){try{x?localStorage.setItem(AV_K,JSON.stringify(x)):localStor
 const avLigado=()=>AV_PODE&&Notification.permission==='granted'&&!!avLer().id;
 const avPost=(rota,d)=>fetch(AV_API+rota,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}).then(r=>{if(!r.ok)throw new Error('avisos '+r.status);return r.json()});
 function avLista(){const n=Date.now(),L=[],vi=new Set(),te=avLer().teste;if(te&&te>n)L.push({key:'teste',at:te,t:'Funcionou!',b:'É assim que o Léo avisa você, mesmo fechado.'});if(P.lem===false)return L;
- const ant=+P.ant||15,t0=ymd(new Date()),em=(k,m)=>{const[y,mo,d]=k.split('-');return new Date(+y,mo-1,+d,0,m).getTime()},add=o=>{if(o.at>n&&!vi.has(o.key)){vi.add(o.key);L.push(o)}};
- for(let i=0;i<AV_DIAS;i++){const k=addD(t0,i);for(const e of dayItems(k))if(e.h&&e.id!=='sono'&&!e.ok){const s=mm(e.h),t=clean(e.t);add({key:k+'|'+t+'|'+s,at:em(k,s-ant),c:em(k,s),t})}
+ const t0=ymd(new Date()),em=(k,m)=>{const[y,mo,d]=k.split('-');return new Date(+y,mo-1,+d,0,m).getTime()},add=o=>{if(o.at>n&&!vi.has(o.key)){vi.add(o.key);L.push(o)}};
+ for(let i=0;i<AV_DIAS;i++){const k=addD(t0,i);for(const e of dayItems(k))if(e.h&&e.id!=='sono'&&!e.ok){const s=mm(e.h),t=clean(e.t);add({key:k+'|'+t+'|'+s,at:em(k,s-avMin(e)),c:em(k,s),t})}
   const s=night(k).s-30;add({key:k+'|sono',at:em(k,s),t:'Hora de desacelerar',b:'Você deita às '+fm(s+30)+'. Hora de largar o celular.'});
   if(P.fech!==false&&!fcReg(k))add({key:k+'|fechar',at:em(k,(+P.fh||21)*60),t:'Vamos fechar o dia?',b:'Dois minutinhos para ver o que você fez e deixar amanhã pronto.'})}
  return L.sort((a,b)=>a.at-b.at).slice(0,200)}

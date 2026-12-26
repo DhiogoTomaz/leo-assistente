@@ -21,7 +21,7 @@ export const JS = {
     [String.raw`/estud|prova|\bler\b|leitura|capitulo|materia|revisar|licao|dever de|simulado|enem|concurso/`, String.raw`/study|exam|\btest\b|\bread(ing)?\b|chapter|homework|review|lesson|\bquiz\b|\bsat\b/`]],
   'dashboard.js': [HORAS('r').map((x, i) => i ? "'h'+(r?' '+r+'m':'')" : "'h'+(r?String(r).padStart(2,'0'):'')"),
     ["f(w0).replace(/ de .*/,'')+' a '+f(w6)", "f(w0)+' – '+f(w6)"], ["nx.d===t0?'hoje':", "nx.d===t0?'today':"], ['DB_SEM[S.indexOf(pico)].toLowerCase()', 'DB_SEM[S.indexOf(pico)]']],
-  'compromisso.js': [["'Repete todo dia '+dd.getDate()+' do mês'", "'Repeats every month on day '+dd.getDate()"], ["cf.includes('sono')", "cf.includes('sleep')"], ["(wd===0||wd===6?'todo ':'toda ')+dName(d).toLowerCase()", "'every '+dName(d)"]],
+  'compromisso.js': [["', de '+dCurto", "', from '+dCurto"], ["+' a '+dCurto(a[0].ate)", "+' to '+dCurto(a[0].ate)"], ["'Repete todo dia '+dd.getDate()+' do mês'", "'Repeats every month on day '+dd.getDate()"], ["cf.includes('sono')", "cf.includes('sleep')"], ["(wd===0||wd===6?'todo ':'toda ')+dName(d).toLowerCase()", "'every '+dName(d)"]],
   'fechar.js': [['fcQuando(d).toLowerCase()', "fcQuando(d).replace(/^./,x=>x.toLowerCase())"], ['dn=dName(am).toLowerCase()', 'dn=dName(am)']],
   'planejar.js': [['dName(k).toLowerCase()', 'dName(k)'], ['/🍽️|almo[cç]/i', '/🍽️|lunch/i'], ['/🍽️|jant/i', '/🍽️|dinner/i']],
   'sono.js': [["', '+dt.getDate()+' de '+MES[dt.getMonth()].slice(0,3)", "', '+MES[dt.getMonth()].slice(0,3)+' '+dt.getDate()"]],

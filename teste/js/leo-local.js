@@ -236,8 +236,53 @@ function leoRelativo(orig,now){
   while((m=re.exec(n))){var fd=leoFerData(m[1],now);if(fd)poe(m.index,m.index+m[0].length,'dia '+dm(fd))}}
  F.sort(function(a,b){return b.s-a.s}).forEach(function(x){orig=orig.slice(0,x.s)+x.t+orig.slice(x.e)});return orig}
 
-/* Entrada principal: texto → [{t,d,h,f,w}] */
-function leoParse(text,now,defDay){now=now||new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),base=defDay?new Date(defDay+'T12:00'):today;
+/* "me avisa 1 hora antes", "com lembrete um dia antes": aviso próprio do compromisso, em minutos (av). Devolve o texto sem esse pedido. */
+function leoAviso(orig){var n=leoNorm(orig),Q='(\\d{1,3}|meia|'+Object.keys(LEO_NUM).join('|')+')',
+ m=new RegExp('[\\s,;.]*(?:\\b(?:e|com)\\s+)?\\b(?:(?:me|um|o)\\s+)*(?:avis(?:a|e|ar|o)|lembr(?:a|e|ar)|lembrete|alarme)(?:\\s+(?:me|de|com|uma?s))*\\s+'+Q+'\\s*(horas?|hrs?|hs?|minutos?|min|dias?|semanas?)(\\s+e\\s+meia)?\\s+antes\\b(?:\\s+d[aeo]\\b)?').exec(n);
+ if(!m)return null;var u=/^h/.test(m[2])?60:/^m/.test(m[2])?1:/^d/.test(m[2])?1440:10080,q=m[1]==='meia'?.5:leoN(m[1]),av=Math.round(q*u+(m[3]?u/2:0));
+ if(!av||av>10080)return null;return{antes:orig.slice(0,m.index),text:(orig.slice(0,m.index)+' '+orig.slice(m.index+m[0].length)).trim(),av:av}}
+
+/* "por 7 dias", "durante duas semanas" → [começo, fim, dias] no texto */
+function leoPor(n){var m=new RegExp('\\s*,?\\s*\\b(?:por|durante)\\s+(\\d{1,3}|'+Object.keys(LEO_NUM).join('|')+')\\s+(dias?|semanas?)\\b').exec(n);if(!m)return null;var q=leoN(m[1])*(/^s/.test(m[2])?7:1);return q>0&&q<=366?[m.index,m.index+m[0].length,q]:null}
+
+/* "antibiótico de 8 em 8 horas por 7 dias": um compromisso por horário do dia, todo dia, até a última dose (ate).
+   Sem hora dita, usa horários fáceis de lembrar (de 8 em 8: 6h, 14h e 22h) a partir do próximo. */
+function leoDoses(orig,now,defDay){var n=leoNorm(orig),Q='(\\d{1,2}|quatro|seis|oito|doze|vinte\\s+e\\s+quatro)',
+ m=new RegExp('\\b(?:de\\s+)?'+Q+'\\s*(?:horas?|hs?)?\\s+em\\s+\\1\\s*(?:horas?|hs?)\\b|\\b(?:a\\s+)?cada\\s+'+Q+'\\s*(?:horas|hs?)\\b|\\b(?:de\\s+)?(\\d{1,2})\\s*\\/\\s*\\3\\s*(?:horas?|hs?)\\b').exec(n);if(!m)return null;
+ var x=m[1]||m[2]||m[3],N=/^vinte/.test(x)?24:leoN(x),INI={4:120,6:0,8:360,12:480,24:480};if(!(N in INI))return null;
+ var r=orig.slice(0,m.index)+' '.repeat(m[0].length)+orig.slice(m.index+m[0].length),p=leoPor(leoNorm(r)),dias=p?p[2]:0;if(p)r=r.slice(0,p[0])+' '+r.slice(p[1]);
+ r=r.replace(/\b(?:a\s+partir\s+d|come[cç](?:ando|a|ar)\s+(?:d)?|iniciando\s+(?:d)?)(?=(?:as|e)\b)/gi,'d').replace(/\bdas(?=\s+\d)/gi,'às').replace(/\b(?:come[cç]ando|iniciando)\s+/gi,'').replace(/\s+/g,' ').trim();
+ var L=leoFrase(r,now,defDay);if(L.length!==1||L[0].dm||(L[0].w&&L[0].w.length<7))return null;var e=L[0],hj=leoYmd(now),M=N*60,D=leoDates(leoNorm(r),now).length>0&&!e.w,
+ agora=now.getHours()*60+now.getMinutes(),h=e.h?+e.h.slice(0,2)*60+ +e.h.slice(3):null,base=D?e.d:defDay&&defDay>hj?defDay:hj,t=h==null?INI[N]:h;
+ if(base===hj&&t<agora)t+=Math.ceil((agora-t)/M)*M;else if(base===hj&&h==null)while(t-M>=agora)t-=M;else if(h==null&&t<360)t+=Math.ceil((360-t)/M)*M;
+ var out=[],b=new Date(base+'T12:00');for(var i=0;i<24/N;i++){var q=t+i*M,d=leoAdd(b,Math.floor(q/1440)),o={t:e.t,d:leoYmd(d),h:leoHM(Math.floor(q%1440/60),q%60),f:leoHM(Math.floor(Math.min(q%1440+15,1439)/60),Math.min(q%1440+15,1439)%60),w:[0,1,2,3,4,5,6],av:0,ds:N};if(dias)o.ate=leoYmd(leoAdd(d,dias-1));out.push(o)}
+ return out}
+
+/* "férias de 4 a 20 de janeiro", "do dia 28 ao dia 3", "viagem dia 10 por 5 dias": acha o primeiro e o último dia. */
+function leoAteDia(orig,now){var n=leoNorm(orig),ME='('+LEO_MES.join('|')+')',hj=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),
+ DIA='(?:(dias?)\\s+)?(\\d{1,2})(?:o|º)?(?:\\s*\\/\\s*(\\d{1,2})(?:\\/(\\d{4}))?|\\s+de\\s+'+ME+'(?:\\s+de\\s+(\\d{4}))?)?',
+ m=new RegExp('(?:\\b(de|do|dos|desde|entre)\\s+(?:o\\s+)?)?\\b'+DIA+'\\s+(a|ate|ao|e)\\s+(?:o\\s+)?'+DIA+'(?!\\s*(?:h\\b|hs\\b|hrs?\\b|horas?\\b|:|\\/|\\d|\\s(?:da|de)\\s+(?:manha|tarde|noite|madrugada)))\\b').exec(n);
+ if(m&&(m[8]!=='e'||m[1]==='entre')&&(m[11]||m[13]||m[2])){
+  var A=+m[3],B=+m[10],ma=m[4]?+m[4]-1:m[6]?LEO_MES.indexOf(m[6]):-1,mb=m[11]?+m[11]-1:m[13]?LEO_MES.indexOf(m[13]):-1,yb=+(m[12]||m[14]||0),ya=+(m[5]||m[7]||0);
+  if(A&&B&&A<32&&B<32&&ma<12&&mb<12){var i,a,b,ok=0;
+   for(i=-1;i<25&&!ok;i++){var y0=hj.getFullYear(),k=ma>=0?new Date(y0+i,ma,1,12):mb>=0?new Date(y0+i,mb-(A>B?1:0),1,12):new Date(y0,hj.getMonth()+i,1,12);
+    if((ma>=0||mb>=0)&&i>8)break;a=new Date(k.getFullYear(),k.getMonth(),A,12);if(a.getMonth()!==k.getMonth())continue;
+    b=mb>=0?new Date(a.getFullYear()+(mb<a.getMonth()||(mb===a.getMonth()&&B<A)?1:0),mb,B,12):new Date(a.getFullYear(),a.getMonth()+(B<A?1:0),B,12);if(b.getDate()!==B)continue;
+    ok=b>=hj&&(ma>=0||mb>=0||a>=hj)&&(!ya||a.getFullYear()===ya)&&(!yb||b.getFullYear()===yb)&&b>a&&(b-a)/864e5<=366}
+   if(ok)return{text:orig.slice(0,m.index)+' dia '+a.getDate()+'/'+(a.getMonth()+1)+'/'+a.getFullYear()+' '+orig.slice(m.index+m[0].length),d:leoYmd(a),ate:leoYmd(b)}}}
+ var p=leoPor(n);return p&&(leoDates(n,now).length||/\b(?:viagem|viajar|ferias|folga|licenca)\b/.test(n))?{text:orig.slice(0,p[0])+' '+orig.slice(p[1]),dias:p[2]}:null}
+
+/* Entrada principal: texto → [{t,d,h,f,w?,dm?,ate?,av?}]. ate: último dia (viagem de vários dias) ou fim da repetição. */
+function leoParse(text,now,defDay){now=now||new Date();text=String(text||'');
+ var W='((?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)(?:-feira)?)',re=new RegExp('\\b'+W+'\\s+(?='+W+'\\s*(?:,|e\\b|\\s(?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)))','gi');text=text.replace(re,'$1, ');
+ var A=leoAviso(text),out,i;
+ if(A){out=leoParse(A.text,now,defDay);var c=A.antes.trim()?leoParse(A.antes,now,defDay).length:1,u=out[Math.max(0,Math.min(c,out.length)-1)];if(u)out.forEach(function(e){if(e===u||(u.ds&&e.ds&&e.t===u.t))e.av=A.av});return out}
+ out=leoDoses(text,now,defDay);if(out)return out;
+ var V=leoAteDia(text,now);out=leoFrase(V?V.text:text,now,defDay);if(!V)return out;
+ if(V.dias){if(out.length!==1||V.dias<2)return V.dias<2&&out.length===1?out:leoFrase(text,now,defDay);var o=out[0];o.ate=leoYmd(leoAdd(new Date(o.d+'T12:00'),V.dias-1));if(o.h&&!o.w&&!o.dm)o.w=[0,1,2,3,4,5,6];return out}
+ for(i=0;i<out.length;i++)if(out[i].d===V.d&&!out[i].dm){out[i].ate=V.ate;if(out[i].h&&!out[i].w)out[i].w=[0,1,2,3,4,5,6];return out}
+ return leoFrase(text,now,defDay)}
+function leoFrase(text,now,defDay){now=now||new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),base=defDay?new Date(defDay+'T12:00'):today;
  text=String(text||'').replace(/\b(manh[aã]|tarde|noite|madrugada)\s*,\s*(?=(?:[àa]s|das)\s)/gi,'$1 ');
  var P=leoSplit(leoExtenso(leoRelativo(text,now)),now).map(function(s){return leoPiece(s,now)}),out=[],ctxD=null;
  var gid=0,cPer='';

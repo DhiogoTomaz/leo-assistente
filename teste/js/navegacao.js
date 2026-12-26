@@ -5,7 +5,7 @@ function skip(e){(meta.skip[e.id]=meta.skip[e.id]||[]).push(e.d)}
 function openSheet(v,e){if(v&&e&&e.g)return gAsk(e);cur=v&&e||null;$('#sh').classList.toggle('on',v);if(!v)return;
  $('#sht').textContent=e?'Editar compromisso':'O que vamos marcar?';$('#hint').hidden=!!e;
  $('#txt').value=e?e.t:'';$('#dt').value=e?e.d:sel;$('#tm').value=e&&e.h||'';$('#tf').value=e&&e.f&&e.f!=='24:00'?e.f:'';
- $('#ok').textContent=e?'Salvar':'Adicionar';$('#ai').hidden=!!e;$('#dl').hidden=!e;$('#rp').value=e&&e.dm?'m':e&&e.w?pat(e.w):'n';$('#rp').closest('.rpw').hidden=!!(e&&e.r);sheetInit(e)}
+ $('#dta').value=e&&e.ate||'';$('#av').value=e&&Number.isInteger(e.av)?e.av:'';$('#ok').textContent=e?'Salvar':'Adicionar';$('#ai').hidden=!!e;$('#dl').hidden=!e;$('#rp').value=e&&e.dm?'m':e&&e.w?pat(e.w):'n';$('#rp').closest('.rpw').hidden=!!(e&&e.r);sheetInit(e)}
 function paint(){$$('.pg').forEach(x=>{const i=stack.indexOf(x.id.slice(3));x.classList.toggle('on',i>=0);if(i>=0)x.style.zIndex=20+i});const t=stack[stack.length-1]||'hoje';$$('#dw .nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===t))}
 function go(p){$('#dw').classList.remove('on');if(p==='hoje'){stack=[];paint();sel=ymd(new Date());setView('dia');return}stack=stack.filter(x=>x!==p);stack.push(p);if(p==='sono')sonoView();if(p==='otim')otimView();if(p==='tar')tarView();if(p==='metas')metasView();if(p==='dash')dashView();if(p==='novo')$('#nv-go').textContent=(meta.goals||[]).length?'Ver minhas metas':'Criar minha primeira meta';paint()}
 function back(){stack.pop();paint()}
