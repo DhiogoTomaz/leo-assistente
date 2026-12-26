@@ -325,3 +325,7 @@ Léo, seu secretário pessoal ⇒ Léo, your personal assistant
 <b>Instalado!</b> O Léo já está na sua tela inicial. ⇒ <b>Installed!</b> Léo is on your home screen.
 Mostrar feriados ⇒ Show holidays
 Feriados nacionais e datas do Brasil no calendário ⇒ US federal holidays and special dates on your calendar
+Vai até (viagem, férias) ⇒ Ends on (trip, vacation)
+Avisar antes ⇒ Alert before
+Padrão ⇒ Default
+Na hora ⇒ On time
