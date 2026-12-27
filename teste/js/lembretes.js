@@ -1,7 +1,7 @@
 const fired=new Set((()=>{try{const a=JSON.parse(localStorage.getItem('leo-avisos')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return[]}})());
 function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return;const n=new Date(),k=ymd(n),nm=n.getHours()*60+n.getMinutes(),z=night(k);
- const L=[];for(let i=0;i<8;i++)for(const e of dayItems(addD(k,i)))if(e.h&&e.id!=='sono'){const a=avMin(e);if(!i||a>=1440*(i-1))L.push({t:clean(e.t),s:mm(e.h)+1440*i,a,e})}L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
- for(const o of L){const left=o.s-nm,key=k+'|'+o.t+'|'+o.s;if(left>=0&&left<=(o.sleep?0:o.a)&&!fired.has(key)){fired.add(key);try{localStorage.setItem('leo-avisos',JSON.stringify([...fired].slice(-200)))}catch{}avisar(o,left);break}}}
+ const L=[];for(let i=0;i<8;i++)for(const e of dayItems(addD(k,i)))if(e.h&&e.id!=='sono'){const a=avMin(e);if(!i||a>=1440*(i-1))L.push({k:addD(k,i),t:clean(e.t),s:mm(e.h)+1440*i,a,e})}L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
+ for(const o of L){const left=o.s-nm,key=(o.k||k)+'|'+o.t+'|'+o.s%1440;if(left>=0&&left<=(o.sleep?0:o.a)&&!fired.has(key)){fired.add(key);try{localStorage.setItem('leo-avisos',JSON.stringify([...fired].slice(-200)))}catch{}avisar(o,left);break}}}
 const falta=m=>m<60||m%30?m+' min':m<1440?dur(m):m===1440?'1 dia':Math.round(m/1440)+' dias';
 function avisar(o,left){const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+falta(left)+', às '+fm(o.s%1440):'Começa agora';
  /* com os avisos ligados (avisos-push.js) a notificação já vem por lá */

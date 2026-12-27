@@ -18,7 +18,7 @@ function painel(){const P0=$('#painel');if(!P0||!$('#home').classList.contains('
   b.onclick=()=>{dir=k===sel?0:k>sel?1:-1;sel=k;if(view!=='dia')view='dia';anim=1;grid.last=null;render()};g.append(b)}
  cal.append(g);
  const L=$('#pn-prox');L.textContent='';const it=[];
- for(let i=0;i<21&&it.length<8;i++){const k=addD(today,i);vis(evOn(k)).sort(byH).forEach(e=>{if(it.length<8&&!(k===today&&e.f&&mm(e.f)<new Date().getHours()*60+new Date().getMinutes()))it.push(e)})}
+ for(let i=0;i<21&&it.length<8;i++){const k=addD(today,i);vis(evOn(k)).sort(byH).forEach(e=>{if(it.length<8&&!it.includes(e)&&!(k===today&&e.f&&mm(e.f)<new Date().getHours()*60+new Date().getMinutes()))it.push(e)})}
  if(!it.length)L.append(h('p','pn-vz','Nada marcado nas próximas semanas.'));
  it.forEach(e=>{const b=h('button','pn-it');b.style.setProperty('--cc',cc(e));
   const dd=e.d===today?'Hoje':e.d===addD(today,1)?'Amanhã':cap(new Date(e.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''));

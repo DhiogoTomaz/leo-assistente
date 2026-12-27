@@ -163,6 +163,15 @@ function falsoCapacitor(arg) {
     await page.evaluate(() => { P.ant = 30; savePrefs(true); }); await page.waitForTimeout(1900);
     s = await ln();
     espera('mudar a antecedência remarca', (s.pend.find(n => /Treino/.test(n.title)) || {}).body, 'Começa em 30 min, às 18:00');
+    /* aviso próprio: 1 hora antes, na hora e 1 dia antes de um compromisso da semana que vem */
+    await page.evaluate(() => { const dia = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }; put({ id: 'a1', t: 'Prova oral', d: dia(3), h: '10:00', f: '', av: 60 }); put({ id: 'a2', t: 'Vitamina', d: dia(3), h: '14:00', f: '', av: 0 }); put({ id: 'a3', t: 'Viagem', d: dia(8), h: '09:00', f: '', av: 2880 }); put({ id: 'a4', t: 'Longe', d: dia(9), h: '09:00', f: '' }); }); await page.waitForTimeout(1900);
+    s = await ln();
+    const avs = n => { const x = s.pend.find(p => p.title === 'Léo: ' + n); return x ? new Date(x.schedule.at).getHours() + 'h ' + x.body : '-'; };
+    espera('aviso próprio de 1 hora', avs('Prova oral'), '9h Começa em 1h, às 10:00');
+    espera('aviso próprio na hora', avs('Vitamina'), '14h Começa agora');
+    espera('aviso de 2 dias antes, compromisso daqui a 8 dias', avs('Viagem'), '9h Começa em 2 dias, às 09:00');
+    espera('sem aviso próprio, só a semana', avs('Longe'), '-');
+    await page.evaluate(() => { for (const i of ['a1', 'a2', 'a3', 'a4']) del(i); }); await page.waitForTimeout(1900);
     await page.evaluate(() => { for (let i = 0; i < 12; i++) put({ id: 'r' + i, t: 'Aula ' + i, d: ymd(new Date()), h: String(i + 8).padStart(2, '0') + ':59', f: String(i + 9).padStart(2, '0') + ':30', w: [0, 1, 2, 3, 4, 5, 6] }); }); await page.waitForTimeout(2200);
     s = await ln();
     espera('limite do iPhone (até 60)', s.pend.length, 60);
