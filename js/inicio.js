@@ -13,6 +13,7 @@
   },true);
   addEventListener('load',function(){
     if(window.leoPronto&&!falhas.length)return;
+    if(!window.leoPronto)document.documentElement.classList.remove('abrindo');
     var a=document.getElementById('lg-blk');if(!a)return;a.hidden=false;
     var d=document.getElementById('lg-blk-d');if(d){d.textContent='Detalhe: '+(falhas.length?falhas.slice(0,3).join(' · '):'a inicialização não terminou');d.hidden=false}
     var b=document.getElementById('lg-blk-r');if(b)b.addEventListener('click',function(){location.reload()});

@@ -1,6 +1,6 @@
 // Léo — service worker: abre o app mesmo sem internet.
 // Rede primeiro (para pegar versões novas) e, se falhar, usa a cópia guardada.
-const CACHE = 'leo-v3.24.0';
+const CACHE = 'leo-v3.24.1';
 const FILES = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const FILES = [
   './js/sono.js',
   './js/rotina.js',
   './js/lembretes.js',
+  './js/abertura.js',
   './js/inicio.js',
   './js/fora-app.js',
   './instalar.html',
