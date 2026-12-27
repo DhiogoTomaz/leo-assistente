@@ -22,4 +22,5 @@ else{let tem=false;try{const L=JSON.parse(localStorage.getItem(LS)||'[]'),M=JSON
  tem=(Array.isArray(L)&&L.length>0)||Object.values(M).some(v=>v&&(Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:true))}catch{}$('#lg-mig').hidden=!tem}
 
 
+{const tira=()=>document.documentElement.classList.remove('abrindo');if($('#home').classList.contains('on'))setTimeout(tira,300);else tira()}
 window.leoPronto=1;
