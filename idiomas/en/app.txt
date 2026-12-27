@@ -62,6 +62,8 @@ para a sua meta de ⇒ short of your goal of
 [rotina.js]
 às ⇒ to
 [core.js]
+dias ⇒ days
+semanas ⇒ weeks
 você ⇒ you
 [navegacao.js]
 você ⇒ you
@@ -1019,5 +1021,8 @@ sem renovação ⇒ no refresh token
 R$ 69,90 por ano ⇒ US price coming soon
 Meta de ⇒ Goal:
 Todo mês ⇒ Every month
+, hoje ⇒ , today
+Dia sim, dia não ⇒ Every other day
+A cada  ⇒ Every 
 feriado ⇒ federal
 facultativo ⇒ optional
