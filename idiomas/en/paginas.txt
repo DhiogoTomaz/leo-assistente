@@ -225,6 +225,7 @@ Início ⇒ Start
 Fim ⇒ End
 Vai se repetir? ⇒ Does it repeat?
 Repetir ⇒ Repeat
+A cada 2 semanas ⇒ Every 2 weeks
 Como funciona o Modo foco ⇒ How Focus mode works
 Fechar o Modo foco ⇒ Close Focus mode
 Colocar na agenda ⇒ Add to calendar
