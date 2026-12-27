@@ -6,9 +6,11 @@ const guardaAvisos=()=>{try{localStorage.setItem('leo-avisos',JSON.stringify([..
 const LN=leoPlugin('LocalNotifications');let lnPerm='',lnT=0,lnQ=Promise.resolve(),lnAnt=null;
 const lnAjustes=()=>leoPlataforma()==='ios'?'Ative em Ajustes > Léo > Notificações.':'Ative nas configurações do celular, em Notificações do Léo.';
 function lnId(s){let x=5381;for(let i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;return(x>>>0)%2147483000+1}
-function lnLista(){if(P.lem===false||!$('#home').classList.contains('on'))return[];const n=Date.now(),ant=+P.ant||15,t0=ymd(new Date()),L=[],vi=new Set(),
+function lnLista(){if(P.lem===false||!$('#home').classList.contains('on'))return[];const n=Date.now(),t0=ymd(new Date()),L=[],vi=new Set(),
   at=(k,m)=>{const[y,mo,d]=k.split('-');return new Date(+y,mo-1,+d,0,m).getTime()},add=o=>{const key=o.k+'|'+o.t+'|'+o.s;if(o.at>n+5000&&o.at<=n+8*864e5&&!vi.has(key)){vi.add(key);L.push({...o,key,id:lnId(key)})}};
- for(let i=0;i<8;i++){const k=addD(t0,i);for(const e of dayItems(k))if(e.h&&e.id!=='sono'){const s=mm(e.h),t=clean(e.t);add({k,t,s,at:at(k,s-ant),b:'Começa em '+ant+' min, às '+fm(s)})}
+ /* aviso de até uma semana antes: olha também os compromissos da semana seguinte */
+ for(let i=0;i<16;i++){const k=addD(t0,i);for(const e of dayItems(k))if(e.h&&e.id!=='sono'&&(i<8||e.av>=1440)){const s=mm(e.h),t=clean(e.t),a=avMin(e);add({k,t,s,at:at(k,s-a),b:a?'Começa em '+falta(a)+', às '+fm(s):'Começa agora'})}
+  if(i>7)continue;
   const s=night(k).s-30;add({k:s>=1440?addD(k,1):k,t:'Hora de desacelerar',s:s%1440,at:at(k,s),b:'Você deita às '+fm(s+30)+'. Hora de largar o celular.',sono:1})
   /* convite para fechar o dia (fechar.js), se ligado e o dia ainda não foi fechado */
   if(P.fech!==false&&typeof fcReg==='function'&&!fcReg(k)){const f=(+P.fh||21)*60;add({k,t:'Vamos fechar o dia?',s:f,at:at(k,f),b:'Dois minutinhos para ver o que você fez e deixar amanhã pronto.',fech:1})}}
@@ -22,10 +24,11 @@ async function lnAgendar(){if(!LN)return;if(lnPerm!=='granted'){lnAnt=null;retur
   lnAnt=novo;L.forEach(o=>fired.add(o.key));if(L.length)guardaAvisos()}catch{lnAnt=null}}
 async function lnPermLer(){if(!LN)return;try{const r=await LN.checkPermissions();lnPerm=r&&r.display||'prompt'}catch{lnPerm='prompt'}permTxt();lnPedir(300)}
 lnPermLer();
-function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return;const n=new Date(),k=ymd(n),nm=n.getHours()*60+n.getMinutes(),ant=+P.ant||15,z=night(k);
- const L=dayItems(k).filter(e=>e.h&&e.id!=='sono').map(e=>({t:clean(e.t),s:mm(e.h),e}));L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
- for(const o of L){const left=o.s-nm,key=k+'|'+o.t+'|'+o.s;if(left>=0&&left<=(o.sleep?0:ant)&&!fired.has(key)){fired.add(key);guardaAvisos();avisar(o,left);break}}}
-function avisar(o,left){const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+left+' min, às '+fm(o.s):'Começa agora';
+function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return;const n=new Date(),k=ymd(n),nm=n.getHours()*60+n.getMinutes(),z=night(k);
+ const L=[];for(let i=0;i<8;i++)for(const e of dayItems(addD(k,i)))if(e.h&&e.id!=='sono'){const a=avMin(e);if(!i||a>=1440*(i-1))L.push({k:addD(k,i),t:clean(e.t),s:mm(e.h)+1440*i,a,e})}L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
+ for(const o of L){const left=o.s-nm,key=(o.k||k)+'|'+o.t+'|'+o.s%1440;if(left>=0&&left<=(o.sleep?0:o.a)&&!fired.has(key)){fired.add(key);guardaAvisos();avisar(o,left);break}}}
+const falta=m=>m<60||m%30?m+' min':m<1440?dur(m):m===1440?'1 dia':Math.round(m/1440)+' dias';
+function avisar(o,left){const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+falta(left)+', às '+fm(o.s%1440):'Começa agora';
  try{if(window.Notification&&Notification.permission==='granted')new Notification('Léo: '+o.t,{body:sub})}catch{}
  $('#alt').textContent=o.t;$('#als').textContent=sub;const al=$('#al');al.onclick=null;al.classList.remove('nv-al');al.classList.add('on');chime();try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch{}
  clearTimeout(avisar.t);avisar.t=setTimeout(()=>al.classList.remove('on'),15000);$('#alv').textContent='Ver';$('#alv').onclick=()=>{al.classList.remove('on');if(o.sleep)go('sono');else{sel=ymd(new Date());setView('dia')}}}

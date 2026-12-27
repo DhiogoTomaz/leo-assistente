@@ -68,7 +68,7 @@ test(`Léo organiza (${onde}): período dito longe da hora`, () => {
 });
 
 test(`Léo organiza (${onde}): número que não é hora fica no título`, () => {
-  for (const frase of ['Ligar para as duas irmãs', 'Pagar as três contas', 'Ir a uma festa', 'Estudar três horas', 'Curso de quinze horas', 'Ler vinte e três páginas', ...(M === L ? ['Tomar remédio de oito em oito horas'] : [])])
+  for (const frase of ['Ligar para as duas irmãs', 'Pagar as três contas', 'Ir a uma festa', 'Estudar três horas', 'Curso de quinze horas', 'Ler vinte e três páginas'])
     assert.deepEqual(M.leoParse(frase, agora, '2026-12-09'), [{ t: frase, d: '2026-12-09', h: '', f: '' }], frase);
 });
 
@@ -79,7 +79,7 @@ test(`Léo organiza (${onde}): tempo a partir de agora, dia da semana que vem e 
     'reunião daqui a uma hora e meia': ['Reunião', '2026-12-24', '10:10'], 'buscar a Bia em 20 minutos': ['Buscar a Bia', '2026-12-24', '09:00'],
     'médico terça da semana que vem às 10h': ['Médico', '2026-12-29', '10:00'], 'médico semana que vem terça 10h': ['Médico', '2026-12-29', '10:00'],
     'aniversário da vó dia doze': ['Aniversário da vó', '2027-01-12', ''], 'pagar a luz dia vinte e cinco às 9h': ['Pagar a luz', '2026-12-25', '09:00'],
-    'correr 5 km em 30 minutos': ['Correr 5 km em 30 minutos', '2026-12-24', ''], 'viagem daqui a 3 dias': ['Viagem', '2026-12-27', ''], ...(M === L ? { 'tomar remédio de 8 em 8 horas': ['Tomar remédio de 8 em 8 horas', '2026-12-24', ''] } : {})
+    'correr 5 km em 30 minutos': ['Correr 5 km em 30 minutos', '2026-12-24', ''], 'viagem daqui a 3 dias': ['Viagem', '2026-12-27', '']
   };
   for (const [frase, r] of Object.entries(casos)) assert.deepEqual(M.leoParse(frase, qui, '2026-12-24').map(e => [e.t, e.d, e.h]), [r], frase);
   // perto da meia-noite, vira o dia
@@ -141,8 +141,8 @@ for (const pasta of ['../', '../teste/']) test('Feriados do Brasil e nomes de da
   assert.equal(le('comprar presente de natal').t, 'Comprar presente de natal');
 });
 
-test('Teste: "todo dia 5" repete todo mês; "todo dia 9h" continua diário', () => {
-  const N = new Date(2026, 11, 25, 10, 0), u = s => T.leoParse(s, N)[0];
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${onde}): "todo dia 5" repete todo mês; "todo dia 9h" continua diário`, () => {
+  const N = new Date(2026, 11, 25, 10, 0), u = s => M.leoParse(s, N)[0];
   assert.deepEqual([u('pagar aluguel todo dia 5').d, u('pagar aluguel todo dia 5').dm], ['2027-01-05', 5]);
   assert.deepEqual([u('pagar o cartão todo mês dia 10 às 9h').dm, u('pagar o cartão todo mês dia 10 às 9h').h], [10, '09:00']);
   assert.equal(u('fatura dia 31 de todo mês').dm, 31);
@@ -151,8 +151,8 @@ test('Teste: "todo dia 5" repete todo mês; "todo dia 9h" continua diário', () 
   assert.equal(u('correr todo dia 5 km').w.length, 7);
 });
 
-test('Léo organiza (teste): viagens e férias de vários dias', () => {
-  const n = new Date('2026-12-26T10:00:00'), r = f => T.leoParse(f, n).map(e => [e.t, e.d, e.h, e.ate, e.w]);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${onde}): viagens e férias de vários dias`, () => {
+  const n = new Date('2026-12-26T10:00:00'), r = f => M.leoParse(f, n).map(e => [e.t, e.d, e.h, e.ate, e.w]);
   const casos = {
     'férias do dia 4 ao dia 20 de janeiro': [['Férias', '2027-01-04', '', '2027-01-20', undefined]],
     'viagem de 10 a 15 de janeiro': [['Viagem', '2027-01-10', '', '2027-01-15', undefined]],
@@ -167,32 +167,32 @@ test('Léo organiza (teste): viagens e férias de vários dias', () => {
   for (const [f, e] of Object.entries(casos)) assert.deepEqual(r(f), e, f);
 });
 
-test('Léo organiza (teste): remédio de tantas em tantas horas', () => {
-  const n = new Date('2026-12-26T10:00:00'), r = f => T.leoParse(f, n).map(e => [e.t, e.d, e.h, e.ate]);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${onde}): remédio de tantas em tantas horas`, () => {
+  const n = new Date('2026-12-26T10:00:00'), r = f => M.leoParse(f, n).map(e => [e.t, e.d, e.h, e.ate]);
   assert.deepEqual(r('amoxicilina de 8 em 8 horas por 7 dias'), [['Amoxicilina', '2026-12-26', '14:00', '2027-01-01'], ['Amoxicilina', '2026-12-26', '22:00', '2027-01-01'], ['Amoxicilina', '2026-12-27', '06:00', '2027-01-02']]);
   assert.deepEqual(r('antibiótico de 12 em 12 horas começando amanhã às 8 por dez dias'), [['Antibiótico', '2026-12-27', '08:00', '2027-01-05'], ['Antibiótico', '2026-12-27', '20:00', '2027-01-05']]);
   /* o total de doses é o da receita: 7 dias de 8 em 8 horas = 21 */
   const dias = (a, b) => (new Date(b) - new Date(a)) / 864e5 + 1;
-  assert.equal(T.leoParse('amoxicilina de 8 em 8 horas por 7 dias', n).reduce((s, e) => s + dias(e.d, e.ate), 0), 21);
+  assert.equal(M.leoParse('amoxicilina de 8 em 8 horas por 7 dias', n).reduce((s, e) => s + dias(e.d, e.ate), 0), 21);
 });
 
-test('Léo organiza (teste): aviso próprio e dias da semana sem vírgula', () => {
-  const n = new Date('2026-12-26T10:00:00'), r = f => T.leoParse(f, n).map(e => [e.t, e.d, e.h, e.av]);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${onde}): aviso próprio e dias da semana sem vírgula`, () => {
+  const n = new Date('2026-12-26T10:00:00'), r = f => M.leoParse(f, n).map(e => [e.t, e.d, e.h, e.av]);
   assert.deepEqual(r('prova amanhã 8h, me avisa 1 hora antes'), [['Prova', '2026-12-27', '08:00', 60]]);
   assert.deepEqual(r('me lembra 1 hora antes do dentista amanhã 9h'), [['Dentista', '2026-12-27', '09:00', 60]]);
   assert.deepEqual(r('dentista amanhã 9h, me avisa meia hora antes e sexta 14h pagar boleto'), [['Dentista', '2026-12-27', '09:00', 30], ['Pagar boleto', '2027-01-01', '14:00', undefined]]);
-  assert.deepEqual(T.leoParse('academia segunda quarta e sexta às 7', n).map(e => e.d), ['2026-12-28', '2026-12-30', '2027-01-01']);
+  assert.deepEqual(M.leoParse('academia segunda quarta e sexta às 7', n).map(e => e.d), ['2026-12-28', '2026-12-30', '2027-01-01']);
 });
 
-/* leitor do /teste/ junto com feriados.js, como na página */
-function leitorTeste() {
+/* leitor junto com feriados.js, como na página */
+function leitorPagina(onde) {
   const vm = require('node:vm'), fs = require('node:fs'), c = vm.createContext({});
-  for (const a of ['leo-local', 'feriados']) vm.runInContext(fs.readFileSync(new URL('../teste/js/' + a + '.js', import.meta.url), 'utf8'), c);
+  for (const a of ['leo-local', 'feriados']) vm.runInContext(fs.readFileSync(new URL((onde === 'teste' ? '../teste/' : '../') + 'js/' + a + '.js', import.meta.url), 'utf8'), c);
   return (f, n) => JSON.parse(vm.runInContext(`JSON.stringify(leoParse(${JSON.stringify(f)}, new Date(${+n})))`, c));
 }
 
-test('Léo organiza (teste): mês que vem, fim do mês e virada do ano', () => {
-  const le = leitorTeste(), n = new Date('2026-12-27T10:00:00'), r = (f, q = n) => le(f, q).map(e => [e.t, e.d, e.h]);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${onde}): mês que vem, fim do mês e virada do ano`, () => {
+  const le = leitorPagina(onde), n = new Date('2026-12-27T10:00:00'), r = (f, q = n) => le(f, q).map(e => [e.t, e.d, e.h]);
   const casos = {
     'pagar o IPVA mês que vem': [['Pagar o IPVA', '2027-01-01', '']],
     'dentista mês que vem dia 10 às 9h': [['Dentista', '2027-01-10', '09:00']],
@@ -217,8 +217,8 @@ test('Léo organiza (teste): mês que vem, fim do mês e virada do ano', () => {
   assert.equal(r('ano novo na casa da vó', new Date('2027-01-01T10:00:00'))[0][1], '2027-01-01');
 });
 
-test('Léo organiza (teste): a cada 2 semanas, dia sim dia não, 3 vezes ao dia', () => {
-  const le = leitorTeste(), n = new Date('2026-12-27T10:00:00'), r = f => le(f, n).map(e => [e.t, e.d, e.h, e.cd, e.w]);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${onde}): a cada 2 semanas, dia sim dia não, 3 vezes ao dia`, () => {
+  const le = leitorPagina(onde), n = new Date('2026-12-27T10:00:00'), r = f => le(f, n).map(e => [e.t, e.d, e.h, e.cd, e.w]);
   assert.deepEqual(r('faxina toda sexta a cada 15 dias às 8h'), [['Faxina', '2027-01-01', '08:00', 14, undefined]]);
   assert.deepEqual(r('faxina de 15 em 15 dias sexta às 8h'), [['Faxina', '2027-01-01', '08:00', 14, undefined]]);
   assert.deepEqual(r('academia dia sim dia não às 7h'), [['Academia', '2026-12-27', '07:00', 2, undefined]]);
