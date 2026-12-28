@@ -77,7 +77,7 @@ const toast = p => p.locator('#toast').textContent();
     await fim();
   }
 
-  if (BASE !== '/') { // por enquanto só na versão de teste
+  { // no oficial e no /teste/
     console.log('• Desmarcar e remarcar falando');
     const E = [{ id: 'd', t: 'Dentista', d: '2026-12-15', h: '09:00', f: '10:00', av: 60, ok: false }, { id: 'a', t: 'Academia', d: '2026-12-07', h: '07:00', f: '08:00', w: [1, 3, 5], ok: false }, { id: 'v', t: 'Vitamina D', d: '2026-12-11', h: '10:00', f: '', ok: false }];
     const { p, fim } = await abrir({ ls: { 'leo-eventos': E } });
