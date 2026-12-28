@@ -32,6 +32,49 @@ Toque para marcar um compromisso ⇒ Tap to add an event
 Configurações ⇒ Settings
 às ⇒ at
 de ⇒ of
+# uso sem conta (convidado.js)
+Sua agenda já é grande e não cabe num link. Abra o Léo no navegador do celular para as próximas anotações; as de agora continuam só aqui. ⇒ Your calendar is too big to fit in a link. Open Léo in your phone’s browser for new entries; the current ones stay only here.
+Copiar o link do Léo ⇒ Copy the link to Léo
+Continuar por aqui ⇒ Keep using it here
+Não abriu? Copie o link e cole no Safari. Suas anotações vão junto com ele. ⇒ Didn’t open? Copy the link and paste it into Safari. Your entries go with it.
+Não abriu? Copie o link e cole no Chrome. Suas anotações vão junto com ele. ⇒ Didn’t open? Copy the link and paste it into Chrome. Your entries go with it.
+Link copiado. Ele leva sua agenda: não mande para outras pessoas. ⇒ Link copied. It carries your calendar, so don’t send it to other people.
+Não consegui copiar o link ⇒ Couldn’t copy the link
+Suas anotações não vieram junto. Elas continuam no app de onde você saiu: volte lá, toque em “Guardar minha agenda” e copie o link. ⇒ Your entries didn’t come along. They’re still in the app you came from: go back, tap “Save my calendar” and copy the link.
+Entendi ⇒ Got it
+Não consegui ler as anotações deste link ⇒ Couldn’t read the entries in this link
+Suas anotações vieram junto ⇒ Your entries came along
+Este link traz ⇒ This link brings
+anotação ⇒ entry
+anotações ⇒ entries
+. Juntar com a sua agenda? ⇒ . Add to your calendar?
+Juntar ⇒ Add
+Escreva do seu jeito ou toque num exemplo. O Léo coloca no dia certo. ⇒ Write it your way or tap an example. Léo puts it on the right day.
+Leve o Léo para a tela inicial ⇒ Put Léo on your home screen
+Abra no navegador do celular. O que você anotou vai junto. ⇒ Open it in your phone’s browser. Your entries go with you.
+Levar ⇒ Open
+Falta um passo para a tela inicial ⇒ One step before your home screen
+Guarde a sua agenda ⇒ Save your calendar
+Entre com o Google e suas anotações vão junto. ⇒ Sign in with Google and your entries go with you.
+Entre com o Google e ela aparece em todos os seus aparelhos. ⇒ Sign in with Google and it shows up on all your devices.
+Ponha o Léo na tela inicial ⇒ Add Léo to your home screen
+Abre como um app, com tudo o que você anotou. ⇒ Opens like an app, with everything you wrote down.
+Sem conta ⇒ No account
+Sua agenda está só neste aparelho ⇒ Your calendar is only on this device
+Sem conta, a agenda some se você limpar o navegador ou trocar de celular. Entre com o Google para guardar. ⇒ Without an account, your calendar is gone if you clear your browser or change phones. Sign in with Google to save it.
+No iPhone, o ícone da tela inicial começa vazio. Entre com o Google antes e suas anotações aparecem nele. ⇒ On iPhone, the home screen icon starts empty. Sign in with Google first and your entries will be there.
+Entrar com o Google ⇒ Sign in with Google
+Instalar mesmo assim ⇒ Install anyway
+Você está usando sem conta. Se sair, o que você anotou neste aparelho será apagado. ⇒ You’re using Léo without an account. If you leave, everything you wrote on this device is deleted.
+Abrir no navegador e levar tudo ⇒ Open in browser and take it all
+Entrar com o Google e guardar ⇒ Sign in with Google and save
+Sair e apagar ⇒ Leave and delete
+Entrar para contratar ⇒ Sign in to subscribe
+Usar sem conta ⇒ Use without an account
+Comece sem conta e entre com o Google quando quiser guardar. ⇒ Start without an account and sign in with Google when you want to save.
+Guardar minha agenda ⇒ Save my calendar
+pagar o boleto sexta ⇒ pay the bill on Friday
+academia segunda às 19h ⇒ gym Monday at 7pm
 [agora.js]
 hoje ⇒ today
 em ⇒ in

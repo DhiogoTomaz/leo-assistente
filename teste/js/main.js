@@ -17,7 +17,8 @@ applyPrefs();
 /* Fora do Claude o Léo exige uma conta (Google ou Microsoft). Quem usava sem conta não perde nada: os dados continuam
    neste aparelho e, no primeiro login, a sincronização junta tudo com a agenda da conta (ggSync sem base). */
 if(typeof claude!=='undefined')enter(P.modo==='local');
-else if(G.email)enter(true);
+else if(G.email){enter(true);if(window.leoLevar)setTimeout(cvChega,600)}
+else if(cvDireto()){cvEntra();cvChega()}
 else{let tem=false;try{const L=JSON.parse(localStorage.getItem(LS)||'[]'),M=JSON.parse(localStorage.getItem('leo-meta')||'{}')||{};
  tem=(Array.isArray(L)&&L.length>0)||Object.values(M).some(v=>v&&(Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:true))}catch{}$('#lg-mig').hidden=!tem}
 

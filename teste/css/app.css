@@ -1684,6 +1684,11 @@ html.arrastando #list{scroll-behavior:auto}
 .row .rdias{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
 .tl.vai{margin-top:10px}.tl.vai input{font-size:18px}
 .avq{margin:12px 2px 6px;font-size:13px;font-weight:600;color:var(--mut)}
+
+/* uso sem conta (convidado.js) */
+.cv-ex{flex-wrap:wrap;overflow:visible;margin:12px 0 4px}
+.cv-ex[hidden]{display:none}
+
 /* convite na tela inicial para receber aviso antes de cada compromisso (avisos-convite.js) */
 .avc{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:8px 4px 8px 10px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 20%,var(--g2)),color-mix(in srgb,var(--a2) 11%,var(--g2)));box-shadow:0 6px 18px -8px var(--shc),inset 0 0 0 1px color-mix(in srgb,var(--a2) 26%,transparent)}
 .avc>.ico{flex:0 0 36px;height:36px;border-radius:12px;color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2))}

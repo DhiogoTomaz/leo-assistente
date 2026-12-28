@@ -30,7 +30,8 @@ async function ptStatus(sid){if(!ptAtivo())return null;const r=await ptApi('/sta
 /* ===== O que é do Particular =====
    Sem o servidor, no app das lojas ou dentro do Claude não há como contratar: lá tudo continua liberado.
    Ninguém perde nada do que já tem: metas criadas continuam, a agenda e os registros ficam sempre visíveis. */
-function ptPode(){return !ptAtivo()||ptTem()}
+/* sem conta também é o plano grátis: experimenta uma vez e, para contratar, entra com o Google */
+function ptPode(){return cvE()&&PART_API&&!LEO_NATIVO?false:!ptAtivo()||ptTem()}
 /* status conhecido para esta conta (para não mostrar cadeados a quem assina enquanto o status ainda não chegou) */
 function ptSabe(){return !!ptMeu()}
 const PT_REC={
@@ -46,7 +47,7 @@ function ptProvas(){try{const x=JSON.parse(localStorage.getItem(PV_K)||'{}');ret
 function ptProvou(f){const x=ptProvas()[G.email||''];return !!(x&&x[f])}
 function ptMarcaProva(f){const x=ptProvas(),e=G.email||'';const m=x[e]&&typeof x[e]==='object'?x[e]:{};m[f]=Date.now();x[e]=m;try{localStorage.setItem(PV_K,JSON.stringify(x))}catch{}}
 /* Convites automáticos (como o de fechar o dia) só para quem pode usar ou ainda tem a experiência grátis */
-function ptConvite(f){return ptPode()||!ptSabe()||(PT_REC[f]&&PT_REC[f].prova&&!ptProvou(f))}
+function ptConvite(f){return ptPode()||(!ptSabe()&&!cvE())||(PT_REC[f]&&PT_REC[f].prova&&!ptProvou(f))}
 let pwSeguir=null,pwF='',pwVolta=null;
 /* Porta de um recurso do Particular: true = pode seguir agora. Senão abre a janela do Particular e devolve false.
    Se não dá para confirmar o plano (sem internet, servidor fora do ar), o recurso abre: na dúvida, ninguém fica travado. */
@@ -72,7 +73,7 @@ function ptUI(){
  if(R.dataset.acc!==corEf())R.dataset.acc=corEf();
  $$('#s-cor button,#lg-cor button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===corEf()));
  {const l=document.querySelector('link[rel=apple-touch-icon]'),c=corEf();if(l)l.setAttribute('href','icons/apple-touch-icon'+(c==='laranja'?'':'-'+c)+'.png')}
- if(!on)return;
+ const semConta=cvE()&&!LEO_NATIVO;if(!on&&!semConta)return;
  $('#pt-cs').textContent=!tem?'Conheça o seu secretário particular':p.testeAte?'Experiência até '+ptData(p.testeAte):p.status==='past_due'?'Pagamento pendente: confira o cartão':p.cancela&&p.fim?'Ativo até '+ptData(p.fim):p.fim?'Ativo · renova em '+ptData(p.fim):'Ativo';
  $('#pt-venda').hidden=tem;$('#pt-st').hidden=!tem;$('#pt-preco').hidden=tem;
  $('#pt-h').textContent=tem?'Seu secretário particular está trabalhando.':'Todo mundo merece um secretário particular.';
@@ -82,6 +83,7 @@ function ptUI(){
  const mi='R$ 9,90 por mês ou R$ 69,90 por ano (sai R$ 5,83 por mês). Você escolhe na hora de pagar e cancela quando quiser.';
  $('#pt-mi').textContent=mi;$('#pw-mi').textContent=mi;
  if(!ptOcup){$('#pt-ok').textContent='Contratar o Particular';$('#pw-ok').textContent='Contratar o Particular'}
+ if(semConta)['#pt-ok','#pw-ok'].forEach(s=>{const b=$(s);if(!b.disabled)b.textContent='Entrar para contratar'})
 }
 
 async function ptVai(rota,corpo,btn,txt){corpo={...corpo,cor:corEf()};if(ptOcup)return;ptOcup=1;const t0=btn.textContent;btn.disabled=true;if(txt)btn.textContent=txt;
@@ -102,7 +104,7 @@ function ptCarta(){const n=(P.nome||G.name||'').trim().split(/\s+/)[0]||'';const
  if(typeof ggUI==='function'){const gu=ggUI;ggUI=function(){const r=gu.apply(this,arguments);try{ptUI()}catch{}return r}}
  $$('#pt-pl button,#pw-pl button').forEach(b=>b.addEventListener('click',()=>{ptPlano=b.dataset.p==='mensal'?'mensal':'anual';ptUI()}));
  /* janela do Particular */
- $('#pw-ok').addEventListener('click',e=>ptVai('/assinar',{plano:ptPlano},e.currentTarget,'Abrindo o pagamento…'));
+ $('#pw-ok').addEventListener('click',e=>cvE()?(ptFecha(),cvEntrar()):ptVai('/assinar',{plano:ptPlano},e.currentTarget,'Abrindo o pagamento…'));
  $('#pw-no').addEventListener('click',ptFecha);
  $('#sh8').addEventListener('click',e=>{if(e.target.id==='sh8')ptFecha()});
  $('#pw-pr').addEventListener('click',()=>{const f=pwF,s=pwSeguir;$('#sh8').classList.remove('on');pwSeguir=null;if(!s)return;ptMarcaProva(f);toast('Esta é por conta da casa. Aproveite!',2600);setTimeout(s,180)});
@@ -113,7 +115,7 @@ function ptCarta(){const n=(P.nome||G.name||'').trim().split(/\s+/)[0]||'';const
  if(typeof metasView==='function'){const mv=metasView;metasView=function(){const r=mv.apply(this,arguments);const nb=$('#metas-b .gm-add');if(nb){const f=nb.onclick;nb.classList.add('pt-trava');nb.onclick=e=>{if(ptPorta('metas',()=>f&&f(e)))f&&f(e)}}return r}}
  /* Dourado */
  {const o=$('#s-cor .sw-ouro');if(o){const usa=()=>{P.cor='ouro';savePrefs(true)};o.onclick=()=>{if(ptPorta('ouro',usa))usa()}}}
- $('#pt-ok').addEventListener('click',e=>ptVai('/assinar',{plano:ptPlano},e.currentTarget,'Abrindo o pagamento…'));
+ $('#pt-ok').addEventListener('click',e=>cvE()?cvEntrar():ptVai('/assinar',{plano:ptPlano},e.currentTarget,'Abrindo o pagamento…'));
  $('#pt-ger').addEventListener('click',e=>ptVai('/gerenciar',{},e.currentTarget));
  $('#bv-ok').addEventListener('click',()=>{$('#sh7').classList.remove('on');go('hoje')});
  $('#sh7').addEventListener('click',e=>{if(e.target.id==='sh7')$('#bv-ok').click()});
