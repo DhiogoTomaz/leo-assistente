@@ -74,5 +74,9 @@ for (const [ua, esq, chega] of [['igIos', /^instagram:\/\/extbrowser\/\?url=http
   await p.locator('#q1').click(); await p.waitForTimeout(500); espera('confirmou, juntou e nada virou HTML', await p.evaluate(() => ev.length + '/' + !!window.__xss), '2/false'); await ctx.close();
   const q = await novo('chrome', null, url + '?usar=1#levar=zLIXO'); espera('link estragado abre o Léo vazio', await q.p.locator('#home.on').count() + '/' + await nomes(q.p), '1/'); await q.ctx.close();
   const s = await novo('chrome', null, url + '?usar=1&veio=1'); espera('se as anotações se perderem no caminho, avisa', await s.p.textContent('#q'), /não vieram junto/); await s.ctx.close(); }
+/* 5. excluir sem conta: apaga só este aparelho, sem tentar a nuvem */
+{ const { p, ctx } = await novo('chrome', null, url + '?usar=1'); let nuvem = 0; p.on('request', r => { if (/googleapis/.test(r.url())) nuvem++; });
+  await p.evaluate(() => { openSheet(false); return putMany([{ id: 'z1', t: 'Teste', d: '2026-12-30', h: '', f: '', ok: false }]); }); await p.evaluate(() => document.querySelector('#s-excluir').click()); await p.waitForTimeout(300);
+  await p.locator('#q1').click(); await p.waitForTimeout(2500); espera('excluir sem conta limpa o aparelho e não chama a nuvem', await p.evaluate(() => localStorage.getItem('leo-eventos')) + '/' + nuvem + '/' + await p.locator('#login.on').count(), 'null/0/1'); await ctx.close(); }
 espera('sem erros no console', errs.join(' | '), '');
 await browser.close(); srv.close(); console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo'); process.exit(falhas ? 1 : 0);
