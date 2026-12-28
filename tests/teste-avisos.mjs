@@ -1,4 +1,4 @@
-// Avisos com o Léo fechado (/teste/). Uso: node tests/teste-avisos.mjs   (Playwright + Chromium). Sai com código 1 se algo falhar.
+// Avisos com o Léo fechado (/teste/ e, com BASE=/, o oficial). Uso: node tests/teste-avisos.mjs   (Playwright + Chromium). Sai com código 1 se algo falhar.
 // O service worker é o de verdade e o toque chega pelo protocolo do Chromium, com a aba do Léo fechada. Só a inscrição no serviço de avisos e o servidor são de mentira.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -9,7 +9,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.u
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 let falhas = 0; const espera = (nome, real, esperado) => { const ok = esperado instanceof RegExp ? esperado.test(String(real)) : typeof esperado === 'function' ? !!esperado(real) : real === esperado; console.log((ok ? '  ok ' : '  FALHOU ') + nome + (ok ? '' : ': ' + JSON.stringify(real))); if (!ok) falhas++; };
 await new Promise(ok => srv.listen(0, ok));
-const ori = 'http://127.0.0.1:' + srv.address().port, base = ori + '/teste/', erros = [];
+const ori = 'http://127.0.0.1:' + srv.address().port, RAIZ = process.env.BASE || '/teste/', base = ori + RAIZ, erros = [];
 // channel 'chromium': o Chromium completo; o modo enxuto do Playwright sempre bloqueia notificações
 const browser = await chromium.launch({ channel: 'chromium' }), pedidos = []; let foraDoAr = false;
 const chave = Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 7)]).toString('base64url');
@@ -59,10 +59,10 @@ await p.evaluate(() => { ev = []; saveEv(); }); await p.waitForTimeout(1800); es
 console.log('Toque com o Léo fechado');
 await p.locator('#s-ptest').click(); await p.waitForTimeout(500);
 espera('teste marcado para 1 minuto', pedidos.at(-1).horas[0] - Date.now(), d => d > 5e4 && d <= 6e4);
-const aux = await ctx.newPage(); await aux.goto(ori + '/teste/js/avisos-banco.js'); await p.close(); await aux.waitForTimeout(500);
-await aux.addScriptTag({ path: path.join(root, 'teste/js/avisos-banco.js') }); await aux.evaluate(() => avBanco('readwrite', s => { const n = Date.now(); s.put({ key: 'x', t: 'Ligar para a mãe', at: n - 1000, c: n + 15 * 6e4 - 1000, vi: 0 }); s.put({ key: 'velho', t: 'Velho', at: n - 9e6, vi: 0 }); s.put({ key: 'depois', t: 'Depois', at: n + 6e6, vi: 0 }); }));
+const aux = await ctx.newPage(); await aux.goto(base + 'js/avisos-banco.js'); await p.close(); await aux.waitForTimeout(500);
+await aux.addScriptTag({ path: path.join(root, RAIZ, 'js/avisos-banco.js') }); await aux.evaluate(() => avBanco('readwrite', s => { const n = Date.now(); s.put({ key: 'x', t: 'Ligar para a mãe', at: n - 1000, c: n + 15 * 6e4 - 1000, vi: 0 }); s.put({ key: 'velho', t: 'Velho', at: n - 9e6, vi: 0 }); s.put({ key: 'depois', t: 'Depois', at: n + 6e6, vi: 0 }); }));
 const cdp = await ctx.newCDPSession(aux); const regs = []; cdp.on('ServiceWorker.workerRegistrationUpdated', e => regs.push(...e.registrations)); await cdp.send('ServiceWorker.enable'); await aux.waitForTimeout(400);
-const reg = regs.find(r => r.scopeURL === base); espera('service worker só do /teste/', !!reg, true);
+const reg = regs.find(r => r.scopeURL === base); espera('service worker no lugar certo', !!reg, true);
 const toca = async () => { await cdp.send('ServiceWorker.deliverPushMessage', { origin: ori, registrationId: reg.registrationId, data: '' }); await aux.waitForTimeout(700);
   return aux.evaluate(async b => (await (await navigator.serviceWorker.getRegistration(b)).getNotifications()).map(n => n.title + ' / ' + n.body), base); };
 const h1 = new Date(Date.now() + 15 * 6e4), a = await toca();

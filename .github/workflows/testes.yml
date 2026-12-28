@@ -45,8 +45,8 @@ jobs:
       - name: App em inglês (telas, frases e escolha do idioma, só no /teste/)
         run: node tests/teste-ingles-app.mjs
 
-      - name: Avisos com o Léo fechado no /teste/
-        run: node tests/teste-avisos.mjs
+      - name: Avisos com o Léo fechado (teste e oficial)
+        run: node tests/teste-avisos.mjs && BASE=/ node tests/teste-avisos.mjs
 
       - name: Cartão da meta (teste e oficial)
         run: node tests/teste-promessa.mjs && BASE=/ node tests/teste-promessa.mjs
