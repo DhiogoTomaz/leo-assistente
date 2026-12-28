@@ -1083,3 +1083,12 @@ O Léo ainda está sincronizando. Tente de novo em instantes. ⇒ Léo is still 
 Não consegui apagar da sua nuvem, então nada foi excluído. Confira a internet e tente de novo. ⇒ I couldn’t erase your cloud data, so nothing was deleted. Check your connection and try again.
 Sua conta do Léo foi excluída. ⇒ Your Léo account was deleted.
 Apaga sua agenda da nuvem e deste aparelho ⇒ Erases your calendar from the cloud and this device
+Avisos ligados ⇒ Reminders are on
+Avisos no iPhone ⇒ Reminders on iPhone
+Quer um aviso antes? ⇒ Want a reminder?
+Coloque o Léo na tela de início ⇒ Add Léo to your Home Screen
+O Léo avisa antes de cada compromisso ⇒ Léo reminds you before each event
+Testar ⇒ Test
+Ligar ⇒ Turn on
+Tudo bem. Para ligar depois, vá em Ajustes, Lembretes. ⇒ No problem. To turn them on later, go to Settings, Reminders.
+antes ⇒ before

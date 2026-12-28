@@ -76,7 +76,21 @@ await p.evaluate(() => dispatchEvent(new Event('online'))); await p.waitForTimeo
 await p.evaluate(() => ggDisc(true)); await p.waitForTimeout(900);
 espera('sair da conta apaga no servidor', pedidos.at(-1).u, '/apagar'); espera('e no aparelho', (await guardados(p).catch(() => [])).length, 0); espera('e cancela a inscrição', await p.evaluate(() => localStorage.getItem('__insc')), null);
 await ctx.close();
-{ const c = await contexto({ semPush: true, ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1' }), q = await abrir(c); await ajustes(q);
+console.log('Convite na tela inicial');
+const conv = q => q.evaluate(() => { const c = document.querySelector('#av-conv'); return c.hidden ? '' : [c.dataset.st, document.querySelector('#avc-t').textContent, document.querySelector('#avc-s').textContent, document.querySelector('#avc-go').textContent].join(' | '); });
+{ const c = await contexto(), q = await abrir(c); espera('convida com o próximo compromisso', await conv(q), 'pede | Quer um aviso antes? | 15 min antes · Segredo da Ana | Ligar');
+  await q.screenshot({ path: path.join(SAIDA, 'avisos-convite.png') });
+  espera('cabe sem cortar o botão', await q.evaluate(() => { const r = document.querySelector('#avc-x').getBoundingClientRect(); return r.right <= innerWidth && r.width > 30; }), true);
+  await q.evaluate(() => setView('mes')); espera('só no Dia', await conv(q), ''); await q.evaluate(() => { const L = ev; ev = []; setView('dia'); window.__L = L; }); espera('agenda vazia não convida', await conv(q), '');
+  await q.evaluate(() => { ev = window.__L; render(); }); n = pedidos.length; await q.locator('#avc-go').click(); await q.waitForFunction(() => document.querySelector('#av-conv').dataset.st === 'ok', null, { timeout: 8000 });
+  espera('um toque liga e agenda', pedidos.length > n && pedidos.at(-1).u, '/agendar'); espera('mostra o próximo aviso', await conv(q), 'ok | Avisos ligados | Amanhã, 18:45 · Segredo da Ana | Testar'); await q.screenshot({ path: path.join(SAIDA, 'avisos-convite-ligado.png') });
+  await q.locator('#avc-go').click(); await q.waitForTimeout(500); espera('testar marca para 1 minuto e fecha', pedidos.at(-1).horas[0] - Date.now() <= 6e4 && await conv(q) === '', true);
+  await q.reload(); await q.waitForTimeout(900); espera('ligado não convida de novo', await conv(q), ''); await c.close(); }
+{ const c = await contexto(), q = await abrir(c); await q.locator('#avc-x').click(); espera('X esconde', await conv(q), ''); await q.reload(); await q.waitForTimeout(900); espera('e continua escondido', await conv(q), '');
+  const volta = () => q.evaluate(() => { const x = acLer(); localStorage.setItem(AC_K, JSON.stringify({ ...x, t: Date.now() - 8 * 864e5 })); render(); });
+  await volta(); espera('volta depois de 7 dias', await conv(q), /^pede/); await q.locator('#avc-x').click(); await volta(); espera('no segundo X não volta mais', await conv(q), ''); await c.close(); }
+{ foraDoAr = true; const c = await contexto(), q = await abrir(c); await q.locator('#avc-go').click(); await q.waitForTimeout(1500); espera('servidor fora do ar: o convite continua', await conv(q), /^pede/); await c.close(); foraDoAr = false; }
+{ const c = await contexto({ semPush: true, ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1' }), q = await abrir(c); espera('iPhone no Safari: convida a pôr na tela de início', await conv(q), /^ios \| .*Ver como$/); await ajustes(q);
   espera('iPhone no Safari explica a tela de início', await q.locator('#s-pusht').textContent(), /tela de início/); await q.locator('#s-push').click(); await q.waitForTimeout(300); espera('e não liga à toa', await q.locator('#s-push').isChecked(), false); await c.close(); }
 { foraDoAr = true; const c = await contexto(), q = await abrir(c); await ajustes(q); await q.locator('#s-push').click(); await q.waitForTimeout(1500); espera('servidor fora do ar: volta a desligado', await q.locator('#s-push').isChecked(), false); await c.close(); foraDoAr = false; }
 espera('sem erros na página', erros.join(' | '), '');
