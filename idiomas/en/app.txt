@@ -32,33 +32,41 @@ Toque para marcar um compromisso ⇒ Tap to add an event
 Configurações ⇒ Settings
 às ⇒ at
 de ⇒ of
-# uso sem conta (convidado.js)
-Sua agenda já é grande e não cabe num link. Abra o Léo no navegador do celular para as próximas anotações; as de agora continuam só aqui. ⇒ Your calendar is too big to fit in a link. Open Léo in your phone’s browser for new entries; the current ones stay only here.
+# entrar sem login (convidado.js)
+É muita coisa para caber num link. Copie o endereço do Léo, abra no navegador do celular e entre com o Google por lá. ⇒ That’s too much to fit in a link. Copy Léo’s address, open it in your phone’s browser and sign in with Google there.
 Copiar o link do Léo ⇒ Copy the link to Léo
 Continuar por aqui ⇒ Keep using it here
-Não abriu? Copie o link e cole no Safari. Suas anotações vão junto com ele. ⇒ Didn’t open? Copy the link and paste it into Safari. Your entries go with it.
-Não abriu? Copie o link e cole no Chrome. Suas anotações vão junto com ele. ⇒ Didn’t open? Copy the link and paste it into Chrome. Your entries go with it.
-Link copiado. Ele leva sua agenda: não mande para outras pessoas. ⇒ Link copied. It carries your calendar, so don’t send it to other people.
+Não abriu? Copie o link e cole no Safari. O que você escreveu vai junto. ⇒ Didn’t open? Copy the link and paste it into Safari. What you wrote goes with it.
+Não abriu? Copie o link e cole no Chrome. O que você escreveu vai junto. ⇒ Didn’t open? Copy the link and paste it into Chrome. What you wrote goes with it.
+Link copiado. Ele leva o que você escreveu: não mande para outras pessoas. ⇒ Link copied. It carries what you wrote, so don’t send it to other people.
 Não consegui copiar o link ⇒ Couldn’t copy the link
-Suas anotações não vieram junto. Elas continuam no app de onde você saiu: volte lá, toque em “Guardar minha agenda” e copie o link. ⇒ Your entries didn’t come along. They’re still in the app you came from: go back, tap “Save my calendar” and copy the link.
-Entendi ⇒ Got it
+O que você escreveu não veio junto. Escreva de novo por aqui: é só entrar com o Google e o Léo coloca na agenda. ⇒ What you wrote didn’t come along. Write it again here: just sign in with Google and Léo puts it on your calendar.
+Escrever de novo ⇒ Write it again
 Não consegui ler as anotações deste link ⇒ Couldn’t read the entries in this link
-Suas anotações vieram junto ⇒ Your entries came along
-Este link traz ⇒ This link brings
-anotação ⇒ entry
-anotações ⇒ entries
-. Juntar com a sua agenda? ⇒ . Add to your calendar?
-Juntar ⇒ Add
-Escreva do seu jeito ou toque num exemplo. O Léo coloca no dia certo. ⇒ Write it your way or tap an example. Léo puts it on the right day.
-Leve o Léo para a tela inicial ⇒ Put Léo on your home screen
-Abra no navegador do celular. O que você anotou vai junto. ⇒ Open it in your phone’s browser. Your entries go with you.
-Levar ⇒ Open
-Falta um passo para a tela inicial ⇒ One step before your home screen
+Escreva do seu jeito ou toque num exemplo. O Léo acha o dia e a hora. ⇒ Write it your way or tap an example. Léo finds the day and time.
+Pronto! ⇒ Done!
+anotações na sua agenda ⇒ entries on your calendar
+Marcado: ⇒ Booked:
+Meta criada ⇒ Goal created
+Pronto para a sua agenda ⇒ Ready for your calendar
+O Léo entendeu assim ⇒ Here’s what Léo got
+Isto veio do link que você abriu. Colocar na sua agenda? ⇒ This came from the link you opened. Put it on your calendar?
+Para colocar na agenda, entre com o Google. O Léo abre no navegador do celular e o que você escreveu vai junto. ⇒ To put it on your calendar, sign in with Google. Léo opens in your phone’s browser and what you wrote goes with you.
+Para colocar na agenda, entre com o Google. Você não precisa escrever de novo. ⇒ To put it on your calendar, sign in with Google. You won’t have to write it again.
+Entrar e colocar na agenda ⇒ Sign in and add to calendar
+Anotar mais uma coisa ⇒ Add one more thing
+Tarefa, sem prazo ⇒ Task, no due date
+E mais ⇒ And more:
+Tirar ⇒ Remove
+Falta colocar na agenda ⇒ Not on your calendar yet
+O que você escreveu está esperando você entrar. ⇒ What you wrote is waiting for you to sign in.
 Guarde a sua agenda ⇒ Save your calendar
-Entre com o Google e suas anotações vão junto. ⇒ Sign in with Google and your entries go with you.
 Entre com o Google e ela aparece em todos os seus aparelhos. ⇒ Sign in with Google and it shows up on all your devices.
-Ponha o Léo na tela inicial ⇒ Add Léo to your home screen
-Abre como um app, com tudo o que você anotou. ⇒ Opens like an app, with everything you wrote down.
+Você ainda não entrou ⇒ You haven’t signed in yet
+Escreva à vontade ⇒ Write all you want
+Para colocar na agenda, entre com o Google. Ela fica guardada na sua conta e aparece em todos os seus aparelhos. ⇒ To add to your calendar, sign in with Google. It’s saved in your account and shows up on all your devices.
+Experimentar sem entrar ⇒ Try it without signing in
+Escreva sem conta e entre com o Google para colocar na agenda. ⇒ Write without an account, then sign in with Google to add it to your calendar.
 Sem conta ⇒ No account
 Sua agenda está só neste aparelho ⇒ Your calendar is only on this device
 Sem conta, a agenda some se você limpar o navegador ou trocar de celular. Entre com o Google para guardar. ⇒ Without an account, your calendar is gone if you clear your browser or change phones. Sign in with Google to save it.
@@ -71,10 +79,23 @@ Entrar com o Google e guardar ⇒ Sign in with Google and save
 Sair e apagar ⇒ Leave and delete
 Entrar para contratar ⇒ Sign in to subscribe
 Usar sem conta ⇒ Use without an account
-Comece sem conta e entre com o Google quando quiser guardar. ⇒ Start without an account and sign in with Google when you want to save.
-Guardar minha agenda ⇒ Save my calendar
 pagar o boleto sexta ⇒ pay the bill on Friday
 academia segunda às 19h ⇒ gym Monday at 7pm
+[convidado.js]
+domingo ⇒ Sunday
+segunda ⇒ Monday
+terça ⇒ Tuesday
+quarta ⇒ Wednesday
+quinta ⇒ Thursday
+sexta ⇒ Friday
+sábado ⇒ Saturday
+todo dia ⇒ every day
+de segunda a sexta ⇒ Monday to Friday
+toda semana ⇒ every week
+todo mês ⇒ every month
+até ⇒ until
+Meta, ⇒ Goal,
+Mudar ⇒ Edit
 [agora.js]
 hoje ⇒ today
 em ⇒ in

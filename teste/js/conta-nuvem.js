@@ -84,15 +84,15 @@ function ggPre(prov){const g=prov!=='microsoft',L=$('#pc-l');$('#pch').textConte
  $('#pc-ok').textContent=g?'Continuar com Google':'Continuar com Microsoft';$('#pc-ok').onclick=()=>{$('#sh4').classList.remove('on');ggSet('leo-pre-'+prov,1);ggLogin(prov)};$('#sh4').classList.add('on')}
 function ggEntrar(prov){if(FORA_APP&&cvE())return cvSair();if(ggGet('leo-pre-'+prov))return ggLogin(prov);ggPre(prov)}
 function ggLogin(prov){prov=prov==='microsoft'?'microsoft':'google';ggAuth(true,(ok,r)=>ggFim(prov,ok,r),prov)}
-async function ggFim(prov,ok,r){if(!ok){if(!(r&&r.type==='popup_closed'))toast(prov==='microsoft'?'Não consegui entrar com a Microsoft':'Não consegui entrar com o Google');return}
- if(prov==='google'&&!(r&&r.nativo)&&!google.accounts.oauth2.hasGrantedAllScopes(r,GG_DA)){G.tok='';ggSave();toast('Para guardar sua agenda, deixe marcada a permissão do Drive');return}
+async function ggFim(prov,ok,r){if(!ok){if(cvTrava())cvMostra();if(!(r&&r.type==='popup_closed'))toast(prov==='microsoft'?'Não consegui entrar com a Microsoft':'Não consegui entrar com o Google');return}
+ if(prov==='google'&&!(r&&r.nativo)&&!google.accounts.oauth2.hasGrantedAllScopes(r,GG_DA)){G.tok='';ggSave();toast('Para guardar sua agenda, deixe marcada a permissão do Drive');if(cvTrava())cvMostra();return}
  try{const u=prov==='microsoft'?await msPerfil():await (await ggFetch('oauth2/v3/userinfo')).json();if(!u||typeof u.email!=='string'||!u.email)throw 0;
   if(G.email&&(u.email!==G.email||(G.prov||'google')!==prov))ggSet('leo-g-base',null);G.prov=prov;G.email=leoTexto(u.email,254);G.name=leoTexto(u.name||'',80);G.pic=typeof u.picture==='string'&&LEO_FOTO.test(u.picture)?u.picture:'';ggFull=false;ggSave()}catch{toast('Não consegui ler sua conta. Tente de novo.');return}
  if($('#login').classList.contains('on')){P.nome=P.nome||(G.name||'').split(' ')[0];if(!P.foto&&G.pic)P.foto=G.pic;enter(true)}
  else{ggSet(CV_K,null);if(!P.nome||(!P.foto&&G.pic)){P.nome=P.nome||(G.name||'').split(' ')[0];if(!P.foto&&G.pic)P.foto=G.pic;savePrefs()}applyPrefs();if(typeof gtUso==='function')gtUso();if(ptAtivo())ptStatus().catch(()=>{});setTimeout(adChecar,9000)}
- toast('Conectado como '+G.email);ggUI();ggSync()}
+ toast('Conectado como '+G.email);ggUI();await cvMarca();ggSync()}
 function ggDisc(wipe){if(typeof avDesligar==='function')avDesligar().then(avTxt);try{if(G.prov==='microsoft')msSair();else if(LEO_NATIVO){const n=ggNatIni();if(n)n.pronto.then(()=>n.SL.logout({provider:'google'})).catch(()=>{})}else if(G.tok&&window.google)google.accounts.oauth2.revoke(G.tok,()=>{})}catch{}G={};ggFull=true;ggSave();ggSet('leo-g-base',null);ggSet('leo-g-pend',null);ggFid=null;
- if(wipe){try{[LS,'leo-meta',LP,'leo-avisos','leo-ms-pk','leo-ms-cb','leo-ms-r'].forEach(k=>localStorage.removeItem(k))}catch{}location.reload();return}applyPrefs();ggUI();toast('Conta desconectada')}
+ if(wipe){try{[LS,'leo-meta',LP,'leo-cv-pend','leo-avisos','leo-ms-pk','leo-ms-cb','leo-ms-r'].forEach(k=>localStorage.removeItem(k))}catch{}location.reload();return}applyPrefs();ggUI();toast('Conta desconectada')}
 function ggFullWarn(force){const k='leo-g-cheio',t=+ggGet(k)||0;if(!force&&Date.now()-t<12*36e5)return;ggSet(k,Date.now());
  const al=$('#al');const ms=G.prov==='microsoft';$('#alt').textContent='Seu '+nv().nuvem+' está cheio';$('#als').textContent='Sua agenda continua salva neste aparelho, mas não vai para o Google. Libere espaço para voltar a sincronizar.';
  $('#alv').textContent='Liberar';al.onclick=null;al.classList.remove('nv-al');al.classList.add('on');

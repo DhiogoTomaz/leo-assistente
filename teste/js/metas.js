@@ -15,7 +15,7 @@ function gPick(g,ks,used,len){const t0=ymd(new Date());let best=null,bd=-1,bs=0;
  for(const k of ks){if(used.has(k)||(g.ate&&k>g.ate))continue;const s=gSlot(k,len,g.per,k===t0?gNowM()+30:0);if(s==null)continue;
   const i=ks.indexOf(k),u=[...used].map(x=>ks.indexOf(x)).filter(x=>x>=0),d=u.length?Math.min(...u.map(x=>Math.abs(x-i))):9;if(d>bd){bd=d;best=k;bs=s}}
  return best?{k:best,s:bs}:null}
-async function gNew(g,k,s,title){const len=+g.min||45,e={id:uid(),t:g.em+' '+title,d:k,h:fm(s),f:fm(Math.min(s+len,1440)),ok:false,g:g.id};ev.push(e);await put(e);return e}
+async function gNew(g,k,s,title){const len=+g.min||45,e={id:uid(),t:g.em+' '+title,d:k,h:fm(s),f:fm(Math.min(s+len,1440)),ok:false,g:g.id};if(!cvTrava())ev.push(e);await put(e);return e}
 function gNext(g){const st=g.steps||[];const x=st.length?st[(g.si||0)%st.length]:'';g.si=(g.si||0)+1;return g.t+(x?' · '+x:'')}
 async function gPlan(g){if(g.pz)return 0;const ks=gWin(),t0=ks[0];if(g.ate&&g.ate<t0)return 0;
  const have=gSess(g.id).filter(e=>e.d>=t0&&e.d<=ks[6]&&e.gs!=='skip'),used=new Set(have.map(e=>e.d));let need=Math.max(0,(+g.n||3)-have.length),n=0;
