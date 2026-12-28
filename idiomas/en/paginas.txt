@@ -63,7 +63,6 @@ Azul ⇒ Blue
 Verde ⇒ Green
 Rosa ⇒ Pink
 É grátis ⇒ It’s free
-Entre com a conta Google que você já usa. ⇒ Sign in with the Google account you already use.
 Os dados são seus ⇒ Your data is yours
 Sua agenda fica no seu Google Drive. ⇒ Your calendar lives in your own Google Drive.
 Ver como funciona ⇒ See how it works

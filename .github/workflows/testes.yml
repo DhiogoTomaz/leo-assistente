@@ -45,6 +45,9 @@ jobs:
       - name: App em inglês (telas, frases e escolha do idioma, só no /teste/)
         run: node tests/teste-ingles-app.mjs
 
+      - name: Uso sem conta, vindo do Instagram (só no /teste/)
+        run: node tests/teste-convidado.mjs
+
       - name: Avisos com o Léo fechado no /teste/
         run: node tests/teste-avisos.mjs
 

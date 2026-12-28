@@ -15,6 +15,8 @@
   var R=document.documentElement.classList,t='claro';try{t=JSON.parse(ler('leo-prefs')||'{}').tema||t}catch(e){}
   R.add('abrindo');if(t==='claro'||t==='escuro')R.add('t-'+t);
  }
+ /* quem chega por outro app (Instagram etc.) ou já usa sem conta também abre direto na agenda (convidado.js) */
+ else if(!window.Capacitor&&typeof claude==='undefined'&&(ler('leo-convidado')==='1'||/[?&]usar=/.test(location.search)||/Instagram|Barcelona|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest|KAKAOTALK|GSA\//.test(navigator.userAgent)))document.documentElement.classList.add('abrindo');
  if(!fora){
   if(!EN){var robo=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent),usa=conta||ler('leo-eventos').length>2,l=(navigator.languages&&navigator.languages[0])||navigator.language||'pt';
    if(esc==='en'||(!esc&&!robo&&!usa&&!/^pt/i.test(l)))ir('en')}

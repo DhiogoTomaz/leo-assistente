@@ -69,7 +69,7 @@ export const HTML = {
   ] },
 };
 // Textos que ficam como estão: nomes próprios, termos iguais nas duas línguas e trechos que só rodam dentro do Claude.
-export const IGUAIS = new Set(['Google', 'Google Drive', 'Microsoft', 'Google Calendar', 'Instagram', 'Facebook', 'Snapchat', 'Pinterest', 'Opera', 'Opera GX', 'Brave', 'Léo', 'Léo:', 'Léo ·', 'Ok', 'OK', 'Normal', 'min', 'Menu',
+export const IGUAIS = new Set(['Google', 'Google Drive', 'Microsoft', 'Google Calendar', 'Instagram', 'Threads', 'Facebook', 'Snapchat', 'Pinterest', 'Opera', 'Opera GX', 'Brave', 'Léo', 'Léo:', 'Léo ·', 'Ok', 'OK', 'Normal', 'min', 'Menu',
   'Dashboard', 'Claude', 'Android', 'iPhone', 'Safari', 'Chrome', 'English', 'Português', 'Notification', 'Tab', 'Escape', 'Enter', 'Home', 'End', 'Bearer', 'OneDrive']);
 // Palavras que são nome de classe ou de tipo no código daquele arquivo, nunca texto.
 export const CHAVES = { 'agora.js': ['seg', 'mais'], 'planejar.js': ['fixo'] };
