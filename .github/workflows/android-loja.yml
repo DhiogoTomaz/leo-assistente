@@ -113,9 +113,9 @@ jobs:
           adb shell am start -W -n com.dhiogotomaz.leo/.MainActivity
           sleep 25; mkdir -p telas; adb exec-out screencap -p > telas/aberto.png
           # a tela de entrada precisa ter carregado de verdade (não basta o app ficar aberto em branco)
-          adb shell uiautomator dump /sdcard/tela.xml > /dev/null; adb shell cat /sdcard/tela.xml > telas/tela.xml
-          grep -oE 'text="[^"]{3,}"' telas/tela.xml | head -n 25
-          grep -q "Continuar com Google" telas/tela.xml || { echo "::error::A tela de entrada não apareceu."; exit 1; }
+          sudo apt-get install -y -qq tesseract-ocr > /dev/null
+          tesseract telas/aberto.png telas/lido --psm 11 > /dev/null 2>&1; echo "Lido na tela:"; grep -v '^\s*$' telas/lido.txt | head -n 30
+          grep -qi "Continuar com Google" telas/lido.txt || { echo "::error::A tela de entrada não apareceu."; exit 1; }
           adb shell am start -W -a android.intent.action.VIEW -d leo://hoje com.dhiogotomaz.leo; sleep 4; adb exec-out screencap -p > telas/atalho.png
           adb logcat -d > telas/registro.txt
           grep -E "Capacitor/Console|AndroidRuntime" telas/registro.txt | tail -n 30 || true
