@@ -1066,6 +1066,23 @@ Dia sim, dia não ⇒ Every other day
 A cada  ⇒ Every 
 feriado ⇒ federal
 facultativo ⇒ optional
+# Excluir a conta
+Não consegui confirmar sua conta. Tente de novo. ⇒ I couldn’t confirm your account. Try again.
+do seu ⇒ from your
+e deste aparelho ⇒ and this device
+deste aparelho ⇒ from this device
+Você assina o Particular, e a cobrança continua mesmo sem a conta. Cancele a assinatura antes de excluir. ⇒ You’re subscribed to Plus, and billing continues even without the account. Cancel your subscription before deleting.
+Cancelar a assinatura ⇒ Cancel subscription
+Excluir mesmo assim ⇒ Delete anyway
+Excluir sua conta do Léo? Compromissos, tarefas, metas e sono serão apagados ⇒ Delete your Léo account? Your events, tasks, goals and sleep will be erased
+. Isso não pode ser desfeito. ⇒ . This can’t be undone.
+Se você assina o Particular, cancele a assinatura antes. ⇒ If you subscribe to Plus, cancel your subscription first.
+Excluir minha conta ⇒ Delete my account
+Excluindo sua conta… ⇒ Deleting your account…
+O Léo ainda está sincronizando. Tente de novo em instantes. ⇒ Léo is still syncing. Try again in a moment.
+Não consegui apagar da sua nuvem, então nada foi excluído. Confira a internet e tente de novo. ⇒ I couldn’t erase your cloud data, so nothing was deleted. Check your connection and try again.
+Sua conta do Léo foi excluída. ⇒ Your Léo account was deleted.
+Apaga sua agenda da nuvem e deste aparelho ⇒ Erases your calendar from the cloud and this device
 Avisos ligados ⇒ Reminders are on
 Avisos no iPhone ⇒ Reminders on iPhone
 Quer um aviso antes? ⇒ Want a reminder?

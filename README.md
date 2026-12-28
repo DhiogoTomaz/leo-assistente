@@ -141,6 +141,12 @@ npm run ios:sync      # copia o app web para o projeto iOS (precisa de Node 24+)
 npx cap open ios      # abre no Xcode (só no Mac)
 ```
 
+### Arquivo da Play Store (.aab)
+
+Actions → **Gerar arquivo da Play Store (.aab)** → Run workflow. Com os segredos da chave sai `Leo-play-store`; sem eles, só um
+arquivo de conferência. O mesmo workflow abre a versão final em um Android 16 no emulador. O Android assina de novo na Play
+Store: cadastre no Google Cloud também o SHA-1 que aparece em Play Console → Assinatura de apps.
+
 ### App nativo de Android (.apk)
 
 A cada mudança na `main`, o GitHub compila um `Leo.apk` e publica em [Releases](../../releases).
