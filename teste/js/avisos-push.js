@@ -32,7 +32,7 @@ async function avLigar(){if(avOcup)return;avOcup=true;avTxt();try{
 async function avDesligar(){const x=avLer();avGrava(null);clearTimeout(avT);if(!AV_PODE)return;
  await Promise.all([x.id?avPost('/apagar',{id:x.id}).catch(()=>{}):0,avBancoTroca([]).catch(()=>{}),navigator.serviceWorker.getRegistration('./').then(r=>r&&/avisos-sw\.js$/.test((r.active||{}).scriptURL||'')&&r.pushManager.getSubscription()).then(s=>s&&s.unsubscribe()).catch(()=>{})])}
 async function avTestar(){const x=avLer();if(!x.id)return;avGrava({...x,teste:Date.now()+6e4});try{await avEnviar();toast('Agora feche o Léo e bloqueie a tela. O aviso chega em 1 minuto.')}catch{toast('Sem conexão com o servidor de avisos. Tente de novo em instantes.')}}
-function avTxt(){const t=$('#s-pusht'),c=$('#s-push');if(!t||!c)return;const lig=avLigado();c.checked=lig||avOcup;c.disabled=avOcup;$('#s-ptest').hidden=!lig;
+function avTxt(){if(typeof avConv==='function')avConv();const t=$('#s-pusht'),c=$('#s-push');if(!t||!c)return;const lig=avLigado();c.checked=lig||avOcup;c.disabled=avOcup;$('#s-ptest').hidden=!lig;
  t.textContent=avOcup?'Ligando…':lig?'Ligados neste aparelho':!AV_PODE?(AV_IOS?'No iPhone, coloque o Léo na tela de início e abra por lá':'Este navegador não recebe avisos'):Notification.permission==='denied'?'Bloqueados. Libere as notificações nas configurações do navegador':'O lembrete chega na tela bloqueada'}
 $('#s-push').onchange=async e=>{if(!AV_PODE){e.target.checked=false;return toast(AV_IOS?'No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois abra o Léo por lá.':'Este navegador não recebe avisos. No celular, use o Chrome ou o Safari.')}
  if(e.target.checked)return avLigar();await avDesligar();avTxt();toast('Avisos com o Léo fechado desligados')};

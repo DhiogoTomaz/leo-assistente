@@ -1687,3 +1687,25 @@ html.arrastando #list{scroll-behavior:auto}
 /* uso sem conta (convidado.js) */
 .cv-ex{flex-wrap:wrap;overflow:visible;margin:12px 0 4px}
 .cv-ex[hidden]{display:none}
+
+/* convite na tela inicial para receber aviso antes de cada compromisso (avisos-convite.js) */
+.avc{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:8px 4px 8px 10px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 20%,var(--g2)),color-mix(in srgb,var(--a2) 11%,var(--g2)));box-shadow:0 6px 18px -8px var(--shc),inset 0 0 0 1px color-mix(in srgb,var(--a2) 26%,transparent)}
+.avc>.ico{flex:0 0 36px;height:36px;border-radius:12px;color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2))}
+.avc>.ico svg{width:20px;height:20px}
+.avc>span{flex:1;line-height:1.3}
+.avc b,.avc small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avc b{font-size:15px}
+.avc small{color:var(--mut);font-size:13px}
+.avc-go{flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2));transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.avc-go:active{transform:scale(.95)}
+.avc-go:disabled{opacity:.7}
+.avc-x{flex:0 0 38px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--mut)}
+.avc-x svg{width:16px;height:16px}
+.avc[data-st=ok]>.ico{color:#fff;background:linear-gradient(135deg,#5ee0a0,#14a06a)}
+.hud .avc{transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+#home.mn .hud .avc{opacity:0;transform:translateY(-14px) scale(.98);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+@media (min-width:1024px){:root.dentro #home .avc{max-width:520px;margin:0 0 14px 2px}}
+.avc[data-st=ios] b,.avc[data-st=ios] small{white-space:normal}
+@media (max-width:359px){.avc>.ico{display:none}.avc{padding-left:14px}.avc b{white-space:normal;font-size:14.5px}.avc-go{padding:0 14px}}
+/* celular deitado: o topo já ocupa a tela toda */
+@media (max-height:480px){.avc{display:none}}
