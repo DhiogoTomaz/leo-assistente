@@ -61,7 +61,45 @@ Faltam ⇒ You’re
 para a sua meta de ⇒ short of your goal of
 [rotina.js]
 às ⇒ to
+[comando.js]
+hoje ⇒ today
+às ⇒ at
+Não, ⇒ No,
+o de ⇒ the one on
+Só anotar a frase ⇒ Just save the sentence
+Desmarcar todos ⇒ Cancel them all
+Desmarcar ⇒ Cancel
+Desmarcado: ⇒ Canceled:
+Deixar como está ⇒ Leave it as is
+Só ⇒ Only
+Mudar ⇒ Move
+, de ⇒ , from
+para ⇒ to
+Mudar só este dia ⇒ Move just this day
+Mudado: ⇒ Moved:
 [core.js]
+primeiro ⇒ first
+segundo ⇒ second
+terceiro ⇒ third
+quarto ⇒ fourth
+quinto ⇒ fifth
+sexto ⇒ sixth
+sétimo ⇒ seventh
+oitavo ⇒ eighth
+nono ⇒ ninth
+décimo ⇒ tenth
+último ⇒ last
+toda ⇒ every
+todo ⇒ every
+dia útil ⇒ business day of the month
+do mês ⇒ of the month
+domingo ⇒ Sunday
+segunda ⇒ Monday
+terça ⇒ Tuesday
+quarta ⇒ Wednesday
+quinta ⇒ Thursday
+sexta ⇒ Friday
+sábado ⇒ Saturday
 dias ⇒ days
 semanas ⇒ weeks
 você ⇒ you
@@ -69,6 +107,7 @@ você ⇒ you
 você ⇒ you
 []
 amanhã ⇒ tomorrow
+desmarca o dentista de quinta ⇒ lunch with Mia on Saturday
 5 minutos de algo ⇒ 5 minutes of something
 Nada marcado agora ⇒ Nothing booked right now
 de 5 minutos ⇒ of 5 minutes
@@ -1022,6 +1061,7 @@ R$ 69,90 por ano ⇒ US price coming soon
 Meta de ⇒ Goal:
 Todo mês ⇒ Every month
 , hoje ⇒ , today
+, todo mês ⇒ , every month
 Dia sim, dia não ⇒ Every other day
 A cada  ⇒ Every 
 feriado ⇒ federal

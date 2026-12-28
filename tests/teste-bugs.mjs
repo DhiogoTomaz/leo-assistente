@@ -77,6 +77,30 @@ const toast = p => p.locator('#toast').textContent();
     await fim();
   }
 
+  if (BASE !== '/') { // por enquanto só na versão de teste
+    console.log('• Desmarcar e remarcar falando');
+    const E = [{ id: 'd', t: 'Dentista', d: '2026-12-15', h: '09:00', f: '10:00', av: 60, ok: false }, { id: 'a', t: 'Academia', d: '2026-12-07', h: '07:00', f: '08:00', w: [1, 3, 5], ok: false }, { id: 'v', t: 'Vitamina D', d: '2026-12-11', h: '10:00', f: '', ok: false }];
+    const { p, fim } = await abrir({ ls: { 'leo-eventos': E } });
+    const diz = async t => { await p.evaluate(() => openSheet(true)); await p.waitForTimeout(250); await p.fill('#txt', t); await p.click('#ai'); await p.waitForTimeout(350); return p.locator('#sh2').evaluate(x => x.classList.contains('on') ? x.querySelector('#q').textContent : ''); };
+    const tem = id => p.evaluate(id => ev.find(e => e.id === id) || null, id), toca = async b => { await p.click(b); await p.waitForTimeout(350); };
+    espera('pergunta antes de mudar', await diz('passa o dentista para sexta às 14h'), 'Mudar “Dentista”, de ter 15/12 às 09:00 para sex 11/12 às 14:00?');
+    await toca('#q3'); espera('"Deixar como está" não mexe', (await tem('d')).d, '2026-12-15');
+    await diz('passa o dentista para sexta às 14h'); await toca('#q1');
+    espera('mudou dia, hora e fim, e manteve o aviso', await tem('d'), e => e.d === '2026-12-11' && e.h === '14:00' && e.f === '15:00' && e.av === 60);
+    espera('pergunta ao desmarcar um dia da repetição', await diz('cancela a academia de sexta'), 'Desmarcar “Academia”, sex 11/12 às 07:00?');
+    await toca('#q1'); espera('só aquele dia saiu', await p.evaluate(() => ['2026-12-11', '2026-12-14'].map(k => evOn(k).some(e => e.id === 'a')).join()), 'false,true');
+    await diz('desmarca o dentista'); await toca('#q1'); espera('desmarcou o dentista', await tem('d'), null);
+    espera('sem compromisso com esse nome, vira anotação', await diz('cancelar a assinatura da internet amanhã'), '');
+    espera('a anotação ficou marcada', await p.evaluate(() => ev[ev.length - 1].t + ' ' + ev[ev.length - 1].d), 'Cancelar a assinatura da internet 2026-12-10');
+    await diz('cancelar a vitamina D'); await toca('#q2'); espera('"Só anotar a frase" anota e não apaga', await p.evaluate(() => ev.some(e => e.id === 'v') + ' ' + ev[ev.length - 1].t), 'true Cancelar a vitamina D');
+    espera('repetição por dia útil aparece no mês certo', await p.evaluate(() => { put(leoLimpaEvento({ id: 'u', t: 'Salário', d: '2027-01-07', h: '', f: '', mp: 'u5', ok: false })); return ['2027-01-07', '2027-02-05', '2027-05-07', '2027-05-06'].map(k => evOn(k).length ? evOn(k).some(e => e.id === 'u') : false).join(); }), 'true,true,true,false');
+    await p.evaluate(() => { closeAll(); openSheet(true, evOn('2027-02-05').find(e => e.id === 'u')); }); await p.waitForTimeout(300);
+    espera('editar mostra a repetição', await p.locator('#sv4').textContent(), 'Todo quinto dia útil');
+    await p.fill('#txt', 'Salário da loja'); await p.click('#ok'); await p.waitForTimeout(300); await toca('#q2');
+    espera('editar a série mantém o quinto dia útil', await tem('u'), e => e.mp === 'u5' && e.d === '2027-01-07' && e.t === 'Salário da loja');
+    await fim();
+  }
+
   console.log('• Sono');
   {
     const { p, fim } = await abrir();
