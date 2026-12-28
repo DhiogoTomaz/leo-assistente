@@ -227,8 +227,8 @@ for (const [onde, M] of [['oficial', L], ['teste', T]]) test(`Léo organiza (${o
   assert.equal(r('academia 3 vezes por semana')[0][3], undefined);
 });
 
-test('Léo organiza (teste): quinto dia útil, primeira segunda do mês e parcelas', () => {
-  const le = leitorPagina('teste'), n = new Date('2026-12-28T10:00:00'), r = f => le(f, n).map(e => [e.t, e.d, e.h, e.dm || e.mp, e.ate]);
+for (const onde of ['oficial', 'teste']) test('Léo organiza (' + onde + '): quinto dia útil, primeira segunda do mês e parcelas', () => {
+  const le = leitorPagina(onde), n = new Date('2026-12-28T10:00:00'), r = f => le(f, n).map(e => [e.t, e.d, e.h, e.dm || e.mp, e.ate]);
   assert.deepEqual(r('salário todo quinto dia útil'), [['Salário', '2027-01-07', '', 'u5', undefined]]);
   assert.deepEqual(r('pagar salário no quinto dia útil'), [['Pagar salário', '2027-01-07', '', undefined, undefined]]);
   assert.deepEqual(r('reunião toda primeira segunda do mês às 10h'), [['Reunião', '2027-01-04', '10:00', 's1-1', undefined]]);
@@ -238,12 +238,12 @@ test('Léo organiza (teste): quinto dia útil, primeira segunda do mês e parcel
   assert.deepEqual(r('dividir a conta em 3 vezes'), [['Dividir a conta em 3 vezes', '2026-12-28', '', undefined, undefined]]);
   /* quinto dia útil de cada mês de 2027, com sábado contando, como na regra do salário */
   const vm = require('node:vm'), fs = require('node:fs'), c = vm.createContext({});
-  for (const a of ['leo-local', 'feriados']) vm.runInContext(fs.readFileSync(new URL('../teste/js/' + a + '.js', import.meta.url), 'utf8'), c);
+  for (const a of ['leo-local', 'feriados']) vm.runInContext(fs.readFileSync(new URL((onde === 'teste' ? '../teste/' : '../') + 'js/' + a + '.js', import.meta.url), 'utf8'), c);
   assert.equal(vm.runInContext("[0,1,2,3,4,5,6,7,8,9,10,11].map(m=>leoMp('u5',2027,m).getDate()).join()", c), '7,5,5,6,7,5,6,6,6,6,6,6');
 });
 
-test('Léo organiza (teste): dias da semana abreviados, de tal a tal dia e repetição com fim', () => {
-  const le = leitorPagina('teste'), n = new Date('2026-12-28T10:00:00'), r = f => le(f, n).map(e => [e.t, e.d, e.h, (e.w || []).join(''), e.ate]);
+for (const onde of ['oficial', 'teste']) test('Léo organiza (' + onde + '): dias da semana abreviados, de tal a tal dia e repetição com fim', () => {
+  const le = leitorPagina(onde), n = new Date('2026-12-28T10:00:00'), r = f => le(f, n).map(e => [e.t, e.d, e.h, (e.w || []).join(''), e.ate]);
   for (const f of ['academia seg qua sex 14h', 'academia seg, qua e sex às 14h', 'academia seg/qua/sex 14h']) assert.deepEqual(r(f), [['Academia', '2026-12-28', '14:00', '135', undefined]], f);
   assert.deepEqual(r('qui 15h dentista'), [['Dentista', '2026-12-31', '15:00', '', undefined]]);
   assert.equal(r('trabalho de terça a sábado 14h')[0][3], '23456');
@@ -254,9 +254,9 @@ test('Léo organiza (teste): dias da semana abreviados, de tal a tal dia e repet
   for (const f of ['ter que ligar pro banco', 'dom Pedro e o sexto livro']) assert.equal(r(f)[0][3], '', f);
 });
 
-test('Comandos (teste): desmarcar e remarcar falando', () => {
+for (const onde of ['oficial', 'teste']) test('Comandos (' + onde + '): desmarcar e remarcar falando', () => {
   const vm = require('node:vm'), fs = require('node:fs'), c = vm.createContext({}), n = +new Date('2026-12-28T10:00:00');
-  for (const a of ['leo-local', 'feriados', 'comando']) vm.runInContext(fs.readFileSync(new URL('../teste/js/' + a + '.js', import.meta.url), 'utf8'), c);
+  for (const a of ['leo-local', 'feriados', 'comando']) vm.runInContext(fs.readFileSync(new URL((onde === 'teste' ? '../teste/' : '../') + 'js/' + a + '.js', import.meta.url), 'utf8'), c);
   const q = f => JSON.parse(vm.runInContext(`JSON.stringify(leoComando(${JSON.stringify(f)}, new Date(${n})))`, c));
   assert.deepEqual(q('desmarca o dentista de quinta'), { a: 'tira', t: 'dentista', d: '2026-12-31' });
   assert.deepEqual(q('Léo, cancela a reunião das 15h'), { a: 'tira', t: 'reuniao', h: '15:00' });
