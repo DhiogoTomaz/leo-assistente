@@ -102,6 +102,13 @@ em ⇒ in
 contagem ⇒ countdown
 faltam ⇒ time left
 [metas.js]
+O Léo escolhe ⇒ Léo picks
+Em que dias? ⇒ Which days?
+Hora certa ⇒ Exact time
+O Léo marca sempre no dia e na hora que você escolheu. ⇒ Léo always books the day and time you chose.
+O Léo marca sempre na hora que você escolheu. ⇒ Léo always books the time you chose.
+Meta criada. As sessões começam em ⇒ Goal created. Sessions start on
+, às ⇒ , at
 hoje ⇒ today
 dia ⇒ day
 dias ⇒ days
