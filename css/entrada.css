@@ -90,7 +90,7 @@ html:has(#login.on) .al:not(.on){visibility:hidden} /* a sombra do aviso escondi
 .en-brilho{inset:calc(var(--cel)*.03);border-radius:calc(var(--raio) - var(--cel)*.03);transform:translateZ(1px);pointer-events:none;background:linear-gradient(112deg,transparent 38%,#ffffff3d 47%,#ffffff14 53%,transparent 60%) calc(50% + var(--br,0%)) 0/260% 100% no-repeat}
 /* no celular em pé o aparelho aparece atrás da demonstração, à direita */
 .en-topo #en-heroi{--cel:174px;display:none}
-@media (max-width:599px) and (min-height:780px){.en-topo #en-heroi{--cel:min(43vw,172px);display:block;position:absolute;right:10px;bottom:182px;z-index:0}.en-prova,.en-entrar,.en-txt>*{position:relative;z-index:1}.en-prova{margin-top:64px}}
+@media (max-width:599px) and (min-height:780px){.en-topo #en-heroi{--cel:min(43vw,172px,calc((100svh - 480px)*.47));display:block;position:absolute;right:10px;bottom:182px;z-index:0}.en-prova,.en-entrar,.en-txt>*{position:relative;z-index:1}.en-prova{margin-top:64px}}
 #login p,#login li{text-wrap:pretty}
 
 /* o celular gira enquanto a pessoa rola e troca de tela; os cartões saltam dele */

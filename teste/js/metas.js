@@ -9,16 +9,20 @@ function gSlot(k,len,per,from){const wake=night(addD(k,-1)).w,bed=night(k).s,B=g
  const tryW=(a,b)=>{let s=Math.ceil(Math.max(a,wake+30,from||0)/15)*15;const end=Math.min(b,bed-30);for(;s+len<=end;s+=15){const f=s+len;if(B.every(([x,y])=>f+10<=x||s>=y+10))return s}return null};
  const [a,b]=PER[per]||PER.qualquer;let s=tryW(a,b);if(s==null&&per!=='qualquer')s=tryW(300,1410);return s}
 function gDay(k){const t0=ymd(new Date());return k===t0?'hoje':k===addD(t0,1)?'amanhã':new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'})}
+const wdOf=k=>new Date(k+'T12:00').getDay();
 function gWin(){const t0=ymd(new Date());return[...Array(7)].map((_,i)=>addD(t0,i))}
 function gNowM(){const n=new Date();return n.getHours()*60+n.getMinutes()}
 function gPick(g,ks,used,len){const t0=ymd(new Date());let best=null,bd=-1,bs=0;
- for(const k of ks){if(used.has(k)||(g.ate&&k>g.ate))continue;const s=gSlot(k,len,g.per,k===t0?gNowM()+30:0);if(s==null)continue;
+ for(const k of ks){if(used.has(k)||(g.ate&&k>g.ate)||(g.de&&k<g.de)||(g.dias&&!g.dias.includes(wdOf(k))))continue;
+  /* hora dita pela pessoa: vale como está, mesmo com outra coisa no mesmo horário */
+  const s=g.hora?(k===t0&&mm(g.hora)<gNowM()?null:mm(g.hora)):gSlot(k,len,g.per,k===t0?gNowM()+30:0);if(s==null)continue;
   const i=ks.indexOf(k),u=[...used].map(x=>ks.indexOf(x)).filter(x=>x>=0),d=u.length?Math.min(...u.map(x=>Math.abs(x-i))):9;if(d>bd){bd=d;best=k;bs=s}}
  return best?{k:best,s:bs}:null}
-async function gNew(g,k,s,title){const len=+g.min||45,e={id:uid(),t:g.em+' '+title,d:k,h:fm(s),f:fm(Math.min(s+len,1440)),ok:false,g:g.id};ev.push(e);await put(e);return e}
+async function gNew(g,k,s,title){const len=+g.min||45,e={id:uid(),t:g.em+' '+title,d:k,h:fm(s),f:fm(Math.min(s+len,1440)),ok:false,g:g.id};if(!cvTrava())ev.push(e);await put(e);return e}
 function gNext(g){const st=g.steps||[];const x=st.length?st[(g.si||0)%st.length]:'';g.si=(g.si||0)+1;return g.t+(x?' · '+x:'')}
-async function gPlan(g){if(g.pz)return 0;const ks=gWin(),t0=ks[0];if(g.ate&&g.ate<t0)return 0;
- const have=gSess(g.id).filter(e=>e.d>=t0&&e.d<=ks[6]&&e.gs!=='skip'),used=new Set(have.map(e=>e.d));let need=Math.max(0,(+g.n||3)-have.length),n=0;
+/* de hoje a 6 dias; com dia fixo, olha 1 dia a mais, para "toda segunda" dito na segunda à tarde já marcar a próxima */
+async function gPlan(g){if(g.pz)return 0;const ks=gWin(),t0=ks[0];if(g.dias&&g.dias.includes(wdOf(t0))&&!gSess(g.id).some(e=>e.d===t0)&&!gPick(g,[t0],new Set(),+g.min||45))ks.push(addD(t0,7));if(g.ate&&g.ate<t0)return 0;
+ const have=gSess(g.id).filter(e=>e.d>=t0&&e.d<=ks[ks.length-1]&&e.gs!=='skip'),used=new Set(have.map(e=>e.d));let need=Math.max(0,(+g.n||3)-have.length),n=0;
  const ps=[];while(need-->0){const p=gPick(g,ks,used,+g.min||45);if(!p)break;used.add(p.k);ps.push(p)}ps.sort((a,b)=>a.k.localeCompare(b.k));for(const p of ps){await gNew(g,p.k,p.s,gNext(g));n++}
  if(n)saveMeta();return n}
 async function gMove(e){const g=gOf(e.g);if(!g)return toast('Essa meta não existe mais'),0;const t0=ymd(new Date()),fut=e.d>=t0,base=fut?e.d:t0,ks=[...Array(7)].map((_,i)=>addD(base,i+(fut?1:0))),len=gLen(e)||+g.min||45;
@@ -36,10 +40,14 @@ function gStats(g){const S=gSess(g.id),D=S.filter(e=>e.gd),t0=ymd(new Date()),w0
 function gKeep(){if(!(meta.goals||[]).length)return;const t0=ymd(new Date());if(meta.gday===t0)return;if(col&&!(window.MR&&window.ER))return;meta.gday=t0;
  (async()=>{let n=0;for(const g of meta.goals)n+=await gPlan(g);saveMeta();if(n)toast('O Léo encaixou '+plural(n,'sessão','sessões')+' das suas metas nesta semana')})()}
 function gWeekTxt(){const G=(meta.goals||[]).filter(g=>!g.pz);if(!G.length)return'';let d=0,t=0;G.forEach(g=>{d+=Math.min(gStats(g).wk,+g.n||3);t+=+g.n||3});return d+'/'+t}
+function gDiasOk(d){const L=(Array.isArray(d)?d:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<7);return L.length?[...new Set(L)].sort():null}
+/* "toda segunda, às 7h"; sem dia escolhido, vazio */
+function gQuando(g){return g.dias?leoDiasTx(g.dias)+(g.hora?', às '+gHoraTx(g.hora):''):''}
+function gHoraTx(x){const[a,b]=x.split(':');return+a+'h'+(b==='00'?'':b)}
 async function gAI(txt,btn){const t0=ymd(new Date());btn.disabled=true;const lb=btn.textContent;btn.textContent='Montando seu plano…';
  try{const r=!smp?leoPlan(txt,new Date()):await smp.json(`Você é o Léo, secretário pessoal brasileiro. A pessoa quer conquistar: "${txt}". Hoje é ${t0}. Monte um plano realista e motivador para encaixar na agenda dela. Responda só um objeto JSON {"t":"nome curto da meta, até 26 letras","em":"um emoji","n":sessões por semana de 1 a 7,"min":minutos por sessão entre 15 e 120 em múltiplos de 15,"per":"manha, tarde, noite ou qualquer","ate":"AAAA-MM-DD se o texto der um prazo, senão vazio","por":"uma frase curta dizendo por que este ritmo funciona","steps":["título curto de cada sessão, em ordem de estudo ou treino, de 8 a 16 itens"]}`);
-  if(!r||typeof r!=='object')throw 0;const n=Math.min(7,Math.max(1,Math.round(+r.n)||3)),mn=Math.min(120,Math.max(15,Math.round((+r.min||45)/15)*15));
-  gd={...gd,t:String(r.t||txt).slice(0,40),em:[...String(r.em||'🎯')][0]||'🎯',n,min:mn,per:(x=>PER[x]?x:'noite')(String(r.per||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()),ate:/^\d{4}-\d\d-\d\d$/.test(r.ate||'')&&r.ate>t0?r.ate:'',por:String(r.por||'').slice(0,240),steps:(Array.isArray(r.steps)?r.steps:[]).map(x=>String(x).slice(0,48)).filter(Boolean).slice(0,24),step:2}}
+  if(!r||typeof r!=='object')throw 0;const n=Math.min(7,Math.max(1,Math.round(+r.n)||3)),mn=Math.min(240,Math.max(5,Math.round((+r.min||45)/5)*5));
+  gd={...gd,t:String(r.t||txt).slice(0,40),em:[...String(r.em||'🎯')][0]||'🎯',n,min:mn,per:(x=>PER[x]?x:'noite')(String(r.per||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()),ate:/^\d{4}-\d\d-\d\d$/.test(r.ate||'')&&r.ate>t0?r.ate:'',por:String(r.por||'').slice(0,240),steps:(Array.isArray(r.steps)?r.steps:[]).map(x=>String(x).slice(0,48)).filter(Boolean).slice(0,24),dias:gDiasOk(r.dias),hora:/^([01]\d|2[0-3]):[0-5]\d$/.test(r.hora||'')?r.hora:'',de:/^\d{4}-\d\d-\d\d$/.test(r.de||'')&&r.de>t0?r.de:'',step:2}}
  catch{toast('Não consegui montar o plano agora. Ajuste você mesmo.');gd={...gd,t:txt.slice(0,40),step:2}}
  btn.disabled=false;btn.textContent=lb;metasView()}
 function gChips(L,cur,f){const c=h('div','chips');L.forEach(([v,l])=>{const b=h('button',0,l);b.setAttribute('aria-pressed',String(v)===String(cur));b.onclick=()=>{f(v);metasView()};c.append(b)});return c}
@@ -51,22 +59,28 @@ function gForm(b){const f=h('div','gm-new gx'),t0=ymd(new Date());
   if(gd&&gd.step===1){const x=h('button','btn ghost','Cancelar');x.onclick=()=>{gd=null;metasView()};f.append(x)}
   b.append(f);return}
  f.append(h('b','gm-q',gd.em+' '+gd.t));if(gd.por)f.append(h('p','gm-por',gd.por));
- f.append(h('small','gm-l2','Ícone'),gChips(GEM.map(x=>[x,x]),gd.em,v=>gd.em=v),h('small','gm-l2','Quantas vezes por semana?'),gChips([1,2,3,4,5,6,7].map(x=>[x,x+'×']),gd.n,v=>gd.n=v),
-  h('small','gm-l2','Quanto tempo cada vez?'),gChips([[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hora'],[90,'1h30'],[120,'2 horas']],gd.min,v=>gd.min=v),
-  h('small','gm-l2','Melhor horário'),gChips(Object.entries(PER).map(([k,v])=>[k,v[2]]),gd.per,v=>gd.per=v));
+ const N7=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],MN=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hora'],[90,'1h30'],[120,'2 horas']];if(!MN.some(x=>x[0]===+gd.min))MN.unshift([+gd.min,+gd.min<60?gd.min+' min':dur(+gd.min)]);
+ f.append(h('small','gm-l2','Ícone'),gChips(GEM.map(x=>[x,x]),gd.em,v=>gd.em=v));
+ const dc=h('div','chips'),lv=h('button',0,'O Léo escolhe');lv.setAttribute('aria-pressed',!gd.dias);lv.onclick=()=>{gd.dias=null;metasView()};dc.append(lv);
+ N7.forEach((l,i)=>{const x=h('button',0,l),on=!!gd.dias&&gd.dias.includes(i);x.setAttribute('aria-pressed',on);x.onclick=()=>{gd.dias=gDiasOk(on?gd.dias.filter(y=>y!==i):[...(gd.dias||[]),i]);if(gd.dias)gd.n=gd.dias.length;metasView()};dc.append(x)});
+ f.append(h('small','gm-l2','Em que dias?'),dc);
+ if(!gd.dias)f.append(h('small','gm-l2','Quantas vezes por semana?'),gChips([1,2,3,4,5,6,7].map(x=>[x,x+'×']),gd.n,v=>gd.n=v));
+ const hc=gChips(Object.entries(PER).map(([k,v])=>[k,v[2]]),gd.hora?'':gd.per,v=>{gd.per=v;gd.hora=''}),hl=h('label','dc tk-dl more2'+(gd.hora?' on':'')),hi=h('input');hi.type='time';hi.value=gd.hora||'';hi.setAttribute('aria-label','Hora certa');hi.onchange=()=>{gd.hora=hi.value||'';metasView()};
+ hl.append(h('small',0,'Hora certa'),h('b',0,gd.hora?gHoraTx(gd.hora):'…'),hi);gd.hora?hc.prepend(hl):hc.append(hl);
+ f.append(h('small','gm-l2','Quanto tempo cada vez?'),gChips(MN,gd.min,v=>gd.min=v),h('small','gm-l2','Melhor horário'),hc);
  const lb=h('label','dc tk-dl more2'+(gd.ate?' on':'')),di=h('input');di.type='date';di.min=addD(t0,1);di.value=gd.ate||'';di.onchange=()=>{gd.ate=di.value||'';metasView()};
  lb.append(h('small',0,'Escolher'),h('b',0,gd.ate?new Date(gd.ate+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replace(/\./g,''):'…'),di);
  const pc=h('div','chips');const sp=h('button',0,'Sem prazo');sp.setAttribute('aria-pressed',!gd.ate);sp.onclick=()=>{gd.ate='';metasView()};pc.append(sp,lb);f.append(h('small','gm-l2','Prazo'),pc);
  const wk=gd.n*gd.min,days=gd.ate?Math.round((new Date(gd.ate+'T12:00')-new Date(t0+'T12:00'))/864e5):0;
- f.append(h('div','gm-sum',dur(wk)+' por semana'+(days?'. Até o prazo são '+plural(days,'dia','dias')+', cerca de '+dur(wk*days/7)+' de dedicação.':'. Em um mês, cerca de '+dur(wk*30/7)+' de dedicação.')+' O Léo procura os horários livres na sua agenda, longe do seu sono.'));
+ f.append(h('div','gm-sum',dur(wk)+' por semana'+(days?'. Até o prazo são '+plural(days,'dia','dias')+', cerca de '+dur(wk*days/7)+' de dedicação.':'. Em um mês, cerca de '+dur(wk*30/7)+' de dedicação.')+(gd.hora?gd.dias?' O Léo marca sempre no dia e na hora que você escolheu.':' O Léo marca sempre na hora que você escolheu.':' O Léo procura os horários livres na sua agenda, longe do seu sono.')));
  if(gd.steps&&gd.steps.length){const ol=h('ol','gm-steps');gd.steps.slice(0,6).forEach(s=>ol.append(h('li',0,s)));if(gd.steps.length>6)ol.append(h('li',0,'e mais '+(gd.steps.length-6)+'…'));f.append(h('small','gm-l2','Roteiro das sessões'),ol)}
- const ok=h('button','btn pri','Encaixar na minha agenda');ok.onclick=async()=>{ok.disabled=true;const g={id:uid(),t:gd.t,em:gd.em,n:+gd.n,min:+gd.min,per:gd.per,ate:gd.ate||'',steps:gd.steps||[],si:0,at:Date.now()};meta.goals=[...(meta.goals||[]),g];
-  const n=await gPlan(g);meta.gday=t0;saveMeta();gd=null;toast(n?'Pronto! '+plural(n,'sessão encaixada','sessões encaixadas')+' nos próximos 7 dias':'Meta criada, mas sua semana está cheia. Tente outro horário.');metasView();if(n)pmAbre(g,n)};
+ const ok=h('button','btn pri','Encaixar na minha agenda');ok.onclick=async()=>{ok.disabled=true;const g={id:uid(),t:gd.t,em:gd.em,n:+gd.n,min:+gd.min,per:gd.per,ate:gd.ate||'',steps:gd.steps||[],si:0,at:Date.now(),...(gd.dias?{dias:gd.dias}:{}),...(gd.hora?{hora:gd.hora}:{}),...(gd.de?{de:gd.de}:{})};meta.goals=[...(meta.goals||[]),g];
+  const n=await gPlan(g);meta.gday=t0;saveMeta();gd=null;toast(n?'Pronto! '+plural(n,'sessão encaixada','sessões encaixadas')+' nos próximos 7 dias':g.de&&g.de>addD(t0,6)?'Meta criada. As sessões começam em '+new Date(g.de+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'Meta criada, mas sua semana está cheia. Tente outro horário.');metasView();if(n)pmAbre(g,n)};
  const bk=h('button','btn ghost','Voltar');bk.onclick=()=>{gd={...gd,step:1};metasView()};f.append(ok,bk);b.append(f)}
 function gCard(g,i){const s=gStats(g),t0=ymd(new Date()),n=+g.n||3,c=h('div','gm gx');c.style.animationDelay=i*.05+'s';
  const hd=h('div','gm-h'),r=h('div','gm-r');r.style.setProperty('--p',Math.min(100,s.wk/n*100));r.append(h('span',0,g.em));const tx=h('div');
  const dl=g.ate?Math.round((new Date(g.ate+'T12:00')-new Date(t0+'T12:00'))/864e5):null;
- tx.append(h('b',0,g.t),h('small',0,(g.pz?'Pausada · ':'')+s.wk+' de '+n+' nesta semana'+(dl!=null?(dl>=0?' · faltam '+plural(dl,'dia','dias'):' · prazo encerrado'):'')));hd.append(r,tx);c.append(hd);
+ tx.append(h('b',0,g.t),h('small',0,(g.pz?'Pausada · ':'')+s.wk+' de '+n+' nesta semana'+(g.dias?' · '+gQuando(g):'')+(dl!=null?(dl>=0?' · faltam '+plural(dl,'dia','dias'):' · prazo encerrado'):'')));hd.append(r,tx);c.append(hd);
  const st=h('div','gm-st');[s.st?'🔥 '+plural(s.st,'semana seguida','semanas seguidas'):'',plural(s.done,'sessão feita','sessões feitas'),s.min?dur(s.min)+' investidas':''].filter(Boolean).forEach(x=>st.append(h('span',0,x)));c.append(st);
  if(s.miss.length){const m=h('div','gm-miss');m.append(h('span',0,plural(s.miss.length,'sessão ficou','sessões ficaram')+' para trás. Sem culpa: o Léo remarca.'));const rb=h('button','gm-mb','Remarcar');
   rb.onclick=async()=>{rb.disabled=true;let k=0,x=0,room=Math.max(0,n-s.next.filter(e=>e.d<=addD(t0,6)).length);for(const e of s.miss){if(room>0&&await gMove(e)){k++;room--}else{await del(e.id);x++}}toast(k?plural(k,'sessão remarcada','sessões remarcadas')+(x?'. As outras já estão cobertas na semana.':''):'Sua semana já tem as sessões da meta. Tirei as atrasadas da agenda.');metasView()};m.append(rb);c.append(m)}

@@ -49,3 +49,6 @@ leoPlan=function(txt,now){now=now||new Date();const n=String(txt||'').toLowerCas
   .replace(/\s*,?\s*(?:once|twice|(?:\d+|one|two|three|four|five|six|seven)\s*(?:times|x|days))\s*(?:a|per|each|every)?\s*week\b/i,'').replace(/\s+(?:in the (?:morning|afternoon|evening)|at night)\s*$/i,'').trim();
  t=t.charAt(0).toUpperCase()+t.slice(1);if(t.length>26){const c=t.slice(0,26),s=c.lastIndexOf(' ');t=(s>12?c.slice(0,s):c).replace(/[\s,.;:-]+$/,'').replace(/(?:\s+(?:a|an|the|to|of|in|for|and|or|my|with|at|on|by))+$/i,'')}
  return{t:t||'My goal',em,n:ns,min,per,ate,por:ns+(ns>1?' sessions':' session')+' of '+min+' min a week'+(per==='qualquer'?'':' ('+{manha:'in the morning',tarde:'in the afternoon',noite:'in the evening'}[per]+')')+': steady enough to make progress without weighing down your routine.',steps:(g?g.st(n):['Define your first concrete step','Look up how other people did it','Get what you need','Take the first step','Review what worked','Second step','Third step','Measure your progress and adjust']).slice(0,16)}};
+/* dias de uma meta por extenso: "every Monday" */
+leoDiasTx=function(d){var N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],L=d.map(function(x){return N[x]});
+ return d.length===7?'every day':d.join('')==='12345'?'every weekday':'every '+(L.length===1?L[0]:L.slice(0,-1).join(', ')+' and '+L[L.length-1])};

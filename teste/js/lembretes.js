@@ -13,7 +13,7 @@ function permTxt(){if(typeof avTxt==='function')avTxt()}
 $('#s-lem').onchange=e=>{P.lem=e.target.checked;savePrefs(true)};$('#s-ant').onchange=e=>{P.ant=+e.target.value;savePrefs(true)};$('#s-meta').onchange=e=>{P.meta=+e.target.value;savePrefs(true);render()};
 $('#al').addEventListener('click',e=>{if(e.target.id!=='alv')$('#al').classList.remove('on')});
 /* Aviso da atualização 3.6: aparece uma vez e abre a página Novidades */
-function tryNovo(){if(P.novo==='3.7'||(G&&G.email)||!$('#home').classList.contains('on'))return;if($('#sh3.on,#sh.on,#sh2.on,#dw.on')||stack.length||$('#al.on'))return void setTimeout(tryNovo,4000);
+function tryNovo(){if(P.novo==='3.7'||cvE()||(G&&G.email)||!$('#home').classList.contains('on'))return;if($('#sh3.on,#sh.on,#sh2.on,#dw.on')||stack.length||$('#al.on'))return void setTimeout(tryNovo,4000);
  P.novo='3.7';savePrefs(false);const T='Novidade: entre com o Google',B='Seu perfil e sua agenda em todos os aparelhos, guardados no seu Google Drive.',ver=()=>{$('#al').classList.remove('on');go('conta')};
  try{if(window.Notification&&Notification.permission==='granted'){const n=new Notification(T,{body:B,tag:'leo-3.7'});n.onclick=()=>{try{window.focus()}catch{}ver();n.close()}}}catch{}
  $('#alt').textContent=T;$('#als').textContent=B;const al=$('#al');al.classList.add('on','nv-al');chime();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch{}

@@ -4,7 +4,7 @@ const PMW=1080,PMH=1920;let pmG=null,pmF=null,pmU='';
 /* Em dezembro a promessa é do ano que vem; em janeiro, deste ano. No resto do ano é só uma meta. */
 function pmFrase(d=new Date()){const m=d.getMonth();return m===11?'Minha promessa de '+(d.getFullYear()+1):m===0?'Minha promessa de '+d.getFullYear():'Minha meta'}
 function pmDias(g){const t0=ymd(new Date()),fim=addD(t0,6);return[...new Set(gSess(g.id).filter(e=>e.d>=t0&&e.d<=fim&&e.gs!=='skip').map(e=>new Date(e.d+'T12:00').getDay()))]}
-function pmRitmo(g){const n=+g.n||3;let s=n+(n>1?' vezes':' vez')+' por semana';if(g.ate){const d=new Date(g.ate+'T12:00'),ano=d.getFullYear(),base=new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear();s+=', até '+d.toLocaleDateString('pt-BR',{month:'long'})+(ano>base?' de '+ano:'')}return s}
+function pmRitmo(g){const n=+g.n||3;let s=g.dias?cap(gQuando(g)):n+(n>1?' vezes':' vez')+' por semana';if(g.ate){const d=new Date(g.ate+'T12:00'),ano=d.getFullYear(),base=new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear();s+=', até '+d.toLocaleDateString('pt-BR',{month:'long'})+(ano>base?' de '+ano:'')}return s}
 function pmLinhas(c,t,w){const L=[];let l='';for(let p of t.split(/\s+/)){while(c.measureText(p).width>w&&p.length>1){let k=p.length-1;while(k>1&&c.measureText(p.slice(0,k)).width>w)k--;if(l){L.push(l);l=''}L.push(p.slice(0,k));p=p.slice(k)}const x=l?l+' '+p:p;if(l&&c.measureText(x).width>w){L.push(l);l=p}else l=x}if(l)L.push(l);return L}
 async function pmDesenha(g){
  try{await Promise.all(["700 100px 'Inter Display'","600 40px 'Inter Display'","500 40px 'Inter Display'"].map(f=>document.fonts.load(f)))}catch{}
@@ -26,7 +26,7 @@ async function pmDesenha(g){
 function pmFecha(){$('#sh9').classList.remove('on')}
 /* no app instalado não há download: sem compartilhamento de arquivos, o cartão nem aparece */
 function pmTem(){if(typeof LEO_NATIVO==='undefined'||!LEO_NATIVO)return true;try{return!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))}catch{return false}}
-async function pmAbre(g,nova){if(!pmTem())return;pmG=g;pmF=null;const im=$('#pm-im'),ok=$('#pm-ok');ok.disabled=true;im.hidden=true;
+async function pmAbre(g,nova){if(!pmTem()||cvTrava())return;pmG=g;pmF=null;const im=$('#pm-im'),ok=$('#pm-ok');ok.disabled=true;im.hidden=true;
  $('#pm-t').textContent=nova?(/promessa/.test(pmFrase())?'Promessa com dia e hora':'Meta com dia e hora'):'Cartão da meta';$('#pm-p').textContent=nova?'Pronto! '+plural(nova,'sessão encaixada','sessões encaixadas')+' nos próximos 7 dias. Quer contar para alguém?':'Uma imagem pronta para stories e WhatsApp.';
  try{const b=await pmDesenha(g);if(pmG!==g)return;pmF=new File([b],'minha-meta-leo.png',{type:'image/png'});if(pmU)URL.revokeObjectURL(pmU);pmU=URL.createObjectURL(b);im.src=pmU;im.alt=pmFrase()+': '+g.t+'. '+pmRitmo(g)+'.';im.hidden=false;ok.disabled=false;
   $('#pm-ok').textContent=pmPode()?'Compartilhar cartão':'Baixar cartão'}catch{if(!nova)toast('Não consegui montar o cartão agora');return}

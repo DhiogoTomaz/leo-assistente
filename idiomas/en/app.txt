@@ -32,12 +32,83 @@ Toque para marcar um compromisso ⇒ Tap to add an event
 Configurações ⇒ Settings
 às ⇒ at
 de ⇒ of
+# entrar sem login (convidado.js)
+É muita coisa para caber num link. Copie o endereço do Léo, abra no navegador do celular e entre com o Google por lá. ⇒ That’s too much to fit in a link. Copy Léo’s address, open it in your phone’s browser and sign in with Google there.
+Copiar o link do Léo ⇒ Copy the link to Léo
+Continuar por aqui ⇒ Keep using it here
+Não abriu? Copie o link e cole no Safari. O que você escreveu vai junto. ⇒ Didn’t open? Copy the link and paste it into Safari. What you wrote goes with it.
+Não abriu? Copie o link e cole no Chrome. O que você escreveu vai junto. ⇒ Didn’t open? Copy the link and paste it into Chrome. What you wrote goes with it.
+Link copiado. Ele leva o que você escreveu: não mande para outras pessoas. ⇒ Link copied. It carries what you wrote, so don’t send it to other people.
+Não consegui copiar o link ⇒ Couldn’t copy the link
+O que você escreveu não veio junto. Escreva de novo por aqui: é só entrar com o Google e o Léo coloca na agenda. ⇒ What you wrote didn’t come along. Write it again here: just sign in with Google and Léo puts it on your calendar.
+Escrever de novo ⇒ Write it again
+Não consegui ler as anotações deste link ⇒ Couldn’t read the entries in this link
+Escreva do seu jeito ou toque num exemplo. O Léo acha o dia e a hora. ⇒ Write it your way or tap an example. Léo finds the day and time.
+Pronto! ⇒ Done!
+anotações na sua agenda ⇒ entries on your calendar
+Marcado: ⇒ Booked:
+Meta criada ⇒ Goal created
+Pronto para a sua agenda ⇒ Ready for your calendar
+O Léo entendeu assim ⇒ Here’s what Léo got
+Isto veio do link que você abriu. Colocar na sua agenda? ⇒ This came from the link you opened. Put it on your calendar?
+Para colocar na agenda, entre com o Google. O Léo abre no navegador do celular e o que você escreveu vai junto. ⇒ To put it on your calendar, sign in with Google. Léo opens in your phone’s browser and what you wrote goes with you.
+Para colocar na agenda, entre com o Google. Você não precisa escrever de novo. ⇒ To put it on your calendar, sign in with Google. You won’t have to write it again.
+Entrar e colocar na agenda ⇒ Sign in and add to calendar
+Anotar mais uma coisa ⇒ Add one more thing
+Tarefa, sem prazo ⇒ Task, no due date
+E mais ⇒ And more:
+Tirar ⇒ Remove
+Falta colocar na agenda ⇒ Not on your calendar yet
+O que você escreveu está esperando você entrar. ⇒ What you wrote is waiting for you to sign in.
+Guarde a sua agenda ⇒ Save your calendar
+Entre com o Google e ela aparece em todos os seus aparelhos. ⇒ Sign in with Google and it shows up on all your devices.
+Você ainda não entrou ⇒ You haven’t signed in yet
+Escreva à vontade ⇒ Write all you want
+Para colocar na agenda, entre com o Google. Ela fica guardada na sua conta e aparece em todos os seus aparelhos. ⇒ To add to your calendar, sign in with Google. It’s saved in your account and shows up on all your devices.
+Experimentar sem entrar ⇒ Try it without signing in
+Escreva sem conta e entre com o Google para colocar na agenda. ⇒ Write without an account, then sign in with Google to add it to your calendar.
+Sem conta ⇒ No account
+Sua agenda está só neste aparelho ⇒ Your calendar is only on this device
+Sem conta, a agenda some se você limpar o navegador ou trocar de celular. Entre com o Google para guardar. ⇒ Without an account, your calendar is gone if you clear your browser or change phones. Sign in with Google to save it.
+No iPhone, o ícone da tela inicial começa vazio. Entre com o Google antes e suas anotações aparecem nele. ⇒ On iPhone, the home screen icon starts empty. Sign in with Google first and your entries will be there.
+Entrar com o Google ⇒ Sign in with Google
+Instalar mesmo assim ⇒ Install anyway
+Você está usando sem conta. Se sair, o que você anotou neste aparelho será apagado. ⇒ You’re using Léo without an account. If you leave, everything you wrote on this device is deleted.
+Abrir no navegador e levar tudo ⇒ Open in browser and take it all
+Entrar com o Google e guardar ⇒ Sign in with Google and save
+Sair e apagar ⇒ Leave and delete
+Entrar para contratar ⇒ Sign in to subscribe
+Usar sem conta ⇒ Use without an account
+pagar o boleto sexta ⇒ pay the bill on Friday
+academia segunda às 19h ⇒ gym Monday at 7pm
+[convidado.js]
+domingo ⇒ Sunday
+segunda ⇒ Monday
+terça ⇒ Tuesday
+quarta ⇒ Wednesday
+quinta ⇒ Thursday
+sexta ⇒ Friday
+sábado ⇒ Saturday
+todo dia ⇒ every day
+de segunda a sexta ⇒ Monday to Friday
+toda semana ⇒ every week
+todo mês ⇒ every month
+até ⇒ until
+Meta, ⇒ Goal,
+Mudar ⇒ Edit
 [agora.js]
 hoje ⇒ today
 em ⇒ in
 contagem ⇒ countdown
 faltam ⇒ time left
 [metas.js]
+O Léo escolhe ⇒ Léo picks
+Em que dias? ⇒ Which days?
+Hora certa ⇒ Exact time
+O Léo marca sempre no dia e na hora que você escolheu. ⇒ Léo always books the day and time you chose.
+O Léo marca sempre na hora que você escolheu. ⇒ Léo always books the time you chose.
+Meta criada. As sessões começam em ⇒ Goal created. Sessions start on
+, às ⇒ , at
 hoje ⇒ today
 dia ⇒ day
 dias ⇒ days
@@ -1066,6 +1137,23 @@ Dia sim, dia não ⇒ Every other day
 A cada  ⇒ Every 
 feriado ⇒ federal
 facultativo ⇒ optional
+# Excluir a conta
+Não consegui confirmar sua conta. Tente de novo. ⇒ I couldn’t confirm your account. Try again.
+do seu ⇒ from your
+e deste aparelho ⇒ and this device
+deste aparelho ⇒ from this device
+Você assina o Particular, e a cobrança continua mesmo sem a conta. Cancele a assinatura antes de excluir. ⇒ You’re subscribed to Plus, and billing continues even without the account. Cancel your subscription before deleting.
+Cancelar a assinatura ⇒ Cancel subscription
+Excluir mesmo assim ⇒ Delete anyway
+Excluir sua conta do Léo? Compromissos, tarefas, metas e sono serão apagados ⇒ Delete your Léo account? Your events, tasks, goals and sleep will be erased
+. Isso não pode ser desfeito. ⇒ . This can’t be undone.
+Se você assina o Particular, cancele a assinatura antes. ⇒ If you subscribe to Plus, cancel your subscription first.
+Excluir minha conta ⇒ Delete my account
+Excluindo sua conta… ⇒ Deleting your account…
+O Léo ainda está sincronizando. Tente de novo em instantes. ⇒ Léo is still syncing. Try again in a moment.
+Não consegui apagar da sua nuvem, então nada foi excluído. Confira a internet e tente de novo. ⇒ I couldn’t erase your cloud data, so nothing was deleted. Check your connection and try again.
+Sua conta do Léo foi excluída. ⇒ Your Léo account was deleted.
+Apaga sua agenda da nuvem e deste aparelho ⇒ Erases your calendar from the cloud and this device
 Avisos ligados ⇒ Reminders are on
 Avisos no iPhone ⇒ Reminders on iPhone
 Quer um aviso antes? ⇒ Want a reminder?

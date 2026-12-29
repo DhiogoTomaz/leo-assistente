@@ -37,6 +37,21 @@ espera('compartilha um PNG e nada além dele', JSON.stringify([env[0][0].slice(0
 await p.locator('.gm-pm').first().click(); await p.waitForSelector('#sh9.on'); espera('dá para abrir de novo pela meta', await p.textContent('#pm-t'), 'Cartão da meta');
 await p.keyboard.press('Escape'); await p.waitForTimeout(300); espera('Esc fecha só o cartão', !(await aberto(p)) && await p.evaluate(() => stack.includes('metas')), true); await ctx.close();
 
+{ // no oficial e no /teste/
+  console.log('Dia e hora ditos pela pessoa');
+  ({ p, ctx } = await abrir({ compartilha: true, agora: '2026-12-30T13:00:00' })); await cria(p, 'Correr toda segunda, às sete');
+  const L = () => p.evaluate(() => ev.filter(e => e.g).map(e => e.d + ' ' + e.h + ' ' + e.f).sort().join());
+  espera('uma sessão, na segunda às 7h', await L(), '2027-01-04 07:00 07:45');
+  espera('cartão com o dia e a hora', await p.getAttribute('#pm-im', 'alt'), 'Minha promessa de 2027: Correr. Toda segunda, às 7h.');
+  await p.evaluate(() => gPlan(meta.goals[0])); espera('encaixar de novo não duplica', await L(), '2027-01-04 07:00 07:45');
+  espera('a meta guarda dia e hora ao abrir de novo', await p.evaluate(() => { const g = leoLimpaMeta(JSON.parse(JSON.stringify(meta.goals[0]))); return g.dias.join() + ' ' + g.hora; }), '1 07:00'); await ctx.close();
+  ({ p, ctx } = await abrir({ compartilha: true, agora: '2026-12-28T13:00:00' })); await cria(p, 'Correr toda segunda, às sete');
+  espera('dito na segunda à tarde, marca a próxima segunda', await L(), '2027-01-04 07:00 07:45'); await p.evaluate(() => { pmFecha(); meta.goals = []; metasView(); });
+  await p.fill('#metas-b textarea', 'ler todo dia'); await p.locator('#metas-b .btn.pri').click(); await p.getByRole('button', { name: 'O Léo escolhe' }).click();
+  espera('dá para deixar o Léo escolher os dias', await p.evaluate(() => gd.dias), null); await p.getByRole('button', { name: 'Ter', exact: true }).click(); await p.getByRole('button', { name: 'Qui', exact: true }).click();
+  espera('ou tocar nos dias', await p.evaluate(() => gd.dias.join() + ' ' + gd.n), '2,4 2'); await ctx.close();
+}
+
 console.log('Computador, nome longo, tema escuro, março');
 ({ p, ctx } = await abrir({ compartilha: false, agora: '2027-03-10T09:00:00', w: 1280, h: 720, tema: 'escuro' }));
 await p.evaluate(() => { meta.goals = [{ id: 'gx', t: 'Aprender otorrinolaringologia avançada', em: '🎯', n: 1, min: 45, per: 'noite', ate: '2028-06-01', steps: [], si: 0, at: Date.now() }]; go('metas'); }); await p.waitForTimeout(400);
