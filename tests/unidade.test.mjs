@@ -266,8 +266,8 @@ for (const onde of ['oficial', 'teste']) test('Comandos (' + onde + '): desmarca
   for (const f of ['passar no mercado', 'passar roupa para a viagem', 'dentista amanhã 9h', 'mudar de emprego']) assert.equal(q(f), null, f);
 });
 
-test('Metas (teste): o dia e a hora que a pessoa disse valem', () => {
-  const n = new Date('2026-12-30T13:00:00'), r = f => { const p = T.leoPlan(f, n); return [p.t, p.n, p.min, (p.dias || []).join(''), p.hora || '', p.ate, p.de || '']; };
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test('Metas (' + onde + '): o dia e a hora que a pessoa disse valem', () => {
+  const n = new Date('2026-12-30T13:00:00'), r = f => { const p = M.leoPlan(f, n); return [p.t, p.n, p.min, (p.dias || []).join(''), p.hora || '', p.ate, p.de || '']; };
   assert.deepEqual(r('Correr toda segunda, às sete.'), ['Correr', 1, 45, '1', '07:00', '', '']);
   assert.deepEqual(r('ir pra academia seg qua sex 7h'), ['Ir pra academia', 3, 60, '135', '07:00', '', '']);
   assert.deepEqual(r('correr terças e quintas à noite'), ['Correr', 2, 45, '24', '', '', '']);
@@ -277,8 +277,8 @@ test('Metas (teste): o dia e a hora que a pessoa disse valem', () => {
   assert.deepEqual(r('correr duas vezes por semana'), ['Correr', 2, 45, '', '', '', '']);
 });
 
-test('Metas (teste): promessa de fim de ano não vence em dois dias', () => {
-  const n = new Date('2026-12-30T13:00:00'), r = (f, q = n) => { const p = T.leoPlan(f, q); return [p.t, p.ate, p.de || '']; };
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test('Metas (' + onde + '): promessa de fim de ano não vence em dois dias', () => {
+  const n = new Date('2026-12-30T13:00:00'), r = (f, q = n) => { const p = M.leoPlan(f, q); return [p.t, p.ate, p.de || '']; };
   assert.deepEqual(r('Ler 12 livros este ano'), ['Ler 12 livros', '2027-12-31', '']);
   assert.deepEqual(r('Ler 12 livros este ano', new Date('2026-06-10T10:00:00')), ['Ler 12 livros', '2026-12-31', '']);
   assert.deepEqual(r('juntar 5 mil reais em 2027'), ['Juntar 5 mil reais', '2027-12-31', '']);

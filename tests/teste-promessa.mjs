@@ -37,7 +37,7 @@ espera('compartilha um PNG e nada além dele', JSON.stringify([env[0][0].slice(0
 await p.locator('.gm-pm').first().click(); await p.waitForSelector('#sh9.on'); espera('dá para abrir de novo pela meta', await p.textContent('#pm-t'), 'Cartão da meta');
 await p.keyboard.press('Escape'); await p.waitForTimeout(300); espera('Esc fecha só o cartão', !(await aberto(p)) && await p.evaluate(() => stack.includes('metas')), true); await ctx.close();
 
-if ((process.env.BASE || '/teste/') !== '/') { // por enquanto só na versão de teste
+{ // no oficial e no /teste/
   console.log('Dia e hora ditos pela pessoa');
   ({ p, ctx } = await abrir({ compartilha: true, agora: '2026-12-30T13:00:00' })); await cria(p, 'Correr toda segunda, às sete');
   const L = () => p.evaluate(() => ev.filter(e => e.g).map(e => e.d + ' ' + e.h + ' ' + e.f).sort().join());

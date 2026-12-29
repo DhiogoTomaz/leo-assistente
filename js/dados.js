@@ -115,7 +115,11 @@ function leoLimpaMeta(x) {
   if (!leoIdOk(o.id)) return null;
   if ('pz' in x) o.pz = !!x.pz;
   if ('por' in x) o.por = leoTexto(x.por, 300);
-  return leoExtras(x, o, ['id', 't', 'em', 'n', 'min', 'per', 'ate', 'steps', 'si', 'at', 'pz', 'por']);
+  // dia e hora que a pessoa escolheu ("toda segunda, às 7h") e o dia em que a meta começa
+  if (Array.isArray(x.dias)) { var ds = x.dias.filter(function (d, i, L) { return Number.isInteger(d) && d >= 0 && d < 7 && L.indexOf(d) === i; }); if (ds.length) o.dias = ds; }
+  if (typeof x.hora === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.hora)) o.hora = x.hora;
+  if (typeof x.de === 'string' && LEO_DATA.test(x.de)) o.de = x.de;
+  return leoExtras(x, o, ['id', 't', 'em', 'n', 'min', 'per', 'ate', 'steps', 'si', 'at', 'pz', 'por', 'dias', 'hora', 'de']);
 }
 /* Fechar o dia: um registro por dia {h humor 0-3, e energia 0-2, f feitos, a abertos, ad adiadas, so soltas, at}.
    Só datas válidas, só os 400 dias mais recentes, números inteiros dentro dos limites; o resto some. */
