@@ -19,7 +19,10 @@ function cvTem(){return cvTemAg()||cvConta()>0}
 const CV_P='leo-cv-pend',CV_L=['ev','tasks','goals'];
 let cvPend={ev:[],tasks:[],goals:[],foi:0};
 {const x=ggGet(CV_P);if(x&&typeof x==='object'){const D=ggData({ev:x.ev,meta:{tasks:x.tasks,goals:x.goals}});cvPend={ev:D.ev||[],tasks:D.meta.tasks||[],goals:D.meta.goals||[],foi:x.foi?1:0}}}
-function cvGrava(){ggSet(CV_P,cvPend.ev.length+cvPend.tasks.length+cvPend.goals.length?cvPend:null)}
+function cvGrava(){ggSet(CV_P,cvPend.ev.length+cvPend.tasks.length+cvPend.goals.length?cvPend:null);cvEspera()}
+/* fechou a folha sem entrar: uma faixa parada no topo da agenda lembra, sem nada flutuando por cima da tela */
+function cvEspera(){const b=$('#cv-esp');if(!b)return;const n=cvTrava()&&!cvPend.foi?cvConta():0;b.hidden=!n;if(!n)return;
+ $('#cv-et').textContent='Falta entrar para marcar';$('#cv-es').textContent=[...cvSoltos(),...cvPend.tasks,...cvPend.goals].map(x=>x.t).join(', ')}
 /* sessões de uma meta contam junto com a meta */
 const cvSoltos=()=>cvPend.ev.filter(e=>!e.g||!cvPend.goals.some(g=>g.id===e.g));
 function cvConta(){return cvSoltos().length+cvPend.tasks.length+cvPend.goals.length}
@@ -50,7 +53,7 @@ async function cvMostra(){clearTimeout(cvT);const n=cvConta();if(!n)return;await
  L.replaceChildren(...rows.slice(0,30));if(rows.length>30)L.append(h('li','cv-m','E mais '+(rows.length-30)));
  $('#cv-t').textContent=n>1?'Pronto para a sua agenda':'O Léo entendeu assim';
  $('#cv-p').textContent=dentro?'Isto veio do link que você abriu. Colocar na sua agenda?':FORA_APP?'Para colocar na agenda, entre com o Google. O Léo abre no navegador do celular e o que você escreveu vai junto.':'Para colocar na agenda, entre com o Google. Você não precisa escrever de novo.';
- $('#cv-ok').textContent=dentro?'Colocar na agenda':'Entrar e colocar na agenda';$('#cv-mais').hidden=dentro;$('#sh10').classList.add('on')}
+ $('#cv-ok').textContent=dentro?'Colocar na agenda':'Entrar e colocar na agenda';$('#cv-mais').hidden=dentro;$('#toast').classList.remove('on');$('#sh10').classList.add('on')}
 function cvSim(){cvFecha();if(G.email)return cvMarca();cvEntrar()}
 /* fechou sem entrar: continua na espera. Se já tem conta, recusar é jogar fora o que veio no link */
 function cvNao(){cvFecha();if(G.email){cvPend={ev:[],tasks:[],goals:[],foi:0};cvGrava()}}
@@ -105,18 +108,16 @@ async function cvChega(){const s=window.leoLevar||'';window.leoLevar='';
 /* ===== primeira vez: a caixa de escrever já aberta, com exemplos ===== */
 function cvInicio(){cvUI();cvPrepara();
  if(window.leoLevar||window.leoVeio||cvTem()||ggGet('leo-cv-oi'))return;
- setTimeout(()=>{if(!cvE()||cvTem()||$('.sh.on')||stack.length)return;ggSet('leo-cv-oi',1);openSheet(true);$('#sht').textContent='O que você não pode esquecer?';$('#hint').textContent='Escreva do seu jeito ou toque num exemplo. O Léo acha o dia e a hora.';$('#cv-ex').hidden=false},500)}
+ setTimeout(()=>{if(!cvE()||cvTem()||$('.sh.on')||stack.length)return;ggSet('leo-cv-oi',1);openSheet(true);$('#sht').textContent='O que você não pode esquecer?';$('#hint').textContent='Escreva do seu jeito ou toque num exemplo. O Léo acha o dia e a hora.';$('#cv-ex').hidden=false;$('#sh').classList.add('cv-1')},300)}
 
 /* ===== convites ===== */
 function cvEntrar(){if(FORA_APP)return cvSair();ggEntrar('google')}
 /* true = quem cuida dos convites desta pessoa é este arquivo (aviso-app.js não mostra os dele) */
 function cvChecar(){if(!cvE())return false;const d=$('#app-dica');if(!d||!d.hidden||!adCalmo())return true;
  if(LEO_NATIVO){if(cvTem()&&adPode('conta-cv',1,5))adMostra('conta-cv','Guarde a sua agenda','Entre com o Google e ela aparece em todos os seus aparelhos.','Entrar','user',cvEntrar);return true}
- /* escreveu, fechou a folha e não entrou */
- if(cvConta()&&!cvPend.foi){if(adPode('pend-cv',0,6))adMostra('pend-cv','Falta colocar na agenda','O que você escreveu está esperando você entrar.','Ver','user',cvMostra);return true}
  return !!FORA_APP||CV_IOS}
 
-function cvUI(){const on=cvE();document.documentElement.classList.toggle('convidado',on);$$('.cv-so').forEach(e=>e.hidden=!on);
+function cvUI(){const on=cvE();document.documentElement.classList.toggle('convidado',on);document.documentElement.classList.toggle('cv-leve',cvTrava());cvEspera();$$('.cv-so').forEach(e=>e.hidden=!on);
  const gi=$('#g-in');if(gi)gi.hidden=!on;
  if(on&&!LEO_NATIVO){$('#g-prov').firstChild.textContent='Você ainda não entrou';$('#g-st').textContent='Escreva à vontade';$('#g-foot').textContent='Para colocar na agenda, entre com o Google. Ela fica guardada na sua conta e aparece em todos os seus aparelhos.'}
  else if(on){$('#g-prov').firstChild.textContent='Sem conta';$('#g-st').textContent='Sua agenda está só neste aparelho';$('#g-foot').textContent='Sem conta, a agenda some se você limpar o navegador ou trocar de celular. Entre com o Google para guardar.'}}
@@ -125,11 +126,11 @@ function cvUI(){const on=cvE();document.documentElement.classList.toggle('convid
  {const gu=ggUI;ggUI=function(){const r=gu.apply(this,arguments);try{cvUI()}catch{}return r}}
  if(LEO_NATIVO)$('#g-sem').textContent='Usar sem conta';
  $('#g-sem').addEventListener('click',cvEntra);
- $('#cv-ok').addEventListener('click',cvSim);$('#cv-no').addEventListener('click',cvNao);$('#sh10').addEventListener('click',e=>{if(e.target.id==='sh10')cvNao()});
+ $('#cv-esp').addEventListener('click',cvMostra);$('#cv-ok').addEventListener('click',cvSim);$('#cv-no').addEventListener('click',cvNao);$('#sh10').addEventListener('click',e=>{if(e.target.id==='sh10')cvNao()});
  $('#cv-mais').addEventListener('click',()=>{cvFecha();openSheet(true)});
  $('#g-in').addEventListener('click',cvEntrar);$('#cv-gua').addEventListener('click',()=>{$('#dw').classList.remove('on');cvConta()?cvMostra():cvEntrar()});
  $$('#cv-ex button').forEach(b=>b.addEventListener('click',()=>{$('#txt').value=b.textContent;grow();organiza()}));
- $('#sh').addEventListener('transitionend',e=>{if(e.target.id!=='sh'||$('#sh').classList.contains('on'))return;$('#cv-ex').hidden=true;if(cvEdita){cvEdita=false;cvMostra()}});
+ $('#sh').addEventListener('transitionend',e=>{if(e.target.id!=='sh'||$('#sh').classList.contains('on'))return;$('#cv-ex').hidden=true;$('#sh').classList.remove('cv-1');if(cvEdita){cvEdita=false;cvMostra()}});
  /* tudo o que grava passa por aqui: sem conta no site, o que é novo vai para a lista de espera e a folha abre */
  const p0=put,m0=putMany,d0=del,s0=saveMeta,e0=saveEv,t0=toast;
  const antigos=L=>{const S=new Set(ev.map(x=>x.id));return L.filter(e=>S.has(e.id))};

@@ -37,7 +37,7 @@ const amanha = await (async () => { const d = new Date(); d.setDate(d.getDate() 
 for (const [ua, esq, chega] of [['igIos', /^instagram:\/\/extbrowser\/\?url=https?%3A/, 'safari'], ['igAnd', /^intent:\/\/.+#Intent;scheme=https;package=com\.android\.chrome;/, 'chrome']]) {
   const { p, ctx } = await novo(ua);
   espera(ua + ': já abre dentro do Léo', await p.locator('#home.on').count() + '/' + await p.locator('#login.on').count(), '1/0');
-  espera(ua + ': caixa de escrever aberta com exemplos', await p.locator('#cv-ex button').first().isVisible(), true); await foto(p, ua + '-1-abre');
+  espera(ua + ': caixa de escrever aberta com exemplos', await p.locator('#cv-ex button').first().isVisible(), true); await p.waitForTimeout(500); await foto(p, ua + '-1-abre'); espera(ua + ': primeira tela só com o essencial', await p.locator('#mode').isVisible() + '/' + await p.locator('#qk').isVisible(), 'false/false');
   await p.locator('#cv-ex button').first().click();
   espera(ua + ': mostra o que entendeu', await folha(p), new RegExp('^\\S+ ' + amanha + ' Dentista Amanhã, 9:00|09:00')); await foto(p, ua + '-2-entendeu');
   espera(ua + ': ainda não está na agenda, nem diz que marcou', await nomes(p) + '/' + await espe(p) + '/' + await p.locator('#toast.on').count(), '/Dentista/0');
@@ -76,7 +76,14 @@ for (const [ua, esq, chega] of [['igIos', /^instagram:\/\/extbrowser\/\?url=http
   await p.locator('#cv-l li', { hasText: 'Comprar pão' }).locator('button').click(); await p.waitForTimeout(400); espera('site: dá para tirar', await espe(p), 'Academia + Reunião do prédio');
   await p.evaluate(async () => { cvFecha(); const g = { id: 'm1', t: 'Inglês', em: '🇺🇸', n: 3, min: 45, per: 'n', ate: '', steps: [], si: 0, at: 1 }; meta.goals = [g]; await gPlan(g); saveMeta(); }); espera('site: a meta espera junto com as sessões', await folha(p) + '/' + await p.evaluate(() => ev.length), /Inglês Meta, \d sess.*\/0$/);
   await p.evaluate(() => cvTira('goals', 'm1')); await p.waitForTimeout(400); espera('site: tirar a meta tira as sessões', await espe(p), 'Academia + Reunião do prédio');
-  await p.locator('#cv-no').click(); await p.waitForTimeout(500); await p.evaluate(() => { closeAll(); document.querySelector('#toast').classList.remove('on'); cvChecar(); }); espera('site: lembra do que ficou esperando', await p.locator('#app-dica.on').count() + '/' + await p.textContent('#ad-t'), '1/Falta colocar na agenda'); await p.waitForTimeout(500); await foto(p, 'site-lembra'); await p.locator('#ad-x').click();
+  await p.locator('#cv-no').click(); await p.waitForTimeout(500); await p.evaluate(() => { closeAll(); document.querySelector('#toast').classList.remove('on'); cvChecar(); }); await p.waitForTimeout(500);
+  espera('site: a faixa lembra do que ficou esperando, sem cartão flutuando', await p.textContent('#cv-et') + '/' + await p.locator('#cv-esp').isVisible() + '/' + await p.locator('#app-dica').isVisible(), 'Falta entrar para marcar/true/false'); await foto(p, 'site-lembra');
+  await p.locator('#cv-esp').click(); espera('site: a faixa abre a lista', await folha(p), /Reunião do prédio/); await p.locator('#cv-no').click(); await p.waitForTimeout(400);
+  /* nada por cima de uma folha: nem convite, nem aviso */
+  await p.evaluate(() => { adMostra('inst', 'Instale', 'x', 'Instalar', 'cel', () => {}); openSheet(true); avisar({ t: 'Dentista', s: 600 }, 10); avisar({ t: 'Hora de desacelerar', s: 1350, sleep: 1 }, 0); }); await p.waitForTimeout(700);
+  espera('com a folha aberta, nada flutua', await p.locator('#app-dica').isVisible() + '/' + await p.locator('#al.on').count(), 'false/0'); await foto(p, 'site-folha-limpa');
+  espera('a folha não escorrega para o lado', await p.evaluate(() => { const n = document.querySelector('#sh .pan'); n.scrollLeft = 30; return n.scrollLeft; }), 0);
+  await p.evaluate(() => { adEsconde(); openSheet(false); }); await p.waitForTimeout(2300); espera('o aviso do compromisso aparece quando ela fecha', await p.textContent('#alt') + '/' + await p.locator('#al.on').count(), 'Dentista/1'); await p.evaluate(() => document.querySelector('#al').classList.remove('on')); await p.waitForTimeout(500);
   await p.evaluate(() => plAbrir()); espera('sem conta não ganha o Particular de graça', await p.locator('#sh8.on').count() + '/' + await p.textContent('#pw-ok'), '1/Entrar para contratar'); await foto(p, 'site-particular'); await p.locator('#pw-no').click();
   await p.evaluate(() => go('conta')); await p.waitForTimeout(500); espera('página Conta oferece entrar', await p.locator('#g-in').isVisible(), true); await foto(p, 'site-conta');
   await p.evaluate(() => { closeAll(); P.tema = 'escuro'; savePrefs(); }); espera('tema escuro vale sem conta', await p.evaluate(() => document.documentElement.classList.contains('t-escuro')), true);
