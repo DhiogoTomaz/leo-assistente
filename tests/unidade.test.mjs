@@ -288,8 +288,9 @@ for (const [onde, M] of [['oficial', L], ['teste', T]]) test('Metas (' + onde + 
   assert.deepEqual(r('Correr 5 km até março'), ['Correr 5 km', '2027-03-01', '']);
 });
 
-test('Léo organiza (teste): "Dr. Paulo", "todo dia útil", "7 e meia" e "a partir de"', () => {
-  const n = new Date('2026-12-30T13:00:00'), r = t => T.leoParse(t, n).map(e => [e.t, e.d, e.h, ...(e.w ? [e.w.join('')] : e.dm ? ['dm' + e.dm] : [])]);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) {
+test(`Léo organiza (${onde}): "Dr. Paulo", "todo dia útil", "7 e meia" e "a partir de"`, () => {
+  const n = new Date('2026-12-30T13:00:00'), r = t => M.leoParse(t, n).map(e => [e.t, e.d, e.h, ...(e.w ? [e.w.join('')] : e.dm ? ['dm' + e.dm] : [])]);
   assert.deepEqual(r('consulta com Dr. Paulo dia 7 às 14h'), [['Consulta com Dr. Paulo', '2027-01-07', '14:00']]);
   assert.deepEqual(r('Dra. Ana quinta 15h e Sr. José sexta 10h'), [['Dra. Ana', '2026-12-31', '15:00'], ['Sr. José', '2027-01-01', '10:00']]);
   assert.deepEqual(r('dentista amanhã 9h. mercado sexta'), [['Dentista', '2026-12-31', '09:00'], ['Mercado', '2027-01-01', '']]);
@@ -305,10 +306,10 @@ test('Léo organiza (teste): "Dr. Paulo", "todo dia útil", "7 e meia" e "a part
   assert.deepEqual(r('loja aberta amanhã a partir das 19h'), [['Loja aberta', '2026-12-31', '19:00']]);
 });
 
-test('Perguntas (teste): o que é pergunta e o que continua sendo compromisso', async () => {
+test(`Perguntas (${onde}): o que é pergunta e o que continua sendo compromisso`, async () => {
   const vm = await import('node:vm'), fs = await import('node:fs');
   const c = {}; vm.createContext(c);
-  for (const a of ['leo-local', 'feriados', 'pergunta']) vm.runInContext(fs.readFileSync(new URL('../teste/js/' + a + '.js', import.meta.url), 'utf8'), c);
+  for (const a of ['leo-local', 'feriados', 'pergunta']) vm.runInContext(fs.readFileSync(new URL((onde === 'teste' ? '../teste/' : '../') + 'js/' + a + '.js', import.meta.url), 'utf8'), c);
   const n = new Date('2026-12-30T13:00:00'), r = t => { const o = c.leoPergunta(t, n); return o && [o.q, o.nome || (o.dias || []).join(' '), o.h || o.per || o.depois || ''].join('|'); };
   const sim = { 'tô livre sábado?': 'livre|2027-01-02|', 'estou livre sábado': 'livre|2027-01-02|', 'sábado eu tô livre?': 'livre|2027-01-02|', 'to livre amanha a noite': 'livre|2026-12-31|noite', 'tô livre dia 10 às 15h?': 'livre|2027-01-10|15:00', 'tô livre sexta ou sábado?': 'livre|2027-01-01 2027-01-02|',
     'tô livre no fim de semana?': 'livre|2027-01-02 2027-01-03|', 'tô livre hoje depois das 18h?': 'livre|2026-12-30|18:00', 'o que eu tenho amanhã?': 'agenda|2026-12-31|', 'o que tenho hoje': 'agenda|2026-12-30|', 'tenho alguma coisa amanhã?': 'agenda|2026-12-31|', 'minha agenda de segunda': 'agenda|2027-01-04|',
@@ -317,3 +318,4 @@ test('Perguntas (teste): o que é pergunta e o que continua sendo compromisso', 
   for (const t of ['tenho dentista amanhã', 'tenho reunião sexta 10h', 'tenho compromisso sexta às 10h', 'tem festa sábado', 'minha consulta amanhã 9h', 'quando chegar em casa ligar para a mãe', 'que tal cinema sábado 20h', 'dia livre sábado', 'estou de férias de 4 a 20 de janeiro', 'almoço sábado?', 'agenda da escola segunda',
     'minha semana de provas começa segunda', 'meu dia de folga sexta', 'minha agenda nova chega amanhã', 'tenho que ligar pro banco amanhã?', 'perguntar quando é a prova amanhã', '', '?']) assert.equal(r(t), null, t);
 });
+}
