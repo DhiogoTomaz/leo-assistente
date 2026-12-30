@@ -212,7 +212,7 @@ Seu secretário pessoal: você diz o que quer conquistar, o Léo acha o tempo na
 Feito com ⇒ Made with
 Léo organiza ⇒ Tell Léo
 Detalhado ⇒ Step by step
-Escreva ou fale frases soltas, como “amanhã 9h dentista e sexta pagar boleto”. O Léo separa tudo em compromissos. ⇒ Type or say it your way, like “dentist tomorrow at 9am and pay rent on Friday”. Léo turns it all into events.
+Escreva ou fale frases soltas, como “amanhã 9h dentista e sexta pagar boleto”. O Léo separa tudo em compromissos. Ou pergunte: “tô livre sábado?” ⇒ Type or say it your way, like “dentist tomorrow at 9am and pay rent on Friday”. Léo turns it all into events.
 Ditar ⇒ Dictate
 Que tipo de compromisso? ⇒ What kind of event?
 Categoria ⇒ Category

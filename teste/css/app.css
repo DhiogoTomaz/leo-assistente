@@ -1719,3 +1719,9 @@ html.arrastando #list{scroll-behavior:auto}
 @media (max-width:359px){.avc>.ico{display:none}.avc{padding-left:14px}.avc b{white-space:normal;font-size:14.5px}.avc-go{padding:0 14px}}
 /* celular deitado: o topo já ocupa a tela toda */
 @media (max-height:480px){.avc{display:none}}
+/* resposta a uma pergunta ("tô livre sábado?") */
+.pg-r{text-align:left}.pg-r h2{text-align:left;text-wrap:balance}.pg-r .gi-p{text-align:left;margin:8px 0 0;max-width:none;text-wrap:pretty}
+.pg-l{list-style:none;margin:16px 0 0;padding:4px 16px;max-height:38vh;overflow:auto;border-radius:20px;background:var(--g);box-shadow:inset 0 0 0 1px var(--ln)}
+.pg-l .row{width:100%;min-height:50px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.pg-l li+li .row{border-top:1px solid var(--ln)}.pg-l .more{padding:12px 0}
+.pg-l .row time{flex-basis:auto;min-width:50px}.pg-l .row span{flex:1;min-width:0;font-size:16px;font-weight:600;white-space:normal;overflow-wrap:anywhere}

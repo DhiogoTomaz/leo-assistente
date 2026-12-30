@@ -179,6 +179,7 @@ você ⇒ you
 []
 amanhã ⇒ tomorrow
 desmarca o dentista de quinta ⇒ lunch with Mia on Saturday
+tô livre sábado? ⇒ coffee with Sam on Sunday at 10am
 5 minutos de algo ⇒ 5 minutes of something
 Nada marcado agora ⇒ Nothing booked right now
 de 5 minutos ⇒ of 5 minutes
