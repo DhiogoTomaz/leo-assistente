@@ -1,4 +1,4 @@
-// Excluir a conta (/teste/). Uso: node tests/teste-excluir.mjs   (Playwright + Chromium). Sai com código 1 se algo falhar.
+// Excluir a conta. Uso: node tests/teste-excluir.mjs (no /teste/) ou BASE=/ node tests/teste-excluir.mjs (oficial)   (Playwright + Chromium). Sai com código 1 se algo falhar.
 // O Google é de mentira, com uma pasta do Léo de verdade na memória: dá para conferir o que sobrou depois de excluir.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -7,6 +7,7 @@ const root = path.resolve(fileURLToPath(new URL('..', import.meta.url))), SAIDA 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+const BASE = process.env.BASE || '/teste/';
 let falhas = 0; const espera = (nome, real, esperado) => { const ok = esperado instanceof RegExp ? esperado.test(String(real)) : real === esperado; console.log((ok ? '  ok ' : '  FALHOU ') + nome + (ok ? '' : ': ' + JSON.stringify(real))); if (!ok) falhas++; };
 await new Promise(ok => srv.listen(0, ok));
 const ori = 'http://127.0.0.1:' + srv.address().port, browser = await chromium.launch(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
@@ -40,7 +41,7 @@ async function abrir({ particular = null, falha = false, app = false, vencido = 
     sessionStorage.setItem('leo-g-tok', JSON.stringify({ tok: 't', exp: Date.now() + (vencido ? -1 : 36e5) })); localStorage.setItem('leo-prova', '{}'); localStorage.setItem('leo-idioma', 'pt');
     localStorage.setItem('leo-eventos', JSON.stringify([{ id: 'e1', t: 'Segredo da Ana', d: '2030-01-10', h: '19:00', f: '19:30', ok: false }]));
   }, { app, vencido });
-  await p.goto(ori + '/teste/'); await p.waitForFunction(() => document.querySelector('#home').classList.contains('on')); await p.waitForTimeout(1500);
+  await p.goto(ori + BASE); await p.waitForFunction(() => document.querySelector('#home').classList.contains('on')); await p.waitForTimeout(1500);
   await p.evaluate(() => go('conta')); await p.waitForTimeout(500); await p.locator('#s-excluir').scrollIntoViewIfNeeded(); return t;
 }
 const pergunta = async t => { await t.p.locator('#s-excluir').click(); await t.p.waitForFunction(() => document.querySelector('#sh2').classList.contains('on')); await t.p.waitForTimeout(400); return t.p.locator('#q').textContent(); };
@@ -65,5 +66,5 @@ console.log('Falhas e casos especiais');
 { const t = await abrir({ vencido: true }); await pergunta(t); await t.p.locator('#q1').click(); await saiu(t); espera('acesso vencido: confirma a conta e exclui', t.drive.size, 0); await t.ctx.close(); }
 console.log('App das lojas');
 { const t = await abrir({ app: true }); await pergunta(t); await t.p.locator('#q1').click(); await saiu(t); espera('nuvem vazia', t.drive.size, 0); espera('tirou o acesso ao Google', t.revogou, 1); espera('lembretes do sistema cancelados', JSON.parse(await sobrou(t)).__pend, '0'); espera('sem erros', t.erros.join(' | '), ''); await t.ctx.close(); }
-{ const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); const r = await p.goto(ori + '/teste/excluir-conta/'); espera('página de exclusão abre sem login', r.status(), 200); await p.screenshot({ path: path.join(SAIDA, 'excluir-pagina.png'), fullPage: true }); espera('sem rolagem lateral', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); await c.close(); }
+{ const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); const r = await p.goto(ori + BASE + 'excluir-conta/'); espera('página de exclusão abre sem login', r.status(), 200); await p.screenshot({ path: path.join(SAIDA, 'excluir-pagina.png'), fullPage: true }); espera('sem rolagem lateral', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); await c.close(); }
 await browser.close(); srv.close(); console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo'); process.exit(falhas ? 1 : 0);
