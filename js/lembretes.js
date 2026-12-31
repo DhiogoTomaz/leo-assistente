@@ -29,16 +29,16 @@ function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return
  for(const o of L){const left=o.s-nm,key=(o.k||k)+'|'+o.t+'|'+o.s%1440;if(left>=0&&left<=(o.sleep?0:o.a)&&!fired.has(key)){fired.add(key);guardaAvisos();avisar(o,left);break}}}
 const falta=m=>m<60||m%30?m+' min':m<1440?dur(m):m===1440?'1 dia':Math.round(m/1440)+' dias';
 function avisar(o,left){const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+falta(left)+', às '+fm(o.s%1440):'Começa agora';
- try{if(window.Notification&&Notification.permission==='granted')new Notification('Léo: '+o.t,{body:sub})}catch{}
+ /* com os avisos ligados (avisos-push.js) a notificação já vem por lá */
+ try{if(!avLigado()&&window.Notification&&Notification.permission==='granted')new Notification('Léo: '+o.t,{body:sub})}catch{}
  $('#alt').textContent=o.t;$('#als').textContent=sub;const al=$('#al');al.onclick=null;al.classList.remove('nv-al');al.classList.add('on');chime();try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch{}
  clearTimeout(avisar.t);avisar.t=setTimeout(()=>al.classList.remove('on'),15000);$('#alv').textContent='Ver';$('#alv').onclick=()=>{al.classList.remove('on');if(o.sleep)go('sono');else{sel=ymd(new Date());setView('dia')}}}
 function chime(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=chime.c||(chime.c=new C()),t=c.currentTime;[880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t0=t+i*.18;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.5);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+.55)})}catch{}}
-function permTxt(){const t=$('#s-permt');if(!t)return;const N=window.Notification;
- if(LN){const l=t.previousSibling;if(l&&l.nodeType===3)l.nodeValue='Notificações';t.textContent=lnPerm==='granted'?'Permitidas':lnPerm==='denied'?'Bloqueadas. '+lnAjustes():lnPerm?'Toque para permitir':'Verificando…';return}
- t.textContent=!N?'Indisponível aqui. Os avisos aparecem dentro do Léo.':N.permission==='granted'?'Permitidas':N.permission==='denied'?'Bloqueadas. Os avisos aparecem dentro do Léo.':'Toque para permitir'}
-$('#s-perm').onclick=async()=>{if(LN){if(lnPerm!=='granted'&&lnPerm!=='denied'){try{const r=await LN.requestPermissions();lnPerm=r&&r.display||lnPerm}catch{}}permTxt();lnPedir(0);
-  return toast(lnPerm==='granted'?'Notificações permitidas':lnPerm==='denied'?'Para receber os avisos com o Léo fechado, '+lnAjustes().charAt(0).toLowerCase()+lnAjustes().slice(1):'Os avisos vão aparecer dentro do Léo')}
- try{if(window.Notification&&Notification.permission==='default')await Notification.requestPermission()}catch{}permTxt();toast(window.Notification&&Notification.permission==='granted'?'Notificações permitidas':'Os avisos vão aparecer dentro do Léo')};
+/* No site quem cuida é avisos-push.js; esta linha dos Ajustes é só do app. */
+function permTxt(){if(typeof avTxt==='function')avTxt();const t=$('#s-permt');$('#s-perm').hidden=!LN;$('#s-push').closest('.it').hidden=!!LN;if(!t||!LN)return;
+ t.textContent=lnPerm==='granted'?'Permitidas':lnPerm==='denied'?'Bloqueadas. '+lnAjustes():lnPerm?'Toque para permitir':'Verificando…'}
+$('#s-perm').onclick=async()=>{if(!LN)return;if(lnPerm!=='granted'&&lnPerm!=='denied'){try{const r=await LN.requestPermissions();lnPerm=r&&r.display||lnPerm}catch{}}permTxt();lnPedir(0);
+ toast(lnPerm==='granted'?'Notificações permitidas':lnPerm==='denied'?'Para receber os avisos com o Léo fechado, '+lnAjustes().charAt(0).toLowerCase()+lnAjustes().slice(1):'Os avisos vão aparecer dentro do Léo')};
 $('#s-lem').onchange=e=>{P.lem=e.target.checked;savePrefs(true)};$('#s-ant').onchange=e=>{P.ant=+e.target.value;savePrefs(true)};$('#s-meta').onchange=e=>{P.meta=+e.target.value;savePrefs(true);render()};
 $('#al').addEventListener('click',e=>{if(e.target.id!=='alv')$('#al').classList.remove('on')});
 /* Aviso da atualização 3.6: aparece uma vez e abre a página Novidades */
