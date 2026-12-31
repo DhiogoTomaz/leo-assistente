@@ -14,6 +14,7 @@ const FILES = [
   './js/agenda.js',
   './js/navegacao.js',
   './js/comando.js',
+  './js/pergunta.js',
   './js/compromisso.js',
   './js/sono.js',
   './js/rotina.js',

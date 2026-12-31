@@ -29,7 +29,9 @@ function adChecar(){try{const d=$('#app-dica');if(!d||!d.hidden||adFora())return
  /* endereço antigo: vale até na tela de entrada, uma vez por dia */
  if(adVelho){if(adCalmo()&&adPode('velho',1,99))adMostra('velho','O Léo mudou de endereço','Agora é leoassistente.com. Entre lá com a mesma conta: sua agenda vai junto.','Ir agora','link',()=>{location.href=AD_NOVO+location.pathname.replace(/^\/leo-assistente/,'')+location.search});return}
  if(login||!adCalmo()||adInstalado()||adLer().feito)return;
- if(adCel){/* o convite dos avisos já pede para instalar */if($('#av-conv').dataset.st==='ios')return;if(adPode('inst',3,4))adMostra('inst','Instale o Léo no seu celular','Abre como um app, direto da tela inicial.','Instalar','cel',adInstalar);return}
+ /* um convite por vez: o dos avisos já está na tela */
+ if(!$('#av-conv').hidden)return;
+ if(adCel){if(adPode('inst',3,4))adMostra('inst','Instale o Léo no seu celular','Abre como um app, direto da tela inicial.','Instalar','cel',adInstalar);return}
  if(adPedido&&adPode('pc',7,2)){adMostra('pc','Instale o Léo no computador','Ele abre numa janela própria, sem se perder entre as abas.','Instalar','cel',adInstalar);return}
  if(adPode('levar',10,2))adMostra('levar','Leve o Léo no seu celular','Aponte a câmera para o código e instale em 1 minuto.','Ver como','cel',adInstalar)}catch{}}
 (function(){const d=$('#app-dica');if(!d)return;

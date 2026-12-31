@@ -1697,6 +1697,19 @@ html.arrastando #list{scroll-behavior:auto}
 .cv-l2 span small{display:block;margin-top:2px;color:var(--mut);font-size:15px}
 .cv-l2 em{font-style:normal;font-size:14px;font-weight:650;color:var(--mut)}
 .cv-m{text-align:center;color:var(--mut)}
+#sh10 #cv-no{min-height:40px;background:none;box-shadow:none;color:var(--mut)}#sh10 #cv-no::before{display:none}
+/* primeira vez: só a caixa de escrever, sem a agenda aparecendo atrás nem outras opções */
+#sh.cv-1{background:url(../icons/leo-marca.svg) center 13vh/76px auto no-repeat var(--cv-f)}
+:root:has(#sh10.on) #cv-esp{display:none}:root{--cv-f:light-dark(#f6ece8,#0b0d14)}
+#sh.cv-1 :is(#mode,#hint){display:none}
+/* o brilho do fundo não pode deixar a folha escorregar para o lado (ao tocar no X ou num campo) */
+.sh>.pan.np{overflow:clip}
+/* sem conta, a agenda mostra só o essencial */
+:root.cv-leve :is(#qk,#nx){display:none}
+button.cv-esp{width:100%;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.cv-esp[hidden]{display:none}
+.cv-esp>span{min-width:0}.cv-esp em{font-style:normal;display:grid;place-items:center}
+/* nada flutuando por cima de uma folha, do menu ou de outro aviso */
+:root:has(.sh.on) .pt-dica,:root:has(#dw.on) .pt-dica,:root:has(#al.on) .pt-dica{opacity:0;visibility:hidden;pointer-events:none}
 
 /* convite na tela inicial para receber aviso antes de cada compromisso (avisos-convite.js) */
 .avc{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:8px 4px 8px 10px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 20%,var(--g2)),color-mix(in srgb,var(--a2) 11%,var(--g2)));box-shadow:0 6px 18px -8px var(--shc),inset 0 0 0 1px color-mix(in srgb,var(--a2) 26%,transparent)}
@@ -1719,3 +1732,9 @@ html.arrastando #list{scroll-behavior:auto}
 @media (max-width:359px){.avc>.ico{display:none}.avc{padding-left:14px}.avc b{white-space:normal;font-size:14.5px}.avc-go{padding:0 14px}}
 /* celular deitado: o topo já ocupa a tela toda */
 @media (max-height:480px){.avc{display:none}}
+/* resposta a uma pergunta ("tô livre sábado?") */
+.pg-r{text-align:left}.pg-r h2{text-align:left;text-wrap:balance}.pg-r .gi-p{text-align:left;margin:8px 0 0;max-width:none;text-wrap:pretty}
+.pg-l{list-style:none;margin:16px 0 0;padding:4px 16px;max-height:38vh;overflow:auto;border-radius:20px;background:var(--g);box-shadow:inset 0 0 0 1px var(--ln)}
+.pg-l .row{width:100%;min-height:50px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.pg-l li+li .row{border-top:1px solid var(--ln)}.pg-l .more{padding:12px 0}
+.pg-l .row time{flex-basis:auto;min-width:50px}.pg-l .row span{flex:1;min-width:0;font-size:16px;font-weight:600;white-space:normal;overflow-wrap:anywhere}

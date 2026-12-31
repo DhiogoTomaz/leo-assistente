@@ -56,6 +56,8 @@ jobs:
 
       - name: Cartão da meta (teste e oficial)
         run: node tests/teste-promessa.mjs && BASE=/ node tests/teste-promessa.mjs
+      - name: Perguntas à agenda (teste e oficial)
+        run: node tests/teste-perguntas.mjs && BASE=/ node tests/teste-perguntas.mjs
 
       - name: Guardar as capturas de tela
         if: always()
