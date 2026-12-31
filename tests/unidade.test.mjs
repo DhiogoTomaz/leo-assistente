@@ -319,3 +319,39 @@ test(`Perguntas (${onde}): o que é pergunta e o que continua sendo compromisso`
     'minha semana de provas começa segunda', 'meu dia de folga sexta', 'minha agenda nova chega amanhã', 'tenho que ligar pro banco amanhã?', 'perguntar quando é a prova amanhã', '', '?']) assert.equal(r(t), null, t);
 });
 }
+
+test('Metas (teste): dias da semana ditos sem "toda" repetem toda semana', () => {
+  const n = new Date('2026-12-31T14:10:00'), r = f => { const p = T.leoPlan(f, n); return [p.t, p.n, (p.dias || []).join(''), p.hora || '', p.ate, p.de || '']; };
+  assert.deepEqual(r('Caminhar segunda, quarta e sexta às 7 da manhã'), ['Caminhar', 3, '135', '07:00', '', '']);
+  assert.deepEqual(r('academia terça e quinta às 19h'), ['Academia', 2, '24', '19:00', '', '']);
+  assert.deepEqual(r('correr segunda quarta e sexta'), ['Correr', 3, '135', '', '', '']);
+  assert.deepEqual(r('ir à igreja domingo às 9h'), ['Ir à igreja', 1, '0', '09:00', '', '']);
+  assert.deepEqual(r('estudar de segunda a sexta à noite'), ['Estudar', 5, '12345', '', '', '']);
+  assert.deepEqual(r('natação terça e quinta de manhã até junho'), ['Natação', 2, '24', '', '2027-06-30', '']);
+  // prazo, começo e nome não viram repetição
+  assert.deepEqual(r('entregar o projeto até sexta'), ['Entregar o projeto', 3, '', '', '2027-01-01', '']);
+  assert.deepEqual(r('voltar a treinar na segunda').slice(2), ['', '', '', '2027-01-04']);
+  assert.deepEqual(r('estudar para a prova de sexta').slice(1), [5, '', '', '2027-01-01', '']);
+  assert.deepEqual(r('fazer a segunda faculdade'), ['Fazer a segunda faculdade', 5, '', '', '', '']);
+  assert.deepEqual(r('beber 2 litros de água por dia'), ['Beber 2 litros de água', 7, '', '', '', '']);
+  assert.equal(r('dormir mais cedo')[0], 'Dormir mais cedo');
+  assert.equal(r('tirar a carteira de motorista')[0], 'Tirar a carteira de motorista');
+});
+
+test('Léo organiza (teste): meia-noite, "jantar às 8", nome de rua e "primeiro de janeiro"', () => {
+  const n = new Date('2026-12-31T14:10:00'), r = (t, q = n) => T.leoParse(t, q).map(e => [e.t, e.d, e.h, ...(e.f ? [e.f] : [])]);
+  assert.deepEqual(r('ligar para a vó à meia-noite'), [['Ligar para a vó', '2027-01-01', '00:00']]);
+  assert.deepEqual(r('brinde 31/12 à meia-noite', new Date('2026-12-20T10:00:00')), [['Brinde', '2027-01-01', '00:00']]);
+  assert.deepEqual(r('voo sábado à meia-noite'), [['Voo', '2027-01-02', '00:00']]);
+  assert.deepEqual(r('jantar sábado às 8'), [['Jantar', '2027-01-02', '20:00']]);
+  assert.deepEqual(r('jantar das 8 às 10'), [['Jantar', '2026-12-31', '20:00', '22:00']]);
+  assert.deepEqual(r('hoje às 8 jantar e às 10 filme'), [['Jantar', '2026-12-31', '20:00'], ['Filme', '2026-12-31', '22:00']]);
+  assert.deepEqual(r('comprar jantar amanhã às 11'), [['Comprar jantar', '2027-01-01', '11:00']]);
+  assert.deepEqual(r('dentista hoje às 9h'), [['Dentista', '2026-12-31', '09:00']]);
+  assert.deepEqual(r('consulta dia 8 às 14h na rua 15 de novembro'), [['Consulta na rua 15 de novembro', '2027-01-08', '14:00']]);
+  assert.deepEqual(r('entrega na avenida 9 de julho amanhã 10h'), [['Entrega na avenida 9 de julho', '2027-01-01', '10:00']]);
+  assert.deepEqual(r('prova 15 de novembro'), [['Prova', '2027-11-15', '']]);
+  assert.deepEqual(r('primeiro de janeiro às 12h almoço'), [['Almoço', '2027-01-01', '12:00']]);
+  assert.deepEqual(r('vinte e cinco de março reunião 10h'), [['Reunião', '2027-03-25', '10:00']]);
+  assert.deepEqual(T.leoParse('remédio de 8 em 8 horas hoje às 8h', n)[0].h, '16:00');
+});
