@@ -18,7 +18,7 @@ function gPick(g,ks,used,len){const t0=ymd(new Date());let best=null,bd=-1,bs=0;
   const s=g.hora?(k===t0&&mm(g.hora)<gNowM()?null:mm(g.hora)):gSlot(k,len,g.per,k===t0?gNowM()+30:0);if(s==null)continue;
   const i=ks.indexOf(k),u=[...used].map(x=>ks.indexOf(x)).filter(x=>x>=0),d=u.length?Math.min(...u.map(x=>Math.abs(x-i))):9;if(d>bd){bd=d;best=k;bs=s}}
  return best?{k:best,s:bs}:null}
-async function gNew(g,k,s,title){const len=+g.min||45,e={id:uid(),t:g.em+' '+title,d:k,h:fm(s),f:fm(Math.min(s+len,1440)),ok:false,g:g.id};ev.push(e);await put(e);return e}
+async function gNew(g,k,s,title){const len=+g.min||45,e={id:uid(),t:g.em+' '+title,d:k,h:fm(s),f:fm(Math.min(s+len,1440)),ok:false,g:g.id};if(!cvTrava())ev.push(e);await put(e);return e}
 function gNext(g){const st=g.steps||[];const x=st.length?st[(g.si||0)%st.length]:'';g.si=(g.si||0)+1;return g.t+(x?' · '+x:'')}
 /* de hoje a 6 dias; com dia fixo, olha 1 dia a mais, para "toda segunda" dito na segunda à tarde já marcar a próxima */
 async function gPlan(g){if(g.pz)return 0;const ks=gWin(),t0=ks[0];if(g.dias&&g.dias.includes(wdOf(t0))&&!gSess(g.id).some(e=>e.d===t0)&&!gPick(g,[t0],new Set(),+g.min||45))ks.push(addD(t0,7));if(g.ate&&g.ate<t0)return 0;

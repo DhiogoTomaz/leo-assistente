@@ -25,7 +25,7 @@ function acct(){return col?'Conta Claude, sincronizada':G.email?((typeof nv==='f
 /* Cor em uso: o dourado é do plano Particular; sem ele, o app volta para o laranja (a escolha fica guardada). */
 function corEf(){const c=P.cor||'laranja';return c==='ouro'&&!(typeof ptTem==='function'&&ptTem())?'laranja':c}
 /* No site, quem ainda não entrou vê sempre a versão clara; o tema escolhido vale depois do login. */
-function temaEf(){return typeof claude==='undefined'&&!(typeof LEO_NATIVO!=='undefined'&&LEO_NATIVO)&&!G.email?'claro':P.tema}
+function temaEf(){return typeof claude==='undefined'&&!(typeof LEO_NATIVO!=='undefined'&&LEO_NATIVO)&&!G.email&&!document.documentElement.classList.contains('dentro')?'claro':P.tema}
 function applyPrefs(){const r=document.documentElement,tema=temaEf();r.classList.toggle('t-claro',tema==='claro');r.classList.toggle('t-escuro',tema==='escuro');r.classList.toggle('calmo',!!P.calmo);r.dataset.acc=corEf();{const l=document.querySelector('link[rel=apple-touch-icon]'),c=corEf();if(l)l.setAttribute('href','icons/apple-touch-icon'+(c==='laranja'?'':'-'+c)+'.png')}
  const dark=tema==='escuro'||(tema==='auto'&&(r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#05070d':'#eceff5');

@@ -1685,6 +1685,33 @@ html.arrastando #list{scroll-behavior:auto}
 .row .rdias{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
 .tl.vai{margin-top:10px}.tl.vai input{font-size:18px}
 .avq{margin:12px 2px 6px;font-size:13px;font-weight:600;color:var(--mut)}
+
+/* uso sem conta (convidado.js) */
+.cv-ex{flex-wrap:wrap;overflow:visible;margin:12px 0 4px}
+.cv-ex[hidden]{display:none}
+.cv-l2{list-style:none;margin:14px auto 16px;padding:0;max-width:440px;max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:left}
+.cv-l2 button{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:10px 16px 10px 10px;border:0;border-radius:20px;color:inherit;font:inherit;text-align:left;background:var(--g);box-shadow:inset 0 0 0 1px var(--ln)}
+.cv-d{flex:0 0 52px;height:52px;border-radius:15px;display:grid;place-content:center;justify-items:center;font-style:normal;line-height:1.1;color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2))}
+.cv-d small{font-size:12px;font-weight:650}.cv-d b{font-size:21px}
+.cv-d svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cv-l2 span{flex:1;min-width:0;line-height:1.3}.cv-l2 span b{display:block;font-size:18px;overflow-wrap:anywhere}
+.cv-l2 span small{display:block;margin-top:2px;color:var(--mut);font-size:15px}
+.cv-l2 em{font-style:normal;font-size:14px;font-weight:650;color:var(--mut)}
+.cv-m{text-align:center;color:var(--mut)}
+#sh10 #cv-no{min-height:40px;background:none;box-shadow:none;color:var(--mut)}#sh10 #cv-no::before{display:none}
+/* primeira vez: só a caixa de escrever, sem a agenda aparecendo atrás nem outras opções */
+#sh.cv-1{background:url(../icons/leo-marca.svg) center 13vh/76px auto no-repeat var(--cv-f)}
+:root:has(#sh10.on) #cv-esp{display:none}:root{--cv-f:light-dark(#f6ece8,#0b0d14)}
+#sh.cv-1 :is(#mode,#hint){display:none}
+/* o brilho do fundo não pode deixar a folha escorregar para o lado (ao tocar no X ou num campo) */
+.sh>.pan.np{overflow:clip}
+/* sem conta, a agenda mostra só o essencial */
+:root.cv-leve :is(#qk,#nx){display:none}
+button.cv-esp{width:100%;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.cv-esp[hidden]{display:none}
+.cv-esp>span{min-width:0}.cv-esp em{font-style:normal;display:grid;place-items:center}
+/* nada flutuando por cima de uma folha, do menu ou de outro aviso */
+:root:has(.sh.on) .pt-dica,:root:has(#dw.on) .pt-dica,:root:has(#al.on) .pt-dica{opacity:0;visibility:hidden;pointer-events:none}
+
 /* convite na tela inicial para receber aviso antes de cada compromisso (avisos-convite.js) */
 .avc{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:8px 4px 8px 10px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 20%,var(--g2)),color-mix(in srgb,var(--a2) 11%,var(--g2)));box-shadow:0 6px 18px -8px var(--shc),inset 0 0 0 1px color-mix(in srgb,var(--a2) 26%,transparent)}
 .avc>.ico{flex:0 0 36px;height:36px;border-radius:12px;color:var(--on);background:linear-gradient(135deg,var(--a1),var(--a2))}

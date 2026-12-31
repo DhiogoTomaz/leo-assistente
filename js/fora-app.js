@@ -2,8 +2,8 @@
    não deixa entrar (erro disallowed_useragent). A tela de entrada avisa e oferece o caminho:
    Android abre direto no Chrome; iPhone copia o link e explica como abrir no Safari. */
 const FORA_APP=(()=>{const ua=navigator.userAgent||'';
- if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest|KAKAOTALK|GSA\//.test(ua))return null;
- const qual=/Instagram/.test(ua)?'Instagram':/TikTok|musical_ly|Bytedance/.test(ua)?'TikTok':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':/Twitter/.test(ua)?'X':/LinkedIn/.test(ua)?'LinkedIn':/Snapchat/.test(ua)?'Snapchat':/Pinterest/.test(ua)?'Pinterest':/GSA\//.test(ua)?'app do Google':'';
+ if(!/Instagram|Barcelona|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest|KAKAOTALK|GSA\//.test(ua))return null;
+ const qual=/Barcelona/.test(ua)?'Threads':/Instagram/.test(ua)?'Instagram':/TikTok|musical_ly|Bytedance/.test(ua)?'TikTok':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':/Twitter/.test(ua)?'X':/LinkedIn/.test(ua)?'LinkedIn':/Snapchat/.test(ua)?'Snapchat':/Pinterest/.test(ua)?'Pinterest':/GSA\//.test(ua)?'app do Google':'';
  return{qual,android:/Android/i.test(ua),ios:/iPhone|iPad|iPod/i.test(ua)}})();
 (function(){const F=FORA_APP,c=$('#lg-iab');if(!F||!c)return;
  const url=location.href.split('#')[0];
