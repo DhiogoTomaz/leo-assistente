@@ -51,8 +51,8 @@ jobs:
       - name: Avisos com o Léo fechado (teste e oficial)
         run: node tests/teste-avisos.mjs && BASE=/ node tests/teste-avisos.mjs
 
-      - name: Excluir a conta no /teste/
-        run: node tests/teste-excluir.mjs
+      - name: Excluir a conta (teste e oficial)
+        run: node tests/teste-excluir.mjs && BASE=/ node tests/teste-excluir.mjs
 
       - name: Cartão da meta (teste e oficial)
         run: node tests/teste-promessa.mjs && BASE=/ node tests/teste-promessa.mjs
