@@ -8,6 +8,8 @@ function leoAdd(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,1
 function leoHM(h,m){return String(h).padStart(2,'0')+':'+String(m||0).padStart(2,'0')}
 function leoN(x){return /^\d+$/.test(x)?+x:LEO_NUM[x]||0}
 
+/* "na rua 15 de novembro", "avenida 9 de julho": é endereço, não data */
+var LEO_RUA=/\b(?:rua|r\.|avenida|av\.?|alameda|travessa|praca|largo|rodovia|viaduto|ponte|bairro|vila|escola|colegio|hospital|estacao|metro)\s+$/;
 /* Acha datas num trecho (texto normalizado). Devolve [{s,e,date,w,kind}] */
 function leoDates(n,now){var out=[],today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),m,re;
  function add(s,e,o){for(var i=0;i<out.length;i++)if(s<out[i].e&&e>out[i].s)return;o.s=s;o.e=e;out.push(o)}
@@ -32,7 +34,7 @@ function leoDates(n,now){var out=[],today=new Date(now.getFullYear(),now.getMont
  re=/\b(?:(?:no |o )?dia\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g;
  while((m=re.exec(n))){var D=+m[1],M=+m[2]-1,Y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):null,dt=leoDM(today,D,M,Y);if(dt)add(m.index,m.index+m[0].length,{date:dt})}
  re=new RegExp('\\b(?:(?:no |o )?dia\\s+)?(\\d{1,2})(?:\\s*(?:o|º))?\\s+de\\s+('+LEO_MES.join('|')+')(?:\\s+de\\s+(\\d{4}))?\\b','g');
- while((m=re.exec(n))){var dt2=leoDM(today,+m[1],LEO_MES.indexOf(m[2]),m[3]?+m[3]:null);if(dt2)add(m.index,m.index+m[0].length,{date:dt2})}
+ while((m=re.exec(n))){if(LEO_RUA.test(n.slice(0,m.index)))continue;var dt2=leoDM(today,+m[1],LEO_MES.indexOf(m[2]),m[3]?+m[3]:null);if(dt2)add(m.index,m.index+m[0].length,{date:dt2})}
  re=/\b(?:(?:todo|todos os)\s+dias?\s+(\d{1,2})(?:\s+(?:do|de cada|de todo)\s+mes)?|(?:todo mes|todos os meses|mensalmente)\s*,?\s*(?:no\s+)?dia\s+(\d{1,2})|dia\s+(\d{1,2})\s*,?\s*(?:de\s+)?(?:todo mes|todos os meses|de cada mes|mensalmente))\b(?!\s*(?:\/|de\s+(?:janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)))/g;
  while((m=re.exec(n))){var q0=+(m[1]||m[2]||m[3]);if(q0<1||q0>31)continue;var c0=new Date(today.getFullYear(),today.getMonth(),1,12),j0=0,u0;do{u0=new Date(c0.getFullYear(),c0.getMonth()+j0+1,0,12);u0.setDate(Math.min(q0,u0.getDate()));j0++}while(u0<today);add(m.index,m.index+m[0].length,{date:u0,dm:q0})}
  re=/\b(?:todo |todos os |no |o )?dias?\s+(\d{1,2})\b(?!\s*(?:\/|de\s+(?:janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)))/g;
@@ -163,7 +165,7 @@ function leoPeriodo(n,T){var re=/\b(?:de|da|pela|a|na|no|hoje|durante a)\s+(manh
  return p}
 
 /* Analisa um trecho já separado */
-function leoPiece(orig,now){var n=leoNorm(orig),mask=new Array(orig.length).fill(false),D=leoDates(n,now),T=leoTimes(n),o={d:null,h:'',f:'',w:null,weekly:0};o.per=leoPeriodo(n,T);if(T.length&&!T[0].p)o.solta=T[0].raw;
+function leoPiece(orig,now){var n=leoNorm(orig),mask=new Array(orig.length).fill(false),D=leoDates(n,now),T=leoTimes(n),o={d:null,h:'',f:'',w:null,weekly:0};o.per=leoPeriodo(n,T);if(T.length&&!T[0].p){o.solta=T[0].raw;o.zero=n.charAt(T[0].s)==='0'}
  function hide(a,b){for(var i=a;i<b;i++)mask[i]=true}
  D.forEach(function(x){hide(x.s,x.e);if(x.w){o.w=x.w;if(x.date&&!o.d)o.d=x.date}else if(x.weekly)o.weekly=1;else if(x.date&&!o.d){o.d=x.date;if(x.dm)o.dm=x.dm;o.same=!!x.same}});
  if(T.length){var a=T[0];hide(a.pre!=null?a.pre:a.s,a.e);
@@ -231,6 +233,8 @@ function leoRelativo(orig,now){
  while((m=re.exec(n))){var wd=LEO_WD[m[1]||m[2]],seg=leoAdd(today,(8-today.getDay())%7||7);poe(m.index,m.index+m[0].length,'dia '+dm(leoAdd(seg,(wd+6)%7)))}
  re=new RegExp('\\bdia\\s+((?:vinte|trinta)\\s+e\\s+(?:um|dois|tres|quatro|cinco|seis|sete|oito|nove)|trinta|primeiro|'+Object.keys(LEO_HP).sort(function(a,b){return b.length-a.length}).join('|')+')\\b','g');
  while((m=re.exec(n))){var D=m[1]==='primeiro'?1:leoNX(m[1]);if(D>=1&&D<=31)poe(m.index,m.index+m[0].length,'dia '+D)}
+ re=new RegExp('\\b(?:dia\\s+)?((?:vinte|trinta)\\s+e\\s+(?:um|dois|tres|quatro|cinco|seis|sete|oito|nove)|trinta|primeiro|'+Object.keys(LEO_HP).sort(function(a,b){return b.length-a.length}).join('|')+')\\s+de\\s+(?='+LEO_MES.join('\\b|')+'\\b)','g');
+ while((m=re.exec(n))){if(LEO_RUA.test(n.slice(0,m.index)))continue;var D1=m[1]==='primeiro'?1:leoNX(m[1]);if(D1>=1&&D1<=31)poe(m.index,m.index+m[0].length,'dia '+D1+' de ')}
  /* "no carnaval", "na véspera de natal": só quando a frase não tem outra data */
  if(typeof leoFerData==='function'&&!F.length&&!leoDates(n,now).length){re=new RegExp('\\b(?:no|na|neste|nesta)\\s+(?:feriado\\s+(?:de|do|da)\\s+)?('+LEO_FNOME.map(function(x){return x[0]}).join('|')+')\\b','g');
   while((m=re.exec(n))){var fd=leoFerData(m[1],now);if(fd)poe(m.index,m.index+m[0].length,'dia '+dm(fd))}}
@@ -278,7 +282,7 @@ function leoDoses(orig,now,defDay){var n=leoNorm(orig),Q='(\\d{1,2}|quatro|seis|
  var x=m[1]||m[2]||m[3],N=/^vinte/.test(x)?24:leoN(x),INI={4:120,6:0,8:360,12:480,24:480};if(!(N in INI))return null;
  var r=orig.slice(0,m.index)+' '.repeat(m[0].length)+orig.slice(m.index+m[0].length),p=leoPor(leoNorm(r)),dias=p?p[2]:0;if(p)r=r.slice(0,p[0])+' '+r.slice(p[1]);
  r=r.replace(/\b(?:a\s+partir\s+d|come[cç](?:ando|a|ar)\s+(?:d)?|iniciando\s+(?:d)?)(?=(?:as|e)\b)/gi,'d').replace(/\bdas(?=\s+\d)/gi,'às').replace(/\b(?:come[cç]ando|iniciando)\s+/gi,'').replace(/\s+/g,' ').trim();
- var L=leoFrase(r,now,defDay);if(L.length!==1||L[0].dm||(L[0].w&&L[0].w.length<7))return null;var e=L[0],hj=leoYmd(now),M=N*60,D=leoDates(leoNorm(r),now).length>0&&!e.w,
+ var L=leoFrase(r,now,defDay,true);if(L.length!==1||L[0].dm||(L[0].w&&L[0].w.length<7))return null;var e=L[0],hj=leoYmd(now),M=N*60,D=leoDates(leoNorm(r),now).length>0&&!e.w,
  agora=now.getHours()*60+now.getMinutes(),h=e.h?+e.h.slice(0,2)*60+ +e.h.slice(3):null,base=D?e.d:defDay&&defDay>hj?defDay:hj,t=h==null?INI[N]:h;
  if(base===hj&&t<agora)t+=Math.ceil((agora-t)/M)*M;else if(base===hj&&h==null)while(t-M>=agora)t-=M;else if(h==null&&t<360)t+=Math.ceil((360-t)/M)*M;
  var out=[],b=new Date(base+'T12:00');for(var i=0;i<24/N;i++){var q=t+i*M,d=leoAdd(b,Math.floor(q/1440)),o={t:e.t,d:leoYmd(d),h:leoHM(Math.floor(q%1440/60),q%60),f:leoHM(Math.floor(Math.min(q%1440+15,1439)/60),Math.min(q%1440+15,1439)%60),w:[0,1,2,3,4,5,6],av:0,ds:N};if(dias)o.ate=leoYmd(leoAdd(d,dias-1));out.push(o)}
@@ -384,7 +388,7 @@ function leoParse(text,now,defDay){now=now||new Date();text=String(text||'');
  if(V.dias){if(out.length!==1||V.dias<2)return V.dias<2&&out.length===1?out:leoFrase(text,now,defDay);var o=out[0];o.ate=leoYmd(leoAdd(new Date(o.d+'T12:00'),V.dias-1));if(o.h&&!o.w&&!o.dm)o.w=[0,1,2,3,4,5,6];return out}
  for(i=0;i<out.length;i++)if(out[i].d===V.d&&!out[i].dm){out[i].ate=V.ate;if(out[i].h&&!out[i].w)out[i].w=[0,1,2,3,4,5,6];return out}
  return leoFrase(text,now,defDay)}
-function leoFrase(text,now,defDay){now=now||new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),base=defDay?new Date(defDay+'T12:00'):today;
+function leoFrase(text,now,defDay,cru){now=now||new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),base=defDay?new Date(defDay+'T12:00'):today;
  text=String(text||'').replace(/\b(manh[aã]|tarde|noite|madrugada)\s*,\s*(?=(?:[àa]s|das)\s)/gi,'$1 ');
  var P=leoSplit(leoExtenso(leoRelativo(text,now)),now).map(function(s){return leoPiece(s,now)}),out=[],ctxD=null;
  var gid=0,cPer='';
@@ -403,6 +407,12 @@ function leoFrase(text,now,defDay){now=now||new Date();var today=new Date(now.ge
   /* "hoje à noite às 8 jantar e às 10 filme": a segunda hora também é da noite */
   if(p.per||p.hasD)cPer=p.per;else if(cPer==='noite'&&!p.f&&p.solta>=5&&p.solta<=11&&out.length&&p.h<out[out.length-1].h&&leoHM(p.solta+12)>out[out.length-1].h)p.h=leoHM(p.solta+12,+p.h.slice(3));
   if(p.d)ctxD=p.d;var d=p.d||ctxD||base;
+  if(!cru&&p.h){var hm=+p.h.slice(0,2)*60+ +p.h.slice(3),passou=+d===+today&&hm<now.getHours()*60+now.getMinutes(),
+   /* "jantar sábado às 8" é à noite; "cinema às 9", dito à tarde, também: as 9 da manhã já passaram */
+   noite=!p.zero&&!p.per&&p.solta>=5&&p.solta<=11&&(/^(?:jantar|janta|happy hour|balada)\b/.test(leoNorm(p.t))||(passou&&hm+720>now.getHours()*60+now.getMinutes()&&/\b(?:cinema|filme|teatro|show|festa|pizza|bar|barzinho|jogo|futebol|culto|missa|sair)\b/.test(leoNorm(p.t))));
+   if(noite){cPer='noite';p.h=leoHM(+p.h.slice(0,2)+12,+p.h.slice(3));if(p.f&&p.f<'12:00')p.f=leoHM(+p.f.slice(0,2)+12,+p.f.slice(3))}
+   /* "hoje à meia-noite" é a noite de hoje, então já é o dia seguinte; "31/12 à meia-noite" é a virada */
+   else if(!p.w&&(passou&&p.h<'05:00'||p.h==='00:00'&&!p.dm&&d.getMonth()===11&&d.getDate()===31))d=leoAdd(d,1)}
   var w=p.w||(p.weekly?[d.getDay()]:null);
   gid++;out.push({t:p.t,d:d,h:p.h,f:p.f,w:w,ex:!!(p.d||p.w),g:gid,dm:p.d&&!w?p.dm:0,sm:p.same&&d===p.d})}
  var nowM=now.getHours()*60+now.getMinutes();
@@ -442,6 +452,15 @@ var LEO_GOALS=[
 ];
 /* Metas: o que a pessoa já decidiu (dia da semana, hora e duração) vale mais que o palpite do Léo.
    "correr toda segunda, às sete" → dias [1], hora 07:00. Devolve também a frase sem isso, para o título. */
+/* Meta é coisa que se repete: "caminhar segunda, quarta e sexta" quer dizer toda semana. Prazo ("até sexta") e nome ("a segunda faculdade") ficam como estão. */
+function leoMetaDias(t){var n=leoNorm(t),D='(?:segunda|terca|quarta|quinta|sexta|sabado|domingo)s?(?:[- ]feiras?)?',
+ m=new RegExp('\\b(?:(?:as|aos|nas|nos|na|no|de|toda|todo|todas as|todos os)\\s+)?('+D+'(?:\\s*(?:,\\s*e\\b|,|\\be\\b|\\s)\\s*(?:(?:as|aos|nas|nos|na|no)\\s+)?'+D+')*)(?=\\s*$|\\s*,|\\s+(?:as|a|ao|das|de|pela|por|antes|depois|cedo|em|com|ate|\\d)\\b)').exec(n);
+ if(!m||new RegExp(D+'\\s+(?:a|ate)\\s+(?:a\\s+|o\\s+)?'+D).test(n))return t;
+ var um=!/segunda.*(?:terca|quarta|quinta|sexta|sabado|domingo)|terca.*(?:quarta|quinta|sexta|sabado|domingo|segunda)|(?:quarta|quinta|sexta|sabado|domingo).*(?:segunda|terca|quarta|quinta|sexta|sabado|domingo)/.test(m[1]);
+ /* "a prova de sexta" é um dia só; "começar na segunda" diz quando começa */
+ if(um&&(/^de\s/.test(m[0])||/\b(?:comecar|voltar|retomar|iniciar)\b/.test(n))||/\b(?:ate|para|pra|desta|deste|nesta|neste|essa|esse|esta|este|nessa|nesse|proxima|proximo|uma|minha)\s+(?:a\s+|o\s+)?$/.test(n.slice(0,m.index))||/^\s+(?:que vem|da semana)/.test(n.slice(m.index+m[0].length)))return t;
+ var N=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],L=[];m[1].match(/segunda|terca|quarta|quinta|sexta|sabado|domingo/g).forEach(function(x){if(L.indexOf(LEO_WD[x])<0)L.push(LEO_WD[x])});L=L.map(function(x){return N[x]});
+ return t.slice(0,m.index)+'toda '+(L.length>1?L.slice(0,-1).join(', ')+' e ':'')+L[L.length-1]+t.slice(m.index+m[0].length)}
 function leoPlanoFixo(txt,now){var r={t:txt,dias:null,hora:'',min:0,ate:'',todo:false};
  // "30 minutos por dia", "meia hora", "1h30": duração. Depois de "às", "as", "das" é hora do relógio.
  r.t=r.t.replace(/(^|\s)((?:às|as|a|das|de|pelas|até|ate)\s+)?(?:(meia)\s+hora|(\d{1,3}|uma|duas|tr[eê]s)\s*(?:(min(?:utos?)?)|h(?:oras?)?(\d{2}|\s+e\s+meia)?))(?![\wà-ú:])(\s+(?:por|ao|cada)\s+(?:dia|sess[aã]o|vez))?/gi,function(tudo,a,antes,meia,q,mi,resto,dia){
@@ -449,7 +468,7 @@ function leoPlanoFixo(txt,now){var r={t:txt,dias:null,hora:'',min:0,ate:'',todo:
   if(antes&&!mi&&!meia||r.min||!v||(!mi&&!meia&&v>=240))return tudo;
   r.min=Math.min(120,Math.max(5,Math.round(v/5)*5));if(dia)r.todo=!/sess|vez/i.test(dia);return a});
  r.t=r.t.replace(/\s+(?:tod[ao]s?\s+(?:as?\s+)?(noites?|manh[aã]s?|tardes?))(?![\wà-ú])/gi,function(x,q){r.todo=true;return' '+(/^n/i.test(q)?'à noite':/^m/i.test(q)?'de manhã':'à tarde')});
- r.t=r.t.replace(/\s+/g,' ').trim();
+ r.t=leoMetaDias(r.t.replace(/\s+(?:por|a cada)\s+dia(?![\wà-ú])/i,function(){r.todo=true;return''}).replace(/\s+/g,' ').trim());
  var E=null;try{E=leoParse(r.t,now)}catch(x){}
  E=E&&E.length===1?E[0]:null;if(!E)return r;
  if(E.w&&E.w.length){r.dias=E.w.slice();r.ate=E.ate||''}
@@ -463,12 +482,12 @@ function leoPlan(txt,now){now=now||new Date();var n=leoNorm(txt),g=null,i,fx=leo
  var em=g?g.em:'🎯',ns=g?g.n:3,min=g?g.min:45,per=g?g.per:'noite',steps=g?g.st(n):['Definir o primeiro passo concreto','Pesquisar como outras pessoas fizeram','Separar o que você precisa','Dar o primeiro passo','Revisar o que funcionou','Segundo passo','Terceiro passo','Medir o progresso e ajustar'];
  var m=/\b(\d+|uma|duas|tres|quatro|cinco|seis|sete)\s*(?:vezes|vez|x)\s*(?:por|na|a)\s*semana/.exec(n);if(m)ns=Math.min(7,Math.max(1,leoN(m[1])));
  if(fx.min)min=fx.min;if(fx.todo&&!m&&!fx.dias)ns=7;if(fx.dias)ns=fx.dias.length;
- var q0=n+' '+leoNorm(fx.t);if(fx.hora)per=fx.hora<'12:00'?'manha':fx.hora<'18:00'?'tarde':'noite';else if(/\b(de manha|cedo|pela manha)\b/.test(q0))per='manha';else if(/\b(a tarde|de tarde)\b/.test(q0))per='tarde';else if(/\b(a noite|de noite)\b/.test(q0))per='noite';
+ var q0=n+' '+leoNorm(fx.t);if(fx.hora)per=fx.hora<'12:00'?'manha':fx.hora<'18:00'?'tarde':'noite';else if(/\b(?:dormir|deitar)\b.*\bcedo\b/.test(q0))per='noite';else if(/\b(de manha|cedo|pela manha)\b/.test(q0))per='manha';else if(/\b(a tarde|de tarde)\b/.test(q0))per='tarde';else if(/\b(a noite|de noite|antes de dormir)\b/.test(q0))per='noite';else if(/\b(almoc\w+|lanche)\b/.test(q0))per='tarde';else if(/\b(cafe da manha|ao acordar|antes do trabalho)\b/.test(q0))per='manha';
  // prazo
  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),ate='',mm;
  mm=new RegExp('\\b(?:ate|em|no|para)\\s+(?:o\\s+)?(?:(?:final|fim|comeco|inicio)\\s+de\\s+)?('+LEO_MES.join('|')+')(?:\\s+de\\s+(\\d{4}))?\\b').exec(n);
  if(mm){var M=LEO_MES.indexOf(mm[1]),Y=mm[2]?+mm[2]:today.getFullYear(),c=new Date(Y,M,/fim|final/.test(mm[0])?new Date(Y,M+1,0).getDate():1,12);if(!mm[2]&&c<=today)c=new Date(Y+1,M,c.getDate(),12);ate=leoYmd(c)}
- else{var D=fx.dias?[]:leoDates(n,now).filter(function(x){return x.date&&!x.w}),y1=/\b(?:em|ate|no ano de)\s+(20\d\d)\b/.exec(n),virada=today.getMonth()===11&&today.getDate()>15;
+ else{var D=fx.dias?[]:leoDates(n,now).filter(function(x){return x.date&&!x.w&&(x.wd==null||comeca||/\b(?:ate|para|pra|(?:prova|entrega|apresentacao|jogo|festa)\s+de)\s+(?:a\s+|o\s+)?$/.test(n.slice(0,x.s)))}),y1=/\b(?:em|ate|no ano de)\s+(20\d\d)\b/.exec(n),virada=today.getMonth()===11&&today.getDate()>15;
   if(y1&&+y1[1]>=today.getFullYear())ate=y1[1]+'-12-31';
   else if(/\b(?:ano que vem|proximo ano)\b/.test(n))ate=(today.getFullYear()+1)+'-12-31';
   else if(D.length&&D[0].date>today)ate=leoYmd(D[0].date);
@@ -479,9 +498,9 @@ function leoPlan(txt,now){now=now||new Date();var n=leoNorm(txt),g=null,i,fx=leo
  // "voltar a treinar em janeiro": a data é o começo, não o prazo
  if(comeca&&ate&&!/\bate\b/.test(n)&&!/-12-31$/.test(ate)){de=ate;ate=''}
  // título curto
- var t=fx.t.replace(/[\s,.;!]+$/,'').replace(/^\s*(?:eu\s+)?(?:quero|queria|gostaria de|preciso|vou|meu objetivo (?:e|é)|minha meta (?:e|é))\s+/i,'').replace(new RegExp('\\s+(?:at[eé]|em|no|para)\\s+(?:o\\s+)?(?:(?:final|fim|come[cç]o|in[ií]cio)\\s+de\\s+)?('+['janeiro','fevereiro','março','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'].join('|')+')(\\s+de\\s+\\d{4})?\\s*$','i'),'').replace(/\s+(?:(?:at[eé]\s+o\s+fim\s+d(?:o|este|esse)\s+ano)|(?:n?o\s+)?(?:ano\s+que\s+vem|pr[oó]ximo\s+ano)|(?:em|at[eé]|no\s+ano\s+de)\s+20\d\d|(?:este|esse|neste|nesse)\s+ano)\s*$/i,'').replace(/\s+(?:no\s+)?dia\s+(?:\d{1,2}|primeiro)(?:\s+de\s+[a-zç]+)?\s*$/i,'').trim();
- t=t.replace(/\s+(?:em|daqui a|dentro de)\s+(?:\d+|um|uma|dois|duas|tr[eê]s|seis)\s+(?:meses|m[eê]s|semanas|anos?)\s*$/i,'').replace(/\s*,?\s*(?:\d+|uma|duas|tr[eê]s|quatro|cinco|seis|sete)\s*(?:vezes|vez|x)\s*(?:por|na|a)\s*semana\b/i,'').replace(/\s+(?:de manh[aã]|cedo|pela manh[aã]|[aà] tarde|de tarde|[aà] noite|de noite)\s*$/i,'').trim();
- t=t.charAt(0).toUpperCase()+t.slice(1);if(t.length>26){var cut=t.slice(0,26),sp=cut.lastIndexOf(' ');t=(sp>12?cut.slice(0,sp):cut).replace(/[\s,.;:-]+$/,'');var tw=t.split(' ');while(tw.length>1&&LEO_EDGE.test(leoNorm(tw[tw.length-1])))tw.pop();t=tw.join(' ')}
+ var t=fx.t.replace(/[\s,.;!]+$/,'').replace(/^\s*(?:eu\s+)?(?:quero|queria|gostaria de|preciso|vou|meu objetivo (?:e|é)|minha meta (?:e|é))\s+/i,'').replace(new RegExp('\\s+(?:at[eé]|em|no|para)\\s+(?:o\\s+)?(?:(?:final|fim|come[cç]o|in[ií]cio)\\s+de\\s+)?('+['janeiro','fevereiro','março','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'].join('|')+')(\\s+de\\s+\\d{4})?\\s*$','i'),'').replace(/\s+(?:(?:at[eé]\s+o\s+fim\s+d(?:o|este|esse)\s+ano)|(?:n?o\s+)?(?:ano\s+que\s+vem|pr[oó]ximo\s+ano)|(?:em|at[eé]|no\s+ano\s+de)\s+20\d\d|(?:este|esse|neste|nesse)\s+ano)\s*$/i,'').replace(/\s+(?:no\s+)?dia\s+(?:\d{1,2}|primeiro)(?:\s+de\s+[a-zç]+)?\s*$/i,'').replace(/\s+(?:at[eé]|para|pra)\s+(?:a\s+|o\s+)?(?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)(?:-feira)?(?:\s+que\s+vem)?\s*$/i,'').trim();
+ t=t.replace(/\s+(?:em|daqui a|dentro de)\s+(?:\d+|um|uma|dois|duas|tr[eê]s|seis)\s+(?:meses|m[eê]s|semanas|anos?)\s*$/i,'').replace(/\s*,?\s*(?:\d+|uma|duas|tr[eê]s|quatro|cinco|seis|sete)\s*(?:vezes|vez|x)\s*(?:por|na|a)\s*semana\b/i,'').replace(/\s+(?:de manh[aã]|cedo|pela manh[aã]|[aà] tarde|de tarde|[aà] noite|de noite)\s*$/i,function(z){return/^\s+cedo/i.test(z)&&/mais$/i.test(fx.t.slice(0,-z.length).trim())?z:''}).trim();
+ t=t.charAt(0).toUpperCase()+t.slice(1);if(t.length>32){var cut=t.slice(0,32),sp=cut.lastIndexOf(' ');t=(sp>12?cut.slice(0,sp):cut).replace(/[\s,.;:-]+$/,'');var tw=t.split(' ');while(tw.length>1&&LEO_EDGE.test(leoNorm(tw[tw.length-1])))tw.pop();t=tw.join(' ')}
  var DX=fx.dias&&leoDiasTx(fx.dias);
  var por=ns+(ns>1?' sessões':' sessão')+' de '+min+' min por semana'+(per!=='qualquer'?' ('+(fx.hora?'às '+fx.hora:{manha:'de manhã',tarde:'à tarde',noite:'à noite'}[per])+')':'')+': constante o bastante para evoluir sem pesar na rotina.';
  if(DX)por=DX.charAt(0).toUpperCase()+DX.slice(1)+(fx.hora?', às '+fx.hora:'')+', como você disse. O Léo deixa marcado toda semana.';
