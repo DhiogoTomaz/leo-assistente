@@ -320,8 +320,9 @@ test(`Perguntas (${onde}): o que é pergunta e o que continua sendo compromisso`
 });
 }
 
-test('Metas (teste): dias da semana ditos sem "toda" repetem toda semana', () => {
-  const n = new Date('2026-12-31T14:10:00'), r = f => { const p = T.leoPlan(f, n); return [p.t, p.n, (p.dias || []).join(''), p.hora || '', p.ate, p.de || '']; };
+for (const [onde, M] of [['oficial', L], ['teste', T]]) {
+test('Metas (' + onde + '): dias da semana ditos sem "toda" repetem toda semana', () => {
+  const n = new Date('2026-12-31T14:10:00'), r = f => { const p = M.leoPlan(f, n); return [p.t, p.n, (p.dias || []).join(''), p.hora || '', p.ate, p.de || '']; };
   assert.deepEqual(r('Caminhar segunda, quarta e sexta às 7 da manhã'), ['Caminhar', 3, '135', '07:00', '', '']);
   assert.deepEqual(r('academia terça e quinta às 19h'), ['Academia', 2, '24', '19:00', '', '']);
   assert.deepEqual(r('correr segunda quarta e sexta'), ['Correr', 3, '135', '', '', '']);
@@ -338,8 +339,8 @@ test('Metas (teste): dias da semana ditos sem "toda" repetem toda semana', () =>
   assert.equal(r('tirar a carteira de motorista')[0], 'Tirar a carteira de motorista');
 });
 
-test('Léo organiza (teste): meia-noite, "jantar às 8", nome de rua e "primeiro de janeiro"', () => {
-  const n = new Date('2026-12-31T14:10:00'), r = (t, q = n) => T.leoParse(t, q).map(e => [e.t, e.d, e.h, ...(e.f ? [e.f] : [])]);
+test('Léo organiza (' + onde + '): meia-noite, "jantar às 8", nome de rua e "primeiro de janeiro"', () => {
+  const n = new Date('2026-12-31T14:10:00'), r = (t, q = n) => M.leoParse(t, q).map(e => [e.t, e.d, e.h, ...(e.f ? [e.f] : [])]);
   assert.deepEqual(r('ligar para a vó à meia-noite'), [['Ligar para a vó', '2027-01-01', '00:00']]);
   assert.deepEqual(r('brinde 31/12 à meia-noite', new Date('2026-12-20T10:00:00')), [['Brinde', '2027-01-01', '00:00']]);
   assert.deepEqual(r('voo sábado à meia-noite'), [['Voo', '2027-01-02', '00:00']]);
@@ -353,5 +354,6 @@ test('Léo organiza (teste): meia-noite, "jantar às 8", nome de rua e "primeiro
   assert.deepEqual(r('prova 15 de novembro'), [['Prova', '2027-11-15', '']]);
   assert.deepEqual(r('primeiro de janeiro às 12h almoço'), [['Almoço', '2027-01-01', '12:00']]);
   assert.deepEqual(r('vinte e cinco de março reunião 10h'), [['Reunião', '2027-03-25', '10:00']]);
-  assert.deepEqual(T.leoParse('remédio de 8 em 8 horas hoje às 8h', n)[0].h, '16:00');
+  assert.deepEqual(M.leoParse('remédio de 8 em 8 horas hoje às 8h', n)[0].h, '16:00');
 });
+}
