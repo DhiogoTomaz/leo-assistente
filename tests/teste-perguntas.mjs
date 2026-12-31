@@ -1,4 +1,4 @@
-// "tô livre sábado?" responde em vez de marcar (/teste/). Uso: node tests/teste-perguntas.mjs   Sai com código 1 se algo falhar.
+// "tô livre sábado?" responde em vez de marcar (/teste/ e, com BASE=/, o oficial). Uso: node tests/teste-perguntas.mjs   Sai com código 1 se algo falhar.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -43,9 +43,10 @@ console.log('Celular pequeno, escuro');
 ({ p, ctx } = await abrir({ agora, w: 320, h: 568, tema: 'escuro' })); await poe(p); await diz(p, 'o que tenho em janeiro?'); { const c = await p.locator('#pg-no').boundingBox(); espera('dá para chegar ao botão', !!c && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); }
 await p.screenshot({ path: path.join(SAIDA, 'perguntas-pequeno.png') }); await ctx.close();
 
+if ((process.env.BASE || '/teste/') !== '/') { // escrever sem conta só existe no /teste/
 console.log('Sem conta');
 ({ p, ctx } = await abrir({ agora })); await p.evaluate(() => { ev.splice(0, ev.length); G.email = ''; }); await diz(p, 'tô livre sábado?');
 espera('pede para entrar, sem inventar resposta', await p.textContent('#pg-t') + '|' + await p.textContent('#pg-ok'), 'Entre para o Léo olhar a sua agenda.|Entrar com o Google'); await p.click('#pg-no'); await p.waitForTimeout(300);
-await diz(p, 'quando é o carnaval?'); espera('feriado não precisa de conta', await p.textContent('#pg-t'), 'Carnaval: sábado, 6 de fevereiro'); await ctx.close();
+await diz(p, 'quando é o carnaval?'); espera('feriado não precisa de conta', await p.textContent('#pg-t'), 'Carnaval: sábado, 6 de fevereiro'); await ctx.close(); }
 
 espera('sem erros na página', erros.join(' | '), ''); await browser.close(); srv.close(); console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo'); process.exit(falhas ? 1 : 0);
