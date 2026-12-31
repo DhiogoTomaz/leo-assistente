@@ -24,7 +24,7 @@ function adEsconde(){const d=$('#app-dica');if(!d)return;d.classList.remove('on'
 function adPode(f,cd,max){const v=adLer()[f]||{};return !v.x&&(+v.n||0)<max&&Date.now()-(+v.t||0)>=cd*AD_DIA}
 function adInstalar(){if(adPedido){const e=adPedido;adPedido=null;e.prompt();e.userChoice&&e.userChoice.then(r=>{if(r&&r.outcome==='accepted')toast('Pronto! O Léo está na sua tela inicial.')}).catch(()=>{});return}
  location.href='instalar.html?cor='+encodeURIComponent(typeof corEf==='function'?corEf():'laranja')}
-function adChecar(){try{const d=$('#app-dica');if(!d||!d.hidden||adFora())return;
+function adChecar(){try{if(typeof cvChecar==='function'&&cvChecar())return;const d=$('#app-dica');if(!d||!d.hidden||adFora())return;
  const login=!$('#home').classList.contains('on');
  /* endereço antigo: vale até na tela de entrada, uma vez por dia */
  if(adVelho){if(adCalmo()&&adPode('velho',1,99))adMostra('velho','O Léo mudou de endereço','Agora é leoassistente.com. Entre lá com a mesma conta: sua agenda vai junto.','Ir agora','link',()=>{location.href=AD_NOVO+location.pathname.replace(/^\/leo-assistente/,'')+location.search});return}

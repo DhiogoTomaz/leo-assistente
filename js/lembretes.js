@@ -28,7 +28,10 @@ function lembrar(){if(P.lem===false||!$('#home').classList.contains('on'))return
  const L=[];for(let i=0;i<8;i++)for(const e of dayItems(addD(k,i)))if(e.h&&e.id!=='sono'){const a=avMin(e);if(!i||a>=1440*(i-1))L.push({k:addD(k,i),t:clean(e.t),s:mm(e.h)+1440*i,a,e})}L.push({t:'Hora de desacelerar',s:z.s-30,sleep:1});{const zy=night(addD(k,-1));if(zy.s-30>=1440)L.push({t:'Hora de desacelerar',s:zy.s-30-1440,sleep:1})}
  for(const o of L){const left=o.s-nm,key=(o.k||k)+'|'+o.t+'|'+o.s%1440;if(left>=0&&left<=(o.sleep?0:o.a)&&!fired.has(key)){fired.add(key);guardaAvisos();avisar(o,left);break}}}
 const falta=m=>m<60||m%30?m+' min':m<1440?dur(m):m===1440?'1 dia':Math.round(m/1440)+' dias';
-function avisar(o,left){const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+falta(left)+', às '+fm(o.s%1440):'Começa agora';
+/* com uma folha aberta, o aviso espera ela fechar para não cobrir nada; o de um compromisso espera no máximo 1 minuto */
+function avisar(o,left,t0=Date.now()){if(o.sleep&&cvTrava())return;
+ if($('.sh.on')&&(o.sleep||Date.now()-t0<6e4))return void setTimeout(()=>avisar(o,left,t0),2000);
+ left=Math.max(0,left-Math.floor((Date.now()-t0)/6e4));const sub=o.sleep?'Você deita às '+fm(o.s+30)+'. Hora de largar o celular.':left?'Começa em '+falta(left)+', às '+fm(o.s%1440):'Começa agora';
  /* com os avisos ligados (avisos-push.js) a notificação já vem por lá */
  try{if(!avLigado()&&window.Notification&&Notification.permission==='granted')new Notification('Léo: '+o.t,{body:sub})}catch{}
  $('#alt').textContent=o.t;$('#als').textContent=sub;const al=$('#al');al.onclick=null;al.classList.remove('nv-al');al.classList.add('on');chime();try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch{}
@@ -42,7 +45,7 @@ $('#s-perm').onclick=async()=>{if(!LN)return;if(lnPerm!=='granted'&&lnPerm!=='de
 $('#s-lem').onchange=e=>{P.lem=e.target.checked;savePrefs(true)};$('#s-ant').onchange=e=>{P.ant=+e.target.value;savePrefs(true)};$('#s-meta').onchange=e=>{P.meta=+e.target.value;savePrefs(true);render()};
 $('#al').addEventListener('click',e=>{if(e.target.id!=='alv')$('#al').classList.remove('on')});
 /* Aviso da atualização 3.6: aparece uma vez e abre a página Novidades */
-function tryNovo(){if(P.novo==='3.7'||(G&&G.email)||!$('#home').classList.contains('on'))return;if($('#sh3.on,#sh.on,#sh2.on,#dw.on')||stack.length||$('#al.on'))return void setTimeout(tryNovo,4000);
+function tryNovo(){if(P.novo==='3.7'||cvE()||(G&&G.email)||!$('#home').classList.contains('on'))return;if($('#sh3.on,#sh.on,#sh2.on,#dw.on')||stack.length||$('#al.on'))return void setTimeout(tryNovo,4000);
  P.novo='3.7';savePrefs(false);const T='Novidade: entre com o Google',B='Seu perfil e sua agenda em todos os aparelhos, guardados no seu Google Drive.',ver=()=>{$('#al').classList.remove('on');go('conta')};
  try{if(window.Notification&&Notification.permission==='granted'){const n=new Notification(T,{body:B,tag:'leo-3.7'});n.onclick=()=>{try{window.focus()}catch{}ver();n.close()}}}catch{}
  $('#alt').textContent=T;$('#als').textContent=B;const al=$('#al');al.classList.add('on','nv-al');chime();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch{}
