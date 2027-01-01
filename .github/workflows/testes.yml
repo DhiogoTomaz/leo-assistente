@@ -61,9 +61,6 @@ jobs:
       - name: Repetições de meses e anos
         run: node tests/teste-repete.mjs
 
-      - name: Combinados, do pedido à resposta (só no /teste/)
-        run: node tests/teste-combinados.mjs
-
       - name: Guardar as capturas de tela
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,3 +68,27 @@ jobs:
           name: capturas-de-tela
           path: tests/saida/
           if-no-files-found: ignore
+
+  # Ao lado, para não passar do tempo do trabalho de cima
+  novidades:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar o navegador de teste
+        run: npx playwright install --with-deps chromium
+
+      - name: Combinados, do pedido à resposta (só no /teste/)
+        run: node tests/teste-combinados.mjs
+
+      - name: Meu planeta, o dia em 3D (só no /teste/)
+        run: node tests/teste-planeta.mjs
