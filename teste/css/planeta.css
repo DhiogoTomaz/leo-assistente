@@ -65,3 +65,38 @@ html.no-planeta:has(#toast.on) .pla-dica{opacity:0}
 @media (max-height:480px) and (orientation:landscape){.pla-topo::before{left:30%}.pla-topo{right:auto;padding-left:76px;align-items:flex-start;text-align:left;max-width:42%}.plt .pla-tit{padding:0}.pla-est{max-width:240px}}
 /* o menu do computador fica por cima do céu: fundo mais firme para o texto ler bem em qualquer hora */
 @media (min-width:1024px){:root.dentro.no-planeta .ov#dw .drawer{background:light-dark(rgba(246,248,253,.88),rgba(10,14,46,.8))}}
+
+/* personalizar o boneco: painel embaixo no celular, à direita nas telas largas */
+.pla-bb{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.pla-bb[hidden],.pla-bon[hidden]{display:none}
+.plt.bon .pla-bb,.plt.grava .pla-bb,.plt.bon .pla-topo,.plt.bon .pla-base{visibility:hidden}
+.plt.grava .pla-bon{visibility:hidden}
+.pla-bon{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;padding:14px 0 calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:28px 28px 0 0;background:rgba(14,18,70,.9);box-shadow:0 -14px 40px -12px rgba(8,10,50,.6),inset 0 1px 0 rgba(255,255,255,.22);animation:pla-so .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes pla-so{from{transform:translateY(40px);opacity:0}}
+.pla-bc{display:flex;align-items:center;gap:8px;padding:0 16px}
+.pla-bc>b{flex:1;min-width:0;font-size:19px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.pla-su,.pla-ok{min-height:44px;border:0;border-radius:999px;padding:0 15px;display:flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.14)}
+.plt .pla-su .ico svg{width:20px;height:20px}
+.pla-ok{color:#2a0f05;background:linear-gradient(135deg,#ffb547,#ff6a3c)}
+.pla-ab{display:flex;gap:4px;margin:0 16px;padding:4px;border-radius:16px;background:rgba(255,255,255,.1)}
+.pla-ab button{flex:1 1 auto;min-height:40px;padding:0 4px;border:0;border-radius:12px;background:none;color:#d6daff;font:inherit;font-size:14px;font-weight:650}
+.pla-ab button[aria-selected=true]{background:#fff;color:#141a52}
+.pla-co,.pla-op{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;position:relative}
+.pla-co::-webkit-scrollbar,.pla-op::-webkit-scrollbar{display:none}
+.pla-co{gap:4px;padding:2px 14px;transition:opacity .2s}.pla-co.nao{opacity:.3}
+.pla-co button{flex:0 0 44px;width:44px;height:44px;border:0;padding:0;background:none;display:grid;place-items:center;border-radius:50%}
+.pla-co button::before{content:'';width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.pla-co button[aria-checked=true]{box-shadow:inset 0 0 0 3px #fff}
+.pla-op{gap:10px;padding:3px 16px}
+.pla-op button{flex:0 0 88px;width:88px;border:0;padding:0;background:none;color:#fff;font:inherit;font-size:13px;font-weight:650;line-height:1.3}
+.pla-op canvas{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:#dbe7fb;margin-bottom:5px}
+.pla-op canvas:not(.on){opacity:.35}
+.pla-op button[aria-checked=true] canvas{box-shadow:0 0 0 3px #ff8a3c}
+.pla-op button[aria-checked=true]{color:#ffc46b}
+.pla-op button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:700px),(max-height:480px) and (orientation:landscape){.pla-bon{left:auto;right:20px;top:20px;bottom:20px;width:min(372px,48%);border-radius:28px;animation:none}.pla-co{flex-wrap:wrap}}
+@media (min-width:700px) and (min-height:481px){.pla-bon{top:50%;bottom:auto;transform:translateY(-50%);max-height:calc(100% - 40px);padding:18px 0;gap:14px}.pla-op{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;overflow:hidden auto}.pla-op button{width:auto}}
+@media (max-height:480px) and (orientation:landscape){.pla-bon{top:8px;bottom:8px;right:max(8px,env(safe-area-inset-right,0px));gap:6px;padding:10px 0;justify-content:space-between;overflow:hidden auto}.pla-co{flex-wrap:nowrap}.pla-op button{flex-basis:72px;width:72px}}
+@media (max-width:359px){.pla-su .ico{display:none}.pla-ab button{font-size:13px}.pla-bc>b{font-size:17px}}
+@media (min-width:1024px){.pla-bb{top:20px;right:24px}}
+.pla-bon{outline:none}
