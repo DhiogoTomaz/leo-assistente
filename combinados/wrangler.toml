@@ -1,0 +1,26 @@
+# Servidor dos combinados do Léo (Cloudflare Workers, plano gratuito). Sem segredos: a chave dos avisos nasce dentro dele.
+name = "leo-combinados"
+main = "combinados.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ORIGENS = "https://leoassistente.com"
+
+[[durable_objects.bindings]]
+name = "COFRE"
+class_name = "Cofre"
+
+[[durable_objects.bindings]]
+name = "COMBINADO"
+class_name = "Combinado"
+
+# No máximo 20 combinados novos por minuto em cada conexão.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "2027"
+simple = { limit = 20, period = 60 }
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Cofre", "Combinado"]

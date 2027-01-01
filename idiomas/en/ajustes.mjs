@@ -56,6 +56,8 @@ export const HTML = {
     [/<a href='en\/' data-idi='en' hreflang='en' lang='en'>English<\/a>/, "<a href='../' data-idi='pt' hreflang='pt-BR' lang='pt-BR'>Português</a>"],
     [/<script src='js\/pergunta\.js[^>]*><\/script>\n/, ''],
     [/<div class='sh' id='sh11'>.*\n/, ''],
+    [/<script src='js\/combinado-base\.js[^>]*><\/script>\n<script src='js\/combinado\.js[^>]*><\/script>\n/, ''],
+    [/<link rel='stylesheet' href='css\/combinado\.css[^>]*>\n/, ''],
     [/<script src='js\/dados\.js/, "<script src='js/leo-en.js?v=VERSAO'></script>\n<script src='js/ingles-app.js?v=VERSAO'></script>\n$&"],
     [/(<link rel='stylesheet' href='css\/entrada\.css[^>]*>)/, "$1\n<link rel='stylesheet' href='css-en/ingles.css?v=VERSAO'>"],
   ] },
