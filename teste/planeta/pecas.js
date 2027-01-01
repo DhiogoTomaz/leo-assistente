@@ -1,13 +1,16 @@
-/* As peças do planeta: prédios, casa, cama, plantas e o Léo. Tudo é montado aqui com formas simples, sem baixar modelos.
+/* As peças do planeta: prédios, balões e plantas (o Léo fica em boneco.js). Tudo é montado aqui com formas simples, sem baixar modelos.
    Cada prédio vira no máximo duas malhas (o corpo e as luzes), para rodar leve no celular. */
-import * as T from './tres.js?v=188';
+import * as T from './tres.js?v=188b';
+import { TIPO } from './materiais.js?v=3.16.0-t53';
 const { RoundedBoxGeometry: RB, mergeGeometries } = T;
 
 const CORES = { creme: '#fff3e2', branco: '#ffffff', laranja: '#ff7a2f', amarelo: '#ffc247', vermelho: '#f0533f', rosa: '#ff7fa6', roxo: '#8f6bff', azul: '#3f8cff', ceu: '#8fd0ff', verde: '#2fb878', menta: '#7fe0b8', madeira: '#a8683c', escuro: '#33313f', cinza: '#c9ccd8', telha: '#e2603c', vidro: '#4b6f96', dourado: '#f5b93a' };
 const cor = c => CORES[c] || c;
+/* acabamento de cada parede; o resto sai pela cor (madeira, telha, metal) */
+const PAREDE = { casa: 'tijolo', escola: 'tijolo', treino: 'tijolo', padrao: 'tijolo', cinema: 'tijolo', saude: 'reboco', dente: 'reboco', comida: 'reboco', banco: 'reboco', viagem: 'reboco', igreja: 'reboco', cabelo: 'reboco', cafe: 'madeira', compras: 'madeira', pet: 'madeira', carro: 'metal', trabalho: 'metal' }, PELA = { madeira: 'madeira', telha: 'telha', cinza: 'metal', dourado: 'metal' };
 
 /* Junta muitas formas numa malha só, com a cor guardada em cada vértice. luz=true vai para a malha que acende à noite. */
-function obra() {
+export function obra(parede) {
   const corpo = [], luz = [], m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
   const poe = (g, c, p = [0, 0, 0], o = {}) => {
     g = g.index ? g.toNonIndexed() : g.clone(); g.deleteAttribute('uv'); g.deleteAttribute('uv1');
@@ -15,26 +18,27 @@ function obra() {
     m.compose(new T.Vector3(...p), q.setFromEuler(e.set(...r)), new T.Vector3(...k)); g.applyMatrix4(m);
     const C = new T.Color(cor(c)), n = g.attributes.position.count, a = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { a[i * 3] = C.r; a[i * 3 + 1] = C.g; a[i * 3 + 2] = C.b; }
-    g.setAttribute('color', new T.BufferAttribute(a, 3)); (o.luz ? luz : corpo).push(g);
+    g.setAttribute('color', new T.BufferAttribute(a, 3)); g.setAttribute('tp', new T.BufferAttribute(new Float32Array(n).fill(TIPO[o.tipo || PELA[c]] || 0), 1)); (o.luz ? luz : corpo).push(g);
   };
   const O = {
     poe,
-    caixa: (w, h, d, c, x = 0, y = 0, z = 0, o = {}) => poe(new RB(w, h, d, 2, Math.min(w, h, d) * (o.a ?? .16)), c, [x, y + h / 2, z], o),
+    caixa: (w, h, d, c, x = 0, y = 0, z = 0, o = {}) => { const mur = parede && !o.tipo && Math.min(w, h, d) > .44; poe(new RB(w, h, d, Math.min(w, h, d) > .24 && !mur ? 2 : 1, mur ? .035 : Math.min(w, h, d) * (o.a ?? .16)), c, [x, y + h / 2, z], mur ? { ...o, tipo: parede } : o); },
     cil: (r1, r2, h, c, x = 0, y = 0, z = 0, o = {}) => poe(new T.CylinderGeometry(r1, r2, h, o.n || 20), c, [x, y + h / 2, z], o),
     cone: (r, h, c, x = 0, y = 0, z = 0, o = {}) => poe(new T.ConeGeometry(r, h, o.n || 20), c, [x, y + h / 2, z], o),
     bola: (r, c, x = 0, y = 0, z = 0, o = {}) => poe(new T.SphereGeometry(r, 18, 12), c, [x, y, z], o),
     anel: (r, t, c, x = 0, y = 0, z = 0, o = {}) => poe(new T.TorusGeometry(r, t, 10, 28, o.arco || Math.PI * 2), c, [x, y, z], o),
-    jan: (w, h, x, y, z, o = {}) => { poe(new RB(w + .07, h + .07, .05, 1, .02), o.m || 'branco', [x, y, z - .012], o); poe(new RB(w, h, .06, 1, .02), 'vidro', [x, y, z], { ...o, luz: true }); },
-    porta: (x, z, c = 'madeira', w = .3, h = .5) => { O.caixa(w + .09, h + .06, .05, 'branco', x, 0, z - .01); O.caixa(w, h, .07, c, x, 0, z); O.bola(.022, 'dourado', x + w * .3, h * .48, z + .045); },
+    jan: (w, h, x, y, z, o = {}) => { poe(new RB(w + .07, h + .07, .05, 1, .02), o.m || 'branco', [x, y, z - .012], o); poe(new RB(w, h, .06, 1, .02), 'vidro', [x, y, z], { ...o, luz: true }); if (o.r) return; const c = o.m || 'branco'; if (w > .2) poe(new T.BoxGeometry(.018, h, .07), c, [x, y, z]); if (h > .2) poe(new T.BoxGeometry(w, .018, .07), c, [x, y + h * .08, z]); if (w < .6) poe(new RB(w + .14, .035, .11, 1, .012), c, [x, y - h / 2 - .035, z + .02]); },
+    porta: (x, z, c = 'madeira', w = .3, h = .5) => { O.caixa(w + .09, h + .06, .05, 'branco', x, 0, z - .01); O.caixa(w, h, .07, c, x, 0, z, { tipo: 'madeira' }); O.jan(w * .5, h * .26, x, h * .74, z + .02, { m: c }); O.caixa(w + .2, .05, .2, 'cinza', x, .04, z + .1, { tipo: 'piso' }); O.bola(.022, 'dourado', x + w * .3, h * .48, z + .045); },
     fim: () => ({ corpo: mergeGeometries(corpo), luz: luz.length ? mergeGeometries(luz) : null }),
   };
   return O;
 }
 const PI = Math.PI;
 /* telhado de duas águas: prisma deitado */
-function telhado(O, w, h, d, c, y, z = 0) { const g = new T.CylinderGeometry(w / Math.sqrt(3) * 1.0, w / Math.sqrt(3) * 1.0, d, 3, 1); g.rotateX(PI / 2); g.rotateZ(PI); g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -b.min.y, 0); g.scale(w / (b.max.x - b.min.x), h / (b.max.y - b.min.y), 1); O.poe(g, c, [0, y, z]); }
-function toldo(O, w, y, z, a, b) { const n = 6; for (let i = 0; i < n; i++) O.caixa(w / n, .07, .36, i % 2 ? b : a, -w / 2 + w / n * (i + .5), y, z, { r: [.42, 0, 0], a: .2 }); }
-function base(O, w = 1.7, d = 1.35, c = '#f1e4d2') { O.caixa(w, .1, d, c, 0, -.04, 0, { a: .3 }); }
+function telhado(O, w, h, d, c, y, z = 0) { const g = new T.CylinderGeometry(w / Math.sqrt(3) * 1.0, w / Math.sqrt(3) * 1.0, d, 3, 1); g.rotateX(PI / 2); g.rotateZ(PI); g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -b.min.y, 0); g.scale(w / (b.max.x - b.min.x), h / (b.max.y - b.min.y), 1); O.poe(g, c, [0, y, z], { tipo: 'telha' }); O.caixa(.07, .06, d + .04, c, 0, y + h - .045, z, { a: .4 }); for (const l of [-1, 1]) O.caixa(Math.hypot(w / 2, h) + .03, .055, .05, 'branco', l * w / 4, y + h / 2 - .03, z + d / 2, { r: [0, 0, -l * Math.atan2(h, w / 2)], a: .2 }); }
+function toldo(O, w, y, z, a, b) { const n = 6; for (let i = 0; i < n; i++) O.caixa(w / n, .07, .36, i % 2 ? b : a, -w / 2 + w / n * (i + .5), y, z, { r: [.42, 0, 0], a: .2, tipo: 'lona' }); for (let i = 0; i < n; i++) O.cil(w / n / 2, w / n / 2, .03, i % 2 ? b : a, -w / 2 + w / n * (i + .5), y - .1, z + .165, { r: [PI / 2, 0, 0], n: 14, tipo: 'lona' }); }
+/* calçada de pedra com vasos, para nenhum prédio nascer pelado do chão */
+function base(O, w = 1.7, d = 1.35, c = '#e2d3bd') { O.caixa(w, .12, d, c, 0, -.06, 0, { a: .3, tipo: 'piso' }); if (d < 1.3) return; for (const l of [-1, 1]) { const x = l * (w / 2 - .13), z = d / 2 - .14; O.cil(.085, .06, .14, '#b9552f', x, .05, z, { n: 14, tipo: 'reboco' }); O.cil(.095, .095, .03, '#c9633a', x, .18, z, { n: 14 }); for (const [a, b, e, r, k] of [[0, .3, 0, .1, '#3c8a34'], [.06, .25, .04, .07, '#4f9f3a'], [-.06, .26, .03, .07, '#357d33'], [.03, .36, .07, .035, '#ff8fb3'], [-.05, .34, .07, .032, '#ffd23f'], [0, .29, .1, .03, '#ffffff']]) O.poe(new T.IcosahedronGeometry(r, 1), k, [x + a, b, z + e]); } }
 
 const PREDIOS = {
   casa(O) { base(O); O.caixa(1.15, .85, .95, 'creme', 0, .05, 0); telhado(O, 1.42, .68, 1.16, 'telha', .88); O.caixa(.2, .5, .2, 'creme', .36, 1.1, -.18); O.caixa(.26, .07, .26, 'telha', .36, 1.58, -.18); O.porta(-.22, .48, 'laranja'); O.jan(.3, .3, .28, .52, .48); O.jan(.24, .24, 0, 1.12, .575); O.jan(.3, .3, .58, .5, 0, { r: [0, PI / 2, 0] }); for (const x of [.15, .32, .49]) O.bola(.08, x > .3 ? 'rosa' : 'verde', x, .14, .58); },
@@ -82,65 +86,41 @@ const EMOJI = { '🏫': 'escola', '💼': 'trabalho', '🍽': 'comida', '⛪': '
 export function tipoDe(t) { const e = EMOJI[[...String(t)][0]], n = String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); for (const [k, r] of TIPOS) if (r.test(n)) return k; return e || 'padrao'; }
 export const TODOS = Object.keys(PREDIOS);
 
-export function materiais() {
-  const corpo = new T.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: 0 });
-  const luz = new T.MeshStandardMaterial({ vertexColors: true, roughness: .15, metalness: .1, emissive: '#ffb84d', emissiveIntensity: 0 });
-  const mato = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 });
-  return { corpo, luz, mato };
-}
 const feitos = {};
 export function predio(tipo, M) {
-  const g = feitos[tipo] || (feitos[tipo] = (() => { const O = obra(); (PREDIOS[tipo] || PREDIOS.padrao)(O); return O.fim(); })());
+  const g = feitos[tipo] || (feitos[tipo] = (() => { const O = obra(PAREDE[tipo] || 'tijolo'); (PREDIOS[tipo] || PREDIOS.padrao)(O); const g = O.fim(); return g; })());
   const G = new T.Group(), a = new T.Mesh(g.corpo, M.corpo); a.castShadow = a.receiveShadow = true; G.add(a); if (g.luz) { const b = new T.Mesh(g.luz, M.luz); b.castShadow = true; G.add(b); }
   return G;
 }
-const junta = (f, M) => { const O = obra(); f(O); const g = O.fim(), G = new T.Group(); [[g.corpo, M.corpo], [g.luz, M.luz]].forEach(([x, m]) => { if (!x) return; const e = new T.Mesh(x, m); e.castShadow = e.receiveShadow = true; G.add(e); }); return G; };
+export const junta = (f, M) => { const O = obra(); f(O); const g = O.fim(), G = new T.Group(); [[g.corpo, M.corpo], [g.luz, M.luz]].forEach(([x, m]) => { if (!x) return; const e = new T.Mesh(x, m); e.castShadow = e.receiveShadow = true; G.add(e); }); return G; };
 export const geo = f => { const O = obra(); f(O); return O.fim().corpo; };
 
 /* balão para o que não tem hora: flutua sobre o dia */
-export function balao(c, M) { return junta(O => { const n = 8; for (let i = 0; i < n; i++) O.poe(new T.SphereGeometry(.8, 5, 18, i / n * PI * 2, PI * 2 / n), i % 2 ? 'creme' : c, [0, 1.35, 0], { s: [1, 1.12, 1] }); O.cone(.46, .5, c, 0, .36, 0, { r: [PI, 0, 0] }); O.caixa(.36, .28, .36, 'madeira', 0, -.16, 0); for (const x of [-.15, .15]) for (const z of [-.15, .15]) O.cil(.01, .01, .4, 'creme', x, .1, z); O.bola(.07, 'amarelo', 0, .24, 0, { luz: true }); }, M); }
+export function balao(c, M) { return junta(O => { const n = 8; for (let i = 0; i < n; i++) O.poe(new T.SphereGeometry(.8, 5, 18, i / n * PI * 2, PI * 2 / n), i % 2 ? 'creme' : c, [0, 1.35, 0], { s: [1, 1.12, 1] }); O.cone(.46, .5, c, 0, .36, 0, { r: [PI, 0, 0] }); O.caixa(.36, .28, .36, 'madeira', 0, -.16, 0); O.caixa(.4, .05, .4, '#7d4a28', 0, .1, 0); for (const x of [-.15, .15]) for (const z of [-.15, .15]) O.cil(.01, .01, .4, 'creme', x, .1, z); O.bola(.07, 'amarelo', 0, .24, 0, { luz: true }); }, M); }
 
-/* plantas: geometria única, repetida muitas vezes */
+/* plantas: geometria única, repetida muitas vezes. A folhagem são cartões com recorte de folha, iluminados como uma copa redonda. */
+const sorte = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+function cartoes(f) { const P = [], N = [], V = [], C = [], X = [], c = new T.Color(), v = new T.Vector3(), q = new T.Quaternion(), e = new T.Euler();
+  f((pos, rot, w, h, normal, cr, claro = 1) => { const i = P.length / 3; q.setFromEuler(e.set(...rot, 'YXZ')); c.set(cr).multiplyScalar(claro); for (const [a, b] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]) { v.set(a * w, b * h, 0).applyQuaternion(q); P.push(v.x + pos[0], v.y + pos[1], v.z + pos[2]); N.push(...normal); V.push(a + .5, b + .5); C.push(c.r, c.g, c.b); } X.push(i, i + 1, i + 2, i, i + 2, i + 3); });
+  const g = new T.BufferGeometry(); for (const [n, a, k] of [['position', P, 3], ['normal', N, 3], ['uv', V, 2], ['color', C, 3]]) g.setAttribute(n, new T.Float32BufferAttribute(a, k)); g.setIndex(X); return g; }
+function copa(tons, bolas, n, s0, cy = .6, alto = .7) { const r = sorte(s0); return cartoes(p => { for (const [x, y, z, R] of bolas) for (let i = 0; i < n; i++) { const u = r() * 2 - 1, a = r() * 6.283, k = Math.sqrt(1 - u * u), d = [k * Math.cos(a), u, k * Math.sin(a)], m = R * (.62 + .4 * r()), w = R * (.95 + r() * .5), P = [x + d[0] * m, y + d[1] * m, z + d[2] * m], o = Math.hypot(P[0], P[1] - cy, P[2]) || 1; p(P, [(r() - .5) * 1.4 - d[1] * .7, Math.atan2(d[0], d[2]) + (r() - .5) * .8, r() * 6], w, w, [P[0] / o * .8 + d[0] * .3, (P[1] - cy) / o * .8 + .42, P[2] / o * .8 + d[2] * .3], tons[r() * tons.length | 0], .5 + .6 * lim01((P[1] - cy + alto * .43) / alto) + .12 * r()); } }); }
+const lim01 = x => Math.max(0, Math.min(1, x)), BOLAS = [[0, .74, 0, .3], [.22, .58, .07, .21], [-.22, .6, .04, .22], [.03, .54, .2, .2], [-.02, .58, -.18, .2]];
+const galhos = alt => geo(O => { O.cil(.035, .075, alt, '#6b4428', 0, -.08, 0, { n: 9 }); for (const [x, z, a, b] of [[.08, .02, 0, -.7], [-.08, .01, 0, .7], [0, .08, .7, 0]]) O.cil(.016, .03, .3, '#6b4428', x, alt - .26, z, { n: 6, r: [a, 0, b] }); for (let i = 0; i < 5; i++) O.cone(.03, .14, '#6b4428', Math.cos(i * 1.257) * .07, -.07, Math.sin(i * 1.257) * .07, { n: 5 }); });
 export const plantas = {
-  pinho: () => geo(O => { O.cil(.06, .08, .3, '#8a5a3c', 0, -.05, 0, { n: 7 }); O.cone(.36, .6, '#2f9e63', 0, .2, 0, { n: 9 }); O.cone(.29, .52, '#38b070', 0, .52, 0, { n: 9 }); O.cone(.2, .44, '#47c17e', 0, .84, 0, { n: 9 }); }),
-  copa: () => geo(O => { O.cil(.06, .08, .42, '#8a5a3c', 0, -.05, 0, { n: 7 }); for (const [x, y, z, r, c] of [[0, .68, 0, .34, '#4cc06d'], [.2, .54, .08, .23, '#3fb061'], [-.2, .56, .04, .24, '#57cc78'], [.02, .5, .2, .22, '#48ba68']]) O.poe(new T.IcosahedronGeometry(r, 1), c, [x, y, z]); }),
-  flor: () => geo(O => { O.cil(.06, .08, .42, '#8a5a3c', 0, -.05, 0, { n: 7 }); for (const [x, y, z, r, c] of [[0, .68, 0, .34, '#ff9a4a'], [.2, .54, .08, .23, '#ff7a5c'], [-.2, .56, .04, .24, '#ffb04d'], [.02, .5, .2, .22, '#ff8b57']]) O.poe(new T.IcosahedronGeometry(r, 1), c, [x, y, z]); }),
-  moita: () => geo(O => { O.poe(new T.IcosahedronGeometry(.17, 1), '#3fae62', [0, .08, 0]); O.poe(new T.IcosahedronGeometry(.12, 1), '#56c678', [.14, .05, .04]); O.poe(new T.IcosahedronGeometry(.1, 1), '#49b86b', [-.13, .04, .05]); }),
-  florzinha: () => geo(O => { for (const [x, z, c] of [[0, 0, '#ffffff'], [.13, .08, '#ffd23f'], [-.1, .1, '#ff8fb3']]) { O.cil(.008, .01, .14, '#3a9c58', x, -.02, z, { n: 5 }); O.poe(new T.IcosahedronGeometry(.045, 1), c, [x, .14, z], { s: [1, .7, 1] }); } }),
-  pedra: () => geo(O => { O.poe(new T.IcosahedronGeometry(.16, 0), '#b9bccb', [0, .03, 0], { s: [1.2, .7, 1] }); O.poe(new T.IcosahedronGeometry(.09, 0), '#a7abbd', [.17, .02, .06]); }),
-  monte: () => geo(O => { O.cone(1.0, 1.7, '#8f97b8', 0, -.15, 0, { n: 7 }); O.cone(.43, .75, '#ffffff', 0, .84, 0, { n: 7 }); O.cone(.7, 1.1, '#a1a8c6', .72, -.15, .15, { n: 6 }); O.cone(.27, .44, '#ffffff', .72, .53, .15, { n: 6 }); }),
-  nuvem: () => geo(O => { for (const [x, y, z, r] of [[0, 0, 0, .5], [.5, -.08, .05, .36], [-.5, -.1, 0, .34], [.2, .22, -.05, .36], [-.22, .16, .08, .32], [.86, -.16, 0, .2]]) O.poe(new T.SphereGeometry(r, 14, 10), 'branco', [x, y, z]); }),
+  tronco: () => galhos(.6), troncoP: () => geo(O => { O.cil(.02, .07, 1.25, '#5a3a24', 0, -.08, 0, { n: 8 }); }),
+  copa: () => copa(['#3f8f2c', '#58a835', '#317a2b', '#6fb53c'], BOLAS, 15, 3), flor: () => copa(['#ff8a2b', '#ffa63d', '#f2662a', '#ffc04f'], BOLAS, 15, 8),
+  pinho: () => { const r = sorte(21); return cartoes(p => { for (let j = 0; j < 8; j++) { const y = .22 + j * .135, R = .4 * (1 - j / 8.6), n = Math.round(9 - j * .7); for (let i = 0; i < n; i++) { const a = (i + j * .5 + r() * .4) / n * 6.283, s = Math.sin(a), c = Math.cos(a), m = R * .5; p([s * m, y + (r() - .5) * .04, c * m], [2.15 + (r() - .5) * .2, a, 0], R * .85, R * 1.2, [s * .75, .62, c * .75], ['#23693c', '#2f7d45', '#1c5a36'][r() * 3 | 0], .55 + .5 * j / 8 + .15 * r()); } } }); },
+  moita: () => copa(['#4a9a33', '#387f2b', '#64ab3a'], [[0, .1, 0, .17], [.13, .06, .04, .11], [-.13, .06, .03, .11]], 8, 14, -.06, .3),
+  grama: () => { const r = sorte(33), P = [], N = [], C = [], X = [], a = new T.Color('#1d5a12'), b = new T.Color('#7fbf35'); for (let i = 0; i < 9; i++) { const g = r() * 6.283, d = r() * .09, x = Math.cos(g) * d, z = Math.sin(g) * d, h = .1 + r() * .1, w = .011 + r() * .006, dx = Math.cos(g) * h * .45 * r(), dz = Math.sin(g) * h * .45 * r(), t = r() * 3.1416, cx = Math.cos(t) * w, cz = Math.sin(t) * w, k = P.length / 3; for (const [q, l, m] of [[0, 1, 0], [.55, .75, .3], [1, 0, 1]]) for (const s of l ? [-1, 1] : [0]) { P.push(x + dx * m + s * cx * l, h * q, z + dz * m + s * cz * l); N.push(dx * 2, 1, dz * 2 + .25); const c = a.clone().lerp(b, q * (.7 + r() * .3)); C.push(c.r, c.g, c.b); } X.push(k, k + 1, k + 2, k + 1, k + 3, k + 2, k + 2, k + 3, k + 4); } const g = new T.BufferGeometry(); for (const [n, v] of [['position', P], ['normal', N], ['color', C]]) g.setAttribute(n, new T.Float32BufferAttribute(v, 3)); g.setIndex(X); return g; },
+  florzinha: () => geo(O => { for (const [x, z, c, h] of [[0, 0, '#ffffff', .16], [.13, .08, '#ffd23f', .13], [-.1, .1, '#ff7fa6', .18], [.04, -.11, '#b79bff', .14]]) { O.cil(.006, .009, h, '#3a8c34', x, -.02, z, { n: 5 }); for (let i = 0; i < 5; i++) O.poe(new T.IcosahedronGeometry(.024, 0), c, [x + Math.cos(i * 1.257) * .03, h, z + Math.sin(i * 1.257) * .03], { s: [1, .55, 1] }); O.poe(new T.IcosahedronGeometry(.018, 0), '#ffb52e', [x, h + .012, z]); } }),
+  pedra: () => pedras([[0, .03, 0, .17, .7], [.19, .01, .07, .1, .75], [-.13, 0, .1, .07, .8]], 5),
 };
+/* pedra de verdade: bola amassada por ruído, com as faces marcadas */
+export function pedras(L, s0, det = 2) { const r = sorte(s0); return mergeGeometries(L.map(([x, y, z, R, k]) => { const g = new T.IcosahedronGeometry(1, det), p = g.attributes.position, v = new T.Vector3(), F = Array.from({ length: det > 3 ? 26 : 9 }, () => [new T.Vector3(r() - .5, (r() - .4) * (det > 3 ? .6 : 1), r() - .5).normalize(), .66 + r() * .22]); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); F.forEach(([n, d]) => { const q = v.dot(n); if (q > d) v.addScaledVector(n, (d - q) * .85); }); p.setXYZ(i, v.x * R * 1.15 + x, v.y * R * k + y, v.z * R + z); } g.deleteAttribute('uv'); g.computeVertexNormals(); const c = new T.Color(det > 3 ? '#a58b74' : '#a39a94').offsetHSL(0, 0, (r() - .5) * .08), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) c.toArray(a, i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; })); }
+/* paredão com cachoeira: as pedras e, separada, a água que cai */
+export function penhasco() { return { pedra: pedras([[-.62, .7, 0, .72, 1.75], [.62, .6, .02, .74, 1.55], [0, .75, -.36, .8, 1.9], [-.3, 0, .42, .24, .8], [.36, 0, .46, .2, .8], [1.1, .1, .3, .4, 1], [-1.15, .15, .2, .45, 1]], 12, 6), queda: (() => { const g = new T.PlaneGeometry(.5, 2.05, 6, 16), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + 1.02, k = y / 2.05; p.setXYZ(i, p.getX(i) * (1.15 - k * .3), y, .5 - Math.pow(k, 5) * .55 + .06 * Math.cos(p.getX(i) * 6)); } g.computeVertexNormals(); return g; })() }; }
 export const poste = {
-  corpo: () => geo(O => { O.cil(.025, .035, .78, '#4a4658', 0, 0, 0, { n: 8 }); O.cil(.09, .05, .06, '#4a4658', 0, .76, 0, { n: 10 }); O.cone(.1, .07, '#4a4658', 0, .97, 0, { n: 10 }); }),
+  corpo: () => geo(O => { O.cil(.06, .075, .1, '#2c2a36', 0, 0, 0, { n: 10, tipo: 'metal' }); O.cil(.02, .03, .78, '#2c2a36', 0, 0, 0, { n: 8, tipo: 'metal' }); O.anel(.03, .01, '#2c2a36', 0, .7, 0, { r: [PI / 2, 0, 0] }); O.cil(.09, .05, .06, '#4a4658', 0, .76, 0, { n: 10 }); O.cone(.1, .07, '#4a4658', 0, .97, 0, { n: 10 }); }),
   luz: () => geo(O => O.bola(.075, '#fff0cf', 0, .89, 0)),
 };
 
-/* ===== o Léo ===== */
-function rosto() { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#ffc9a0'; g.fillRect(0, 0, 256, 256);
-  g.fillStyle = 'rgba(255,120,90,.35)'; for (const x of [52, 204]) { g.beginPath(); g.ellipse(x, 158, 22, 14, 0, 0, 7); g.fill(); }
-  for (const x of [84, 172]) { g.fillStyle = '#2a1a18'; g.beginPath(); g.ellipse(x, 116, 17, 23, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 5, 107, 8, 0, 7); g.fill(); }
-  g.strokeStyle = '#4a2a1e'; g.lineWidth = 10; g.lineCap = 'round'; for (const x of [84, 172]) { g.beginPath(); g.moveTo(x - 19, 78); g.quadraticCurveTo(x, 64, x + 19, 78); g.stroke(); }
-  g.fillStyle = '#7a1f1f'; g.beginPath(); g.moveTo(94, 158); g.quadraticCurveTo(128, 170, 162, 158); g.quadraticCurveTo(156, 204, 128, 204); g.quadraticCurveTo(100, 204, 94, 158); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(98, 161); g.quadraticCurveTo(128, 172, 158, 161); g.lineTo(154, 174); g.quadraticCurveTo(128, 183, 102, 174); g.fill();
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
-export function leo(M) {
-  const G = new T.Group(), corpo = new T.Group(), parte = f => junta(f, M), LAR = '#ff6d1f';
-  corpo.add(parte(O => { O.poe(new T.CylinderGeometry(.2, .27, .46, 24), LAR, [0, .6, 0]); O.bola(.2, LAR, 0, .83, 0, { s: [1, .5, 1] }); O.anel(.15, .05, '#e85a12', 0, .87, 0, { r: [PI / 2, 0, 0] }); O.cil(.272, .272, .05, '#e85a12', 0, .36, 0, { n: 24 }); O.caixa(.25, .13, .05, '#e85a12', 0, .41, .225, { r: [-.14, 0, 0], a: .3 });
-    /* a marca: L com check */ O.caixa(.036, .15, .03, 'branco', -.055, .605, .222, { r: [-.14, 0, 0], a: .45 }); O.caixa(.036, .15, .03, 'branco', .018, .6, .224, { r: [-.14, 0, -.7], a: .45 }); }));
-  const cab = new T.Group(); cab.position.y = .9;
-  const pele = new T.MeshStandardMaterial({ color: '#ffc9a0', roughness: .45 }), cara = new T.Mesh(new RB(.5, .44, .44, 5, .17), pele); cara.position.y = .22; cara.castShadow = true;
-  const fr = new T.PlaneGeometry(.4, .36, 10, 8), ps = fr.attributes.position; for (let i = 0; i < ps.count; i++) { const x = ps.getX(i), y = ps.getY(i); ps.setZ(i, -Math.pow(Math.abs(x) / .25, 4) * .07 - Math.pow(Math.abs(y) / .22, 4) * .035); } fr.computeVertexNormals();
-  const face = new T.Mesh(fr, new T.MeshStandardMaterial({ map: rosto(), roughness: .45 })); face.position.set(0, .2, .2225); cab.add(cara, face);
-  cab.add(parte(O => { const H = '#5b3322', H2 = '#6d4030'; O.bola(.29, H, 0, .36, -.05, { s: [1.02, .72, .95] }); let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const a = r() * PI * 2, e = .12 + r() * 1.35, R = .27, x = Math.cos(a) * Math.cos(e) * R * 1.06, z = Math.sin(a) * Math.cos(e) * R - .03, y = .35 + Math.sin(e) * R * .8; if (z > .14 && y < .43) continue; O.bola(.062 + r() * .03, i % 3 ? H : H2, x, y, z); } for (const x of [-.17, -.07, .04, .14]) O.bola(.07, H2, x, .445, .185); for (const x of [-.255, .255]) { O.bola(.05, '#ffc9a0', x, .2, .01); O.bola(.065, H, x * .96, .31, .04); O.bola(.07, H, x * .94, .25, -.11); } }));
-  const braco = x => { const b = new T.Group(); b.position.set(x, .8, 0); b.add(parte(O => { O.poe(new T.CapsuleGeometry(.075, .24, 6, 14), LAR, [0, -.14, 0]); O.cil(.078, .078, .04, '#e85a12', 0, -.32, 0); O.bola(.07, '#ffc9a0', 0, -.36, 0); })); b.rotation.z = x < 0 ? -.28 : .28; corpo.add(b); return b; };
-  const perna = x => { const b = new T.Group(); b.position.set(x, .38, 0); b.add(parte(O => { O.cil(.095, .085, .3, '#26242f', 0, -.3, 0); O.caixa(.17, .1, .27, 'branco', 0, -.38, .04, { a: .35 }); O.caixa(.175, .035, .275, LAR, 0, -.38, .04, { a: .3 }); })); G.add(b); return b; };
-  const bE = braco(-.25), bD = braco(.25), pE = perna(-.11), pD = perna(.11); corpo.add(cab); G.add(corpo);
-  let f = 0, acena = 0;
-  /* v: velocidade (0 parado, 1 andando, 3 correndo), lado: -1 para trás, 1 para a frente */
-  G.userData.anda = (dt, t, v, lado) => { f += dt * (4 + v * 5) * (v > .02 ? 1 : 0); const k = Math.min(1, v * 1.4), s = Math.sin(f) * k; pE.rotation.x = s * .85; pD.rotation.x = -s * .85; bE.rotation.x = -s * .8; const alvo = v < .02 && Math.sin(t * .45) > .55 ? 1 : 0; acena += (alvo - acena) * Math.min(1, dt * 7); bD.rotation.x = s * .8 * (1 - acena); bD.rotation.z = .28 + acena * (2.25 + Math.sin(t * 9) * .28); corpo.position.y = Math.abs(Math.cos(f)) * .045 * k + Math.sin(t * 2) * .006; corpo.rotation.x = Math.min(.16, v * .05); cab.rotation.z = Math.sin(t * 1.3) * .035; cab.rotation.y = Math.sin(t * .7) * .12 * (1 - k);
-    const y = v > .02 ? lado * 1.02 : .3; G.rotation.y += (y - G.rotation.y) * Math.min(1, dt * 9); };
-  return G;
-}
-/* o Léo dormindo, para as horas de sono */
-export function cama(M) {
-  const G = junta(O => { O.caixa(1.35, .2, .8, 'madeira', 0, .08, 0); O.caixa(.12, .62, .86, 'madeira', -.68, 0, 0, { a: .4 }); O.caixa(.1, .36, .86, 'madeira', .68, 0, 0, { a: .4 }); O.caixa(1.25, .16, .74, 'branco', 0, .25, 0, { a: .4 }); O.caixa(.34, .15, .56, 'ceu', -.44, .37, 0, { a: .45 }); O.caixa(.84, .2, .8, 'laranja', .2, .34, 0, { a: .4 }); O.poe(new T.SphereGeometry(.3, 20, 12), 'laranja', [.16, .44, 0], { s: [1.35, .55, .95] }); O.caixa(.12, .06, .81, 'creme', -.18, .5, 0, { a: .4 }); O.bola(.2, '#ffc9a0', -.4, .58, .02, { s: [.95, .85, .95] }); O.bola(.2, '#5b3322', -.49, .62, -.01, { s: [.85, .9, 1.02] }); for (const [x, y, z] of [[-.5, .78, .06], [-.58, .7, .12], [-.58, .72, -.1], [-.46, .78, -.1], [-.4, .78, 0]]) O.bola(.08, '#6d4030', x, y, z); for (const z of [.13]) O.caixa(.07, .016, .016, 'escuro', -.3, .6, .175); O.bola(.02, '#7a1f1f', -.25, .52, .16); }, M); G.rotation.y = .28; return G; }

@@ -1,4 +1,4 @@
-// Meu planeta: o dia em 3D dentro do app (/teste/). Uso: node tests/teste-planeta.mjs   (FOTOS=pasta guarda capturas)
+// Meu planeta: o dia em 3D dentro do app (/teste/). Uso: node tests/teste-planeta.mjs   (FOTOS=pasta guarda capturas; PARTE=1 ou 2 roda só metade)
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -33,6 +33,8 @@ const nomes = p => p.evaluate(() => [...document.querySelectorAll('.pla-r.on')].
 const sobrepoe = p => p.evaluate(() => { const L = [...document.querySelectorAll('.pla-r.on')].map(b => [b.textContent, b.getBoundingClientRect()]), T = document.querySelector('.pla-est').getBoundingClientRect(), B = document.querySelector('.pla-l').getBoundingClientRect(), bate = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1, R = [];
   L.forEach(([n, a], i) => { if (bate(a, T)) R.push(n + ' x topo'); if (bate(a, B)) R.push(n + ' x botões'); if (a.left < 0 || a.right > innerWidth) R.push(n + ' fora da tela ' + a.left + '-' + a.right); L.forEach(([m, b], j) => { if (j > i && bate(a, b)) R.push(n + ' x ' + m + ' ' + [a.left, a.right, a.top, a.bottom, b.left, b.right, b.top, b.bottom].map(Math.round)); }); }); return R.length ? R.join(' | ') : false; });
 
+const PARTE = process.env.PARTE;
+if (PARTE !== '2') {
 console.log('Dia cheio');
 const ca = await contexto(), a = await abrir(ca); await foto(a, '0-agenda');
 espera('o 3D só baixa quando a pessoa abre', await a.evaluate(() => performance.getEntriesByType('resource').some(x => /tres\.js/.test(x.name))), false);
@@ -58,8 +60,10 @@ await a.evaluate(() => plDentro().liga()); await a.evaluate(() => document.query
 if (FOTOS) { const d = a.waitForEvent('download', { timeout: 8000 }); await a.click('#sh14 .btn:has-text("Guardar")'); await (await d).saveAs(path.join(FOTOS, 'video.webm')); }
 await a.evaluate(() => { document.querySelector('#sh14').classList.remove('on'); back(); }); espera('voltar para a agenda', await a.evaluate(() => stack.length), 0); await ca.close();
 
+}
+if (PARTE !== '1') {
 console.log('Outras telas');
-for (const [n, o, m] of [['pequeno', { w: 320, h: 568, hora: '09:10' }], ['livre', { cheio: false, hora: '10:00' }], ['calmo', { calmo: true, hora: '18:05' }], ['tablet', { w: 820, h: 1180, hora: '12:10' }], ['deitado', { w: 844, h: 390, hora: '17:50' }], ['computador', { w: 1440, h: 900, hora: '17:55' }]]) { const c = await contexto(o), p = await abrir(c); await planeta(p); espera(n + ': nada um em cima do outro', await sobrepoe(p), false); espera(n + ': cabe', await larga(p), true); await foto(p, n); if (n === 'computador' || n === 'pequeno') { await p.evaluate(() => document.querySelectorAll('.pla-p')[0].click()); await adianta(p, 3); await foto(p, n + '-semana'); } if (n === 'livre') espera('dia livre convida', await p.textContent('.pla-est'), 'Dia livre. Marque algo e veja nascer.'); await c.close(); }
+for (const [n, o, m] of [['pequeno', { w: 320, h: 568, hora: '09:10' }], ['livre', { cheio: false, hora: '10:00' }], ['calmo', { calmo: true, hora: '18:05' }], ['tablet', { w: 820, h: 1180, hora: '12:10' }], ['deitado', { w: 844, h: 390, hora: '17:50' }], ['computador', { w: 1440, h: 900, hora: '17:55' }]]) { const c = await contexto(o), p = await abrir(c); await planeta(p); espera(n + ': nada um em cima do outro', await sobrepoe(p), false); espera(n + ': cabe', await larga(p), true); await foto(p, n); if (n === 'computador' || n === 'pequeno') { await p.evaluate(() => document.querySelectorAll('.pla-p')[0].click()); await adianta(p, 3); await foto(p, n + '-semana'); } if (n === 'computador') { espera('o céu vai até a borda, por baixo do menu', await p.evaluate(() => { const r = document.querySelector('.pla-tela').getBoundingClientRect(); return [r.left, r.right - innerWidth, r.top, r.bottom - innerHeight].map(Math.round).join(); }), '0,0,0,0'); espera('e a cena fica no meio do espaço livre', await p.evaluate(() => { const b = document.querySelector('.plt').getBoundingClientRect(), h = document.querySelector('.pla-l').getBoundingClientRect(); return Math.abs((b.left + b.right) / 2 - (h.left + h.right) / 2) < 2; }), true); } if (n === 'livre') espera('dia livre convida', await p.textContent('.pla-est'), 'Dia livre. Marque algo e veja nascer.'); await c.close(); }
 { const c = await contexto({ gl: false }), p = await abrir(c); await p.evaluate(() => go('planeta')); await p.waitForTimeout(2500); espera('sem 3D, explica e não trava', await p.textContent('.pla-carga'), /não consegue mostrar o planeta/); await p.click('.pla-v'); espera('e dá para voltar', await p.evaluate(() => stack.length), 0); await c.close(); }
-
+}
 espera('sem erros na página', erros.join(' | '), ''); await browser.close(); srv.close(); console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo'); process.exit(falhas ? 1 : 0);

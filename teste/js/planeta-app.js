@@ -68,12 +68,12 @@ addEventListener('keydown',e=>{if(!P3||stack[stack.length-1]!=='planeta'||modo!=
 
 /* ===== vídeo ===== */
 const S=h('div','sh');S.id='sh14';const pan=h('div','pan gi'),pc=h('div','pan-sc'),vt=h('h2',0,'Seu dia em vídeo'),vp=h('p','gi-p'),vv=h('video','pla-vid'),vb=h('div','qb');let url='',arq=null;
-vt.id='pla-vt';pan.setAttribute('role','dialog');pan.setAttribute('aria-labelledby','pla-vt');vv.muted=vv.loop=vv.playsInline=true;vv.setAttribute('playsinline','');const fechaV=()=>{S.classList.remove('on');vv.pause()};
+vt.id='pla-vt';pan.setAttribute('role','dialog');pan.setAttribute('aria-labelledby','pla-vt');vv.muted=vv.loop=vv.playsInline=true;vv.setAttribute('playsinline','');const fechaV=()=>{S.classList.remove('on');vv.pause();if(P3&&stack[stack.length-1]==='planeta')P3.liga()};
 const guarda=()=>{const a=h('a');a.href=url;a.download=arq.name;a.click()},manda=bt('btn pri','Mandar',0,async()=>{try{await navigator.share({files:[arq]})}catch(e){if(!e||e.name!=='AbortError')guarda()}}),salva=bt('btn ghost','Guardar no aparelho',0,guarda);
 vb.append(manda,salva,bt('btn ghost','Fechar',0,fechaV));pc.append(h('div','grab'),vt,vp,vv,vb);pan.append(pc);S.append(pan);S.onclick=e=>{if(e.target===S)fechaV()};document.body.insertBefore(S,$('#toast').parentNode===document.body?$('#toast'):null);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('on')){e.stopPropagation();e.preventDefault();fechaV()}},true);
 async function filma(){if(!P3||P3.gravando())return;if(modo!=='dia')troca('dia');palco.classList.add('grava');const t=h('p','pla-rec','Gravando o seu dia…');palco.append(t);
- try{arq=await P3.grava(k=>{t.textContent='Gravando o seu dia… '+Math.round(k*100)+'%'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(arq);vv.src=url;vp.textContent='O dia inteiro em 9 segundos. Os nomes dos compromissos não aparecem.';manda.hidden=!(navigator.canShare&&navigator.canShare({files:[arq]}));salva.className='btn '+(manda.hidden?'pri':'ghost');S.classList.add('on');vv.play().catch(()=>{})}
+ try{arq=await P3.grava(k=>{t.textContent='Gravando o seu dia… '+Math.round(k*100)+'%'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(arq);vv.src=url;vp.textContent='O dia inteiro em 9 segundos. Os nomes dos compromissos não aparecem.';manda.hidden=!(navigator.canShare&&navigator.canShare({files:[arq]}));salva.className='btn '+(manda.hidden?'pri':'ghost');S.classList.add('on');P3.desliga()/* atrás do vídeo ninguém vê: descansa */;vv.play().catch(()=>{})}
  catch(e){toast('Este aparelho não consegue gravar o vídeo. Dá para usar a gravação de tela.',3800)}finally{t.remove();palco.classList.remove('grava')}}
 
 /* ===== entradas ===== */
