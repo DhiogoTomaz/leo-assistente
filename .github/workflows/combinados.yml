@@ -1,0 +1,43 @@
+name: Servidor dos combinados
+
+# Publica o servidor dos combinados (pasta combinados/) no Cloudflare Workers gratuito.
+# Usa os mesmos segredos do site: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: [main]
+    paths: ['combinados/**', '.github/workflows/combinados.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: servidor-combinados
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Testes do servidor
+        run: node --test tests/combinados.test.mjs
+
+      - name: Publicar no Cloudflare Workers
+        working-directory: combinados
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4.173.1 deploy | tee ../deploy.log
+
+      - name: Conferir de verdade, do convite ao aviso
+        run: node combinados/conferir.mjs "$(grep -Eo 'https://leo-combinados\.[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)"

@@ -61,6 +61,9 @@ jobs:
       - name: Repetições de meses e anos
         run: node tests/teste-repete.mjs
 
+      - name: Combinados, do pedido à resposta (só no /teste/)
+        run: node tests/teste-combinados.mjs
+
       - name: Guardar as capturas de tela
         if: always()
         uses: actions/upload-artifact@v4

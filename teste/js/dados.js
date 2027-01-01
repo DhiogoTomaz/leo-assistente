@@ -138,6 +138,18 @@ function leoLimpaFech(F) {
   });
   return o;
 }
+/* Um combinado com outra pessoa (combinado.js): {id, k chave do link, dn senha de quem criou, p pessoa, t, d, h, st, ...} */
+function leoLimpaComb(x) {
+  var R = /^[A-Za-z0-9]{22}$/, S = ['novo', 'visto', 'fechado', 'mudar', 'nao', 'feito', 'sumiu'];
+  if (!leoObj(x) || !R.test(x.id) || !R.test(x.k) || !R.test(x.dn) || !leoSimples(x.p) || !leoSimples(x.t) || !LEO_DATA.test(x.d)) return null;
+  var o = { id: x.id, k: x.k, dn: x.dn, p: leoTexto(x.p, 40), t: leoTexto(x.t, 140), d: x.d, h: typeof x.h === 'string' && LEO_HORA.test(x.h) ? x.h : '', st: S.indexOf(x.st) < 0 ? 'novo' : x.st, at: +x.at || 0 };
+  if (!o.p || !o.t) return null;
+  if (LEO_DATA.test(x.pd)) { o.pd = x.pd; o.ph = typeof x.ph === 'string' && LEO_HORA.test(x.ph) ? x.ph : ''; if (typeof x.pc === 'string') o.pc = leoTexto(x.pc, 2048); }
+  else if (o.st === 'mudar') o.st = 'visto';
+  ['sv', 'nv', 'lb'].forEach(function (k) { if (x[k]) o[k] = 1; });
+  ['nc', 'uc'].forEach(function (k) { if (+x[k] > 0) o[k] = Math.round(+x[k]); });
+  return o;
+}
 function leoLista(L, f) { return Array.isArray(L) ? L.map(f).filter(Boolean) : []; }
 
 /* Dados gerais (rotina, tarefas, metas, sono, exceções). Campos que o app não conhece ficam como estão. */
@@ -156,6 +168,7 @@ function leoLimpaDados(m) {
   o.ov = ov;
   if ('rot' in o) { if (Array.isArray(o.rot)) o.rot = leoLista(o.rot, leoLimpaRotina); else delete o.rot; }
   if ('tasks' in o) o.tasks = leoLista(o.tasks, leoLimpaTarefa);
+  if ('combs' in o) o.combs = leoLista(o.combs, leoLimpaComb).slice(-300);
   if ('goals' in o) o.goals = leoLista(o.goals, leoLimpaMeta);
   if ('sono' in o) {
     var s = {};
