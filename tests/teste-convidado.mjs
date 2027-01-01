@@ -78,6 +78,9 @@ for (const [ua, esq, chega] of [['igIos', /^instagram:\/\/extbrowser\/\?url=http
   await p.evaluate(() => cvTira('goals', 'm1')); await p.waitForTimeout(400); espera('site: tirar a meta tira as sessões', await espe(p), 'Academia + Reunião do prédio');
   await p.locator('#cv-no').click(); await p.waitForTimeout(500); await p.evaluate(() => { closeAll(); document.querySelector('#toast').classList.remove('on'); cvChecar(); }); await p.waitForTimeout(500);
   espera('site: a faixa lembra do que ficou esperando, sem cartão flutuando', await p.textContent('#cv-et') + '/' + await p.locator('#cv-esp').isVisible() + '/' + await p.locator('#app-dica').isVisible(), 'Falta entrar para marcar/true/false'); await foto(p, 'site-lembra');
+  /* 15 s depois de abrir vem o convite para instalar: com a faixa na tela, ele espera (no oficial, só quando esta correção for para lá) */
+  if (BASE === '/teste/') { await p.evaluate(() => adChecar()); await p.waitForTimeout(500); espera('site: convite de instalar não aparece junto com a faixa', await p.locator('#app-dica').isVisible(), false);
+    await p.evaluate(() => { adMostra('inst', 'Instale', 'x', 'Instalar', 'cel', () => {}); }); await p.waitForTimeout(400); const antes = await p.locator('#app-dica').isVisible(); await p.evaluate(() => cvEspera()); await p.waitForTimeout(700); espera('site: se já estava na tela, sai quando a faixa chega', antes + '/' + await p.locator('#app-dica').isVisible(), 'true/false'); }
   await p.locator('#cv-esp').click(); espera('site: a faixa abre a lista', await folha(p), /Reunião do prédio/); await p.locator('#cv-no').click(); await p.waitForTimeout(400);
   /* nada por cima de uma folha: nem convite, nem aviso */
   await p.evaluate(() => { adMostra('inst', 'Instale', 'x', 'Instalar', 'cel', () => {}); openSheet(true); avisar({ t: 'Dentista', s: 600 }, 10); avisar({ t: 'Hora de desacelerar', s: 1350, sleep: 1 }, 0); }); await p.waitForTimeout(700);
