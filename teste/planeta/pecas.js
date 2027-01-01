@@ -1,7 +1,7 @@
 /* As peças do planeta: prédios, balões e plantas (o Léo fica em boneco.js). Tudo é montado aqui com formas simples, sem baixar modelos.
    Cada prédio vira no máximo duas malhas (o corpo e as luzes), para rodar leve no celular. */
 import * as T from './tres.js?v=188b';
-import { TIPO, UN } from './materiais.js?v=3.16.0-t55';
+import { TIPO, UN } from './materiais.js?v=3.16.0-t56';
 const { RoundedBoxGeometry: RB, mergeGeometries } = T;
 
 const CORES = { creme: '#f7e3b5', branco: '#fbfbf7', laranja: '#ff7414', amarelo: '#ffc81e', vermelho: '#d8201c', rosa: '#ff7db4', roxo: '#7a45d6', azul: '#1668d8', ceu: '#6fc3f5', verde: '#1f9e46', menta: '#7fdcb4', madeira: '#8a4b2a', escuro: '#33313f', cinza: '#c9ccd8', telha: '#c8301f', vidro: '#4b6f96', dourado: '#f5b93a' };
@@ -20,7 +20,8 @@ export function obra(parede) {
     const s = o.s || 1, k = Array.isArray(s) ? s : [s, s, s], r = o.r || [0, 0, 0];
     m.compose(new T.Vector3(...p), q.setFromEuler(e.set(...r)), new T.Vector3(...k)); g.applyMatrix4(m);
     const C = new T.Color(cor(c)), n = g.attributes.position.count, a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { a[i * 3] = C.r; a[i * 3 + 1] = C.g; a[i * 3 + 2] = C.b; }
+    const so = g.attributes.sombra; /* a peça pode trazer o escuro dos vincos */
+    for (let i = 0; i < n; i++) { const k = so ? so.getX(i) : 1; a[i * 3] = C.r * k; a[i * 3 + 1] = C.g * k; a[i * 3 + 2] = C.b * k; } if (so) g.deleteAttribute('sombra');
     g.setAttribute('color', new T.BufferAttribute(a, 3)); g.setAttribute('tp', new T.BufferAttribute(new Float32Array(n).fill(TIPO[o.tipo || PELA[c]] || 0), 1)); (o.luz ? luz : corpo).push(g);
   };
   const O = {
