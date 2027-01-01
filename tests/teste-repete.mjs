@@ -1,0 +1,41 @@
+// Repetições de meses e anos: "dentista a cada 6 meses", "aniversário da Ana 3 de março", "Todo ano" no formulário. Uso: node tests/teste-repete.mjs   Sai com código 1 se algo falhar.
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url))), SAIDA = path.join(root, 'tests', 'saida'); fs.mkdirSync(SAIDA, { recursive: true });
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p);
+  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+let falhas = 0; const espera = (nome, real, esperado) => { const ok = esperado instanceof RegExp ? esperado.test(String(real)) : real === esperado; console.log((ok ? '  ok ' : '  FALHOU ') + nome + (ok ? '' : ': ' + JSON.stringify(real))); if (!ok) falhas++; };
+await new Promise(ok => srv.listen(0, ok)); const base = 'http://127.0.0.1:' + srv.address().port + (process.env.BASE || '/teste/'), erros = [], browser = await chromium.launch();
+async function abrir({ compartilha, agora = '2026-12-24T09:00:00', w = 390, h = 844, tema = 'claro' }) {
+  const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: w, height: h }, serviceWorkers: 'block', acceptDownloads: true }); await ctx.clock.setFixedTime(new Date(agora));
+  await ctx.route(u => u.hostname !== '127.0.0.1', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await ctx.addInitScript(([compartilha, tema]) => { window.google = { accounts: { oauth2: { initTokenClient: () => ({ requestAccessToken: () => {} }), hasGrantedAllScopes: () => true, revoke: () => {} } } };
+    localStorage.setItem('leo-g', JSON.stringify({ email: 'ana@exemplo.com', prov: 'google', name: 'Ana' })); sessionStorage.setItem('leo-g-tok', JSON.stringify({ tok: 't', exp: Date.now() + 864e5 }));
+    localStorage.setItem('leo-prefs', JSON.stringify({ nome: 'Ana', novo: '9.9', tema, agTut: 1, gimp: 1 }));
+    window.__env = []; navigator.canShare = compartilha ? () => true : undefined; navigator.share = async d => { window.__env.push(d.files.map(f => [f.name, f.type, f.size]), Object.keys(d)); }; }, [compartilha, tema]);
+  const p = await ctx.newPage(); p.on('pageerror', e => erros.push(e.message)); p.on('console', m => { if (/Content Security Policy/i.test(m.text())) erros.push(m.text()); });
+  await p.goto(base); await p.waitForFunction(() => document.querySelector('#home').classList.contains('on')); await p.waitForTimeout(500); return { p, ctx };
+}
+const agora = '2027-01-01T14:10:00', { p, ctx } = await abrir({ agora });
+const diz = async s => { await p.evaluate(() => { closeAll(); openSheet(true); }); await p.fill('#txt', s); await p.click('#ai'); await p.waitForTimeout(500); };
+const em = (...ks) => p.evaluate(ks => ks.map(k => evOn(k).map(e => e.t).join('+')).join('|'), ks);
+await p.evaluate(() => { ev.splice(0); meta.rot = []; render(); });
+await diz('dentista dia 12 às 9h a cada 6 meses'); espera('a cada 6 meses', await em('2027-01-12', '2027-02-12', '2027-07-12', '2028-01-12', '2027-07-13'), 'Dentista||Dentista|Dentista|');
+await diz('aniversário da Ana 3 de março'); espera('aniversário é todo ano', await em('2027-03-03', '2027-04-03', '2028-03-03', '2030-03-03', '2026-03-03'), 'Aniversário da Ana||Aniversário da Ana|Aniversário da Ana|');
+await p.evaluate(() => { sel = '2027-01-01'; render(); });
+await diz('remédio às 8h, 14h e 20h todo dia'); espera('três horários, todos os dias', await p.evaluate(() => evOn('2027-01-20').map(e => e.h).sort().join(' ')), '08:00 14:00 20:00');
+await p.evaluate(() => { ev.splice(2); render(); }); espera('a visão do ano conta as repetições', await p.evaluate(() => { const o = new Date('2028-06-01T12:00'); sel = '2028-06-01'; setView('ano'); return document.querySelector('#home').innerText.includes('3 compromissos'); }), true);
+console.log('Formulário');
+const abre = (t, k) => p.evaluate(([t, k]) => { closeAll(); openSheet(true, evOn(k).find(e => e.t === t)); }, [t, k]);
+await abre('Aniversário da Ana', '2028-03-03'); espera('mostra Todo ano', await p.inputValue('#rp') + ' ' + await p.textContent('#sv4'), 'a Todo ano'); await p.evaluate(() => openSheet(false));
+await abre('Dentista', '2027-07-12'); espera('mostra A cada 6 meses', await p.inputValue('#rp') + ' ' + await p.textContent('#sv4'), 'k A cada 6 meses');
+await p.evaluate(() => { document.querySelector('#dt').value = '2027-07-20'; document.querySelector('#ok').click(); }); await p.waitForTimeout(400); await p.click('#q2'); await p.waitForTimeout(400);
+espera('mudar a série muda o dia e mantém os 6 meses', await em('2027-07-12', '2027-07-20', '2027-08-20', '2028-01-20'), '|Dentista||Dentista');
+await p.evaluate(() => { openSheet(true); setMode('m'); document.querySelector('#txt').value = 'Seguro do carro'; document.querySelector('#dt').value = '2027-02-28'; document.querySelector('#rp').value = 'a'; upd(); });
+espera('aviso do formulário', await p.textContent('#pvw'), /Repete todo ano, em 28 de fevereiro/); await p.evaluate(() => document.querySelector('#ok').click()); await p.waitForTimeout(400);
+espera('"Todo ano" escolhido à mão', await em('2027-02-28', '2028-02-28', '2028-08-28'), 'Seguro do carro|Seguro do carro|');
+await p.reload(); await p.waitForTimeout(900); espera('continua depois de fechar e abrir', await em('2028-02-28', '2028-03-03', '2028-01-20'), 'Seguro do carro|Aniversário da Ana|Dentista');
+await ctx.close(); espera('nenhum erro na página', erros.join(' | '), '');
+await browser.close(); srv.close(); console.log(falhas ? falhas + ' falha(s)' : 'Tudo certo'); process.exit(falhas ? 1 : 0);
