@@ -1131,6 +1131,7 @@ sem renovação ⇒ no refresh token
 R$ 69,90 por ano ⇒ US price coming soon
 Meta de ⇒ Goal:
 Todo mês ⇒ Every month
+Todo ano ⇒ Every year
 , hoje ⇒ , today
 , todo mês ⇒ , every month
 Dia sim, dia não ⇒ Every other day

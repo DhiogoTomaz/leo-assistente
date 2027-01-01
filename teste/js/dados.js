@@ -62,7 +62,7 @@ function leoLimpaEvento(e) {
   if ('ok' in e) o.ok = !!e.ok;
   if ('w' in e) { var w = leoDias(e.w); if (w) o.w = w; }
   if (Number.isInteger(e.dm) && e.dm >= 1 && e.dm <= 31 && !o.w) o.dm = e.dm;
-  if (typeof e.mp === 'string' && /^(u(-1|[1-9]|1\d|2[0-2])|s(-1|[1-4])-[0-6])$/.test(e.mp) && !o.w && !o.dm) o.mp = e.mp;
+  if (typeof e.mp === 'string' && /^(u(-1|[1-9]|1\d|2[0-2])|s(-1|[1-4])-[0-6]|m([2-9]|[1-5]\d|60)-([1-9]|[12]\d|3[01]))$/.test(e.mp) && !o.w && !o.dm) o.mp = e.mp;
   if (Number.isInteger(e.cd) && e.cd >= 2 && e.cd <= 84 && !o.w && !o.dm && !o.mp) o.cd = e.cd;
   if (typeof e.ate === 'string' && LEO_DATA.test(e.ate) && (e.ate > e.d || (e.ate === e.d && (o.w || o.dm || o.mp || o.cd)))) o.ate = e.ate;
   if (Number.isInteger(e.av) && e.av >= 0 && e.av <= 10080) o.av = e.av;

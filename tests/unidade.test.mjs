@@ -357,3 +357,22 @@ test('Léo organiza (' + onde + '): meia-noite, "jantar às 8", nome de rua e "p
   assert.deepEqual(M.leoParse('remédio de 8 em 8 horas hoje às 8h', n)[0].h, '16:00');
 });
 }
+
+test('Léo organiza (teste): a cada 6 meses, todo ano, "seg a sex" e "9-10h"', () => {
+  const n = new Date('2027-01-01T14:10:00'), r = t => T.leoParse(t, n).map(e => [e.t, e.d, e.h + (e.f ? '-' + e.f : ''), e.mp || (e.dm ? 'dm' + e.dm : '') || (e.w || []).join('') || '']);
+  assert.deepEqual(r('dentista dia 12 às 9h a cada 6 meses'), [['Dentista', '2027-01-12', '09:00', 'm6-12']]);
+  assert.deepEqual(r('revisão do carro de 6 em 6 meses a partir de março'), [['Revisão do carro', '2027-03-01', '', 'm6-1']]);
+  assert.deepEqual(r('aniversário do pai dia 12/5 todo ano'), [['Aniversário do pai', '2027-05-12', '', 'm12-12']]);
+  assert.deepEqual(r('aniversário da Ana 3 de março'), [['Aniversário da Ana', '2027-03-03', '', 'm12-3']]);
+  assert.deepEqual(r('renovar passaporte dia 3/2 a cada 2 anos'), [['Renovar passaporte', '2027-02-03', '', 'm24-3']]);
+  assert.deepEqual(r('visitar a vó todo mês'), [['Visitar a vó', '2027-01-01', '', 'dm1']]);
+  // festa com hora, prazo e feriado continuam uma vez só
+  assert.deepEqual(r('aniversário da Ana sábado às 20h'), [['Aniversário da Ana', '2027-01-02', '20:00', '']]);
+  assert.deepEqual(r('revisão do carro em 6 meses'), [['Revisão do carro', '2027-07-01', '', '']]);
+  assert.deepEqual(r('buscar a Ana na escola às 17:30 seg a sex'), [['Buscar a Ana na escola', '2027-01-01', '17:30', '12345']]);
+  assert.deepEqual(r('reunião 9-10h amanhã'), [['Reunião', '2027-01-02', '09:00-10:00', '']]);
+  assert.deepEqual(r('reunião amanhã de 9 a 10'), [['Reunião', '2027-01-02', '09:00-10:00', '']]);
+  assert.deepEqual(r('remédio às 8h, 14h e 20h todo dia').map(x => x[2] + ' ' + x[3]), ['08:00 0123456', '14:00 0123456', '20:00 0123456']);
+  assert.deepEqual(r('férias de 4 a 18 de janeiro'), [['Férias', '2027-01-04', '', '']]);
+  assert.deepEqual(r('dia 10 às 12h almoço'), [['Almoço', '2027-01-10', '12:00', '']]);
+});

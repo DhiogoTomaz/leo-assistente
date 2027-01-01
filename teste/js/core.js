@@ -56,14 +56,16 @@ function span(a,b){return(mm(b)-mm(a)+1440)%1440}
 function dName(k){return cap(new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'}))}
 function pat(w){return w.length===7?'d':w.length===5&&w.every(x=>x>=1&&x<=5)?'u':w.length===1?'s':'k'}
 /* e.dm: repete todo mês nesse dia; em mês mais curto, cai no último dia. e.mp: dia sem número fixo, como o quinto dia útil (leoMp) */
-const mensal=e=>!!(e.dm||e.mp),noMes=(e,k)=>e.mp?leoYmd(leoMp(e.mp,+k.slice(0,4),+k.slice(5,7)-1))===k:+k.slice(8)===Math.min(e.dm,new Date(+k.slice(0,4),+k.slice(5,7),0).getDate());
+const mensal=e=>!!(e.dm||e.mp),noMes=(e,k)=>/^m/.test(e.mp||'')?noCm(e,k):e.mp?leoYmd(leoMp(e.mp,+k.slice(0,4),+k.slice(5,7)-1))===k:+k.slice(8)===Math.min(e.dm,new Date(+k.slice(0,4),+k.slice(5,7),0).getDate());
+/* mp 'm6-12': a cada 6 meses, no dia 12, contando a partir de e.d; 'm12-3' é todo ano */
+const noCm=(e,k)=>{const a=/^m(\d+)-(\d+)$/.exec(e.mp),y=+k.slice(0,4),m=+k.slice(5,7);return !!a&&(y*12+m-e.d.slice(0,4)*12-e.d.slice(5,7))%a[1]===0&&+k.slice(8)===Math.min(+a[2],new Date(y,m,0).getDate())},cmTx=n=>n===12?'todo ano':n%12?'a cada '+n+' meses':'a cada '+n/12+' anos';
 /* e.cd: repete de cd em cd dias, contando a partir de e.d (14 = a cada 2 semanas) */
 const noCd=(e,k)=>k>=e.d&&(nDias(e.d,k)-1)%e.cd===0,cdTx=n=>n===2?'Dia sim, dia não':n%7?'A cada '+n+' dias':'A cada '+n/7+' semanas';
 /* e.ate: último dia. Sem repetição, o compromisso ocupa do dia e.d até e.ate (viagem); com repetição, ela para em e.ate */
 const varios=e=>!!e.ate&&!e.w&&!mensal(e)&&!e.cd&&e.ate>e.d,noDia=(e,k)=>k>=e.d&&k<=(e.ate||e.d),nDias=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5)+1;
 const ORDS=['','primeiro','segundo','terceiro','quarto','quinto','sexto','sétimo','oitavo','nono','décimo'];
 /* "todo quinto dia útil", "toda última sexta do mês" */
-function mpTx(mp){const a=/^([us])(-?\d+)(?:-(\d))?$/.exec(mp),wd=+a[3],fem=a[1]==='s'&&wd>0&&wd<6,o=+a[2]<0?'último':ORDS[+a[2]]||a[2]+'º';return(fem?'toda ':'todo ')+(fem?o.replace(/o$/,'a'):o)+(a[1]==='u'?' dia útil':' '+['domingo','segunda','terça','quarta','quinta','sexta','sábado'][wd]+' do mês')}
+function mpTx(mp){if(/^m/.test(mp))return cmTx(parseInt(mp.slice(1),10));const a=/^([us])(-?\d+)(?:-(\d))?$/.exec(mp),wd=+a[3],fem=a[1]==='s'&&wd>0&&wd<6,o=+a[2]<0?'último':ORDS[+a[2]]||a[2]+'º';return(fem?'toda ':'todo ')+(fem?o.replace(/o$/,'a'):o)+(a[1]==='u'?' dia útil':' '+['domingo','segunda','terça','quarta','quinta','sexta','sábado'][wd]+' do mês')}
 const diaDe=(e,k)=>varios(e)?'dia '+nDias(e.d,k)+' de '+nDias(e.d,e.ate):'';
 function evOn(k){const wd=new Date(k+'T12:00').getDay(),o=[];for(const e of ev){if(varios(e)){if(noDia(e,k))o.push(e)}else if(e.ate&&k>e.ate)continue;else if(mensal(e)||e.cd){if(k>=e.d&&(mensal(e)?noMes(e,k):noCd(e,k))&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.w){if(k>=e.d&&e.w.includes(wd)&&!(e.x||[]).includes(k))o.push({...e,d:k,rr:1})}else if(e.d===k)o.push(e)}return o}
 function night(k){const A=dayItems(k).filter(e=>e.id==='sono'&&e.h&&mm(e.h)>=720),B=dayItems(addD(k,1)).filter(e=>e.id==='sono'&&e.h&&mm(e.h)<720);const s=A.length?mm(A[0].h):B.length?mm(B[0].h)+1440:1410,w=B.length&&B[0].f?mm(B[0].f):420;return{s,w,len:1440-s+w}}
