@@ -64,6 +64,9 @@ jobs:
       - name: Combinados, do pedido à resposta (só no /teste/)
         run: node tests/teste-combinados.mjs
 
+      - name: Meu planeta, o dia em 3D (só no /teste/)
+        run: node tests/teste-planeta.mjs
+
       - name: Guardar as capturas de tela
         if: always()
         uses: actions/upload-artifact@v4
