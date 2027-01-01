@@ -45,6 +45,8 @@ function rotulos(L){const visto=new Set(),caixas=[],W=palco.clientWidth,TP=topo.
   const w=b._w||110,a=b._h||42,x=Math.max(w/2+8,Math.min(W-w/2-8,q.px)),y=q.baixo?q.py+a+6:Math.max((x-w/2>TD?0:TP)+a+4,q.py),cx=[x-w/2-3,y-a-3,x+w/2+3,y+3],fora=q.px<-10||q.px>W+10||n>4||caixas.some(c=>cx[0]<c[2]&&cx[2]>c[0]&&cx[1]<c[3]&&cx[3]>c[1]);
   visto.add(id);b.classList.toggle('on',!fora);b.tabIndex=fora?-1:0;if(!fora){caixas.push(cx);n++;b.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-a).toFixed(1)}px)`}}
  pool.forEach((b,id)=>{if(!visto.has(id)){b.remove();pool.delete(id)}})}
+/* a fonte chegou depois: mede os nomes de novo */
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>pool.forEach(b=>{b._w=b.offsetWidth;b._h=b.offsetHeight}));
 const semPos=L=>{L.forEach(q=>{const b=sem.children[q.i];if(b)b.style.transform=`translate(-50%,0) translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`});sem.classList.toggle('on',L.length>0)};
 function estado(m){const a=D.itens.filter(x=>m>=x.s&&m<x.f).pop(),p=D.itens.find(x=>x.s>m),S=D.sono,dorme=m<S.w||m>=S.s;
  return a?clean(a.t)+', até '+fm(a.f):dorme?'Hora de dormir':p?'Livre até '+fm(p.s)+', depois '+clean(p.t):D.itens.length?'Nada mais marcado':'Dia livre. Marque algo e veja nascer.'}
@@ -52,8 +54,9 @@ function hora(m,vivo){if(modo==='semana')return;const hj=sel===ymd(new Date()),x
 function abre(x){if(x.mais){stack=[];paint();return setView('dia')}if(x.casa)return go('sono');if(x.tarefa)return go('tar');if(x.ref)openSheet(true,x.ref)}
 
 /* ===== abrir e fechar ===== */
-async function carrega(){if(P3)return P3;if(indo)return indo;indo=(async()=>{const m=await import('../planeta/planeta.js'+(VER?'?'+VER:''));if(!m.temWebGL())throw new Error('webgl');return P3=m.criarPlaneta(palco,{calmo,rotulos,semana:semPos,hora,abrir:abre,dia:abreDia})})();try{return await indo}finally{indo=null}}
-async function entra(){modo='dia';pinta();carga.hidden=false;carga.classList.remove('erro');carga.lastChild.textContent='Montando o seu planeta…';await new Promise(r=>setTimeout(r,60));
+async function carrega(){if(P3)return P3;if(indo)return indo;/* baixa enquanto a página desliza, e só monta depois, para o deslize não travar */
+ indo=(async()=>{const[m]=await Promise.all([import('../planeta/planeta.js'+(VER?'?'+VER:'')),new Promise(r=>setTimeout(r,calmo()?0:520))]);if(!m.temWebGL())throw new Error('webgl');return P3=m.criarPlaneta(palco,{calmo,rotulos,semana:semPos,hora,abrir:abre,dia:abreDia})})();try{return await indo}finally{indo=null}}
+async function entra(){modo='dia';pinta();carga.hidden=false;carga.classList.remove('erro');carga.lastChild.textContent='Montando o seu planeta…';
  try{await carrega()}catch(e){carga.classList.add('erro');carga.lastChild.textContent=e&&e.message==='webgl'?'Este aparelho não consegue mostrar o planeta. A sua agenda continua igual.':'Não consegui montar o planeta. Confira a internet e tente de novo.';return}
  if(!noPl())return;arv=arvores();visto='';P3.modo('dia');P3.liga();atual(true);carga.hidden=true}
 {const g=go;go=function(p){const r=g(p);if(p==='planeta')entra();return r}}
