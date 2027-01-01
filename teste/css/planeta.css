@@ -3,7 +3,9 @@
 .plt{position:relative;width:100%;height:100%;overflow:hidden;color:#fff;outline:none;-webkit-user-select:none;user-select:none}
 .pla-tela{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .pla-tela:active{cursor:grabbing}
-.pla-topo{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;text-shadow:0 1px 14px rgba(8,10,50,.4)}
+.pla-topo{isolation:isolate;position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;text-shadow:0 1px 3px rgba(8,16,70,.5),0 0 20px rgba(8,16,70,.45)}
+/* sombra suave atrás da hora: o texto continua legível na frente do sol e das nuvens */
+.pla-topo::before{content:'';position:absolute;z-index:-1;left:50%;top:-30px;width:min(560px,112%);bottom:-46px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(10,22,84,.42),rgba(10,22,84,.24) 50%,transparent)}
 .pla-topo button{pointer-events:auto}
 .pla-v{position:absolute;left:16px;top:calc(env(safe-area-inset-top,0px) + 12px)}
 .plt .pla-tit{margin:0;height:44px;padding:0 54px;display:flex;align-items:center;font-size:16px;font-weight:650;letter-spacing:-.01em;color:#fff}
@@ -53,9 +55,13 @@
 .pla-vid{display:block;width:auto;height:min(46vh,420px);aspect-ratio:9/16;margin:14px auto 16px;border-radius:22px;background:#10153f;box-shadow:0 14px 34px -12px var(--shc)}
 #sh14 .btn[hidden]{display:none}
 .qk button.pla-at:first-child .ico{background:radial-gradient(circle at 30% 25%,#8fe08a,#2f9f52 70%);color:#fff}
+/* no computador o céu vai até a borda, por baixo do menu: nada de faixa vazia nem canto cortado */
+@media (min-width:1024px){.plt{overflow:visible}:root.dentro .pla-tela{left:calc(-1*var(--sb,0px));right:auto;width:calc(100% + var(--sb,0px));max-width:none}:root.dentro .pla-carga{left:calc(-1*var(--sb,0px));padding-left:calc(var(--sb,0px) + 40px)}}
 @media (min-width:1024px){.pla-h{font-size:88px}.pla-topo{padding-top:20px}.pla-v{top:20px;left:24px}.pla-base{padding-bottom:28px}}
 @media (max-height:560px){.pla-h{font-size:48px}.plt .pla-tit{height:36px}.pla-est{margin-top:2px}.pla-ag{margin-top:4px;min-height:34px}.pla-p,.pla-m{height:46px}.pla-p .ico{display:none}}
 @media (max-width:359px){.pla-m .ico{display:none}.pla-l{gap:6px}.pla-b{width:40px;flex-basis:40px}}
 html.no-planeta #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
 html.no-planeta:has(#toast.on) .pla-dica{opacity:0}
-@media (max-height:480px) and (orientation:landscape){.pla-topo{right:auto;padding-left:76px;align-items:flex-start;text-align:left;max-width:42%}.plt .pla-tit{padding:0}.pla-est{max-width:240px}}
+@media (max-height:480px) and (orientation:landscape){.pla-topo::before{left:30%}.pla-topo{right:auto;padding-left:76px;align-items:flex-start;text-align:left;max-width:42%}.plt .pla-tit{padding:0}.pla-est{max-width:240px}}
+/* o menu do computador fica por cima do céu: fundo mais firme para o texto ler bem em qualquer hora */
+@media (min-width:1024px){:root.dentro.no-planeta .ov#dw .drawer{background:light-dark(rgba(246,248,253,.88),rgba(10,14,46,.8))}}
