@@ -60,6 +60,8 @@ export const HTML = {
     [/<link rel='stylesheet' href='css\/combinado\.css[^>]*>\n/, ''],
     [/<script src='js\/planeta-app\.js[^>]*><\/script>\n/, ''],
     [/<link rel='stylesheet' href='css\/planeta\.css[^>]*>\n/, ''],
+    [/<link rel='stylesheet' href='css\/papel\.css[^>]*>\n/, ''],
+    [/<script src='js\/papel\.js[^>]*><\/script>\n/, ''],
     [/<script src='js\/dados\.js/, "<script src='js/leo-en.js?v=VERSAO'></script>\n<script src='js/ingles-app.js?v=VERSAO'></script>\n$&"],
     [/(<link rel='stylesheet' href='css\/entrada\.css[^>]*>)/, "$1\n<link rel='stylesheet' href='css-en/ingles.css?v=VERSAO'>"],
   ] },

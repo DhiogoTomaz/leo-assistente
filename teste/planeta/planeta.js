@@ -2,9 +2,9 @@
    que é o "agora", e o sol, o pôr do sol e as estrelas seguem o relógio. Arrastar gira o planeta, ou seja, viaja no tempo.
    Este arquivo só desenha: quem lê a agenda é js/planeta-app.js. */
 import * as T from './tres.js?v=188b';
-import { materiais, reflexo, U as UM, RUIDO, UN, PLACAS } from './materiais.js?v=3.16.0-t56';
-import { tipoDe, predio, balao, plantas, poste, penhasco, pino, geo } from './pecas.js?v=3.16.0-t56';
-import { leo, cama, solta as soltaLeo, arruma as arrumaLeo, sorteia, OPCOES } from './boneco.js?v=3.16.0-t56';
+import { materiais, reflexo, U as UM, RUIDO, UN, PLACAS } from './materiais.js?v=3.16.0-t57';
+import { tipoDe, predio, balao, plantas, poste, penhasco, pino, geo } from './pecas.js?v=3.16.0-t57';
+import { leo, cama, solta as soltaLeo, arruma as arrumaLeo, sorteia, OPCOES } from './boneco.js?v=3.16.0-t57';
 export { tipoDe, arrumaLeo, sorteia, OPCOES };
 
 const R = 7.5, DIA = 1440, TAU = Math.PI * 2, ang = m => m / DIA * TAU, lim = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;

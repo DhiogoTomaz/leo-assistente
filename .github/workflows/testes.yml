@@ -92,3 +92,6 @@ jobs:
 
       - name: Meu planeta, o dia em 3D (só no /teste/)
         run: node tests/teste-planeta.mjs
+
+      - name: Papel de parede (só no /teste/)
+        run: node tests/teste-papel.mjs
