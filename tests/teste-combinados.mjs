@@ -8,7 +8,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 let falhas = 0; const espera = (nome, real, esperado) => { const ok = esperado instanceof RegExp ? esperado.test(String(real)) : real === esperado; console.log((ok ? '  ok ' : '  FALHOU ') + nome + (ok ? '' : ': ' + JSON.stringify(real))); if (!ok) falhas++; };
-await new Promise(ok => srv.listen(0, ok)); const ori = 'http://127.0.0.1:' + srv.address().port, base = ori + '/teste/', erros = [], M = mundo(), pedidos = []; let semRede = false;
+await new Promise(ok => srv.listen(0, ok)); const ori = 'http://127.0.0.1:' + srv.address().port, base = ori + (process.env.BASE || '/teste/'), erros = [], M = mundo(), pedidos = []; let semRede = false;
 const browser = await chromium.launch({ channel: 'chromium' }), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 async function contexto({ w = 390, h = 844, conta = true, tema = 'claro', avisos = false } = {}) {
   const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: w, height: h }, deviceScaleFactor: FOTOS ? 2 : 1 }); if (avisos) await ctx.grantPermissions(['notifications'], { origin: ori });

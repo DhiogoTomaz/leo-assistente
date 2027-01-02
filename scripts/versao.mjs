@@ -13,5 +13,6 @@ troca('index.html', s => s
   .replace(/<p class='dw-v'>Léo [\d.]+<\/p>/, `<p class='dw-v'>Léo ${curta}</p>`)
   .replace(/<p class='foot'>Léo [\d.]+<\/p>/, `<p class='foot'>Léo ${curta}</p>`)
   .replace(/<p>Versão [\d.]+<\/p>/, `<p>Versão ${curta}</p>`));
+troca('combinado/index.html', s => s.replace(/\?v=\d+\.\d+\.\d+/g, `?v=${v}`));
 troca('README.md', s => s.replace(/Versão [\d.]+\s*$/, `Versão ${curta}\n`));
 console.log('Versão', v, 'aplicada. Lembre de atualizar a página Novidades se houver novidade para mostrar.');

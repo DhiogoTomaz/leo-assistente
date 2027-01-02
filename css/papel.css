@@ -1,0 +1,11 @@
+/* Papel de parede (js/papel.js): a folha com a prévia */
+.pp-f{text-align:left}.pp-f h2{margin:4px 0 6px}.pp-f .gi-p{margin:0 0 14px;max-width:none}
+.pp-cel{position:relative;height:min(40vh,400px);width:auto;max-width:100%;margin:0 auto 16px;aspect-ratio:1179/2556;border-radius:26px;overflow:hidden;background:#ff6a30;box-shadow:0 0 0 5px light-dark(#14161f,#3a4054),0 18px 40px rgba(120,40,20,.28);container-type:size}
+.pp-cel img{display:block;width:100%;height:100%;object-fit:cover}
+.pp-rel{position:absolute;left:0;right:0;top:9.5%;text-align:center;color:#fff;pointer-events:none}.pp-rel.claro{color:#14161f}
+.pp-rel small{display:block;font-size:5.4cqw;font-weight:600}.pp-rel b{display:block;font-size:25cqw;line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.pp-seg{margin-bottom:12px}
+.pp-l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}.pp-sw{flex-wrap:nowrap;gap:10px}.pp-sw button{flex:0 0 40px}
+.pp-sw .pp-laranja{background:linear-gradient(200deg,#ffc23a,#ff6a30 50%,#ee2f5c)}.pp-sw .pp-noite{background:linear-gradient(200deg,#a4492a,#0c0f1c 55%)}.pp-sw .pp-claro{background:linear-gradient(200deg,#ffd9a0,#faf6f2 55%,#ffc7b8)}
+.pp-n{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}.pp-n.off{opacity:.45;cursor:default}
+.pp-d{margin:12px 2px 0;font-size:13px;line-height:1.4;color:var(--mut);text-wrap:pretty}

@@ -358,8 +358,8 @@ test('Léo organiza (' + onde + '): meia-noite, "jantar às 8", nome de rua e "p
 });
 }
 
-test('Léo organiza (teste): a cada 6 meses, todo ano, "seg a sex" e "9-10h"', () => {
-  const n = new Date('2027-01-01T14:10:00'), r = t => T.leoParse(t, n).map(e => [e.t, e.d, e.h + (e.f ? '-' + e.f : ''), e.mp || (e.dm ? 'dm' + e.dm : '') || (e.w || []).join('') || '']);
+for (const [onde, M] of [['oficial', L], ['teste', T]]) test('Léo organiza (' + onde + '): a cada 6 meses, todo ano, "seg a sex" e "9-10h"', () => {
+  const n = new Date('2027-01-01T14:10:00'), r = t => M.leoParse(t, n).map(e => [e.t, e.d, e.h + (e.f ? '-' + e.f : ''), e.mp || (e.dm ? 'dm' + e.dm : '') || (e.w || []).join('') || '']);
   assert.deepEqual(r('dentista dia 12 às 9h a cada 6 meses'), [['Dentista', '2027-01-12', '09:00', 'm6-12']]);
   assert.deepEqual(r('revisão do carro de 6 em 6 meses a partir de março'), [['Revisão do carro', '2027-03-01', '', 'm6-1']]);
   assert.deepEqual(r('aniversário do pai dia 12/5 todo ano'), [['Aniversário do pai', '2027-05-12', '', 'm12-12']]);

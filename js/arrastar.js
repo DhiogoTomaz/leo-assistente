@@ -45,5 +45,5 @@ function arNovo(min){const s=Math.max(0,Math.min(1410,Math.round(min/30)*30));op
   const id=o.e.id;setTimeout(()=>{const x=[...document.querySelectorAll('#list .blk')].find(x=>x._o&&x._o.e.id===id);if(x)x.focus()},60)});
 }
 /* dica única, na primeira vez que a agenda do dia tem compromissos para arrastar */
-setTimeout(function dica(){try{if(localStorage.getItem('leo-dica-arr'))return;if(!$('#home').classList.contains('on')||!document.querySelector('#list .blk .rz')||$('#toast').classList.contains('on'))return setTimeout(dica,8000);
+setTimeout(function dica(){try{if(localStorage.getItem('leo-dica-arr'))return;if(!$('#home').classList.contains('on')||stack.length||!document.querySelector('#list .blk .rz')||$('#toast').classList.contains('on'))return setTimeout(dica,8000);
  localStorage.setItem('leo-dica-arr','1');toast(matchMedia('(hover:hover)').matches?'Dica: arraste um compromisso para mudar o horário':'Dica: segure um compromisso e arraste para mudar o horário')}catch{}},9000);

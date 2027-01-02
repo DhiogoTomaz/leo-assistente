@@ -23,7 +23,7 @@ async function exFazer(){if(exOcup)return;exOcup=true;const espera=ms=>new Promi
  ggBusy=1;
  try{if(G.email)await nv().apagar()}
  catch{ggBusy=0;exOcup=false;ggUI();return toast('Não consegui apagar da sua nuvem, então nada foi excluído. Confira a internet e tente de novo.',4200)}
- const fim=[typeof avDesligar==='function'?avDesligar():0,exRevoga()];const N=leoPlugin('LocalNotifications');if(N)fim.push(N.getPending().then(p=>{const L=(p&&p.notifications||[]).map(x=>({id:x.id}));return L.length?N.cancel({notifications:L}):0}));
+ const fim=[typeof avDesligar==='function'?avDesligar():0,typeof cbApagaTudo==='function'?cbApagaTudo():0,exRevoga()];const N=leoPlugin('LocalNotifications');if(N)fim.push(N.getPending().then(p=>{const L=(p&&p.notifications||[]).map(x=>({id:x.id}));return L.length?N.cancel({notifications:L}):0}));
  await Promise.race([Promise.all(fim.map(x=>Promise.resolve(x).catch(()=>{}))),espera(6000)]);
  G={};ev=[];meta={gone:[],skip:{},done:{},ov:{}};
  for(const s of [localStorage,sessionStorage])try{Object.keys(s).filter(k=>/^leo-/.test(k)&&k!=='leo-idioma').forEach(k=>s.removeItem(k))}catch{}
