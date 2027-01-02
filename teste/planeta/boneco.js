@@ -3,7 +3,7 @@
    gesto com objeto para cada tipo de compromisso. G.userData.anda(dt, t, v, lado, { tipo, noite, olhar, giro }) é chamado a cada quadro;
    G.userData.faz('pulo'|'aceno') pede um gesto. */
 import * as T from './tres.js?v=188b';
-import { junta } from './pecas.js?v=3.16.0-t56';
+import { junta } from './pecas.js?v=3.16.0-t57';
 const PI = Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, LAR = '#f4500a';
 
 /* ===== o que dá para escolher: [valor, nome] ===== */

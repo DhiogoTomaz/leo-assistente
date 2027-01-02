@@ -1,7 +1,7 @@
 /* As peças do planeta: prédios, balões e plantas (o Léo fica em boneco.js). Tudo é montado aqui com formas simples, sem baixar modelos.
    Cada prédio vira no máximo duas malhas (o corpo e as luzes), para rodar leve no celular. */
 import * as T from './tres.js?v=188b';
-import { TIPO, UN } from './materiais.js?v=3.16.0-t56';
+import { TIPO, UN } from './materiais.js?v=3.16.0-t57';
 const { RoundedBoxGeometry: RB, mergeGeometries } = T;
 
 const CORES = { creme: '#f7e3b5', branco: '#fbfbf7', laranja: '#ff7414', amarelo: '#ffc81e', vermelho: '#d8201c', rosa: '#ff7db4', roxo: '#7a45d6', azul: '#1668d8', ceu: '#6fc3f5', verde: '#1f9e46', menta: '#7fdcb4', madeira: '#8a4b2a', escuro: '#33313f', cinza: '#c9ccd8', telha: '#c8301f', vidro: '#4b6f96', dourado: '#f5b93a' };
