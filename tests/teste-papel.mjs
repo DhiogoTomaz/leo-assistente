@@ -1,4 +1,4 @@
-// Papel de parede (js/papel.js, só no /teste/): o que marca, o que mostra, salvar e compartilhar. Uso: node tests/teste-papel.mjs   Sai com código 1 se algo falhar.
+// Papel de parede (js/papel.js, /teste/ e, com BASE=/, o oficial): o que marca, o que mostra, salvar e compartilhar. Uso: node tests/teste-papel.mjs   Sai com código 1 se algo falhar.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';

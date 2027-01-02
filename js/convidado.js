@@ -22,6 +22,7 @@ let cvPend={ev:[],tasks:[],goals:[],foi:0};
 function cvGrava(){ggSet(CV_P,cvPend.ev.length+cvPend.tasks.length+cvPend.goals.length?cvPend:null);cvEspera()}
 /* fechou a folha sem entrar: uma faixa parada no topo da agenda lembra, sem nada flutuando por cima da tela */
 function cvEspera(){const b=$('#cv-esp');if(!b)return;const n=cvTrava()&&!cvPend.foi?cvConta():0;b.hidden=!n;if(!n)return;
+ if(typeof adEsconde==='function'&&$('#app-dica')&&!$('#app-dica').hidden)adEsconde();
  $('#cv-et').textContent='Falta entrar para marcar';$('#cv-es').textContent=[...cvSoltos(),...cvPend.tasks,...cvPend.goals].map(x=>x.t).join(', ')}
 /* sessões de uma meta contam junto com a meta */
 const cvSoltos=()=>cvPend.ev.filter(e=>!e.g||!cvPend.goals.some(g=>g.id===e.g));
@@ -115,7 +116,8 @@ function cvEntrar(){if(FORA_APP)return cvSair();ggEntrar('google')}
 /* true = quem cuida dos convites desta pessoa é este arquivo (aviso-app.js não mostra os dele) */
 function cvChecar(){if(!cvE())return false;const d=$('#app-dica');if(!d||!d.hidden||!adCalmo())return true;
  if(LEO_NATIVO){if(cvTem()&&adPode('conta-cv',1,5))adMostra('conta-cv','Guarde a sua agenda','Entre com o Google e ela aparece em todos os seus aparelhos.','Entrar','user',cvEntrar);return true}
- return !!FORA_APP||CV_IOS}
+ /* com algo esperando, a faixa já é o convite: um por vez */
+ return !!FORA_APP||CV_IOS||!!(cvConta()&&!cvPend.foi)}
 
 function cvUI(){const on=cvE();document.documentElement.classList.toggle('convidado',on);document.documentElement.classList.toggle('cv-leve',cvTrava());cvEspera();$$('.cv-so').forEach(e=>e.hidden=!on);
  const gi=$('#g-in');if(gi)gi.hidden=!on;

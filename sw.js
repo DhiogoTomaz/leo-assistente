@@ -1,6 +1,6 @@
 // Léo — service worker: abre o app mesmo sem internet.
 // Rede primeiro (para pegar versões novas) e, se falhar, usa a cópia guardada.
-const CACHE = 'leo-v3.28.0';
+const CACHE = 'leo-v3.29.0';
 const FILES = [
   './',
   './index.html',
@@ -56,6 +56,11 @@ const FILES = [
   './js/avisos-push.js',
   './js/excluir.js',
   './js/avisos-convite.js',
+  './css/combinado.css',
+  './css/papel.css',
+  './js/combinado-base.js',
+  './js/combinado.js',
+  './js/papel.js',
   './js/main.js',
   './js/acessivel.js',
   './js/entrada.js',
@@ -87,8 +92,9 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== location.origin) return;
-  /* não guarda a volta do login (ms.html?code=…) nem mexe na versão de teste (/teste/ tem os próprios arquivos e nenhum service worker) */
-  if ((u.search && /(^|\/)ms\.html$/.test(u.pathname)) || u.pathname.includes('/teste/')) return;
+  /* não guarda a volta do login (ms.html?code=…) nem mexe na versão de teste (/teste/ tem os próprios arquivos e nenhum service worker)
+     nem na página de quem recebe um combinado, que tem o seu (combinado/sw.js) */
+  if ((u.search && /(^|\/)ms\.html$/.test(u.pathname)) || u.pathname.includes('/teste/') || u.pathname.includes('/combinado/')) return;
   e.respondWith(
     fetch(req)
       .then(res => {

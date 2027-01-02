@@ -52,12 +52,14 @@ test('recusa pedido malformado, endereço de fora, excesso de respostas e outra 
   assert.equal((await w.pede('/ver', { id: ID }, 'https://mal.com')).headers.get('Access-Control-Allow-Origin'), null);
 });
 
-const c = vm.createContext({ module: { exports: {} } }); for (const f of ['leo-local', 'combinado']) vm.runInContext(fs.readFileSync(new URL(`../teste/js/${f}.js`, import.meta.url), 'utf8'), c);
+for (const pasta of ['../teste/js', '../js']) {
+const c = vm.createContext({ module: { exports: {} } }); for (const f of ['leo-local', 'combinado']) vm.runInContext(fs.readFileSync(new URL(`${pasta}/${f}.js`, import.meta.url), 'utf8'), c);
 const le = t => { const r = vm.runInContext(`leoCombinado(${JSON.stringify(t)},new Date('2027-01-01T14:00'))`, c); return r && [r.p, r.t, r.d, r.h].join('|'); };
-test('entende pedidos para outra pessoa', () => {
+test('entende pedidos para outra pessoa: ' + pasta, () => {
   for (const [t, e] of [['cobra o Pedro de me pagar 200 reais segunda às 18h', 'Pedro|Me pagar 200 reais|2027-01-04|18:00'], ['Léo, cobrar João 200 reais amanhã', 'João|Me pagar 200 reais|2027-01-02|'], ['pede pra Maria mandar o contrato até segunda', 'Maria|Mandar o contrato|2027-01-04|'],
     ['combina com a Ana jantar sábado às 20h', 'Ana|Jantar|2027-01-02|20:00'], ['Lembrar o Zé Carlos de trazer a chave', 'Zé Carlos|Trazer a chave||'], ['lembra a minha mãe de tomar o remédio às 9h', 'Minha mãe|Tomar o remédio|2027-01-01|09:00']]) assert.equal(le(t), e, t);
 });
-test('o que é só da pessoa continua compromisso comum', () => {
+test('o que é só da pessoa continua compromisso comum: ' + pasta, () => {
   for (const t of ['lembrar de pagar a conta de luz sexta', 'me lembra de comprar pão amanhã', 'lembrar o remédio da pressão às 8h', 'cobrar aluguel 500 reais dia 5', 'pedir pizza sexta 20h', 'pedir demissão segunda', 'combinar com o pedreiro amanhã', 'reunião com o Pedro sexta', 'amanhã 9h dentista e sexta pagar boleto', 'avisar o chefe amanhã', 'pedir para trocar o pneu sábado', 'pedir o bolo de aniversário amanhã']) assert.equal(le(t), null, t);
 });
+}
