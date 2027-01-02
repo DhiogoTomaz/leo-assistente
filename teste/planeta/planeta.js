@@ -2,9 +2,9 @@
    que é o "agora", e o sol, o pôr do sol e as estrelas seguem o relógio. Arrastar gira o planeta, ou seja, viaja no tempo.
    Este arquivo só desenha: quem lê a agenda é js/planeta-app.js. */
 import * as T from './tres.js?v=188b';
-import { materiais, reflexo, U as UM, RUIDO, UN, PLACAS } from './materiais.js?v=3.16.0-t57';
-import { tipoDe, predio, balao, plantas, poste, penhasco, pino, geo } from './pecas.js?v=3.16.0-t57';
-import { leo, cama, solta as soltaLeo, arruma as arrumaLeo, sorteia, OPCOES } from './boneco.js?v=3.16.0-t57';
+import { materiais, reflexo, U as UM, RUIDO, UN, PLACAS } from './materiais.js?v=3.16.0-t58';
+import { tipoDe, predio, balao, plantas, poste, penhasco, pino, geo } from './pecas.js?v=3.16.0-t58';
+import { leo, cama, solta as soltaLeo, arruma as arrumaLeo, sorteia, OPCOES } from './boneco.js?v=3.16.0-t58';
 export { tipoDe, arrumaLeo, sorteia, OPCOES };
 
 const R = 7.5, DIA = 1440, TAU = Math.PI * 2, ang = m => m / DIA * TAU, lim = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
@@ -199,7 +199,7 @@ void main(){ float y=(p.y-hz)/(1.-hz); vec3 k=mix(c,b,smoothstep(-.3,.38,y)); k=
   /* retratinho de uma opção, desenhado com o mesmo motor e copiado para a tela pequena c */
   let est = null; const fila = []; const FUNDO = new T.Color('#dbe7fb');
   function retrato() { const { v, foco, c, giro: gr } = fila.shift(); if (!est) { est = { cena: new T.Scene(), cam: new T.PerspectiveCamera(22, 1, .1, 30), sol: new T.DirectionalLight('#fff6e8', 2.6) }; est.cena.environment = cena.environment; est.cena.environmentIntensity = .75; est.sol.position.set(-2, 3, 4); est.cena.add(est.sol, new T.HemisphereLight('#fff', '#889', .9)); }
-    const b = leo(M, v), costas = v.extra === 'mochila' && foco === 'extra', [y, d] = { rosto: [1.18, 1.4], cabelo: [1.21, 1.95], roupa: [.7, 2.1], perna: [.3, 2.0], extra: [costas ? .93 : 1.25, costas ? 2.9 : 2.2] }[foco], n = [UM.noite.value, UM.limpo.value], pr = ren.getPixelRatio(), L = Math.min(c.width, tela.width, tela.height), l = L / pr, cor = ren.getClearColor(new T.Color()), al = ren.getClearAlpha(), som = ren.shadowMap.autoUpdate;
+    const b = leo(M, v), costas = v.extra === 'mochila' && foco === 'extra', [y, d] = { rosto: [1.235, 1.4], cabelo: [1.29, 2.05], roupa: [.77, 2.1], perna: [.33, 2.1], extra: [costas ? 1 : 1.32, costas ? 2.9 : 2.3], inteiro: [.77, 4.6] }[foco], n = [UM.noite.value, UM.limpo.value], pr = ren.getPixelRatio(), L = Math.min(c.width, tela.width, tela.height), l = L / pr, cor = ren.getClearColor(new T.Color()), al = ren.getClearAlpha(), som = ren.shadowMap.autoUpdate;
     UM.noite.value = 0; UM.limpo.value = 1; b.rotation.y = gr != null ? gr : costas ? 2.5 : foco === 'rosto' ? .2 : .42; est.cena.add(b); est.cam.position.set(0, y + d * .08, d); est.cam.lookAt(0, y, 0); ren.shadowMap.autoUpdate = false; ren.setViewport(0, 0, l, l); ren.setScissor(0, 0, l, l); ren.setScissorTest(true); ren.setClearColor(FUNDO, 1); ren.clear(); ren.render(est.cena, est.cam); c.getContext('2d').drawImage(tela, 0, tela.height - L, L, L, 0, 0, c.width, c.height); c.classList.add('on');
     ren.setScissorTest(false); ren.setViewport(0, 0, tela.width / pr, tela.height / pr); ren.setClearColor(cor, al); ren.shadowMap.autoUpdate = som; est.cena.remove(b); soltaLeo(b); [UM.noite.value, UM.limpo.value] = n; }
   const retratos = L => { fila.length = 0; fila.push(...L); };

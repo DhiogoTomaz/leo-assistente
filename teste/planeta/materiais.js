@@ -53,7 +53,7 @@ export function materiais() {
   M.corpo = monta(std({ roughness: .4 }), { ...comTipo, cor: PAREDE, rug: 'roughnessFactor=fr;', normal: 'normal=relevo(normal,-vViewPosition,alt,1.);' }, 'parede');
   /* vidro: reflete o céu de dia; à noite acende com cortina e caixilho */
   M.luz = monta(std({ roughness: .06, metalness: .25 }), { ...comTipo, cor: `vec2 jq=abs(vON.z)>.5?vO.xy:vO.zy;float dia=.5+.5*vn(vec3(jq*5.,2.));diffuseColor.rgb*=.55+.6*dia;`, emis: `{float lz=uNoite*smoothstep(.05,.5,.35+.75*vn(vec3(floor(vO.xy*2.4),7.)));totalEmissiveRadiance+=mix(vec3(1.,.55,.16),vec3(1.,.82,.45),fract(vO.y*2.6))*lz*(1.05+.35*vn(vec3(vO.xy*14.,1.)));}` }, 'vidro');
-  M.liso = monta(new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .3, clearcoat: .7, clearcoatRoughness: .14 }), { fim: 'gl_FragColor.rgb+=diffuseColor.rgb*(.15-.08*uNoite);' }, 'liso');
+  M.liso = monta(new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .3, clearcoat: .8, clearcoatRoughness: .09 }), { fim: 'gl_FragColor.rgb+=diffuseColor.rgb*(.15-.08*uNoite);' }, 'liso');
   M.nuvem = monta(std({ roughness: .4 }), { ...comTipo, cor: PAREDE.replace('mix(.78,1.,smoothstep(-.02,.22,vO.y))', '1.'), rug: 'roughnessFactor=fr;', fim: 'gl_FragColor.rgb+=diffuseColor.rgb*.3*(1.-uNoite*.9);' }, 'nuvem');
   M.planta = monta(std({ roughness: .32 }), { vert: `float vq=uT*1.7;\n#ifdef USE_INSTANCING\nvq+=instanceMatrix[3].x*1.1+instanceMatrix[3].z*1.7+instanceMatrix[3].y;\n#endif\ntransformed.x+=sin(vq)*.35*position.y*position.y;transformed.z+=cos(vq*.8)*.2*position.y*position.y;` }, 'planta');
   M.pino = monta(std({ roughness: .26 }), {}, 'pino');
